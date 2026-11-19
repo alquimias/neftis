@@ -373,6 +373,24 @@ const questions: AskUserQuestion[] = [
       'AskUserAnswer: { questionId, selectedIds: string[], otherText?, skipped? }. What each question resolves to.',
     ],
   },
+  avatar: {
+    craft: [
+      'The mark is 32px by default, 24px on the compact step (the `sm` alias), and 40px at `lg`. Callers can still override the box with a class.',
+      'The radius comes from the shape context (`shape.item`), so a pill, rounded or sharp app keeps the same corner as its other items. A class on the root still wins.',
+      'Initials use the caption step of the type scale (micro when the surrounding SizeProvider is compact) and a normal font variation. The weight does not change on hover, so the letters never shift their neighbors.',
+      'The fallback fills the accent surface with foreground text. The image covers the box and the fallback shows until it loads.',
+    ],
+    usage: `import { Avatar, AvatarFallback, AvatarImage } from "#components/ui/avatar";
+
+<Avatar>
+  <AvatarImage src="/portrait.jpg" alt="" />
+  <AvatarFallback>AR</AvatarFallback>
+</Avatar>`,
+    props: [
+      'size: "default" | "compact" | "lg" | "sm" (default "default"). 32px, 24px, 40px. `sm` is the compact alias.',
+      'AvatarImage accepts the native image attributes. AvatarFallback accepts the initials or another mark.',
+    ],
+  },
   badge: {
     craft: [
       'Solid non-gray badges derive their tint at runtime: `color-mix(in srgb, <color> 15%, var(--background))` with plain `var(--foreground)` text, so one hex per color adapts to light and dark themes.',
@@ -1947,6 +1965,180 @@ export function Settings() {
     props: [
       'orientation: "horizontal" | "vertical" (default "horizontal"). The axis the hairline runs across.',
       'decorative: boolean (default false). Purely visual (no semantic break between the content around it) when true, so it drops out of the accessibility tree.',
+    ],
+  },
+  'empty-state': {
+    craft: [
+      'The icon picked by `variant` (table/search/filter/permission/document/calendar) is a line icon in a circular neutral tint, never the colored brand mark, so an empty state never reads as an error or a celebration.',
+      'Exactly one action at a time: `create` renders CreateButton, a bare `to` renders a link-styled Button, a bare `onClick` renders a plain Button — the type union makes the three mutually exclusive at the type level, not just by convention.',
+      "The description's bottom margin only applies when an action follows it, so a description-less empty state doesn't carry dead space before nothing.",
+    ],
+    usage: `import { EmptyState } from "#components/ui/empty-state";
+
+<EmptyState
+  title="No projects yet"
+  description="Create your first project to get started."
+  action={{ label: "New project", onClick: createProject, create: true }}
+/>`,
+    props: [
+      'title: string. The heading.',
+      'description?: string. Supporting line under the title.',
+      'variant?: "table" | "search" | "filter" | "permission" | "document" | "calendar" (default "table"). Picks the line icon.',
+      'icon?: LucideIcon. Overrides the variant icon.',
+      'action?: { label, to, onClick?, create? } | { label, onClick, create? } | null.',
+    ],
+  },
+  'error-state': {
+    craft: [
+      'A Banner preset, not a new visual language: inline variant, error status, CircleAlert — the same line-icon system EmptyState uses, so a failed load and an empty load read as siblings.',
+    ],
+    usage: `import { ErrorState } from "#components/ui/error-state";
+
+<ErrorState message="Could not load projects. Try again." />`,
+    props: ['message: string. The error text.', 'className?: string.'],
+  },
+  'create-button': {
+    craft: [
+      "Owns 3 Button props (variant, leadingIcon, asChild) so every create entry point in an app looks identical without each call site repeating them — the type omits all 3 from its own props so a caller can't accidentally override the shape.",
+      '`href` renders through asChild + a plain anchor rather than a second code path, so Button\'s own focus/hover/press styling never has to be duplicated for the link case.',
+    ],
+    usage: `import { CreateButton } from "#components/ui/create-button";
+
+<CreateButton onClick={openCreateDialog}>New project</CreateButton>`,
+    props: [
+      'href?: string. Renders as a link instead of a button.',
+      '...props: every other Button prop.',
+    ],
+  },
+  'stat-card': {
+    craft: [
+      "The label clamps to 2 lines (line-clamp-2) so a long metric name doesn't break the grid's row height, while the value stays `truncate` on one line since real formatted values are always short.",
+      'The value only gets the ReelCounter spin when it contains a digit and `animateValue` is on — a label like "No data" never spins.',
+      'Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.',
+    ],
+    usage: `import { StatCard } from "#components/ui/stat-card";
+import { Users } from "lucide-react";
+
+<StatCard
+  icon={<Users className="size-4" />}
+  label="Active users"
+  value={1284}
+  trend="+12% vs previous period"
+/>`,
+    props: [
+      'label: string. Clamped to 2 lines.',
+      'value: string | number.',
+      'animateValue?: boolean (default true). Off skips the ReelCounter spin.',
+      'icon?: ReactNode. shown top-right in a tinted square.',
+      'trend?: ReactNode.',
+      'description?: string.',
+    ],
+  },
+  'page-header': {
+    craft: [
+      'PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control\'s own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.',
+    ],
+    usage: `import { PageHeader } from "#components/ui/page-header";
+import { Button } from "#components/ui/button";
+
+<PageHeader
+  title="Projects"
+  description="Everything your team is building."
+  actions={<Button>New project</Button>}
+/>`,
+    props: [
+      'title: string.',
+      'description?: string.',
+      'actions?: ReactNode. Each child gets a 36px-tall slot.',
+    ],
+  },
+  'section-header': {
+    craft: [
+      '`accent` reveals in with `reveal-product-subtle` (see /docs/reveal) on mount, not on scroll into view — a section header is normally already in view when it mounts, so a scroll-triggered reveal would often never fire.',
+      'The dot is a plain background-color span, not a role or icon, since it only ever carries the section\'s own color, never a status.',
+    ],
+    usage: `import { SectionHeader } from "#components/ui/section-header";
+
+<SectionHeader variant="accent" title="Production" dotColor="#22c55e" description="12 services, all healthy." />`,
+    props: [
+      'title: string.',
+      'description?: string.',
+      'actions?: ReactNode.',
+      'variant?: "plain" | "accent" (default "plain").',
+      'dotColor?: string (default "var(--fluid-accent, #6B97FF)"). accent only.',
+      'animateReveal?: boolean (default true). accent only.',
+    ],
+  },
+  'digit-pop-in': {
+    craft: [
+      'Each character pops from opacity 0 / y:4 on spring.fast, staggered 30ms apart left to right, so a multi-digit value reads as landing in reading order instead of flashing in at once.',
+      'A character past the decimal separator gets one extra stagger step per position on top of its own index, so the fractional part always settles last, reading as the "fine" part of the number.',
+    ],
+    usage: `import { DigitPopIn } from "#components/ui/digit-pop-in";
+
+<DigitPopIn text="1,284.50" />`,
+    props: ['text: string.', 'animate?: boolean (default true).'],
+  },
+  'reel-counter': {
+    craft: [
+      "A one-time mount reveal, not UI chrome, so it rides its own ~1.2s tween rather than one of the 3 spring tiers — a spinning reel reads right well outside what spring.* targets.",
+      'Each digit column is a strip of 0-9 repeated for `spins` full turns, translated up past every intermediate value before landing on the real digit, with a Gaussian blur that peaks mid-spin and clears on landing — the odometer read.',
+      'Columns stagger 90ms apart left to right, and the whole thing renders as `role="img"` with the final text as `aria-label`, since the strips themselves are presentational.',
+      'Respects prefers-reduced-motion and `animate={false}` by rendering the plain final text.',
+    ],
+    usage: `import { ReelCounter } from "#components/ui/reel-counter";
+
+<ReelCounter text="1,284" />`,
+    props: [
+      'text: string. Non-digit characters render plain.',
+      'animate?: boolean (default true).',
+      'spins?: number (default 2). Full 0-9 turns before landing.',
+    ],
+  },
+  'card-beam-shell': {
+    craft: [
+      'Owns only the shell (border, radius, hover tint) on top of Card\'s "compact" size — content is entirely the caller\'s, so StatCard and an alert card both sit on the same surface without redrawing it.',
+    ],
+    usage: `import { CardBeamShell } from "#components/ui/card-beam-shell";
+import { CardHeader, CardTitle, CardContent } from "#components/ui/card";
+
+<CardBeamShell>
+  <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
+  <CardContent>$48,200</CardContent>
+</CardBeamShell>`,
+    props: ['children: ReactNode.', 'className?: string.'],
+  },
+  'page-transition-loader': {
+    craft: [
+      'AuthLoadingState is one aria-live="polite" region with aria-busy, announcing the title once rather than letting ThinkingIndicator\'s own cycling text (itself aria-hidden here) spam a screen reader during a route change or an auth redirect.',
+    ],
+    usage: `import { AuthLoadingState } from "#components/ui/page-transition-loader";
+
+<AuthLoadingState title="Signing you in" description="This usually takes a second." />`,
+    props: [
+      'PageTransitionLoader — className?: string.',
+      'AuthLoadingState — title: string, description?: string, className?: string.',
+    ],
+  },
+  chart: {
+    craft: [
+      '`config` is the only theme decision a consumer makes: each data key maps to a label/icon and either one color or a light/dark pair, turned into `--color-<key>` CSS variables scoped to the chart\'s own `data-chart` id — a `<Bar fill="var(--color-revenue)" />` picks up the right value in both themes with no JS theme check anywhere else.',
+      'A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series\' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.',
+    ],
+    usage: `import { ChartContainer, ChartTooltip, ChartTooltipContent } from "#components/ui/chart";
+import { Bar, BarChart } from "recharts";
+
+const config = { revenue: { label: "Revenue", color: "var(--fluid-accent)" } };
+
+<ChartContainer config={config}>
+  <BarChart data={data}>
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="revenue" fill="var(--color-revenue)" />
+  </BarChart>
+</ChartContainer>`,
+    props: [
+      'config: ChartConfig. Maps a data key to a label/icon and a color or light/dark pair.',
+      'ChartTooltipContent — indicator?: "line" | "dot" | "dashed" (default "dot"), hideLabel?, hideIndicator?, nameKey?, labelKey?.',
     ],
   },
 };

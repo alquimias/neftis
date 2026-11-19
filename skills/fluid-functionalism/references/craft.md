@@ -30,7 +30,9 @@ Systems first — their craft applies across every component below.
 - [Button](#button)
 - [Calendar](#calendar)
 - [Card](#card)
+- [CardBeamShell](#card-beam-shell)
 - [CarouselDots](#carousel-dots)
+- [Chart](#chart)
 - [ChatMessage](#chat-message)
 - [Checkbox](#checkbox)
 - [CheckboxGroup](#checkbox-group)
@@ -38,21 +40,30 @@ Systems first — their craft applies across every component below.
 - [Combobox](#combobox)
 - [CommandMenu](#command-menu)
 - [ContextMenu](#context-menu)
+- [CreateButton](#create-button)
 - [DataTable](#data-table)
 - [DatePicker](#date-picker)
 - [Dialog](#dialog)
+- [DigitPopIn](#digit-pop-in)
 - [Dropdown](#dropdown)
+- [EmptyState](#empty-state)
+- [ErrorState](#error-state)
 - [Field](#field)
 - [Input](#input)
 - [InputCopy](#input-copy)
 - [InputGroup](#input-group)
 - [InputMessage](#input-message)
+- [PageHeader](#page-header)
+- [PageTransitionLoader](#page-transition-loader)
 - [Progress](#progress)
 - [RadioGroup](#radio-group)
+- [ReelCounter](#reel-counter)
+- [SectionHeader](#section-header)
 - [Select](#select)
 - [Separator](#separator)
 - [Sidebar](#sidebar)
 - [Slider](#slider)
+- [StatCard](#stat-card)
 - [Switch](#switch)
 - [Table](#table)
 - [Tabs](#tabs)
@@ -300,6 +311,11 @@ Systems first — their craft applies across every component below.
 - CardImage and CardMedia logos paint a 1px inset image outline over their outermost pixels (pure black at 10% in light mode, pure white at 10% in dark), so pale image edges keep their shape without a border changing the box size.
 - The whole-card link or button draws its focus ring inset: it covers the card, which clips, so a ring outside it never showed.
 
+<a id="card-beam-shell"></a>
+## CardBeamShell
+
+- Owns only the shell (border, radius, hover tint) on top of Card's "compact" size — content is entirely the caller's, so StatCard and an alert card both sit on the same surface without redrawing it.
+
 <a id="carousel-dots"></a>
 ## CarouselDots
 
@@ -310,6 +326,12 @@ Systems first — their craft applies across every component below.
 - The fill is a full-width pill slid in with `translateX`, never scaled: `scaleX` would squash its rounded end. The track clips it, so the leading edge is always a perfect half-circle, and the fill starts as a full 6px dot at 0 instead of nothing.
 - `progress` (a number or a MotionValue) hands the clock to the caller and takes precedence over `autoplay`; a MotionValue moves the fill every frame through a transform, with no React re-render.
 - Colors are `color-mix()` of `--foreground` (15% track, 40% fill), so the dots follow light and dark themes with no extra tokens. Each dot is a real button with `aria-label` (from `getLabel`) and `aria-current` on the current one.
+
+<a id="chart"></a>
+## Chart
+
+- `config` is the only theme decision a consumer makes: each data key maps to a label/icon and either one color or a light/dark pair, turned into `--color-<key>` CSS variables scoped to the chart's own `data-chart` id — a `<Bar fill="var(--color-revenue)" />` picks up the right value in both themes with no JS theme check anywhere else.
+- A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.
 
 <a id="chat-message"></a>
 ## ChatMessage
@@ -393,6 +415,12 @@ Systems first — their craft applies across every component below.
 - Shift + F10 or the Menu key opens it under the focused element (8px in from its left edge, at its bottom). On close, focus goes back to what held it when the menu opened, never to the hidden trigger.
 - While the menu is open, what was right-clicked stays lit and nothing else on the page hovers: a clear fixed layer sits just under the menu, and a press on it closes the menu. The pointer has left the item for the menu, so :hover can't hold it; light it from state (the item recorded in onContextMenu, while onOpenChange says open) or, for a single-element trigger, from its data-open attribute.
 - In DataTable, rowActionsColumn's items are the right-click menu too (meta.rowMenu), so a row's actions are written once; the right-clicked row holds the hover fill in its own cells while its menu is open, rounded at its ends, and the selection is left alone.
+
+<a id="create-button"></a>
+## CreateButton
+
+- Owns 3 Button props (variant, leadingIcon, asChild) so every create entry point in an app looks identical without each call site repeating them — the type omits all 3 from its own props so a caller can't accidentally override the shape.
+- `href` renders through asChild + a plain anchor rather than a second code path, so Button's own focus/hover/press styling never has to be duplicated for the link case.
 
 <a id="data-table"></a>
 ## DataTable
@@ -577,6 +605,12 @@ Systems first — their craft applies across every component below.
 - `container` retargets the portal and switches overlay + panel from `fixed` to `absolute`, scoping the dialog to a positioned, overflow-hidden region — usually paired with `modal={false}` (e.g. a docs preview).
 - `showCloseButton` (default true) renders the corner ✕ as a ghost icon Button; drop it when the content has its own way out, e.g. a command menu that closes on Escape and on a pick.
 
+<a id="digit-pop-in"></a>
+## DigitPopIn
+
+- Each character pops from opacity 0 / y:4 on spring.fast, staggered 30ms apart left to right, so a multi-digit value reads as landing in reading order instead of flashing in at once.
+- A character past the decimal separator gets one extra stagger step per position on top of its own index, so the fractional part always settles last, reading as the "fine" part of the number.
+
 <a id="dropdown"></a>
 ## Dropdown
 
@@ -592,6 +626,18 @@ Systems first — their craft applies across every component below.
 - The popup caps the global shape at "rounded" (`usePopupShape()`): a pill UI still gets rounded menus, because heavy pill bubbling distorts perceived padding at this scale and produces corner-shadow asymmetry. A sharp UI gets sharp menus. Elevation is substrate + 2 with the shadow pinned to level 3, so a dropdown reads the same shadow on the page or inside a dialog. Width: min-w tracks the trigger, max-h is min(480px, available height).
 - Submenus: the primitive owns the safe area (the pointer can cut diagonally across other rows to an open submenu without closing it), but the fluid hover would still follow the pointer onto those rows. So while a submenu is open, the parent's highlight stays on its trigger and moves only with focus: both primitives move focus to another row only once the pointer leaves the safe area, and close the submenu as they do. The submenu renders through a portal yet is a React child of the parent, so the parent's handlers skip events from outside their own DOM; otherwise a click on a submenu row would also reach the parent's gap-click routing.
 - A submenu sits 2px off the parent menu (`sideOffset` 6 is measured from the trigger row, inside the menu's 4px padding) with its first row level with the trigger (`alignOffset` -4 cancels the padding), keeps its own `w-56` instead of tracking its anchor's width, and never takes focus on a hover open: only a keyboard open (→, Enter) lands on its first row.
+
+<a id="empty-state"></a>
+## EmptyState
+
+- The icon picked by `variant` (table/search/filter/permission/document/calendar) is a line icon in a circular neutral tint, never the colored brand mark, so an empty state never reads as an error or a celebration.
+- Exactly one action at a time: `create` renders CreateButton, a bare `to` renders a link-styled Button, a bare `onClick` renders a plain Button — the type union makes the three mutually exclusive at the type level, not just by convention.
+- The description's bottom margin only applies when an action follows it, so a description-less empty state doesn't carry dead space before nothing.
+
+<a id="error-state"></a>
+## ErrorState
+
+- A Banner preset, not a new visual language: inline variant, error status, CircleAlert — the same line-icon system EmptyState uses, so a failed load and an empty load read as siblings.
 
 <a id="field"></a>
 ## Field
@@ -652,6 +698,16 @@ Systems first — their craft applies across every component below.
 - The placeholder suggestion is a real overlay, not the native placeholder, so a Tab keycap can render inline after the text; its typography mirrors the textarea's step exactly "so it sits where typed text will", long suggestions truncate on one flex line so the chip is never cut, and an sr-only hint joins the textarea's aria-describedby. Tab fills without sending; Shift+Tab still moves focus back.
 - Suggestions are a listbox that never steals focus: ↓ enters/descends, ↑ walks back up and out, Enter or click fills the composer; the highlighted row is tracked via aria-activedescendant and shares the same sliding fluid-hover overlay as the pointer. While nothing is highlighted the first row shows a ↓ keycap hint in the slot where the active row shows ↵.
 
+<a id="page-header"></a>
+## PageHeader
+
+- PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control's own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.
+
+<a id="page-transition-loader"></a>
+## PageTransitionLoader
+
+- AuthLoadingState is one aria-live="polite" region with aria-busy, announcing the title once rather than letting ThinkingIndicator's own cycling text (itself aria-hidden here) spam a screen reader during a route change or an auth redirect.
+
 <a id="progress"></a>
 ## Progress
 
@@ -671,6 +727,20 @@ Systems first — their craft applies across every component below.
 - Arrow keys (all four) move focus AND select in one step, wrapping at the ends; Home/End jump-and-select. The item query scopes to row wrappers because the hidden primitive also carries role="radio" and a bare selector would match twice per row.
 - Roving tabindex: the selected item is the tab stop, and with no selection the first item takes it "or the whole group becomes unreachable by keyboard".
 - The animated focus ring is a single rect that springs (spring.fast) between rows at a −2px inset, only on :focus-visible; a `value`-controlled group still wraps the Radix primitive even without onValueChange because the hidden per-item inputs need its context.
+
+<a id="reel-counter"></a>
+## ReelCounter
+
+- A one-time mount reveal, not UI chrome, so it rides its own ~1.2s tween rather than one of the 3 spring tiers — a spinning reel reads right well outside what spring.* targets.
+- Each digit column is a strip of 0-9 repeated for `spins` full turns, translated up past every intermediate value before landing on the real digit, with a Gaussian blur that peaks mid-spin and clears on landing — the odometer read.
+- Columns stagger 90ms apart left to right, and the whole thing renders as `role="img"` with the final text as `aria-label`, since the strips themselves are presentational.
+- Respects prefers-reduced-motion and `animate={false}` by rendering the plain final text.
+
+<a id="section-header"></a>
+## SectionHeader
+
+- `accent` reveals in with `reveal-product-subtle` (see /docs/reveal) on mount, not on scroll into view — a section header is normally already in view when it mounts, so a scroll-triggered reveal would often never fire.
+- The dot is a plain background-color span, not a role or icon, since it only ever carries the section's own color, never a status.
 
 <a id="select"></a>
 ## Select
@@ -715,6 +785,13 @@ Systems first — their craft applies across every component below.
 - Range mode: pointer-down grabs the nearest thumb, and thumbs can't cross — each is clamped half a thumb-width (10px of the 20px thumb) from the other.
 - Step dots are masked out on the filled side of the track with a 2px feather (a moving linear-gradient mask driven by the thumb's motion value) and grow 1.25x on hover; an invisible Radix slider supplies ARIA + keyboard, and non-uniform `steps` runs it on indices so arrow keys walk the list, with `aria-valuetext` reporting the formatted value.
 - Comfortable (default-size) designs use a 2px handle line that grows 2px taller (inset 8 → 7) and darkens 25% → 50% → 100% foreground across rest/hover/focus; at min a zeroOffset (8px pips, 17px scrubber) keeps the line visible; scrubber drag sets fill directly (glued, no spring) while pips springs per snap; both add an 8px-beyond-each-edge hit area.
+
+<a id="stat-card"></a>
+## StatCard
+
+- The label clamps to 2 lines (line-clamp-2) so a long metric name doesn't break the grid's row height, while the value stays `truncate` on one line since real formatted values are always short.
+- The value only gets the ReelCounter spin when it contains a digit and `animateValue` is on — a label like "No data" never spins.
+- Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.
 
 <a id="switch"></a>
 ## Switch

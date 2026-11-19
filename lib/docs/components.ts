@@ -95,6 +95,12 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'large',
   },
   {
+    slug: 'avatar',
+    name: 'Avatar',
+    description: 'A photo or initials for a person, on the shape radius and the caption type step.',
+    gridSize: 'small',
+  },
+  {
     slug: 'badge',
     name: 'Badge',
     description:
@@ -330,6 +336,72 @@ export const componentEntries: ComponentEntry[] = [
     description: 'Floating tooltip with spring-based animations and configurable placement.',
     gridSize: 'small',
   },
+  {
+    slug: 'empty-state',
+    name: 'EmptyState',
+    description: 'Filler for a list, table or panel with nothing in it, with a create/navigate action.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'error-state',
+    name: 'ErrorState',
+    description: 'Banner preset for a failed load: inline, error status, the alert glyph.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'create-button',
+    name: 'CreateButton',
+    description: 'Button pinned to the shape every "new X" entry point shares.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'stat-card',
+    name: 'StatCard',
+    description: 'KPI tile with a label, a ReelCounter-animated value, an icon, trend and description.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'page-header',
+    name: 'PageHeader',
+    description: 'Page-level title block with a trailing row of height-matched actions.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'section-header',
+    name: 'SectionHeader',
+    description: 'Section-level title row, plain or with a colored accent dot and a mount reveal.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'digit-pop-in',
+    name: 'DigitPopIn',
+    description: 'Pops a numeric string in character by character, staggered left to right.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'reel-counter',
+    name: 'ReelCounter',
+    description: 'Slot-machine digit reveal: each column spins through 0-9 before landing.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'card-beam-shell',
+    name: 'CardBeamShell',
+    description: 'Bordered, hover-lit card shell shared by a dashboard\'s KPI and alert cards.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'page-transition-loader',
+    name: 'PageTransitionLoader',
+    description: 'Centered loading state for a route transition, plus a full-page AuthLoadingState.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'chart',
+    name: 'Chart',
+    description: 'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
+    gridSize: 'large',
+  },
 ];
 
 /** Pages live at their URL but listed nowhere yet, so a link can go to a
@@ -346,6 +418,7 @@ export const UNLISTED_SLUGS: ReadonlySet<string> = new Set(['data-table']);
  */
 export const COMPOUND_SLUGS: ReadonlySet<string> = new Set([
   'accordion',
+  'avatar',
   'banner',
   'breadcrumb',
   'card',

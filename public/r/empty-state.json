@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "Filler for a list, table or panel with nothing in it: a line icon picked by context (table, search, filter, permission, document, calendar), a title, a description, and one action (create, navigate, or a plain handler).",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/shape-context.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/button.json",
+    "https://www.fluidfunctionalism.com/r/create-button.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/empty-state.tsx",
+      "content": "'use client';\n\nimport {\n  CalendarX,\n  FileX,\n  FilterX,\n  Inbox,\n  Lock,\n  SearchX,\n  type LucideIcon,\n} from 'lucide-react';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { useShape } from '#lib/shape-context';\nimport { typeClass } from '#lib/size-context';\nimport { Button } from '#components/ui/button';\nimport { CreateButton } from '#components/ui/create-button';\n\n// ---------------------------------------------------------------------------\n// EmptyState is the filler for a list, table or panel with nothing in it.\n// `variant` picks a line icon for the common cases (an empty table, a search\n// with no hits, a filtered-away list, a locked section, a missing document,\n// an empty calendar); `icon` overrides it for anything else. The action below\n// the description is a create flow (`create`), a navigation (`to`), or a\n// plain handler (`onClick`) — never more than one at a time.\n// ---------------------------------------------------------------------------\n\nexport type EmptyStateVariant = 'table' | 'search' | 'filter' | 'permission' | 'document' | 'calendar';\n\nconst EMPTY_STATE_ICONS: Record<EmptyStateVariant, LucideIcon> = {\n  table: Inbox,\n  search: SearchX,\n  filter: FilterX,\n  permission: Lock,\n  document: FileX,\n  calendar: CalendarX,\n};\n\nexport type EmptyStateAction =\n  | { label: string; to: string; onClick?: never; create?: boolean }\n  | { label: string; onClick: () => void; to?: never; create?: boolean };\n\nexport interface EmptyStateProps {\n  title: string;\n  description?: string;\n  action?: EmptyStateAction | null;\n  variant?: EmptyStateVariant;\n  /** Takes over from `variant` for an icon outside the preset set. */\n  icon?: LucideIcon;\n  className?: string;\n}\n\nfunction EmptyState({\n  title,\n  description,\n  action,\n  variant = 'table',\n  icon,\n  className,\n}: EmptyStateProps) {\n  const Icon = icon ?? EMPTY_STATE_ICONS[variant];\n  const shape = useShape();\n\n  return (\n    <div className={cn('border border-border bg-card p-8 text-center', shape.container, className)}>\n      <div className=\"mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-accent text-muted-foreground\">\n        <Icon className=\"size-6\" strokeWidth={1.5} aria-hidden=\"true\" />\n      </div>\n      <h2\n        className={cn('mb-2 text-foreground', typeClass('title'))}\n        style={{ fontVariationSettings: fontWeights.semibold }}\n      >\n        {title}\n      </h2>\n      {description ? (\n        <p className={cn('text-muted-foreground', typeClass('body'), action && 'mb-4')}>\n          {description}\n        </p>\n      ) : null}\n      {action ? (\n        action.create ? (\n          <CreateButton onClick={action.onClick} {...('to' in action ? { href: action.to } : {})}>\n            {action.label}\n          </CreateButton>\n        ) : 'to' in action ? (\n          <Button asChild>\n            <a href={action.to}>{action.label}</a>\n          </Button>\n        ) : (\n          <Button onClick={action.onClick}>{action.label}</Button>\n        )\n      ) : null}\n    </div>\n  );\n}\n\nEmptyState.displayName = 'EmptyState';\n\nexport { EmptyState };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/empty-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#empty-state.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

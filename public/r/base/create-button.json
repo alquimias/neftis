@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "create-button",
+  "title": "Create Button",
+  "description": "Button pinned to the shape every \"new X\" entry point shares: primary variant, a leading plus, optionally a link.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/base/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/create-button.tsx",
+      "content": "'use client';\n\nimport { Plus } from 'lucide-react';\nimport { Button, type ButtonProps } from '#components/ui/button';\n\n// ---------------------------------------------------------------------------\n// CreateButton is Button pinned to the one shape every \"new X\" entry point\n// shares: primary variant, a leading plus. `href` renders it as a link\n// (asChild + an anchor) instead of a button element.\n// ---------------------------------------------------------------------------\n\nexport type CreateButtonProps = Omit<ButtonProps, 'variant' | 'leadingIcon' | 'asChild'> & {\n  href?: string;\n};\n\nfunction CreateButton({ children, href, ...props }: CreateButtonProps) {\n  if (href) {\n    return (\n      <Button variant=\"primary\" leadingIcon={Plus} asChild {...props}>\n        <a href={href}>{children}</a>\n      </Button>\n    );\n  }\n  return (\n    <Button variant=\"primary\" leadingIcon={Plus} {...props}>\n      {children}\n    </Button>\n  );\n}\n\nCreateButton.displayName = 'CreateButton';\n\nexport { CreateButton };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/create-button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#create-button.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

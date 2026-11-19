@@ -30,13 +30,16 @@ export const SYSTEMS = [
 export const COMPONENTS = [
   ["accordion", "Accordion"],
   ["ask-user-questions", "AskUserQuestions"],
+  ["avatar", "Avatar"],
   ["badge", "Badge"],
   ["banner", "Banner"],
   ["breadcrumb", "Breadcrumb"],
   ["button", "Button"],
   ["calendar", "Calendar"],
   ["card", "Card"],
+  ["card-beam-shell", "CardBeamShell"],
   ["carousel-dots", "CarouselDots"],
+  ["chart", "Chart"],
   ["chat-message", "ChatMessage"],
   ["checkbox", "Checkbox"],
   ["checkbox-group", "CheckboxGroup"],
@@ -44,21 +47,30 @@ export const COMPONENTS = [
   ["combobox", "Combobox"],
   ["command-menu", "CommandMenu"],
   ["context-menu", "ContextMenu"],
+  ["create-button", "CreateButton"],
   ["data-table", "DataTable"],
   ["date-picker", "DatePicker"],
   ["dialog", "Dialog"],
+  ["digit-pop-in", "DigitPopIn"],
   ["dropdown", "Dropdown"],
+  ["empty-state", "EmptyState"],
+  ["error-state", "ErrorState"],
   ["field", "Field"],
   ["input", "Input"],
   ["input-copy", "InputCopy"],
   ["input-group", "InputGroup"],
   ["input-message", "InputMessage"],
+  ["page-header", "PageHeader"],
+  ["page-transition-loader", "PageTransitionLoader"],
   ["progress", "Progress"],
   ["radio-group", "RadioGroup"],
+  ["reel-counter", "ReelCounter"],
+  ["section-header", "SectionHeader"],
   ["select", "Select"],
   ["separator", "Separator"],
   ["sidebar", "Sidebar"],
   ["slider", "Slider"],
+  ["stat-card", "StatCard"],
   ["switch", "Switch"],
   ["table", "Table"],
   ["tabs", "Tabs"],
@@ -79,16 +91,23 @@ export const PAGES = [
 
 const src = readFileSync(SRC, "utf8");
 
+function parseCraftString(raw) {
+  if (raw.startsWith('"')) return JSON.parse(raw);
+  return raw.slice(1, -1).replace(/\\u([0-9a-fA-F]{4})|\\(.)/g, (_, hex, ch) =>
+    hex ? String.fromCharCode(Number.parseInt(hex, 16)) : ch,
+  );
+}
+
 function craftOf(slug) {
   const entry = new RegExp(
-    `^  ("?)${slug}\\1: \\{\\n    craft: \\[\\n((?:      ".*",\\n)+)    \\],`,
+    `^  (['"]?)${slug}\\1: \\{\\n    craft: \\[\\n((?:      (?:"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'),\\n)+)    \\],`,
     "m",
   ).exec(src);
   if (!entry) throw new Error(`no craft array found for "${slug}"`);
   return entry[2]
     .trim()
     .split("\n")
-    .map((line) => JSON.parse(line.trim().replace(/,$/, "")));
+    .map((line) => parseCraftString(line.trim().replace(/,$/, "")));
 }
 
 const lines = [
