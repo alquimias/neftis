@@ -1,6 +1,6 @@
 'use client';
 
-import { ThinkingIndicator } from '#components/ui/thinking-indicator';
+import { ThinkingIndicator } from '#registry/default/thinking-indicator';
 import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
 import { typeClass } from '#lib/size-context';
