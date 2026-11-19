@@ -251,6 +251,12 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'medium',
   },
   {
+    slug: 'progress',
+    name: 'Progress',
+    description: 'Filled track that springs to a new value, with an indeterminate sweep.',
+    gridSize: 'small',
+  },
+  {
     slug: 'radio-group',
     name: 'RadioGroup',
     description: 'Radio button group with fluid hover and animated selection.',
@@ -260,6 +266,12 @@ export const componentEntries: ComponentEntry[] = [
     slug: 'select',
     name: 'Select',
     description: 'Animated select menu with bordered/borderless variants and optional icons.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'separator',
+    name: 'Separator',
+    description: 'A single hairline divider, horizontal or vertical, decorative or semantic.',
     gridSize: 'small',
   },
   {

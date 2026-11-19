@@ -1912,4 +1912,41 @@ export function Settings() {
       "defaultSection?: string (default 'general'). The section shown first - one of the ids in SECTIONS as shipped: general | notifications | appearance | security | members.",
     ],
   },
+  progress: {
+    craft: [
+      "The fill is one element whose width is a motion value, not a CSS transition: a value that updates in bursts (an upload's progress events) springs on spring.moderate (0.16s, critically damped) between each report instead of restarting a transition on every tick.",
+      'value={null} swaps the width spring for a looping linear sweep (1.1s, -100% to 150% of the track), so an indeterminate bar never implies a destination it has none to settle on.',
+      'Track height follows the size ladder (8px default, 6px compact) rather than a fixed value, so a progress bar sitting in a compact toolbar matches its row height.',
+      'Fill color is the shared accent (`var(--fluid-accent, #6B97FF)`) over an `rgb(var(--overlay)/0.08)` track, the same track tint the scrollbar thumb rests at.',
+      'Shape follows the surrounding ShapeProvider: sharp squares both the track and the fill, otherwise both stay fully rounded regardless of height.',
+    ],
+    usage: `import { Progress } from "#components/ui/progress";
+
+<Progress value={42} label="Upload progress" />`,
+    props: [
+      'value: number | null. The current value, 0-max. null renders an indeterminate sweep.',
+      'max: number (default 100). The maximum value.',
+      'label: string. Accessible name; the track has no visible label of its own.',
+      'size: "default" | "compact" (default from SizeProvider). Pins the track height to one step of the size ladder.',
+    ],
+  },
+  separator: {
+    craft: [
+      "A single 1px hairline (`bg-border/60`) in either axis, with no size-ladder step of its own: a divider between dense and comfortable rows stays 1px either way, since it's never the thing that moves.",
+      'decorative removes the element from the accessibility tree (role dropped in the Base UI flavor, the primitive\'s own `decorative` prop in the Radix flavor) for a rule that carries no semantic break, as opposed to one separating sections a screen reader should announce.',
+    ],
+    usage: `import { Separator } from "#components/ui/separator";
+
+<div>
+  <p>Profile</p>
+  <Separator className="my-3" />
+  <p>Settings</p>
+</div>`,
+    flavorNote:
+      'Radix flavor wraps @radix-ui/react-separator (decorative prop built in). Base UI flavor wraps @base-ui/react Separator and drops the role attribute itself when decorative is set, since the primitive has no decorative prop.',
+    props: [
+      'orientation: "horizontal" | "vertical" (default "horizontal"). The axis the hairline runs across.',
+      'decorative: boolean (default false). Purely visual (no semantic break between the content around it) when true, so it drops out of the accessibility tree.',
+    ],
+  },
 };
