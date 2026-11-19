@@ -2229,4 +2229,113 @@ function StartButton() {
       'useSpotlightTour() — { start(steps, { onComplete? }), stop(), running }. Needs a SpotlightTourProvider above it.',
     ],
   },
+  'form-shell': {
+    craft: [
+      'FormSection groups fields with a left accent rule instead of a full-width divider, so long multi-section forms read as grouped without a line cutting across the eye between sections.',
+      'The accent rule is `--fluid-accent` mixed to 25% against transparent, not a flat low-opacity border color, so it holds its hue instead of washing out to gray.',
+      'card defaults to true: the form gets the border, padding and shape radius without the caller repeating them. Pass card={false} to lay out fields yourself and keep only the width/min-width reset.',
+      'FormShellSkeleton and TableShellSkeleton render the exact same card (same border, padding, radius) with pulsing rows, so a loading form or a loading table never changes the card size when the real content mounts.',
+    ],
+    usage: `import { FormShell, FormSection } from "#components/ui/form-shell";
+import { Field, FieldLabel } from "#components/ui/field";
+import { Input } from "#components/ui/input";
+
+<FormShell>
+  <FormSection title="Profile">
+    <Field>
+      <FieldLabel htmlFor="name">Name</FieldLabel>
+      <Input id="name" />
+    </Field>
+  </FormSection>
+</FormShell>`,
+    props: [
+      'FormShell — card? (default true), containerClassName?, plus every <form> prop.',
+      'FormSection — title, description?, actions? (switches the header to a row layout).',
+      'FormShellSkeleton / TableShellSkeleton — rows? (default 6 / 4).',
+    ],
+  },
+  'form-fields': {
+    craft: [
+      "FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.",
+      "A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.",
+      'InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field\'s label, description and error line up with every other Field in the form.',
+      'Checkbox without a label prop renders the bare registry Checkbox with nothing extra — the label wrapper only exists once there is a label to attach it to.',
+    ],
+    usage: `import { useForm } from "react-hook-form";
+import { FormInputField, Checkbox, InputGroup } from "#components/ui/form-fields";
+
+type Values = { email: string; remember: boolean };
+
+function Example() {
+  const { control } = useForm<Values>({ defaultValues: { email: "", remember: false } });
+  return (
+    <InputGroup className="gap-4">
+      <FormInputField control={control} name="email" label="Email" />
+      <Checkbox id="remember" label="Remember me" />
+    </InputGroup>
+  );
+}`,
+    props: [
+      'FormInputField — control, name, label, description?, icon?, plus every other InputField prop except value/onChange/error/onBlur/name.',
+      'InputFileField — label, onChange, onBlur?, error?, description?, disabled?.',
+      'Checkbox — label?, labelClassName?, fieldClassName?, plus every registry Checkbox prop.',
+      'InputGroup — assigns index to every field that omits one.',
+    ],
+  },
+  'entity-form-dialog-shell': {
+    craft: [
+      "The icon badge defaults to a pencil from the icon context (swappable via icon prop), never a hardcoded lucide-react import — so a project's IconProvider still controls it like every other registry icon.",
+      'isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn\'t lock the whole form.',
+      'One submit button in the footer, no cancel button: closing is onOpenChange (the X, Escape, or an outside click), so the shell never has to guess what a caller wants a cancel action to do.',
+    ],
+    usage: `import { EntityFormDialogShell } from "#components/ui/entity-form-dialog-shell";
+import { Field, FieldLabel } from "#components/ui/field";
+import { Input } from "#components/ui/input";
+
+<EntityFormDialogShell
+  open={open}
+  onOpenChange={setOpen}
+  title="New team"
+  submitLabel="Create"
+  isSaving={isSaving}
+  onSubmit={handleSubmit}
+>
+  <Field>
+    <FieldLabel htmlFor="name">Name</FieldLabel>
+    <Input id="name" />
+  </Field>
+</EntityFormDialogShell>`,
+    props: [
+      'open, onOpenChange, title, submitLabel, savingLabel? (default "Saving…"), isSaving, onSubmit, icon? (default pencil).',
+    ],
+  },
+  'date-range-filter': {
+    craft: [
+      'Each end is independent and inclusive: `from`\'s max is the current `to` and `to`\'s min is the current `from`, so the two native date pickers can never cross without the caller writing that validation.',
+      'The Clear button only renders once either end has a value, so an empty filter row stays just the two fields with nothing to clear.',
+      'Native date inputs, not a popover calendar: the range is meant for a quick list-toolbar filter, so the OS picker on tap/click is lighter than a custom one for this use.',
+    ],
+    usage: `import { useState } from "react";
+import { DateRangeFilter } from "#components/ui/date-range-filter";
+
+function Example() {
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  return (
+    <DateRangeFilter
+      from={from}
+      to={to}
+      onFromChange={setFrom}
+      onToChange={setTo}
+      onClear={() => { setFrom(""); setTo(""); }}
+    />
+  );
+}`,
+    props: [
+      'from, to — ISO date strings.',
+      'onFromChange, onToChange — (value: string) => void.',
+      'onClear — () => void. Called by the Clear button.',
+      'fromLabel? (default "From"), toLabel? (default "To"), clearLabel? (default "Clear range").',
+    ],
+  },
 };

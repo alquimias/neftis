@@ -4210,6 +4210,150 @@
       "categories": [
         "lib"
       ]
+    },
+    {
+      "name": "form-shell",
+      "type": "registry:block",
+      "title": "Form shell",
+      "description": "The card a long form sits in, with FormSection splitting it into labeled groups by an accent rule instead of a full-width divider, and a loading skeleton shaped the same way.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "shape-context",
+        "size-context",
+        "tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/form-shell.tsx",
+          "type": "registry:component",
+          "target": "components/form-shell.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-shell.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "form-fields",
+      "type": "registry:block",
+      "title": "Form fields (react-hook-form)",
+      "description": "react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs in the Field shape. Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message.",
+      "dependencies": [
+        "react-hook-form"
+      ],
+      "registryDependencies": [
+        "utils",
+        "shape-context",
+        "size-context",
+        "input-group",
+        "checkbox",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/form-fields.tsx",
+          "type": "registry:component",
+          "target": "components/form-fields.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-fields. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-fields.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "entity-form-dialog-shell",
+      "type": "registry:block",
+      "title": "Entity form dialog shell",
+      "description": "The Dialog shell for a small create/edit form: an icon badge next to the title, your fields as children, and one submit button in the footer that swaps its label while saving.",
+      "registryDependencies": [
+        "icon-context",
+        "button",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/entity-form-dialog-shell.tsx",
+          "type": "registry:component",
+          "target": "components/entity-form-dialog-shell.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#entity-form-dialog-shell.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "date-range-filter",
+      "type": "registry:block",
+      "title": "Date range filter",
+      "description": "A From/To date range for a list toolbar: two native date inputs, inclusive and independent, with a Clear button that appears once either end is set. State and URL persistence stay with the caller.",
+      "registryDependencies": [
+        "utils",
+        "shape-context",
+        "size-context",
+        "button",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/periodo-filter.tsx",
+          "type": "registry:component",
+          "target": "components/date-range-filter.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-range-filter.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "brand-intro",
+      "type": "registry:block",
+      "title": "Brand intro",
+      "description": "A mark, an eyebrow, a display title and a description for an auth screen's quiet panel — the richer alternative to AuthPanel's default letter mark. Pass it as `panel` on LoginPage or RegisterPage.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "size-context"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth/brand-intro.tsx",
+          "type": "registry:component",
+          "target": "components/auth/brand-intro.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#brand-intro.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "changelog-timeline",
+      "type": "registry:block",
+      "title": "Changelog timeline",
+      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "size-context",
+        "digit-pop-in"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth/changelog-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/auth/changelog-timeline.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#changelog-timeline.",
+      "categories": [
+        "blocks"
+      ]
     }
   ]
 }

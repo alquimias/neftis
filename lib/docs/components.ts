@@ -421,6 +421,33 @@ export const componentEntries: ComponentEntry[] = [
     description: 'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
     gridSize: 'large',
   },
+  {
+    slug: 'form-shell',
+    name: 'Form shell',
+    description:
+      'The card a long form sits in, with FormSection grouping it by an accent rule instead of a full-width divider.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'form-fields',
+    name: 'Form fields',
+    description:
+      'react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'entity-form-dialog-shell',
+    name: 'Entity form dialog shell',
+    description:
+      'The Dialog shell for a small create/edit form: an icon badge, your fields, one submit button that swaps its label while saving.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'date-range-filter',
+    name: 'Date range filter',
+    description: 'A From/To date range for a list toolbar, inclusive and independent, with a Clear button.',
+    gridSize: 'small',
+  },
 ];
 
 /** Pages live at their URL but listed nowhere yet, so a link can go to a
@@ -450,6 +477,8 @@ export const COMPOUND_SLUGS: ReadonlySet<string> = new Set([
   'dialog',
   'dropdown',
   'field',
+  'form-fields',
+  'form-shell',
   'input-group',
   'radio-group',
   'select',

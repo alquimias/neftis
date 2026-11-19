@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-filter",
+  "title": "Date range filter",
+  "description": "A From/To date range for a list toolbar: two native date inputs, inclusive and independent, with a Clear button that appears once either end is set. State and URL persistence stay with the caller.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/shape-context.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/base/button.json",
+    "https://www.fluidfunctionalism.com/r/field.json",
+    "https://www.fluidfunctionalism.com/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/periodo-filter.tsx",
+      "content": "'use client';\n\nimport { Button } from '#components/ui/button';\nimport { Field, FieldLabel } from '#components/ui/field';\nimport { inputClasses } from '#components/ui/input';\nimport { cn } from '#lib/utils';\nimport { useShape } from '#lib/shape-context';\nimport { useSize } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// A From/To date range, each end independent and inclusive. State and URL\n// persistence live in the caller; this is presentation only. Native date\n// inputs (not the Calendar/DatePicker popover) keep the row light for a\n// list toolbar that just needs a quick range, with the OS picker on tap.\n// ---------------------------------------------------------------------------\n\ninterface DateRangeFilterProps {\n  from: string;\n  to: string;\n  onFromChange: (value: string) => void;\n  onToChange: (value: string) => void;\n  onClear: () => void;\n  fromLabel?: string;\n  toLabel?: string;\n  clearLabel?: string;\n  className?: string;\n}\n\nfunction DateRangeFilter({\n  from,\n  to,\n  onFromChange,\n  onToChange,\n  onClear,\n  fromLabel = 'From',\n  toLabel = 'To',\n  clearLabel = 'Clear range',\n  className,\n}: DateRangeFilterProps) {\n  const shape = useShape();\n  const sizeClasses = useSize();\n  const hasFilter = Boolean(from || to);\n\n  return (\n    <div className={cn('flex flex-wrap items-center gap-3', className)}>\n      <Field orientation=\"horizontal\" className=\"w-fit\">\n        <FieldLabel htmlFor=\"date-range-from\">{fromLabel}</FieldLabel>\n        <input\n          id=\"date-range-from\"\n          type=\"date\"\n          value={from}\n          max={to || undefined}\n          onChange={(event) => onFromChange(event.target.value)}\n          className={cn(inputClasses, shape.input, sizeClasses.control, sizeClasses.px, sizeClasses.field)}\n        />\n      </Field>\n      <Field orientation=\"horizontal\" className=\"w-fit\">\n        <FieldLabel htmlFor=\"date-range-to\">{toLabel}</FieldLabel>\n        <input\n          id=\"date-range-to\"\n          type=\"date\"\n          value={to}\n          min={from || undefined}\n          onChange={(event) => onToChange(event.target.value)}\n          className={cn(inputClasses, shape.input, sizeClasses.control, sizeClasses.px, sizeClasses.field)}\n        />\n      </Field>\n      {hasFilter ? (\n        <Button variant=\"ghost\" size=\"compact\" onClick={onClear}>\n          {clearLabel}\n        </Button>\n      ) : null}\n    </div>\n  );\n}\n\nexport { DateRangeFilter };\nexport type { DateRangeFilterProps };\n",
+      "type": "registry:component",
+      "target": "components/date-range-filter.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-range-filter.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

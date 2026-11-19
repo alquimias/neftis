@@ -44,12 +44,16 @@ Systems first — their craft applies across every component below.
 - [CreateButton](#create-button)
 - [DataTable](#data-table)
 - [DatePicker](#date-picker)
+- [DateRangeFilter](#date-range-filter)
 - [Dialog](#dialog)
 - [DigitPopIn](#digit-pop-in)
 - [Dropdown](#dropdown)
 - [EmptyState](#empty-state)
+- [EntityFormDialogShell](#entity-form-dialog-shell)
 - [ErrorState](#error-state)
 - [Field](#field)
+- [FormFields](#form-fields)
+- [FormShell](#form-shell)
 - [Input](#input)
 - [InputCopy](#input-copy)
 - [InputGroup](#input-group)
@@ -606,6 +610,13 @@ Systems first — their craft applies across every component below.
 - The popup's inner layers paint the popup's color, so their corners are concentric with it: the full-size wrapper inherits the 12px, the layers 4px inside take 8px. The clear button joins the trigger's fluid hover scope through a callback ref, since it mounts only once there is a value. Time lists open centered on the shown time (or the slot nearest now) every open, retrying each frame until the row is laid out in its viewport.
 - The 2 flavors share everything but the popover: Radix keeps its content mounted with `forceMount` until the exit spring ends; Base UI calls `preventUnmountOnClose()` on every close and releases the unmount from the frame's animation callback, with an exit-length timeout as a fallback.
 
+<a id="date-range-filter"></a>
+## DateRangeFilter
+
+- Each end is independent and inclusive: `from`'s max is the current `to` and `to`'s min is the current `from`, so the two native date pickers can never cross without the caller writing that validation.
+- The Clear button only renders once either end has a value, so an empty filter row stays just the two fields with nothing to clear.
+- Native date inputs, not a popover calendar: the range is meant for a quick list-toolbar filter, so the OS picker on tap/click is lighter than a custom one for this use.
+
 <a id="dialog"></a>
 ## Dialog
 
@@ -646,6 +657,13 @@ Systems first — their craft applies across every component below.
 - Exactly one action at a time: `create` renders CreateButton, a bare `to` renders a link-styled Button, a bare `onClick` renders a plain Button — the type union makes the three mutually exclusive at the type level, not just by convention.
 - The description's bottom margin only applies when an action follows it, so a description-less empty state doesn't carry dead space before nothing.
 
+<a id="entity-form-dialog-shell"></a>
+## EntityFormDialogShell
+
+- The icon badge defaults to a pencil from the icon context (swappable via icon prop), never a hardcoded lucide-react import — so a project's IconProvider still controls it like every other registry icon.
+- isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn't lock the whole form.
+- One submit button in the footer, no cancel button: closing is onOpenChange (the X, Escape, or an outside click), so the shell never has to guess what a caller wants a cancel action to do.
+
 <a id="error-state"></a>
 ## ErrorState
 
@@ -661,6 +679,22 @@ Systems first — their craft applies across every component below.
 - FieldError takes children or an errors array from a form library or Standard Schema; duplicate messages collapse and several render as a plain list, false or empty children fall back to the array, and it renders nothing when there is nothing to say, so it can stay in the tree.
 - FieldGroup is an @container/field-group, so orientation responsive switches to a row on the group's width, not the viewport's.
 - Choice card: a FieldLabel wrapping a whole horizontal Field becomes one bordered, hoverable target (rounded-xl, p-3, hover:bg-hover) whose border darkens to foreground/40 once the checkbox inside is checked. Keyboard focus rings the card's outline in --focus-ring and the checkbox's own ring steps aside, so the focus mark matches the target.
+
+<a id="form-fields"></a>
+## FormFields
+
+- FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.
+- A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.
+- InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field's label, description and error line up with every other Field in the form.
+- Checkbox without a label prop renders the bare registry Checkbox with nothing extra — the label wrapper only exists once there is a label to attach it to.
+
+<a id="form-shell"></a>
+## FormShell
+
+- FormSection groups fields with a left accent rule instead of a full-width divider, so long multi-section forms read as grouped without a line cutting across the eye between sections.
+- The accent rule is `--fluid-accent` mixed to 25% against transparent, not a flat low-opacity border color, so it holds its hue instead of washing out to gray.
+- card defaults to true: the form gets the border, padding and shape radius without the caller repeating them. Pass card={false} to lay out fields yourself and keep only the width/min-width reset.
+- FormShellSkeleton and TableShellSkeleton render the exact same card (same border, padding, radius) with pulsing rows, so a loading form or a loading table never changes the card size when the real content mounts.
 
 <a id="input"></a>
 ## Input
