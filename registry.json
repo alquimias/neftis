@@ -4103,6 +4103,54 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm Dialog",
+      "description": "The shape every destructive confirmation needs: an icon in a tinted circle, a title and description, Cancel and a destructive action button. Owns no open state of its own; the caller's onOpenChange closes it on cancel, confirm, or outside click.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "dialog",
+        "button",
+        "icon-context"
+      ],
+      "files": [
+        {
+          "path": "registry/default/confirm-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "table-row-actions-menu",
+      "type": "registry:ui",
+      "title": "Table Row Actions Menu",
+      "description": "The \"...\" button a table row opens for its own actions: an icon-only trigger over a Dropdown. Pass items for a flat, data-driven list (built-in separators, destructive styling), or children (TableRowMenuItem) for a row that needs a submenu or a one-off item the data shape can't express.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "dropdown",
+        "button",
+        "icon-context"
+      ],
+      "files": [
+        {
+          "path": "registry/default/table-row-actions-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
     }
   ]
 }

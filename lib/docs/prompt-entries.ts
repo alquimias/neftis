@@ -2141,4 +2141,58 @@ const config = { revenue: { label: "Revenue", color: "var(--fluid-accent)" } };
       'ChartTooltipContent — indicator?: "line" | "dot" | "dashed" (default "dot"), hideLabel?, hideIndicator?, nameKey?, labelKey?.',
     ],
   },
+  'confirm-dialog': {
+    craft: [
+      "ConfirmDialog is one shape, not a configurable Dialog: an icon in a circle tinted with the destructive color (Trash2 by default), a title and description, and a footer that is always Cancel then the destructive action, right-aligned. It owns no open state — the caller's onOpenChange closes it on cancel, confirm, Esc, or an outside click, exactly like a plain Dialog.",
+      'The icon circle is 36px, mt-0.5 so it aligns with the first line of the title rather than the block center, since a two-line title would otherwise pull the icon down.',
+      'showCloseButton is false: a confirmation has exactly two ways out (Cancel, confirm), so the corner × is removed rather than giving a third.',
+      'isPending disables both buttons, not just the confirm one — a cancel mid-request would leave the pending action orphaned with nothing listening for its result.',
+      'children renders between the header and the footer for anything the confirmation needs inline, such as an ErrorState after a failed attempt, without the caller re-building the dialog shell around it.',
+    ],
+    usage: `import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useState } from "react";
+
+const [open, setOpen] = useState(false);
+
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Delete this project?"
+  description="This can't be undone."
+  onConfirm={() => {
+    deleteProject();
+    setOpen(false);
+  }}
+/>`,
+    props: [
+      'open: boolean, onOpenChange: (open: boolean) => void. Owned by the caller.',
+      'title: ReactNode, description: ReactNode.',
+      'onConfirm: () => void. Called by the destructive button; close the dialog from here if the action is synchronous.',
+      'isPending?: boolean (default false). Disables both buttons.',
+      'cancelLabel?: string (default "Cancel"), confirmLabel?: string (default "Delete").',
+      'icon?: IconComponent (default Trash2). titleClassName?: string. children?: ReactNode, rendered between the header and the footer.',
+    ],
+  },
+  'table-row-actions-menu': {
+    craft: [
+      'The "..." trigger is an icon-only ghost Button at size="icon", so it inherits the button system\'s focus ring and disabled state instead of a hand-rolled icon wrapper.',
+      "items is the data-driven path: each entry becomes a MenuItem with its index assigned from array order (after hidden entries are filtered out, so a conditionally hidden action never leaves a gap in the fluid hover sequence), and separatorBefore inserts a DropdownSeparator ahead of that one row.",
+      'children (TableRowMenuItem) is the escape hatch for a submenu or a one-off row the items shape can\'t express — it reads its index from the same counter items would have used, through context, so the two paths never collide.',
+      'loading swaps the trigger icon for a spinner and disables it, for a row action menu gated on data that is still arriving (e.g. permissions).',
+    ],
+    usage: `import { TableRowActionsMenu } from "@/components/ui/table-row-actions-menu";
+import { Pencil, Trash2 } from "lucide-react";
+
+<TableRowActionsMenu
+  items={[
+    { id: "rename", label: "Rename", icon: Pencil, onSelect: rename },
+    { id: "delete", label: "Delete", icon: Trash2, onSelect: remove, destructive: true, separatorBefore: true },
+  ]}
+/>`,
+    props: [
+      'items?: TableRowActionItem[] — id, label, icon?, onSelect, disabled?, destructive?, hidden?, separatorBefore?.',
+      'children?: ReactNode — TableRowMenuItem elements, takes over from items when given.',
+      'label?: string (default "Actions"), the trigger\'s aria-label. disabled?: boolean. loading?: boolean, shows a spinner and disables the trigger.',
+    ],
+  },
 };

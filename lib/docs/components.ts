@@ -402,6 +402,19 @@ export const componentEntries: ComponentEntry[] = [
     description: 'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
     gridSize: 'large',
   },
+  {
+    slug: 'confirm-dialog',
+    name: 'ConfirmDialog',
+    description:
+      'The shape every destructive confirmation needs: icon, title, description, Cancel and a destructive action.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'table-row-actions-menu',
+    name: 'TableRowActionsMenu',
+    description: 'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
+    gridSize: 'small',
+  },
 ];
 
 /** Pages live at their URL but listed nowhere yet, so a link can go to a

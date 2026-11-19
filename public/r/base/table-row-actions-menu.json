@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-row-actions-menu",
+  "title": "Table Row Actions Menu",
+  "description": "The \"...\" button a table row opens for its own actions: an icon-only trigger over a Dropdown. Pass items for a flat, data-driven list (built-in separators, destructive styling), or children (TableRowMenuItem) for a row that needs a submenu or a one-off item the data shape can't express.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/base/dropdown.json",
+    "https://www.fluidfunctionalism.com/r/base/button.json",
+    "https://www.fluidfunctionalism.com/r/icon-context.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/table-row-actions-menu.tsx",
+      "content": "'use client';\n\nimport { createContext, useContext, type ComponentProps, type ReactNode } from 'react';\nimport { EllipsisVertical, Loader2 } from 'lucide-react';\nimport { Button } from '#components/ui/button';\nimport {\n  DropdownContent,\n  DropdownMenu,\n  DropdownSeparator,\n  DropdownTrigger,\n} from '#components/ui/dropdown';\nimport { MenuItem } from '#components/ui/menu-item';\nimport type { IconComponent } from '#lib/icon-context';\n\n// ---------------------------------------------------------------------------\n// TableRowActionsMenu is the \"...\" button a table row opens for its own\n// actions. Give it `items` for the common case (a flat list, built-in\n// separators); drop in children (TableRowMenuItem) when a row needs a\n// submenu or a one-off item the data-driven shape can't express. Either way\n// the indices MenuItem's fluid hover needs are assigned here, in order, so\n// callers never juggle them by hand.\n// ---------------------------------------------------------------------------\n\nexport interface TableRowActionItem {\n  id: string;\n  label: string;\n  icon?: IconComponent;\n  onSelect: () => void;\n  disabled?: boolean;\n  destructive?: boolean;\n  /** Filtered out before indices are assigned, so a hidden item never\n   *  leaves a gap in the fluid hover order. */\n  hidden?: boolean;\n  separatorBefore?: boolean;\n}\n\nexport interface TableRowActionsMenuProps {\n  label?: string;\n  disabled?: boolean;\n  loading?: boolean;\n  children?: ReactNode;\n  items?: TableRowActionItem[];\n}\n\nconst MenuIndexContext = createContext<(() => number) | null>(null);\n\ntype TableRowMenuItemProps = Omit<ComponentProps<typeof MenuItem>, 'index'>;\n\n/** A MenuItem inside TableRowActionsMenu's children, with its index assigned\n *  automatically in render order. Only valid inside TableRowActionsMenu. */\nexport function TableRowMenuItem(props: TableRowMenuItemProps) {\n  const nextIndex = useContext(MenuIndexContext);\n  if (!nextIndex) {\n    throw new Error('TableRowMenuItem must be used within TableRowActionsMenu');\n  }\n  return <MenuItem index={nextIndex()} {...props} />;\n}\n\nexport function TableRowActionsMenu({\n  label = 'Actions',\n  disabled = false,\n  loading = false,\n  children,\n  items,\n}: TableRowActionsMenuProps) {\n  const visibleItems = items?.filter((item) => !item.hidden) ?? [];\n\n  let itemIndex = 0;\n  const nextIndex = () => itemIndex++;\n\n  const content = children ? (\n    <MenuIndexContext.Provider value={nextIndex}>{children}</MenuIndexContext.Provider>\n  ) : (\n    visibleItems.flatMap((item) => {\n      const parts: ReactNode[] = [];\n      if (item.separatorBefore) {\n        parts.push(<DropdownSeparator key={`sep-${item.id}`} />);\n      }\n      parts.push(\n        <MenuItem\n          key={item.id}\n          index={nextIndex()}\n          label={item.label}\n          icon={item.icon}\n          onSelect={item.onSelect}\n          disabled={item.disabled}\n          destructive={item.destructive}\n        />,\n      );\n      return parts;\n    })\n  );\n\n  // Nothing to open: no point rendering a trigger for an empty menu.\n  if (!children && visibleItems.length === 0) return null;\n\n  return (\n    <div className=\"flex justify-center\">\n      <DropdownMenu>\n        <DropdownTrigger\n          render={\n            <Button\n              type=\"button\"\n              variant=\"ghost\"\n              size=\"icon\"\n              aria-label={label}\n              disabled={disabled || loading}\n            >\n              {loading ? (\n                <Loader2 className=\"size-4 animate-spin\" aria-hidden=\"true\" />\n              ) : (\n                <EllipsisVertical className=\"size-4\" aria-hidden=\"true\" />\n              )}\n            </Button>\n          }\n        />\n        <DropdownContent align=\"end\" sideOffset={4} className=\"min-w-[160px]\">\n          {content}\n        </DropdownContent>\n      </DropdownMenu>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

@@ -39,6 +39,7 @@ Systems first — their craft applies across every component below.
 - [ColorPicker](#color-picker)
 - [Combobox](#combobox)
 - [CommandMenu](#command-menu)
+- [ConfirmDialog](#confirm-dialog)
 - [ContextMenu](#context-menu)
 - [CreateButton](#create-button)
 - [DataTable](#data-table)
@@ -66,6 +67,7 @@ Systems first — their craft applies across every component below.
 - [StatCard](#stat-card)
 - [Switch](#switch)
 - [Table](#table)
+- [TableRowActionsMenu](#table-row-actions-menu)
 - [Tabs](#tabs)
 - [Textarea](#textarea)
 - [ThinkingIndicator](#thinking-indicator)
@@ -405,6 +407,15 @@ Systems first — their craft applies across every component below.
 - Shortcut system: `"mod+k"` is ⌘K on a Mac, Ctrl+K elsewhere ("mod" matches either while listening); physical-key (`code`) fallback applies when `key` isn't a Latin letter/digit or when ⌥ is held, so an unmodified Dvorak "t" is never read as physical K; a bare key stays out of editable fields. Among mounted dialogs sharing a combo, an open one answers first (the press closes it), else the most recently mounted one whose `shortcutScope` holds focus.
 - The footer's Enter hint names the highlighted row's `action` (default: its label) so it reads as the thing Enter does ("Open Showcase") rather than a generic "Run"; it sits at the trailing edge so its changing width never moves the other hints, which follow the menu (tabs add ← →, a dialog adds Esc).
 - Suggested rows lead under their own heading while nothing is typed, and leave their original group so nothing is listed twice; the default filter matches every query word against label + description + keywords and never re-sorts, so rows don't move under the cursor as the query grows.
+
+<a id="confirm-dialog"></a>
+## ConfirmDialog
+
+- ConfirmDialog is one shape, not a configurable Dialog: an icon in a circle tinted with the destructive color (Trash2 by default), a title and description, and a footer that is always Cancel then the destructive action, right-aligned. It owns no open state — the caller's onOpenChange closes it on cancel, confirm, Esc, or an outside click, exactly like a plain Dialog.
+- The icon circle is 36px, mt-0.5 so it aligns with the first line of the title rather than the block center, since a two-line title would otherwise pull the icon down.
+- showCloseButton is false: a confirmation has exactly two ways out (Cancel, confirm), so the corner × is removed rather than giving a third.
+- isPending disables both buttons, not just the confirm one — a cancel mid-request would leave the pending action orphaned with nothing listening for its result.
+- children renders between the header and the footer for anything the confirmation needs inline, such as an ErrorState after a failed attempt, without the caller re-building the dialog shell around it.
 
 <a id="context-menu"></a>
 ## ContextMenu
@@ -821,6 +832,14 @@ Systems first — their craft applies across every component below.
 - While an arrow key auto-repeats inside the table, the highlight snaps row to row (`transition={false}`) and stays on the focused row instead of trailing its spring; a single press, and the pointer, still glide.
 - `snapKey`: change it in the render that moves rows without animating them (sub-rows opened or closed above). For that commit the selection fill and the highlight jump with the rows: the selection layer remounts so a block that leaves goes at once, and the rows are measured before paint. The next frame hands the fills back to their springs.
 - Header cells can join their own fluid hover scope: TableHead `hoverIndex` registers the cell in a second, x-axis scope (the cell under the pointer only), whose fill glides along the header row the way the row highlight runs down the body. `hideHeadHighlight` puts it away, e.g. while a header is dragged.
+
+<a id="table-row-actions-menu"></a>
+## TableRowActionsMenu
+
+- The "..." trigger is an icon-only ghost Button at size="icon", so it inherits the button system's focus ring and disabled state instead of a hand-rolled icon wrapper.
+- items is the data-driven path: each entry becomes a MenuItem with its index assigned from array order (after hidden entries are filtered out, so a conditionally hidden action never leaves a gap in the fluid hover sequence), and separatorBefore inserts a DropdownSeparator ahead of that one row.
+- children (TableRowMenuItem) is the escape hatch for a submenu or a one-off row the items shape can't express — it reads its index from the same counter items would have used, through context, so the two paths never collide.
+- loading swaps the trigger icon for a spinner and disables it, for a row action menu gated on data that is still arriving (e.g. permissions).
 
 <a id="tabs"></a>
 ## Tabs
