@@ -415,6 +415,12 @@ export const componentEntries: ComponentEntry[] = [
     description: 'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
     gridSize: 'small',
   },
+  {
+    slug: 'spotlight-tour',
+    name: 'SpotlightTour',
+    description: 'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
+    gridSize: 'large',
+  },
 ];
 
 /** Pages live at their URL but listed nowhere yet, so a link can go to a
@@ -448,6 +454,7 @@ export const COMPOUND_SLUGS: ReadonlySet<string> = new Set([
   'radio-group',
   'select',
   'sidebar',
+  'spotlight-tour',
   'table',
   'tabs',
   'thinking-steps',

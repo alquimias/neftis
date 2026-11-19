@@ -64,6 +64,7 @@ Systems first — their craft applies across every component below.
 - [Separator](#separator)
 - [Sidebar](#sidebar)
 - [Slider](#slider)
+- [SpotlightTour](#spotlight-tour)
 - [StatCard](#stat-card)
 - [Switch](#switch)
 - [Table](#table)
@@ -796,6 +797,17 @@ Systems first — their craft applies across every component below.
 - Range mode: pointer-down grabs the nearest thumb, and thumbs can't cross — each is clamped half a thumb-width (10px of the 20px thumb) from the other.
 - Step dots are masked out on the filled side of the track with a 2px feather (a moving linear-gradient mask driven by the thumb's motion value) and grow 1.25x on hover; an invisible Radix slider supplies ARIA + keyboard, and non-uniform `steps` runs it on indices so arrow keys walk the list, with `aria-valuetext` reporting the formatted value.
 - Comfortable (default-size) designs use a 2px handle line that grows 2px taller (inset 8 → 7) and darkens 25% → 50% → 100% foreground across rest/hover/focus; at min a zeroOffset (8px pips, 17px scrubber) keeps the line visible; scrubber drag sets fill directly (glued, no spring) while pips springs per snap; both add an 8px-beyond-each-edge hit area.
+
+<a id="spotlight-tour"></a>
+## SpotlightTour
+
+- The scrim is one element shadowed out to 999vmax, not a full-screen overlay with a hole cut into it: a motion.div's box-shadow springs to the hole's rect on every step (spring.slow), so the cutout itself glides rather than jumping.
+- The hole tracks its target with a ResizeObserver on the element and its parent, plus a resize/scroll listener — not a single measurement on mount. A target that isn't in the DOM yet (a route still loading) is polled every 50ms for up to 1.8s before the tour gives up on it.
+- The card's side is recomputed every step from all four candidates (right, bottom, left, top, in that preference order for 'auto'), picking whichever overflows the viewport least — never a single hardcoded side that then gets clamped and looks pinned to an edge.
+- Found target scrolls into view (`block: "nearest"`) before the hole is measured, respecting prefers-reduced-motion for the scroll behavior itself, not just the card and scrim animation.
+- Focus moves to the Next/Done button on every step change (keyed on step.id), so Enter alone walks the whole tour without the keyboard leaving the card.
+- Escape, →, and ← are the only tour-level key bindings, and ← only works when a back button is showing — the tour never swallows arrow keys on a step with no way back.
+- SpotlightTourProvider is optional: SpotlightTour alone takes open/steps/onOpenChange like any controlled overlay. The provider only adds a start(steps)/stop() pair in context for the common case of triggering a tour from deep in the tree.
 
 <a id="stat-card"></a>
 ## StatCard

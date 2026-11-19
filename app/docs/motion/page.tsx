@@ -92,6 +92,7 @@ const REFERENCE_TIERS = [
       { label: 'Sidebar', slug: '/docs/sidebar' },
       { label: 'Selection merge / split', slug: '/docs/checkbox-group' },
       { label: 'Reveal (product)', slug: '/docs/reveal' },
+      { label: 'Spotlight tour card', slug: '/docs/spotlight-tour' },
     ],
   },
   {
@@ -108,6 +109,7 @@ const REFERENCE_TIERS = [
       { label: 'Ask-user questions', slug: '/docs/ask-user-questions' },
       { label: 'Thinking steps', slug: '/docs/thinking-steps' },
       { label: 'Reveal (landing)', slug: '/docs/reveal' },
+      { label: 'Spotlight tour hole', slug: '/docs/spotlight-tour' },
     ],
   },
 ];

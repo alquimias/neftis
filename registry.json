@@ -4151,6 +4151,65 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "spotlight-tour",
+      "type": "registry:ui",
+      "title": "Spotlight Tour",
+      "description": "A step-by-step product tour: a scrim with a hole cut around one live element at a time (tracked through resize and scroll), a border beam ring, and a card anchored to whichever side overflows the viewport least. SpotlightTourProvider runs it from anywhere under it via start(steps).",
+      "dependencies": [
+        "motion",
+        "border-beam",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "springs",
+        "shape-context",
+        "button",
+        "carousel-dots"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spotlight-tour.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "use-is-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "Breakpoint-based mobile detection (max-width media query), updating live as the viewport crosses it. For layout decisions that follow a fixed width rather than pointer/touch capability.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-is-mobile.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "categories": [
+        "hook"
+      ]
+    },
+    {
+      "name": "ui-link",
+      "type": "registry:lib",
+      "title": "UiLink",
+      "description": "Renders a link without hardcoding a router's Link component: wrap the tree once in UiLinkProvider pointing at the real one, and every UiLink inside resolves to it. Falls back to a plain anchor when nothing is wrapped.",
+      "files": [
+        {
+          "path": "registry/default/lib/ui-link.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "categories": [
+        "lib"
+      ]
     }
   ]
 }

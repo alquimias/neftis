@@ -71,6 +71,7 @@ export const COMPONENTS = [
   ["separator", "Separator"],
   ["sidebar", "Sidebar"],
   ["slider", "Slider"],
+  ["spotlight-tour", "SpotlightTour"],
   ["stat-card", "StatCard"],
   ["switch", "Switch"],
   ["table", "Table"],

@@ -2195,4 +2195,38 @@ import { Pencil, Trash2 } from "lucide-react";
       'label?: string (default "Actions"), the trigger\'s aria-label. disabled?: boolean. loading?: boolean, shows a spinner and disables the trigger.',
     ],
   },
+  'spotlight-tour': {
+    craft: [
+      "The scrim is one element shadowed out to 999vmax, not a full-screen overlay with a hole cut into it: a motion.div's box-shadow springs to the hole's rect on every step (spring.slow), so the cutout itself glides rather than jumping.",
+      "The hole tracks its target with a ResizeObserver on the element and its parent, plus a resize/scroll listener — not a single measurement on mount. A target that isn't in the DOM yet (a route still loading) is polled every 50ms for up to 1.8s before the tour gives up on it.",
+      "The card's side is recomputed every step from all four candidates (right, bottom, left, top, in that preference order for 'auto'), picking whichever overflows the viewport least — never a single hardcoded side that then gets clamped and looks pinned to an edge.",
+      'Found target scrolls into view (`block: "nearest"`) before the hole is measured, respecting prefers-reduced-motion for the scroll behavior itself, not just the card and scrim animation.',
+      'Focus moves to the Next/Done button on every step change (keyed on step.id), so Enter alone walks the whole tour without the keyboard leaving the card.',
+      'Escape, →, and ← are the only tour-level key bindings, and ← only works when a back button is showing — the tour never swallows arrow keys on a step with no way back.',
+      'SpotlightTourProvider is optional: SpotlightTour alone takes open/steps/onOpenChange like any controlled overlay. The provider only adds a start(steps)/stop() pair in context for the common case of triggering a tour from deep in the tree.',
+    ],
+    usage: `import { SpotlightTourProvider, useSpotlightTour, SpotlightTarget } from "@/components/ui/spotlight-tour";
+
+function StartButton() {
+  const tour = useSpotlightTour();
+  return (
+    <button onClick={() => tour.start([
+      { id: "inbox", target: "inbox", title: "Your inbox", description: "Everything lands here." },
+    ])}>
+      Show me around
+    </button>
+  );
+}
+
+<SpotlightTourProvider>
+  <SpotlightTarget id="inbox"><button>Inbox</button></SpotlightTarget>
+  <StartButton />
+</SpotlightTourProvider>`,
+    props: [
+      'SpotlightTour — open, steps: SpotlightStep[], step?/defaultStep?, onStepChange?, onOpenChange?, onComplete?, onSkip?, onBack?, labels?, dots?, showDots? (default true), showSkip? (default true), showBack?.',
+      'SpotlightStep — id, target: string | (() => Element | null), title, description?, eyebrow?, side? (default "auto"), padding? (default 10), radius?, onEnter?.',
+      'SpotlightTarget — id, children: a single element, given data-spotlight.',
+      'useSpotlightTour() — { start(steps, { onComplete? }), stop(), running }. Needs a SpotlightTourProvider above it.',
+    ],
+  },
 };

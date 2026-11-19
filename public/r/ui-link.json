@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-link",
+  "title": "UiLink",
+  "description": "Renders a link without hardcoding a router's Link component: wrap the tree once in UiLinkProvider pointing at the real one, and every UiLink inside resolves to it. Falls back to a plain anchor when nothing is wrapped.",
+  "files": [
+    {
+      "path": "registry/default/lib/ui-link.tsx",
+      "content": "'use client';\n\nimport {\n  createContext,\n  forwardRef,\n  useContext,\n  type AnchorHTMLAttributes,\n  type ForwardRefExoticComponent,\n  type ReactNode,\n  type RefAttributes,\n} from 'react';\n\n// ---------------------------------------------------------------------------\n// UiLink is how a component renders a link without hardcoding next/link (or\n// any other router's Link): the app wraps its tree in UiLinkProvider once,\n// pointing it at the router's own Link component, and every UiLink inside\n// resolves to it. Nothing wrapped, it falls back to a plain anchor, so a\n// component that uses UiLink works standalone in a non-Next project too.\n// ---------------------------------------------------------------------------\n\nexport type UiLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {\n  to: string;\n};\n\nexport type UiLinkComponent = ForwardRefExoticComponent<UiLinkProps & RefAttributes<HTMLAnchorElement>>;\n\nconst DefaultUiLink = forwardRef<HTMLAnchorElement, UiLinkProps>(function DefaultUiLink(\n  { to, ...props },\n  ref,\n) {\n  return <a ref={ref} href={to} {...props} />;\n});\nDefaultUiLink.displayName = 'DefaultUiLink';\n\nconst UiLinkContext = createContext<UiLinkComponent>(DefaultUiLink);\n\nexport function UiLinkProvider({\n  component,\n  children,\n}: {\n  component: UiLinkComponent;\n  children: ReactNode;\n}) {\n  return <UiLinkContext.Provider value={component}>{children}</UiLinkContext.Provider>;\n}\n\nexport function useUiLink(): UiLinkComponent {\n  return useContext(UiLinkContext);\n}\n\nexport const UiLink = forwardRef<HTMLAnchorElement, UiLinkProps>(function UiLink(props, ref) {\n  const Component = useUiLink();\n  // The provider stores a stable component (the router's Link, or the plain\n  // anchor fallback); the linter can't see that none is created per render.\n  // eslint-disable-next-line react-hooks/static-components\n  return <Component ref={ref} {...props} />;\n});\n",
+      "type": "registry:lib"
+    }
+  ],
+  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "categories": [
+    "lib"
+  ],
+  "type": "registry:lib"
+}
