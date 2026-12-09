@@ -63,7 +63,10 @@ type InputFieldProps = Omit<RegistryFieldProps, 'index' | 'onChange'> & {
 /** InputField with an optional `index` — drop it inside an InputGroup and
  *  it claims the next slot automatically. Used outside one, it opens its
  *  own single-field InputGroup (RegistryInputField always needs one). */
-const InputField = forwardRef<HTMLDivElement, InputFieldProps>(function InputField(
+const InputField = forwardRef<HTMLDivElement, InputFieldProps>(function InputFieldImpl(
+  // Named apart from the const: the recursive call below has to reach the
+  // forwardRef component, and a same-named function expression shadows it
+  // with its own 2-argument render signature.
   { index, description, onChange, ...props },
   ref,
 ) {
