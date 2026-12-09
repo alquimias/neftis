@@ -62,6 +62,13 @@ export const FF_PARTS = [
   "app-sidebar",
   "nav-data",
   "settings-dialog",
+  "auth-panel",
+  "login-page",
+  "register-page",
+  "brand-intro",
+  "changelog-timeline",
+  "ui-link",
+  "use-is-mobile",
 ];
 
 /** Single-source items that import @base-ui/react under both flavors, so a
@@ -101,8 +108,23 @@ export function importsOf(text) {
   );
 }
 
-export const isFluidFile = (name, imports) =>
-  FF_MODULES.includes(name) || imports.some((s) => FF_IMPORT.test(s));
+let catalogCache;
+const catalog = () => (catalogCache ??= registryNames());
+
+/** Only a local specifier can point at an installed component. A package
+ *  path is never one, and `@base-ui/react/separator` would otherwise read
+ *  as the Separator component by its last segment. */
+const LOCAL_IMPORT = /^(\.{1,2}\/|#|@\/|~\/)/;
+
+/** FF code is a system module, a file that imports one, or a file that
+ *  imports another catalog component: CreateButton imports nothing but
+ *  Button, and is still FF code once installed. */
+export const isFluidFile = (name, imports, known = catalog()) =>
+  FF_MODULES.includes(name) ||
+  imports.some((s) => FF_IMPORT.test(s)) ||
+  imports.some(
+    (s) => LOCAL_IMPORT.test(s) && known.has(basename(s)) && !FF_PARTS.includes(basename(s)),
+  );
 
 /** The flavor verdict, in order of authority: FF components already
  *  installed (they are what every later install has to match), then the
@@ -319,6 +341,15 @@ function resolvers(root) {
         paths.push({ prefix: key.slice(0, -1), target: resolve(base, targets[0].replace(/\*$/, "")) });
     }
   }
+  // A project can reach its own files through package.json `imports`
+  // (`"#*": "./src/*"`) instead of tsconfig paths. Same job, same shape, so
+  // it joins the same list; a bare `#*` key leaves `#` as the prefix.
+  const ownPkg = readJsonc(join(root, "package.json"));
+  for (const [key, target] of Object.entries(ownPkg?.imports ?? {})) {
+    if (key.endsWith("*") && typeof target === "string")
+      paths.push({ prefix: key.slice(0, -1), target: resolve(root, target.replace(/\*$/, "")) });
+  }
+
   const viaPaths = (spec) => {
     const hit = paths.find((p) => spec.startsWith(p.prefix));
     return hit ? join(hit.target, spec.slice(hit.prefix.length)) : null;

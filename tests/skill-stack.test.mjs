@@ -168,6 +168,9 @@ describe("readStack on a project", () => {
           "@base-ui/react": "^1.4.1",
         },
         devDependencies: { tailwindcss: "^4.1.0" },
+        // The sources below reach their own files through package.json
+        // imports, the alternative to a tsconfig paths entry.
+        imports: { "#*": "./src/*" },
       },
       "pnpm-lock.yaml": "",
       "components.json": {
@@ -373,12 +376,31 @@ describe("the stack script keeps up with the registry", () => {
   const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
   const files = registry.items.flatMap((item) => (item.files ?? []).map((f) => ({ item: item.name, ...f })));
 
+  // Files that carry no fingerprint at all, each with its reason. Once
+  // installed they read as a collision rather than FF code, so the audit
+  // cannot claim them: accept that here rather than bending either the
+  // component or FF_MODULES, which only ever holds non-ui modules.
+  const UNFINGERPRINTED = {
+    "registry/radix/separator.tsx": "a 1px rule: no size, shape or motion to take from the system",
+    "registry/base/separator.tsx": "the same rule in the Base UI flavor",
+    "registry/default/reel-counter.tsx":
+      "spins over ~1.2-1.8s, outside every spring tier, so it drives motion/react directly",
+  };
+
   it("recognizes every registry ui file as FF code once installed", () => {
     const missed = files
       .filter((f) => f.type === "registry:ui")
+      .filter((f) => !(f.path in UNFINGERPRINTED))
       .filter((f) => !isFluidFile(basename(f.path, extname(f.path)), importsOf(readFileSync(join(root, f.path), "utf8"))))
       .map((f) => `${f.item}: ${f.path}`);
-    expect(missed, "import one of FF_MODULES, or add the new module to FF_MODULES in stack.mjs").toEqual([]);
+    expect(missed, "import a system module or another catalog component, or list the file in UNFINGERPRINTED with a reason").toEqual([]);
+  });
+
+  it("every UNFINGERPRINTED entry still needs its exemption", () => {
+    const stale = Object.keys(UNFINGERPRINTED).filter((path) =>
+      isFluidFile(basename(path, extname(path)), importsOf(readFileSync(join(root, path), "utf8")))
+    );
+    expect(stale, "these files are recognized now: drop them from UNFINGERPRINTED").toEqual([]);
   });
 
   it("knows every name the registry installs a file under", () => {
