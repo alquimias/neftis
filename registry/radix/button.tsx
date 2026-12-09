@@ -9,14 +9,15 @@ import {
   type ButtonHTMLAttributes,
   type ReactElement,
   type ReactNode,
-} from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
-import type { IconComponent } from '#lib/icon-context';
-import { cn } from '#lib/utils';
-import { omit } from '#lib/omit';
-import { useShape } from '#lib/shape-context';
-import { useSizeVariant } from '#lib/size-context';
+} from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { IconComponent } from "#lib/icon-context";
+import { cn } from "#lib/utils";
+import { omit } from "#lib/omit";
+import { useShape } from "#lib/shape-context";
+import { useSizeVariant } from "#lib/size-context";
+import { KeyCaps, ariaKeyShortcuts } from "#lib/key-cap";
 
 const buttonVariants = cva(
   [
@@ -104,6 +105,10 @@ interface ButtonProps
   loading?: boolean;
   leadingIcon?: IconComponent;
   trailingIcon?: IconComponent;
+  /** A keyboard shortcut shown at the right end as key caps ("⌘↵",
+   *  ["Ctrl", "Enter"]), spaced like a trailing icon. Shows only: bind the
+   *  keys yourself. */
+  shortcut?: string | readonly string[];
   /** Force the visual pressed/held state. Useful when the button drives an
    *  external open piece of UI (a popover, dropdown, etc.) so it reads as
    *  engaged while the menu is showing. */
@@ -197,6 +202,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       loading = false,
       leadingIcon: LeadingIcon,
       trailingIcon: TrailingIcon,
+      shortcut,
       active = false,
       disabled,
       children,
@@ -239,6 +245,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isIconOnly = resolvedSize === 'icon' || resolvedSize === 'icon-compact';
     const isCompact = resolvedSize === 'compact' || resolvedSize === 'icon-compact';
     const iconSize = isCompact ? 14 : 16;
+    const hasShortcut = !isIconOnly && shortcut != null && shortcut.length > 0;
+    // The caps sit on the button's own fill: light on a primary button,
+    // the usual tint on the others.
+    const shortcutCaps = hasShortcut ? (
+      // Hidden from assistive tech, so the button's name stays its label:
+      // the shortcut reaches it as aria-keyshortcuts instead.
+      <KeyCaps aria-hidden keys={shortcut} tone={(variant ?? "primary") === "primary" ? "inverted" : "default"} />
+    ) : null;
     const shape = useShape();
     // The trigger of an open popup holds the pressed look: the pointer has
     // left it for the popup, so :hover and :active can't. A dialog is not
@@ -268,7 +282,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               <span className="flex items-center justify-center gap-[inherit] opacity-0">
                 {LeadingIcon && !isIconOnly && <LeadingIcon size={iconSize} strokeWidth={2} />}
                 {label}
-                {TrailingIcon && !isIconOnly && <TrailingIcon size={iconSize} strokeWidth={2} />}
+                {TrailingIcon && !isIconOnly && (
+                  <TrailingIcon size={iconSize} strokeWidth={2} />
+                )}
+                {shortcutCaps}
               </span>
               <span className="absolute inset-0 flex items-center justify-center">
                 {/* Two arcs on one eased lap per second: they stretch while
@@ -321,6 +338,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                   className="transition-[stroke-width] duration-80 group-hover:stroke-[2]"
                 />
               )}
+              {shortcutCaps}
             </>
           )}
         </span>
@@ -335,7 +353,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             variant,
             size: resolvedSize,
             iconLeft: !isIconOnly && !!LeadingIcon,
-            iconRight: !isIconOnly && !!TrailingIcon,
+            // Key caps at the end take a trailing icon's tighter padding.
+            iconRight: !isIconOnly && (!!TrailingIcon || hasShortcut),
           }),
           shape.button,
           className,
@@ -344,6 +363,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         // Slot would spread it onto the element as invalid HTML.
         disabled={asChildElement ? undefined : disabled || loading}
         aria-busy={loading || undefined}
+        aria-keyshortcuts={hasShortcut ? ariaKeyShortcuts(shortcut) : undefined}
         style={style}
         {...props}
       >

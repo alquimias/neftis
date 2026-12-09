@@ -18,63 +18,14 @@ export interface SystemEntry {
 }
 
 export const systemList: SystemEntry[] = [
-  {
-    slug: 'fluid-hover',
-    name: 'Fluid Hover',
-    description:
-      'Hover that glides from item to item under your cursor instead of blinking between them.',
-    installSlug: 'use-fluid-hover',
-    installNote: 'The useFluidHover hook and its highlight, already in every list and menu.',
-  },
-  {
-    slug: 'motion',
-    name: 'Motion',
-    description:
-      'Spring tokens, faster exits, fluid hover, and reflow-free weight animation — the motion rules shared by every component.',
-    installSlug: 'springs',
-    installNote:
-      'Installs the springs lib — the fast / moderate / slow spring presets every component animates with.',
-  },
-  {
-    slug: 'reveal',
-    name: 'Reveal',
-    description: '1 class reveals a whole page, on load and on scroll.',
-    installNote:
-      "Installs the 4 preset classes, reveal-landing, reveal-product, and their -subtle steps, plus shadcn's Skeleton for slow data.",
-  },
-  {
-    slug: 'scrollbars',
-    name: 'Scrollbars',
-    description:
-      "A scrollbar that stays out of the way but never disappears, over shadcn's scroll-fade baseline — restyled to the shape system, native scroll on touch.",
-    installSlug: 'scroll-area',
-    installNote:
-      'Installs the ScrollArea component with the shape-system scrollbar and the scroll-fade edge treatment.',
-  },
-  {
-    slug: 'sizes',
-    name: 'Sizes',
-    description:
-      'A two-step size ladder — a 36px default and a 28px compact — shared by buttons, inputs, selects, tabs, and rows.',
-    installSlug: 'size-context',
-    installNote:
-      'Installs the size-context lib: SizeProvider, the useSize and useTypeScale hooks, the token maps behind both steps, and the type-scale tokens.',
-  },
-  {
-    slug: 'surfaces',
-    name: 'Surfaces',
-    description: 'Eight-level surface and shadow ladder for elevation in light and dark mode.',
-    installSlug: 'elevated',
-    installNote:
-      'Installs the Elevated primitive plus the surface-context and surface-classes libs — the elevation ladder as code.',
-  },
-  {
-    slug: 'typography',
-    name: 'Typography',
-    description: 'Bold rules that create consistency across the whole component library.',
-    installSlug: 'typography',
-    installNote: 'The 5 styles for any text, markdown included.',
-  },
+  { slug: "fluid-hover", name: "Fluid Hover", description: "Hover that glides from item to item under your cursor instead of blinking between them.", installSlug: "use-fluid-hover", installNote: "The useFluidHover hook and its highlight, already in every list and menu." },
+  { slug: "icons", name: "Icons", description: "68 icons for every slot the components look up, on one 24 grid. Their corners follow the Radius setting.", installSlug: "icons-fluid", installNote: "Installs the 68 Fluid icons. Pass fluidIcons to FluidProvider's icons prop and every component draws them." },
+  { slug: "motion", name: "Motion", description: "Spring tokens, faster exits, fluid hover, and reflow-free weight animation — the motion rules shared by every component.", installSlug: "springs", installNote: "Installs the springs lib — the fast / moderate / slow spring presets every component animates with." },
+  { slug: "reveal", name: "Reveal", description: "1 class reveals a whole page, on load and on scroll.", installNote: "Installs the 4 preset classes, reveal-landing, reveal-product, and their -subtle steps, plus shadcn's Skeleton for slow data." },
+  { slug: "scrollbars", name: "Scrollbars", description: "A scrollbar that stays out of the way but never disappears, over shadcn's scroll-fade baseline — restyled to the shape system, native scroll on touch.", installSlug: "scroll-area", installNote: "Installs the ScrollArea component with the shape-system scrollbar and the scroll-fade edge treatment." },
+  { slug: "sizes", name: "Sizes", description: "A two-step size ladder — a 36px default and a 28px compact — shared by buttons, inputs, selects, tabs, and rows.", installSlug: "size-context", installNote: "Installs the size-context lib: SizeProvider, the useSize and useTypeScale hooks, the token maps behind both steps, and the type-scale tokens." },
+  { slug: "surfaces", name: "Surfaces", description: "Eight-level surface and shadow ladder for elevation in light and dark mode.", installSlug: "elevated", installNote: "Installs the Elevated primitive plus the surface-context and surface-classes libs — the elevation ladder as code." },
+  { slug: "typography", name: "Typography", description: "Bold rules that create consistency across the whole component library.", installSlug: "typography", installNote: "The 5 styles for any text, markdown included." },
 ];
 
 /** Every component doc page, listed or not: for lookups by slug (page
@@ -181,6 +132,13 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'small',
   },
   {
+    slug: 'code-block',
+    name: 'CodeBlock',
+    description:
+      'Code or command output with a language header, a copy button whose check draws itself, line numbers, and a height cap.',
+    gridSize: 'small',
+  },
+  {
     slug: 'color-picker',
     name: 'ColorPicker',
     description:
@@ -211,8 +169,7 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'context-menu',
     name: 'ContextMenu',
-    description:
-      'The Dropdown, opened where you right-click: the same items, submenus and keys, in both flavors.',
+    description: 'The Dropdown, opened where you right-click.',
     gridSize: 'small',
   },
   {
@@ -225,7 +182,7 @@ export const componentEntries: ComponentEntry[] = [
     slug: 'data-table',
     name: 'DataTable',
     description:
-      'A table you can sort, search, select from and edit in place. Turn on only the parts you need.',
+      'A table that works like a spreadsheet: sort, filter, select and edit rows in place, all from the keyboard. Add only the parts you use.',
     gridSize: 'large',
   },
   {
@@ -454,7 +411,7 @@ export const componentEntries: ComponentEntry[] = [
  *  few people before the launch: not in the sidebar, ⌘K, the Showcase,
  *  /demo, prev/next, the changelog marks, the sitemap, llms.txt or the
  *  README, and noindex. Delete a slug here to launch it. */
-export const UNLISTED_SLUGS: ReadonlySet<string> = new Set(['data-table']);
+export const UNLISTED_SLUGS: ReadonlySet<string> = new Set<string>([]);
 
 /**
  * Public API is a family of parts you nest. The parent holds the state and
@@ -520,11 +477,17 @@ export const skillEntry: SystemEntry = {
     'Gives your coding agent the components and the craft behind them, then puts both to work on your project.',
 };
 
-/** The sidebar's System group, in its order: the systems plus the skill
- *  page, alphabetical like the rest of the list. */
-export const systemNavList: SystemEntry[] = [...systemList, skillEntry].sort((a, b) =>
-  a.name.localeCompare(b.name),
-);
+/** The sidebar's System group, in its order: the listed systems plus the
+ *  skill page, alphabetical like the rest of the list. An unlisted system
+ *  stays in `systemList`, which its own page and install prompt read. */
+export const systemNavList: SystemEntry[] = [...systemList, skillEntry]
+  .filter((s) => !UNLISTED_SLUGS.has(s.slug))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+/** System pages announced in the sidebar before they exist: a disabled row
+ *  marked Soon, in alphabetical place, and nowhere else (no URL, ⌘K,
+ *  prev/next or count). Move an entry to `systemList` when its page ships. */
+export const systemSoonList: Pick<SystemEntry, "slug" | "name">[] = [];
 
 /**
  * A page fills the screen. It installs as one registry item and has its own

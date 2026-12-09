@@ -532,7 +532,10 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
             <div
               {...restRoot}
               ref={ref}
-              className={cn('w-72 max-w-full flex flex-col', className)}
+              className={cn(
+                "w-72 max-w-full flex flex-col gap-0.5",
+                className
+              )}
               {...props}
             >
               <StandaloneOpenContext.Provider value={openValues}>

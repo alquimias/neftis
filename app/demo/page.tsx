@@ -1,34 +1,27 @@
 'use client';
 
-import { inKeyboardScope } from '#lib/keyboard-scope';
-import { CarouselDots } from '#registry/default/carousel-dots';
-import {
-  Suspense,
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useCallback,
-  type ReactNode,
-} from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import { motion } from 'motion/react';
-import { componentList } from '#lib/docs/components';
-import { useReleaseMarks } from '#lib/changelog/marks';
-import { previewMap } from '#app/components/bento-previews';
-import { playgroundMap } from '#lib/docs/playgrounds';
-import { BentoCard } from '#app/components/bento-card';
-import { PlaygroundMenu } from '#app/components/playground-menu';
-import { PlaygroundOverlay } from '#lib/docs/playground';
-import { SettingsContent } from '#app/components/right-panel';
-import { Button } from '#registry/radix/button';
-import { fontWeights } from '#registry/default/lib/font-weight';
-import { spring } from '#lib/springs';
-import { useIcon } from '#lib/icon-context';
-import { useSizeVariant } from '#lib/size-context';
-import { Tooltip, TooltipGroup, TooltipPortalContainer } from '#registry/radix/tooltip';
-import { ColorPickerPortalContainer } from '#registry/default/color-picker';
+import { inKeyboardScope } from "#lib/keyboard-scope";
+import { CarouselDots } from "#registry/default/carousel-dots";
+import { Suspense, useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { componentList } from "#lib/docs/components";
+import { useReleaseMarks } from "#lib/changelog/marks";
+import { previewMap } from "#app/components/bento-previews";
+import { demoPlaygroundMap as playgroundMap } from "#lib/docs/playgrounds";
+import { BentoCard } from "#app/components/bento-card";
+import { cn } from "#lib/utils";
+import { PlaygroundMenu } from "#app/components/playground-menu";
+import { PlaygroundOverlay } from "#lib/docs/playground";
+import { SettingsContent } from "#app/components/right-panel";
+import { Button } from "#registry/radix/button";
+import { fontWeights } from "#registry/default/lib/font-weight";
+import { spring } from "#lib/springs";
+import { useIcon } from "#lib/icon-context";
+import { useSizeVariant } from "#lib/size-context";
+import { Tooltip, TooltipGroup, TooltipPortalContainer } from "#registry/radix/tooltip";
+import { ColorPickerPortalContainer } from "#registry/default/color-picker";
 
 const SETTINGS_SLUG = 'settings';
 const BASE_WIDTH = 680;
@@ -201,7 +194,7 @@ function DemoPageInner() {
   // The scaling stage, shared by every slide type. A plain helper (not a
   // component) so it inlines into the same tree on each render — a nested
   // component would be a new type every render and remount the slide.
-  const stage = (children: ReactNode, maxWidth = 420) => (
+  const stage = (children: ReactNode, maxWidth = 420, align: "center" | "top" = "center") => (
     <motion.div
       ref={setScaleEl}
       // Keys typed in the slide reach its component, not the site's shortcuts.
@@ -214,7 +207,8 @@ function DemoPageInner() {
       initial={false}
       animate={{ scale: scaleOn ? scale : 1 }}
       transition={spring.moderate}
-      style={{ transformOrigin: 'center', maxWidth }}
+      // Top-aligned, it scales from its top edge so it stays put up there.
+      style={{ transformOrigin: align === "top" ? "top center" : "center", maxWidth }}
     >
       <TooltipPortalContainer value={scaleEl}>
         <ColorPickerPortalContainer value={scaleEl}>{children}</ColorPickerPortalContainer>
@@ -324,7 +318,7 @@ function DemoPageInner() {
             </BentoCard>
           ) : Playground ? (
             <Playground key={current.slug}>
-              {({ demoPreview, demoMaxWidth, controls, overlay }) => (
+              {({ demoPreview, demoMaxWidth, demoAlign, controls, overlay }) => (
                 <BentoCard
                   slug={current.slug}
                   name={current.name}
@@ -332,12 +326,12 @@ function DemoPageInner() {
                   style={{ height: '100%' }}
                   // Anchors the playground overlay to the preview area,
                   // above the footer and outside the stage's scaling.
-                  previewClassName="relative"
+                  previewClassName={cn("relative", demoAlign === "top" && "items-start")}
                   action={cardActions(
                     <PlaygroundMenu label={`Customize ${current.name}`}>{controls}</PlaygroundMenu>,
                   )}
                 >
-                  {stage(demoPreview, demoMaxWidth)}
+                  {stage(demoPreview, demoMaxWidth, demoAlign)}
                   <PlaygroundOverlay>{overlay}</PlaygroundOverlay>
                 </BentoCard>
               )}

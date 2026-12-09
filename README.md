@@ -30,7 +30,7 @@ A new app can start with every component installed and wired, from one command:
 npx shadcn@latest create -n my-app -t next https://www.fluidfunctionalism.com/r/starter/default.json
 ```
 
-Replace `default` with the settings you want, joined by dashes: `radix`, `sharp`, `pill`, `compact`, `lucide`/`tabler`/`phosphor`/`hugeicons`, `light`/`dark`. The home page builds this command from your Make them yours settings.
+Replace `default` with the settings you want, joined by dashes: `radix`, `sharp`, `pill`, `compact`, `lucide`/`tabler`/`phosphor`/`hugeicons`/`fluid`, `light`/`dark`. The home page builds this command from your Make them yours settings.
 
 In an existing project, add the registry once:
 
@@ -60,7 +60,7 @@ Every component that touches a primitive has both a Radix and a Base UI flavor. 
 npx shadcn@latest add @fluid/base/button
 ```
 
-The URL form is `https://www.fluidfunctionalism.com/r/base/button.json`. Dependencies follow the flavor you pick, so a Base UI dialog pulls in the Base UI button. Components built on top of a flavored one (AskUserQuestions, Banner, Breadcrumb, Calendar, ColorPicker, CommandMenu, ContextMenu, InputCopy, InputMessage, and the blocks) accept `base/` too. Everything else has one source and installs from the bare name in either kind of project. The tables below list the names.
+The URL form is `https://www.fluidfunctionalism.com/r/base/button.json`. Dependencies follow the flavor you pick, so a Base UI dialog pulls in the Base UI button. Components built on top of a flavored one (AskUserQuestions, Banner, Breadcrumb, Calendar, CodeBlock, ColorPicker, CommandMenu, Confirmation, ContextMenu, DataTable, InputCopy, InputMessage, and the blocks) accept `base/` too. Everything else has one source and installs from the bare name in either kind of project. The tables below list the names.
 
 ### Overwrite the stock files
 
@@ -117,10 +117,11 @@ Install with `npx shadcn@latest add @fluid/<name>`. A second name means the comp
 | [CarouselDots](https://www.fluidfunctionalism.com/docs/carousel-dots)                        | `carousel-dots`                                              | Carousel dots, static or on autoplay, with fluid-hover click areas and a current pill that fills over each slide                               |
 | [ChatMessage](https://www.fluidfunctionalism.com/docs/chat-message)                          | `chat-message`                                               | Chat transcript bubble with baked-in motion, user/assistant alignment, and file attachments                                                    |
 | [Checkbox](https://www.fluidfunctionalism.com/docs/checkbox)                                 | `checkbox` · `base/checkbox`                                 | A single checkbox: a hairline square that darkens on hover and a check that draws itself                                                       |
+| [CodeBlock](https://www.fluidfunctionalism.com/docs/code-block)                              | `code-block` · `base/code-block`                             | Code or command output with a language header, a copy button whose check draws itself, line numbers, and a height cap                          |
 | [ConfirmDialog](https://www.fluidfunctionalism.com/docs/confirm-dialog)                      | `confirm-dialog` · `base/confirm-dialog`                     | Destructive confirmation in the shape every one of them needs: a tinted icon circle, a title, a description, Cancel and the destructive action |
 | [CreateButton](https://www.fluidfunctionalism.com/docs/create-button)                        | `create-button` · `base/create-button`                       | Button pinned to the shape every "new X" entry point shares: primary variant, a leading plus, optionally a link                                |
-| [DatePicker](https://www.fluidfunctionalism.com/docs/date-picker)                            | `date-picker` · `base/date-picker`                           | Outline or ghost trigger for a date, a range, or a date and a time, with range presets and time slot lists that show each duration             |
 | [Date range filter](https://www.fluidfunctionalism.com/docs/date-range-filter)               | `date-range-filter` · `base/date-range-filter`               | From/To range for a list toolbar: 2 native date inputs, inclusive and independent, with a Clear button once either end is set                  |
+| [DatePicker](https://www.fluidfunctionalism.com/docs/date-picker)                            | `date-picker` · `base/date-picker`                           | Outline or ghost trigger for a date, a range, or a date and a time, with range presets and time slot lists that show each duration             |
 | [DigitPopIn](https://www.fluidfunctionalism.com/docs/digit-pop-in)                           | `digit-pop-in`                                               | Pops a numeric string in character by character, staggered left to right with an extra step past the decimal separator                         |
 | [EmptyState](https://www.fluidfunctionalism.com/docs/empty-state)                            | `empty-state` · `base/empty-state`                           | Filler for a list, table or panel with nothing in it: a line icon picked by context, a title, a description, and 1 action                      |
 | [Entity form dialog shell](https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell) | `entity-form-dialog-shell` · `base/entity-form-dialog-shell` | Dialog shell for a small create/edit form: an icon badge, your fields as children, and a submit button that swaps its label while saving       |
@@ -157,6 +158,7 @@ Components assembled from parts. The parent holds the state, and each part reads
 | [Combobox](https://www.fluidfunctionalism.com/docs/combobox)                          | `combobox` · `base/combobox`                             | Type-to-filter field with keyboard highlight, fluid hover, chips for multiple selection, and a create-from-query row                                   |
 | [CommandMenu](https://www.fluidfunctionalism.com/docs/command-menu)                   | `command-menu` · `base/command-menu`                     | Type to filter a list of actions, arrow through them, press Enter: groups, shortcut caps, suggestions, and a dialog shell on ⌘K                        |
 | [ContextMenu](https://www.fluidfunctionalism.com/docs/context-menu)                   | `context-menu` · `base/context-menu`                     | The Dropdown opened where you right-click: the same items, submenus, and keys, with a filter for which elements open it                                |
+| [DataTable](https://www.fluidfunctionalism.com/docs/data-table)                       | `data-table` · `base/data-table`                         | A table that works like a spreadsheet: sort, filter, select and edit rows in place, all from the keyboard                                              |
 | [Dialog](https://www.fluidfunctionalism.com/docs/dialog)                              | `dialog` · `base/dialog`                                 | Modal with spring enter/exit and overlay in 3 widths, the largest a canvas for a sidebar                                                               |
 | [Dropdown](https://www.fluidfunctionalism.com/docs/dropdown)                          | `dropdown` · `base/dropdown`                             | Menu-style dropdown with fluid hover, animated selection, submenus that hold their row across the safe area, and an optional search field in the popup |
 | [Field](https://www.fluidfunctionalism.com/docs/field)                                | `field`                                                  | Label, control, help text, and error composed into one accessible field, with fieldsets, horizontal layouts, and choice cards                          |
@@ -190,6 +192,7 @@ The systems every component shares. Each installs as code, the same way.
 | System                                                             | Registry name                      | What it does                                                                                                                   |
 | ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | [Fluid Hover](https://www.fluidfunctionalism.com/docs/fluid-hover) | `use-fluid-hover`                  | One hook and one highlight per list. The highlight glides from item to item under your cursor instead of blinking between them |
+| [Icons](https://www.fluidfunctionalism.com/docs/icons)             | `icons-fluid`                      | The 68 icons every slot the components look up, with corners that follow the Radius setting                                    |
 | [Motion](https://www.fluidfunctionalism.com/docs/motion)           | `springs`                          | 3 spring speeds, fast, moderate, and slow, each with an exit one tier quicker than its entrance                                |
 | [Reveal](https://www.fluidfunctionalism.com/docs/reveal)           | `reveal`                           | 1 class reveals a whole page, on load and on scroll                                                                            |
 | [Scrollbars](https://www.fluidfunctionalism.com/docs/scrollbars)   | `scroll-area` · `base/scroll-area` | A scrollbar that stays out of the way but never disappears, with native scroll on touch                                        |
@@ -229,7 +232,9 @@ import { CaretRight, MagnifyingGlass } from '@phosphor-icons/react';
 </IconProvider>;
 ```
 
-Or install a whole set (`@fluid/icons-tabler`, `@fluid/icons-phosphor`, `@fluid/icons-hugeicons`, `@fluid/icons-untitledui`) and pass its map to `IconProvider`.
+Or install a whole set (`@fluid/icons-tabler`, `@fluid/icons-phosphor`, `@fluid/icons-hugeicons`, `@fluid/icons-untitledui`, `@fluid/icons-fluid`) and pass its map to `IconProvider`. Fluid's corners follow the Radius setting.
+
+The full Fluid set, and a skill that draws new icons in the same style, are at [icons.fluidfunctionalism.com](https://icons.fluidfunctionalism.com/?utm_source=github&utm_medium=readme).
 
 ## What makes these different
 

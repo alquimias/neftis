@@ -3,123 +3,31 @@
 import type { ApiTable, PropDef } from '#lib/docs/api/types';
 
 export const useDataTableProps: PropDef[] = [
-  {
-    name: 'data',
-    type: 'TData[]',
-    description: 'The rows. Keep the array stable (state or `useMemo`).',
-  },
-  {
-    name: 'columns',
-    type: 'ColumnDef<TData>[]',
-    description: 'TanStack column definitions. Keep them stable too.',
-  },
-  { name: 'pageSize', type: 'number', default: '10', description: 'Rows per page.' },
-  {
-    name: 'filtersHidden',
-    type: 'boolean',
-    default: 'false',
-    description:
-      'Starts with the chips row hidden while filters are set, for a table that opens on a saved view.',
-  },
-  {
-    name: 'getSubRows',
-    type: '(row: TData) => TData[] | undefined',
-    description: 'Gives rows children: a chevron on the first column, `→` / `←` to open and close.',
-  },
-  {
-    name: '...options',
-    type: 'TableOptions<TData>',
-    description:
-      'Anything `useReactTable` takes, like `initialState`, `getRowId` or controlled state.',
-  },
+  { name: "data", type: "TData[]", description: "The rows. Keep the array stable (state or `useMemo`)." },
+  { name: "columns", type: "ColumnDef<TData>[]", description: "TanStack column definitions. Keep them stable too." },
+  { name: "pageSize", type: "number", default: "10", description: "Rows per page." },
+  { name: "filtersHidden", type: "boolean", default: "false", description: "Starts with the chips row hidden while filters are set, for a table that opens on a saved view." },
+  { name: "onFiltersHiddenChange", type: "(hidden: boolean) => void", description: "The reader showed or hid the chips row. Save it with their preferences and pass it back as `filtersHidden`." },
+  { name: "getSubRows", type: "(row: TData) => TData[] | undefined", description: "Gives rows children: a chevron on the first column, `→` / `←` to open and close." },
+  { name: "...options", type: "TableOptions<TData>", description: "Anything `useReactTable` takes, like `initialState`, `getRowId` or controlled state." },
 ];
 
 export const dataTableProps: PropDef[] = [
-  { name: 'table', type: 'Table<TData>', description: 'What `useDataTable` returns.' },
-  {
-    name: 'size',
-    type: '"default" | "compact"',
-    description: 'Pins every row to 36px or 28px. Omitted, rows follow the SizeProvider.',
-  },
-  {
-    name: 'empty',
-    type: '{ title?, description?, action? }',
-    default: '{ title: "No results" }',
-    description:
-      'What an empty body says. It keeps a page of height, so nothing below moves. With filters set, it offers to clear them.',
-  },
-  {
-    name: 'onRowClick',
-    type: '(row: Row<TData>) => void',
-    description: 'Opens a row on click or Space. Clicks on its controls stay with them.',
-  },
-  {
-    name: 'rowHover',
-    type: 'boolean',
-    default: 'by the table',
-    description:
-      'The hover fill on the row under the pointer. Unset, it shows where a row answers a click (opens, selects, has a menu, moves, edits) and not on a table that is only read.',
-  },
-  {
-    name: 'resizeColumns',
-    type: 'boolean',
-    default: 'false',
-    description:
-      "Drag a header's right edge, or press `←` / `→` on it, to set a width. Double-click resets.",
-  },
-  {
-    name: 'cellAlign',
-    type: '"auto" | "center" | "top"',
-    default: '"auto"',
-    description: 'Where content sits in a row. `auto` goes to the top once a column wraps.',
-  },
-  {
-    name: 'loading',
-    type: 'boolean',
-    default: 'false',
-    description: 'A page of skeleton rows. Each fades out as its cell fades in.',
-  },
-  {
-    name: 'loadingRows',
-    type: 'number',
-    default: 'the page size',
-    description: 'How many skeleton rows to show.',
-  },
-  {
-    name: 'fill',
-    type: 'boolean',
-    default: 'false',
-    description:
-      'Fills a flex column: rows scroll under a sticky header, search and pages stay in view.',
-  },
-  {
-    name: 'reorderColumns',
-    type: 'boolean',
-    default: 'false',
-    description: 'Drag a header to move its column, or press `Alt` + `←` / `→` on it.',
-  },
-  {
-    name: 'onCellEdit',
-    type: '({ row, columnId, value }) => void',
-    description: 'Turns on `meta.editor` and gets each change. Write `value` back to your data.',
-  },
-  {
-    name: 'onRowReorder',
-    type: '({ rows, target, place }) => void',
-    description:
-      'Rows move by the `rowHandleColumn()` handle or `Alt` + `↑` / `↓`. Write the order back with `moveRows(data, move)`.',
-  },
-  {
-    name: 'onUndo',
-    type: '() => void',
-    description: "⌘Z (Ctrl+Z) while focus is in the table. Pass useUndoableRows' `undo`.",
-  },
-  {
-    name: 'onRedo',
-    type: '() => void',
-    description:
-      "⇧⌘Z (Ctrl+Shift+Z, Ctrl+Y) while focus is in the table. Pass useUndoableRows' `redo`.",
-  },
+  { name: "table", type: "Table<TData>", description: "What `useDataTable` returns." },
+  { name: "size", type: '"default" | "compact"', description: "Pins every row to 36px or 28px. Omitted, rows follow the SizeProvider." },
+  { name: "empty", type: "{ title?, description?, action? }", default: '{ title: "No results" }', description: "What an empty body says. It keeps a page of height, so nothing below moves. With filters set, it offers to clear them." },
+  { name: "onRowClick", type: "(row: Row<TData>) => void", description: "Opens a row on click or Space. Clicks on its controls stay with them." },
+  { name: "rowHover", type: "boolean", default: "by the table", description: "The hover fill on the row under the pointer. Unset, it shows where a row answers a click (opens, selects, has a menu, moves, edits) and not on a table that is only read." },
+  { name: "resizeColumns", type: "boolean", default: "false", description: "Drag a header's right edge, or press `←` / `→` on it, to set a width, 64px at the least. Double-click resets." },
+  { name: "cellAlign", type: '"auto" | "center" | "top"', default: '"auto"', description: "Where content sits in a row. `auto` goes to the top once a column wraps." },
+  { name: "loading", type: "boolean", default: "false", description: "A page of skeleton rows. Each fades out as its cell fades in." },
+  { name: "loadingRows", type: "number", default: "the page size", description: "How many skeleton rows to show." },
+  { name: "fill", type: "boolean", default: "false", description: "Fills a flex column: rows scroll under a sticky header, search and pages stay in view." },
+  { name: "reorderColumns", type: "boolean", default: "false", description: "Drag a header to move its column, or press `Alt` + `←` / `→` on it." },
+  { name: "onCellEdit", type: "({ row, columnId, value }) => void", description: "Turns on `meta.editor` and gets each change. Write `value` back to your data." },
+  { name: "onRowReorder", type: "({ rows, target, place }) => void", description: "Rows move by the `rowHandleColumn()` handle or `Alt` + `↑` / `↓`. Write the order back with `moveRows(data, move)`." },
+  { name: "onUndo", type: "() => void", description: "⌘Z (Ctrl+Z) while focus is in the table. Pass useUndoableRows' `undo`." },
+  { name: "onRedo", type: "() => void", description: "⇧⌘Z (Ctrl+Shift+Z, Ctrl+Y) while focus is in the table. Pass useUndoableRows' `redo`." },
 ];
 
 export const columnMetaProps: PropDef[] = [

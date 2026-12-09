@@ -69,30 +69,25 @@ describe('changelog releases', () => {
     expect(files.length).toBeGreaterThan(0);
   });
 
-  it.each(files)(
-    '%s follows the format, links to pages that exist, lists each label once per kind, in order',
-    (name) => {
-      const release = parseRelease(
-        readFileSync(join(dir, name), 'utf8'),
-        `content/changelog/${name}`,
-      );
-      expect(release.month).toBe(name.slice(0, 7));
-      for (const entry of releaseEntries(release)) {
-        if (entry.href)
-          expect(routeExists(entry.href), `${entry.name} -> ${entry.href}`).toBe(true);
-      }
-      for (const group of release.groups) {
-        const names = group.entries.map((e) => e.name);
-        expect(new Set(names).size, `${group.kind}: ${names.join(', ')}`).toBe(names.length);
-        // System pages A to Z, then component pages, then other site
-        // routes, then bold labels, each A to Z.
-        const sorted = [...group.entries]
-          .sort((a, b) => entryRank(a.href) - entryRank(b.href) || a.name.localeCompare(b.name))
-          .map((e) => e.name);
-        expect(names, `${group.kind} order`).toEqual(sorted);
-      }
-    },
-  );
+  it.each(files)("%s follows the format, links to pages that exist, lists each label once per kind, in order", (name) => {
+    const release = parseRelease(readFileSync(join(dir, name), "utf8"), `content/changelog/${name}`);
+    expect(release.month).toBe(name.slice(0, 7));
+    for (const entry of releaseEntries(release)) {
+      if (entry.href) expect(routeExists(entry.href), `${entry.name} -> ${entry.href}`).toBe(true);
+    }
+    for (const group of release.groups) {
+      const names = group.entries.map((e) => e.name);
+      expect(new Set(names).size, `${group.kind}: ${names.join(", ")}`).toBe(names.length);
+      // New is ordered by page visits at release time, which a test
+      // cannot see. Elsewhere: system pages A to Z, then component pages,
+      // then other site routes, then bold labels, each A to Z.
+      if (group.kind === "new") continue;
+      const sorted = [...group.entries]
+        .sort((a, b) => entryRank(a.href) - entryRank(b.href) || a.name.localeCompare(b.name))
+        .map((e) => e.name);
+      expect(names, `${group.kind} order`).toEqual(sorted);
+    }
+  });
 
   it.each(files)('%s follows the changelog voice', (name) => {
     const release = parseRelease(

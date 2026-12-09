@@ -65,42 +65,13 @@ function placeholderIdentity(signature: string): string {
 }
 
 const CASES: ParityCase[] = [
-  {
-    slug: 'data-table',
-    code: encodeDataTablePreset({}),
-    main: 'components/data-table-demo.tsx',
-    exportName: 'DataTableDemo',
-  },
-  {
-    slug: 'calendar',
-    code: CALENDAR_DEFAULT_CODE,
-    main: 'components/calendar-demo.tsx',
-    exportName: 'CalendarDemo',
-  },
-  {
-    slug: 'card',
-    code: CARD_DEFAULT_CODE,
-    main: 'components/card-section.tsx',
-    exportName: 'CardSection',
-  },
-  {
-    slug: 'ask-user-questions',
-    code: AUQ_DEFAULT_CODE,
-    main: 'components/question-flow.tsx',
-    exportName: 'QuestionFlow',
-  },
-  {
-    slug: 'dropdown',
-    code: DROPDOWN_DEFAULT_CODE,
-    main: 'components/dropdown-demo.tsx',
-    exportName: 'DropdownDemo',
-  },
-  {
-    slug: 'date-picker',
-    code: DATE_PICKER_DEFAULT_CODE,
-    main: 'components/date-picker-demo.tsx',
-    exportName: 'DatePickerDemo',
-  },
+  { slug: "data-table", code: encodeDataTablePreset({}), main: "components/data-table-demo.tsx", exportName: "DataTableDemo" },
+  { slug: "data-table", code: encodeDataTablePreset({ newItem: true }), main: "components/data-table-demo.tsx", exportName: "DataTableDemo" },
+  { slug: "calendar", code: CALENDAR_DEFAULT_CODE, main: "components/calendar-demo.tsx", exportName: "CalendarDemo" },
+  { slug: "card", code: CARD_DEFAULT_CODE, main: "components/card-section.tsx", exportName: "CardSection" },
+  { slug: "ask-user-questions", code: AUQ_DEFAULT_CODE, main: "components/question-flow.tsx", exportName: "QuestionFlow" },
+  { slug: "dropdown", code: DROPDOWN_DEFAULT_CODE, main: "components/dropdown-demo.tsx", exportName: "DropdownDemo" },
+  { slug: "date-picker", code: DATE_PICKER_DEFAULT_CODE, main: "components/date-picker-demo.tsx", exportName: "DatePickerDemo" },
   // An app opens the menu as a dialog; the playground has one too, under
   // its in-place copy. The two dialogs are compared.
   {
