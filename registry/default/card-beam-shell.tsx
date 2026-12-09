@@ -11,8 +11,11 @@ import { cn } from '#lib/utils';
 // caller's.
 // ---------------------------------------------------------------------------
 
-export interface CardBeamShellProps extends HTMLAttributes<HTMLDivElement> {
+// Card narrows onClick to a bare handler (it routes the click through fluid
+// hover), so the shell takes the same shape rather than the DOM one.
+export interface CardBeamShellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {
   children: ReactNode;
+  onClick?: () => void;
 }
 
 function CardBeamShell({ children, className, ...props }: CardBeamShellProps) {
