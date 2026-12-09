@@ -4,6 +4,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { motion } from 'motion/react';
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import { cn } from '#lib/utils';
+import { omit } from '#lib/omit';
 import { spring } from '#lib/springs';
 import { useShape } from '#lib/shape-context';
 import { useSize, type SizeVariant } from '#lib/size-context';
@@ -56,8 +57,21 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
           style={{ height: HEIGHT[sizeClasses.variant] }}
         >
           <ProgressPrimitive.Indicator
+            // Renders Base UI's indicator as the motion.div. Motion claims
+            // onDrag* and onAnimationStart for its own callbacks, so the DOM
+            // drag and animation handlers are dropped before spreading the
+            // rest; Base UI's style is kept and width/x layer on top.
             render={(indicatorProps) => {
-              const { style: baseStyle, ...rest } = indicatorProps as React.HTMLAttributes<HTMLDivElement>;
+              const { style: baseStyle, ...baseProps } =
+                indicatorProps as React.HTMLAttributes<HTMLDivElement>;
+              const rest = omit(baseProps, [
+                'onDrag',
+                'onDragStart',
+                'onDragEnd',
+                'onAnimationStart',
+                'onAnimationEnd',
+                'onAnimationIteration',
+              ]);
               return (
                 <motion.div
                   {...rest}
