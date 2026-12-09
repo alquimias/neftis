@@ -392,7 +392,8 @@ describe("editable fields carry the touch size", () => {
   // The copy fallbacks build a textarea in script: 16px so iOS doesn't zoom
   // into it, and an explicit range because iOS select() selects nothing.
   it.each(created)("%s sizes and selects its script-made field for iOS", (_where, source) => {
-    expect(source).toContain('style.fontSize = "16px"');
+    // Prettier owns the quote style around the 16px.
+    expect(source).toMatch(/style\.fontSize = ['"]16px['"]/);
     expect(source).toContain("setSelectionRange(0, ");
   });
 });

@@ -40,6 +40,7 @@ export function AuthPanel({
   description,
   brand = 'Acme',
   aside,
+  panel,
   children,
   footer,
   className,
@@ -47,9 +48,15 @@ export function AuthPanel({
   title: string;
   description: string;
   /** The word whose first letter becomes the mark. Replace the mark in this
-   *  file to use your own logo. */
+   *  file to use your own logo. Ignored when `panel` is given. */
   brand?: string;
-  aside: string;
+  /** The line at the bottom of the quiet panel. Ignored when `panel` is
+   *  given. */
+  aside?: string;
+  /** Replaces the whole quiet panel (mark + aside line) with your own
+   *  content — a brand intro, a changelog, a product shot. The panel still
+   *  owns its own width and padding; render yours to fill it. */
+  panel?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
@@ -77,23 +84,27 @@ export function AuthPanel({
         </div>
       </div>
       <aside className="hidden w-2/5 shrink-0 flex-col justify-between border-l border-border bg-muted p-8 @xl:flex">
-        <div
-          aria-hidden
-          className={cn(
-            'flex size-10 items-center justify-center bg-foreground text-background select-none',
-            shape.button,
-            typeClass('subtitle'),
-          )}
-          style={{ fontVariationSettings: fontWeights.semibold }}
-        >
-          {initial}
-        </div>
-        <p
-          className={cn(typeClass('title'), 'max-w-xs text-foreground')}
-          style={{ fontVariationSettings: fontWeights.semibold }}
-        >
-          {aside}
-        </p>
+        {panel ?? (
+          <>
+            <div
+              aria-hidden
+              className={cn(
+                'flex size-10 items-center justify-center bg-foreground text-background select-none',
+                shape.button,
+                typeClass('subtitle'),
+              )}
+              style={{ fontVariationSettings: fontWeights.semibold }}
+            >
+              {initial}
+            </div>
+            <p
+              className={cn(typeClass('title'), 'max-w-xs text-foreground')}
+              style={{ fontVariationSettings: fontWeights.semibold }}
+            >
+              {aside}
+            </p>
+          </>
+        )}
       </aside>
     </div>
   );

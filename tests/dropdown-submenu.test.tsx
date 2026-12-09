@@ -11,7 +11,10 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
-import { DirectionProvider as RadixDirectionProvider } from '@radix-ui/react-direction';
+// From `radix-ui`, not the standalone @radix-ui/react-direction: that one is
+// not a dependency here and resolves to a different copy, so its context
+// never reaches the menu, which reads the one `radix-ui` pins.
+import { Direction as RadixDirection } from 'radix-ui';
 import { DirectionProvider as BaseDirectionProvider } from '@base-ui/react/direction-provider';
 import * as Base from '#registry/base/dropdown';
 import * as Radix from '#registry/radix/dropdown';
@@ -275,7 +278,7 @@ describe.each(flavors)('%s submenu side', (_name, F) => {
     ['rtl', 'left'],
   ] as const)('in %s it opens on the %s', async (dir, side) => {
     const view = render(
-      <RadixDirectionProvider dir={dir}>
+      <RadixDirection.DirectionProvider dir={dir}>
         <BaseDirectionProvider direction={dir}>
           <F.DropdownMenu defaultOpen>
             <F.DropdownTrigger>Open</F.DropdownTrigger>
@@ -289,7 +292,7 @@ describe.each(flavors)('%s submenu side', (_name, F) => {
             </F.DropdownContent>
           </F.DropdownMenu>
         </BaseDirectionProvider>
-      </RadixDirectionProvider>,
+      </RadixDirection.DirectionProvider>,
     );
     // One read: with both menus open from mount, Radix's focus handling can
     // close and reopen the sub between two separate reads, which left the

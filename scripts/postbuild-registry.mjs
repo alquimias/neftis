@@ -99,20 +99,32 @@ export const CUSTOM_ITEMS = new Set([
   "banner",
   "breadcrumb",
   "calendar",
+  "card",
+  "card-beam-shell",
   "carousel-dots",
+  "chart",
   "chat-message",
   "color-picker",
   "command-menu",
   "context-menu",
+  "create-button",
   "data-table",
+  "digit-pop-in",
   "dropdown",
+  "empty-state",
+  "error-state",
   "field",
   "file-thumbnail",
   "input",
   "input-copy",
   "input-group",
   "input-message",
+  "page-header",
+  "page-transition-loader",
+  "reel-counter",
+  "section-header",
   "select",
+  "stat-card",
   "table",
   "tabs",
   "textarea",
@@ -168,17 +180,22 @@ function rewriteDeps(item, flavor) {
 
 /**
  * Rewrite a single-source file's component imports to their installed
- * location. `@/registry/radix/button`, `@/registry/base/button`, and
- * `@/registry/default/file-thumbnail` all install to `@/components/ui/*`, so
+ * location. `#registry/radix/button`, `#registry/base/button`, and
+ * `#registry/default/file-thumbnail` all install to `components/ui/*`, so
  * the flavoured payload embeds a flavour-neutral source and lets
  * `registryDependencies` decide which flavour of the dep gets installed.
- * Lib/hook imports (`@/registry/default/lib/*`, `.../hooks/*`) are left for
+ * Lib/hook imports (`#registry/default/lib/*`, `.../hooks/*`) are left for
  * the shadcn CLI's own alias mapping.
+ *
+ * Both alias prefixes are rewritten, and each keeps its own: the repo moved
+ * to package.json imports (`#`), and a consumer app may alias `@/`. A
+ * payload that keeps `registry/` in the path points at a directory the
+ * consumer never installs, so missing a prefix here ships a broken import.
  */
 export function neutralizeComponentImports(content) {
   return content.replace(
-    /@\/registry\/(?:default|radix|base)\/(?!lib\/|hooks\/)/g,
-    "@/components/ui/"
+    /(@\/|#)registry\/(?:default|radix|base)\/(?!lib\/|hooks\/)/g,
+    (_match, prefix) => `${prefix}components/ui/`
   );
 }
 

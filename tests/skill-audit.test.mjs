@@ -80,7 +80,10 @@ describe("audit tokens match the registry", () => {
 
   it("uses the size ladder that size-context ships", () => {
     const sizeContext = readFileSync(join(root, "registry/default/lib/size-context.tsx"), "utf8");
-    const controls = [...sizeContext.matchAll(/control:\s*"h-(\d+)"/g)].map(([, n]) => Number(n) * 4);
+    // Prettier owns the quote style around each class.
+    const controls = [...sizeContext.matchAll(/control:\s*['"]h-(\d+)['"]/g)].map(
+      ([, n]) => Number(n) * 4
+    );
     expect(controls.length).toBeGreaterThan(0);
     expect([...LADDER_PX].sort()).toEqual([...new Set(controls)].sort());
   });

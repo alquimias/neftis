@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A photo or initials for a person. The radius follows the shape context and the initials sit on the caption type step. Radix flavor.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/shape-context.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json",
+    "https://www.fluidfunctionalism.com/r/font-weight.json"
+  ],
+  "files": [
+    {
+      "path": "registry/radix/avatar.tsx",
+      "content": "'use client';\n\nimport { forwardRef, type ComponentPropsWithoutRef } from 'react';\nimport { Avatar as AvatarPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { useShape } from '#lib/shape-context';\nimport { useSizeVariant } from '#lib/size-context';\n\n// A person mark: a photo, or initials on the accent surface when the photo\n// is missing. The radius follows the shape context, and the initials sit on\n// the caption step of the type scale so they match every other compact label.\n\nconst avatarVariants = cva('relative inline-flex shrink-0 select-none overflow-hidden', {\n  variants: {\n    size: {\n      default: 'size-8',\n      compact: 'size-6',\n      lg: 'size-10',\n    },\n  },\n  defaultVariants: { size: 'default' },\n});\n\ntype AvatarSize = NonNullable<VariantProps<typeof avatarVariants>['size']> | 'sm';\n\ninterface AvatarProps\n  extends ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>,\n    Omit<VariantProps<typeof avatarVariants>, 'size'> {\n  /** `sm` is the compact step. `lg` is the profile mark, one step above default. */\n  size?: AvatarSize;\n}\n\nconst Avatar = forwardRef<HTMLSpanElement, AvatarProps>(\n  ({ className, size = 'default', ...props }, ref) => {\n    const shape = useShape();\n    const step = size === 'sm' ? 'compact' : size;\n    return (\n      <AvatarPrimitive.Root\n        ref={ref}\n        data-slot=\"avatar\"\n        data-size={step}\n        className={cn(avatarVariants({ size: step }), shape.item, className)}\n        {...props}\n      />\n    );\n  },\n);\nAvatar.displayName = 'Avatar';\n\nconst AvatarImage = forwardRef<\n  HTMLImageElement,\n  ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>\n>(({ className, ...props }, ref) => (\n  <AvatarPrimitive.Image\n    ref={ref}\n    data-slot=\"avatar-image\"\n    className={cn('aspect-square size-full object-cover', className)}\n    {...props}\n  />\n));\nAvatarImage.displayName = 'AvatarImage';\n\nconst AvatarFallback = forwardRef<\n  HTMLSpanElement,\n  ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>\n>(({ className, style, ...props }, ref) => {\n  const compact = useSizeVariant() === 'compact';\n  return (\n    <AvatarPrimitive.Fallback\n      ref={ref}\n      data-slot=\"avatar-fallback\"\n      className={cn(\n        'flex size-full items-center justify-center bg-accent text-foreground',\n        compact\n          ? 'text-[length:var(--fs-micro,11px)] leading-[var(--lh-micro,14px)]'\n          : 'text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)]',\n        className,\n      )}\n      style={{ fontVariationSettings: fontWeights.normal, ...style }}\n      {...props}\n    />\n  );\n});\nAvatarFallback.displayName = 'AvatarFallback';\n\nexport { Avatar, AvatarImage, AvatarFallback, avatarVariants };\nexport type { AvatarProps, AvatarSize };\n",
+      "type": "registry:ui",
+      "target": "components/ui/avatar.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/avatar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#avatar.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

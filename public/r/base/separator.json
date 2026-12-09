@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator (Base UI)",
+  "description": "A single hairline divider, horizontal or vertical, decorative or semantic. Base UI flavor.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/base/separator.tsx",
+      "content": "'use client';\n\nimport { forwardRef, type HTMLAttributes } from 'react';\nimport { Separator as SeparatorPrimitive } from '@base-ui/react/separator';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// Separator is a single hairline, horizontal or vertical. It carries no\n// motion and no size-ladder variant of its own: a divider between dense and\n// comfortable rows is still 1px, and it's never what moves.\n// ---------------------------------------------------------------------------\n\ninterface SeparatorProps extends HTMLAttributes<HTMLDivElement> {\n  /** @default 'horizontal' */\n  orientation?: 'horizontal' | 'vertical';\n  /** Purely visual (no semantic break between the content around it) when\n   *  true, so it drops out of the accessibility tree. @default false */\n  decorative?: boolean;\n}\n\nconst Separator = forwardRef<HTMLDivElement, SeparatorProps>(\n  ({ orientation = 'horizontal', decorative = false, className, ...props }, ref) => (\n    <SeparatorPrimitive\n      ref={ref}\n      orientation={orientation}\n      role={decorative ? undefined : 'separator'}\n      className={cn(\n        'shrink-0 bg-border/60',\n        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\n\nSeparator.displayName = 'Separator';\n\nexport { Separator };\nexport type { SeparatorProps };\n",
+      "type": "registry:ui",
+      "target": "components/ui/separator.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#separator.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

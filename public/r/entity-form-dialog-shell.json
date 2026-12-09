@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "entity-form-dialog-shell",
+  "title": "Entity form dialog shell",
+  "description": "The Dialog shell for a small create/edit form: an icon badge next to the title, your fields as children, and one submit button in the footer that swaps its label while saving.",
+  "registryDependencies": [
+    "https://www.fluidfunctionalism.com/r/icon-context.json",
+    "https://www.fluidfunctionalism.com/r/button.json",
+    "https://www.fluidfunctionalism.com/r/dialog.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/entity-form-dialog-shell.tsx",
+      "content": "'use client';\n\nimport type { FormEvent, ReactNode } from 'react';\nimport { Button } from '#components/ui/button';\nimport { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '#components/ui/dialog';\nimport { useIcons, type IconComponent } from '#lib/icon-context';\n\n// ---------------------------------------------------------------------------\n// The Dialog shell shared by small create/edit forms: a round icon badge\n// next to the title, the caller's fields as children, and one submit button\n// in the footer that reads `savingLabel` while `isSaving` is true. Built for\n// the common case — one entity, a handful of fields, no multi-step flow.\n// ---------------------------------------------------------------------------\n\ninterface EntityFormDialogShellProps {\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  title: string;\n  submitLabel: string;\n  /** Replaces submitLabel on the button while the form is submitting. */\n  savingLabel?: string;\n  isSaving: boolean;\n  onSubmit: (event: FormEvent<HTMLFormElement>) => void;\n  children: ReactNode;\n  /** Icon next to the title. Defaults to a pencil (create/edit). */\n  icon?: IconComponent;\n}\n\nfunction EntityFormDialogShell({\n  open,\n  onOpenChange,\n  title,\n  submitLabel,\n  savingLabel = 'Saving…',\n  isSaving,\n  onSubmit,\n  children,\n  icon,\n}: EntityFormDialogShellProps) {\n  const icons = useIcons();\n  const Icon = icon ?? icons.pencil;\n  return (\n    <Dialog open={open} onOpenChange={onOpenChange}>\n      <DialogContent>\n        <DialogHeader className=\"flex-row items-center gap-3\">\n          <span className=\"flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-foreground\">\n            <Icon size={17} strokeWidth={2} />\n          </span>\n          <DialogTitle>{title}</DialogTitle>\n        </DialogHeader>\n\n        <form onSubmit={onSubmit} noValidate>\n          {children}\n\n          <DialogFooter className=\"mt-4\">\n            <Button type=\"submit\" disabled={isSaving}>\n              {isSaving ? savingLabel : submitLabel}\n            </Button>\n          </DialogFooter>\n        </form>\n      </DialogContent>\n    </Dialog>\n  );\n}\n\nexport { EntityFormDialogShell };\nexport type { EntityFormDialogShellProps };\n",
+      "type": "registry:component",
+      "target": "components/entity-form-dialog-shell.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#entity-form-dialog-shell.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

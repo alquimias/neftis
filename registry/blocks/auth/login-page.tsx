@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '#components/ui/button';
 import { Checkbox } from '#components/ui/checkbox';
 import { Field, FieldError, FieldGroup, FieldLabel } from '#components/ui/field';
@@ -23,16 +23,22 @@ export function LoginPage({
   brand,
   registerHref = '/register',
   aside = 'Pick up the workspace where you left it.',
+  panel,
   pending = false,
   className,
   onSubmit,
 }: {
-  /** Wordmark on the quiet panel. The first letter becomes the mark. */
+  /** Wordmark on the quiet panel. The first letter becomes the mark.
+   *  Ignored when `panel` is given. */
   brand?: string;
   /** Where "Create an account" goes. */
   registerHref?: string;
-  /** The line at the bottom of the quiet panel. */
+  /** The line at the bottom of the quiet panel. Ignored when `panel` is
+   *  given. */
   aside?: string;
+  /** Replaces the quiet panel with your own content (a brand intro, a
+   *  changelog). See BrandIntro and ChangelogTimeline. */
+  panel?: ReactNode;
   /** Disables the fields and shows the button spinner. */
   pending?: boolean;
   className?: string;
@@ -63,6 +69,7 @@ export function LoginPage({
       description="Use the email and password for your workspace."
       brand={brand}
       aside={aside}
+      panel={panel}
       className={className}
       footer={
         <>

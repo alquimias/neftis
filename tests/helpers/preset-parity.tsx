@@ -37,11 +37,21 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 /** Where generated files are written to be imported (gitignored). */
 const OUT = path.join(here, '..', '.parity');
 
-/** Installed paths that live elsewhere in this repo. */
+/** Installed paths that live elsewhere in this repo, without their alias
+ *  prefix: both `#` (package.json imports) and `@/` (tsconfig paths) are
+ *  rewritten, since a generator may emit either. */
 const REPO_ALIASES: Record<string, string> = {
-  '@/components/queued-stack': '@/registry/blocks/queued-stack',
-  '@/components/ui/chat-message': '@/registry/default/chat-message',
+  'components/queued-stack': 'registry/blocks/queued-stack',
+  'components/ui/chat-message': 'registry/default/chat-message',
 };
+
+const ALIAS_PREFIXES = ['#', '@/'];
+
+/** Swap one import specifier for another, in either quote style. */
+function swapSpecifier(content: string, from: string, to: string): string {
+  for (const quote of ['"', "'"]) content = content.split(`${quote}${from}${quote}`).join(`${quote}${to}${quote}`);
+  return content;
+}
 
 /** jsdom lacks these; the components only need them to exist. */
 export function stubBrowser() {
@@ -275,7 +285,11 @@ export async function installSignature(c: ParityCase): Promise<string> {
   const dir = path.join(OUT, `${c.slug}-${c.code}`);
   rmSync(dir, { recursive: true, force: true });
   const byImport = new Map(
-    files.map((f) => [`@/${f.target.replace(/\.tsx?$/, '')}`, path.join(dir, f.target)]),
+    files.flatMap((f) => {
+      const spec = f.target.replace(/\.tsx?$/, '');
+      const to = path.join(dir, f.target);
+      return ALIAS_PREFIXES.map((prefix) => [`${prefix}${spec}`, to] as const);
+    }),
   );
   for (const file of files) {
     const at = path.join(dir, file.target);
@@ -285,10 +299,11 @@ export async function installSignature(c: ParityCase): Promise<string> {
     for (const [spec, target] of byImport) {
       let rel = path.relative(path.dirname(at), target).replace(/\.tsx?$/, '');
       if (!rel.startsWith('.')) rel = `./${rel}`;
-      content = content.split(`"${spec}"`).join(`"${rel}"`);
+      content = swapSpecifier(content, spec, rel);
     }
     for (const [spec, repo] of Object.entries(REPO_ALIASES))
-      content = content.split(`"${spec}"`).join(`"${repo}"`);
+      for (const prefix of ALIAS_PREFIXES)
+        content = swapSpecifier(content, `${prefix}${spec}`, `${prefix}${repo}`);
     writeFileSync(at, content);
   }
   const mod = (await import(

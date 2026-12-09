@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-beam-shell",
+  "title": "Card Beam Shell",
+  "description": "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one visual system.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/card.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/card-beam-shell.tsx",
+      "content": "'use client';\n\nimport type { HTMLAttributes, ReactNode } from 'react';\nimport { Card } from '#components/ui/card';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// CardBeamShell is the bordered, hover-lit shell a dashboard's KPI and alert\n// cards share, so they read as one visual system without each one redrawing\n// the border/radius/hover itself. It owns only the shell — content is the\n// caller's.\n// ---------------------------------------------------------------------------\n\n// Card narrows onClick to a bare handler (it routes the click through fluid\n// hover), so the shell takes the same shape rather than the DOM one.\nexport interface CardBeamShellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {\n  children: ReactNode;\n  onClick?: () => void;\n}\n\nfunction CardBeamShell({ children, className, ...props }: CardBeamShellProps) {\n  return (\n    <Card\n      size=\"compact\"\n      className={cn(\n        'group relative overflow-hidden border border-border bg-card transition-colors duration-300 hover:border-[color:var(--fluid-accent,#6B97FF)]/40',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </Card>\n  );\n}\n\nCardBeamShell.displayName = 'CardBeamShell';\n\nexport { CardBeamShell };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card-beam-shell.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

@@ -373,6 +373,24 @@ const questions: AskUserQuestion[] = [
       'AskUserAnswer: { questionId, selectedIds: string[], otherText?, skipped? }. What each question resolves to.',
     ],
   },
+  avatar: {
+    craft: [
+      'The mark is 32px by default, 24px on the compact step (the `sm` alias), and 40px at `lg`. Callers can still override the box with a class.',
+      'The radius comes from the shape context (`shape.item`), so a pill, rounded or sharp app keeps the same corner as its other items. A class on the root still wins.',
+      'Initials use the caption step of the type scale (micro when the surrounding SizeProvider is compact) and a normal font variation. The weight does not change on hover, so the letters never shift their neighbors.',
+      'The fallback fills the accent surface with foreground text. The image covers the box and the fallback shows until it loads.',
+    ],
+    usage: `import { Avatar, AvatarFallback, AvatarImage } from "#components/ui/avatar";
+
+<Avatar>
+  <AvatarImage src="/portrait.jpg" alt="" />
+  <AvatarFallback>AR</AvatarFallback>
+</Avatar>`,
+    props: [
+      'size: "default" | "compact" | "lg" | "sm" (default "default"). 32px, 24px, 40px. `sm` is the compact alias.',
+      'AvatarImage accepts the native image attributes. AvatarFallback accepts the initials or another mark.',
+    ],
+  },
   badge: {
     craft: [
       'Solid non-gray badges derive their tint at runtime: `color-mix(in srgb, <color> 15%, var(--background))` with plain `var(--foreground)` text, so one hex per color adapts to light and dark themes.',
@@ -1910,6 +1928,440 @@ export function Settings() {
       'defaultOpen?: boolean. Uncontrolled initial open state.',
       'onOpenChange?: (open: boolean) => void. Called when the dialog opens or closes.',
       "defaultSection?: string (default 'general'). The section shown first - one of the ids in SECTIONS as shipped: general | notifications | appearance | security | members.",
+    ],
+  },
+  progress: {
+    craft: [
+      "The fill is one element whose width is a motion value, not a CSS transition: a value that updates in bursts (an upload's progress events) springs on spring.moderate (0.16s, critically damped) between each report instead of restarting a transition on every tick.",
+      'value={null} swaps the width spring for a looping linear sweep (1.1s, -100% to 150% of the track), so an indeterminate bar never implies a destination it has none to settle on.',
+      'Track height follows the size ladder (8px default, 6px compact) rather than a fixed value, so a progress bar sitting in a compact toolbar matches its row height.',
+      'Fill color is the shared accent (`var(--fluid-accent, #6B97FF)`) over an `rgb(var(--overlay)/0.08)` track, the same track tint the scrollbar thumb rests at.',
+      'Shape follows the surrounding ShapeProvider: sharp squares both the track and the fill, otherwise both stay fully rounded regardless of height.',
+    ],
+    usage: `import { Progress } from "#components/ui/progress";
+
+<Progress value={42} label="Upload progress" />`,
+    props: [
+      'value: number | null. The current value, 0-max. null renders an indeterminate sweep.',
+      'max: number (default 100). The maximum value.',
+      'label: string. Accessible name; the track has no visible label of its own.',
+      'size: "default" | "compact" (default from SizeProvider). Pins the track height to one step of the size ladder.',
+    ],
+  },
+  separator: {
+    craft: [
+      "A single 1px hairline (`bg-border/60`) in either axis, with no size-ladder step of its own: a divider between dense and comfortable rows stays 1px either way, since it's never the thing that moves.",
+      'decorative removes the element from the accessibility tree (role dropped in the Base UI flavor, the primitive\'s own `decorative` prop in the Radix flavor) for a rule that carries no semantic break, as opposed to one separating sections a screen reader should announce.',
+      "Horizontal takes `h-px w-full` and vertical `h-full w-px`, so the rule fills its container's cross axis instead of needing a length: dropping one into a flex row or a menu is enough.",
+      '`bg-border/60` rather than the full border token: a divider inside a card or a menu sits on a surface that already has a border, and landing under it keeps the two from reading as the same weight.',
+    ],
+    usage: `import { Separator } from "#components/ui/separator";
+
+<div>
+  <p>Profile</p>
+  <Separator className="my-3" />
+  <p>Settings</p>
+</div>`,
+    flavorNote:
+      'Radix flavor wraps @radix-ui/react-separator (decorative prop built in). Base UI flavor wraps @base-ui/react Separator and drops the role attribute itself when decorative is set, since the primitive has no decorative prop.',
+    props: [
+      'orientation: "horizontal" | "vertical" (default "horizontal"). The axis the hairline runs across.',
+      'decorative: boolean (default false). Purely visual (no semantic break between the content around it) when true, so it drops out of the accessibility tree.',
+    ],
+  },
+  'empty-state': {
+    craft: [
+      'The icon picked by `variant` (table/search/filter/permission/document/calendar) is a line icon in a circular neutral tint, never the colored brand mark, so an empty state never reads as an error or a celebration.',
+      'Exactly one action at a time: `create` renders CreateButton, a bare `to` renders a link-styled Button, a bare `onClick` renders a plain Button — the type union makes the three mutually exclusive at the type level, not just by convention.',
+      "The description's bottom margin only applies when an action follows it, so a description-less empty state doesn't carry dead space before nothing.",
+      'The radius comes from the shape context (`shape.container`), not a fixed value, so an empty state inside a sharp-cornered app does not round by itself.',
+    ],
+    usage: `import { EmptyState } from "#components/ui/empty-state";
+
+<EmptyState
+  title="No projects yet"
+  description="Create your first project to get started."
+  action={{ label: "New project", onClick: createProject, create: true }}
+/>`,
+    props: [
+      'title: string. The heading.',
+      'description?: string. Supporting line under the title.',
+      'variant?: "table" | "search" | "filter" | "permission" | "document" | "calendar" (default "table"). Picks the line icon.',
+      'icon?: LucideIcon. Overrides the variant icon.',
+      'action?: { label, to, onClick?, create? } | { label, onClick, create? } | null.',
+    ],
+  },
+  'error-state': {
+    craft: [
+      'A Banner preset, not a new visual language: inline variant, error status, CircleAlert — the same line-icon system EmptyState uses, so a failed load and an empty load read as siblings.',
+      'Takes a `message` string, not children: a failed load has one line to say, and keeping it a string stops call sites from growing their own layout inside the banner.',
+      'Only a BannerDescription, no BannerTitle: the status icon already says error, so a title would repeat it and push the message down a line.',
+      'The `mb-4` is baked in rather than left to the caller, because the error always sits directly above the list it failed to load and that gap is part of the relationship.',
+    ],
+    usage: `import { ErrorState } from "#components/ui/error-state";
+
+<ErrorState message="Could not load projects. Try again." />`,
+    props: ['message: string. The error text.', 'className?: string.'],
+  },
+  'create-button': {
+    craft: [
+      "Owns 3 Button props (variant, leadingIcon, asChild) so every create entry point in an app looks identical without each call site repeating them — the type omits all 3 from its own props so a caller can't accidentally override the shape.",
+      '`href` renders through asChild + a plain anchor rather than a second code path, so Button\'s own focus/hover/press styling never has to be duplicated for the link case.',
+      'A create entry point is always `primary`: it is the one action on the screen that should look like the thing to do, so the variant is pinned instead of defaulted.',
+      '`children` stays the label, so the verb belongs to the caller (New invoice, Add member) while the shape stays fixed: the component pins the chrome, never the wording.',
+    ],
+    usage: `import { CreateButton } from "#components/ui/create-button";
+
+<CreateButton onClick={openCreateDialog}>New project</CreateButton>`,
+    props: [
+      'href?: string. Renders as a link instead of a button.',
+      '...props: every other Button prop.',
+    ],
+  },
+  'stat-card': {
+    craft: [
+      "The label clamps to 2 lines (line-clamp-2) so a long metric name doesn't break the grid's row height, while the value stays `truncate` on one line since real formatted values are always short.",
+      'The value only gets the ReelCounter spin when it contains a digit and `animateValue` is on — a label like "No data" never spins.',
+      'Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.',
+      'The value is `tabular-nums` on the display step in bold, so a grid of StatCards keeps its digits on one vertical rhythm even while the counter is still spinning.',
+    ],
+    usage: `import { StatCard } from "#components/ui/stat-card";
+import { Users } from "lucide-react";
+
+<StatCard
+  icon={<Users className="size-4" />}
+  label="Active users"
+  value={1284}
+  trend="+12% vs previous period"
+/>`,
+    props: [
+      'label: string. Clamped to 2 lines.',
+      'value: string | number.',
+      'animateValue?: boolean (default true). Off skips the ReelCounter spin.',
+      'icon?: ReactNode. shown top-right in a tinted square.',
+      'trend?: ReactNode.',
+      'description?: string.',
+    ],
+  },
+  'page-header': {
+    craft: [
+      'PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control\'s own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.',
+      '`actions` is a prop, not children, so the header owns its three-part layout (title block, description, action row) and a page cannot reorder it by accident.',
+      'flattenActionChildren unwraps Fragments before measuring, so a conditionally rendered group of buttons still gets one height slot per action instead of one slot for the whole fragment.',
+      'The title column is `min-w-0` inside a wrapping flex row, so a long title wraps within its own column instead of pushing the actions off the edge.',
+    ],
+    usage: `import { PageHeader } from "#components/ui/page-header";
+import { Button } from "#components/ui/button";
+
+<PageHeader
+  title="Projects"
+  description="Everything your team is building."
+  actions={<Button>New project</Button>}
+/>`,
+    props: [
+      'title: string.',
+      'description?: string.',
+      'actions?: ReactNode. Each child gets a 36px-tall slot.',
+    ],
+  },
+  'section-header': {
+    craft: [
+      '`accent` reveals in with `reveal-product-subtle` (see /docs/reveal) on mount, not on scroll into view — a section header is normally already in view when it mounts, so a scroll-triggered reveal would often never fire.',
+      'The dot is a plain background-color span, not a role or icon, since it only ever carries the section\'s own color, never a status.',
+      '`plain` and `accent` are two layouts, not one with a flag: accent carries the dot, the bottom border and the reveal wrapper, so a page of plain section headers ships none of that markup.',
+      'The accent description is indented `pl-[18px]` to clear the dot and line up with the title text, so the dot reads as a bullet for the whole block rather than for the title alone.',
+    ],
+    usage: `import { SectionHeader } from "#components/ui/section-header";
+
+<SectionHeader variant="accent" title="Production" dotColor="#22c55e" description="12 services, all healthy." />`,
+    props: [
+      'title: string.',
+      'description?: string.',
+      'actions?: ReactNode.',
+      'variant?: "plain" | "accent" (default "plain").',
+      'dotColor?: string (default "var(--fluid-accent, #6B97FF)"). accent only.',
+      'animateReveal?: boolean (default true). accent only.',
+    ],
+  },
+  'digit-pop-in': {
+    craft: [
+      'Each character pops from opacity 0 / y:4 on spring.fast, staggered 30ms apart left to right, so a multi-digit value reads as landing in reading order instead of flashing in at once.',
+      'A character past the decimal separator gets one extra stagger step per position on top of its own index, so the fractional part always settles last, reading as the "fine" part of the number.',
+      '`animate={false}` renders the plain string with no motion.span at all, so a value arriving from a live feed re-renders without popping in a second time.',
+      '`staggerStep` ships next to the component, so a consumer that rebuilds the layout (per-digit columns, a different element) can keep the same stagger order instead of re-deriving it.',
+    ],
+    usage: `import { DigitPopIn } from "#components/ui/digit-pop-in";
+
+<DigitPopIn text="1,284.50" />`,
+    props: ['text: string.', 'animate?: boolean (default true).'],
+  },
+  'reel-counter': {
+    craft: [
+      "A one-time mount reveal, not UI chrome, so it rides its own ~1.2s tween rather than one of the 3 spring tiers — a spinning reel reads right well outside what spring.* targets.",
+      'Each digit column is a strip of 0-9 repeated for `spins` full turns, translated up past every intermediate value before landing on the real digit, with a Gaussian blur that peaks mid-spin and clears on landing — the odometer read.',
+      'Columns stagger 90ms apart left to right, and the whole thing renders as `role="img"` with the final text as `aria-label`, since the strips themselves are presentational.',
+      'Respects prefers-reduced-motion and `animate={false}` by rendering the plain final text.',
+    ],
+    usage: `import { ReelCounter } from "#components/ui/reel-counter";
+
+<ReelCounter text="1,284" />`,
+    props: [
+      'text: string. Non-digit characters render plain.',
+      'animate?: boolean (default true).',
+      'spins?: number (default 2). Full 0-9 turns before landing.',
+    ],
+  },
+  'card-beam-shell': {
+    craft: [
+      'Owns only the shell (border, radius, hover tint) on top of Card\'s "compact" size — content is entirely the caller\'s, so StatCard and an alert card both sit on the same surface without redrawing it.',
+      'The hover is a border color change alone (`transition-colors duration-300` to the accent at 40%), never a lift or a shadow, so a grid of these does not ripple as the pointer crosses it.',
+      '`group` and `overflow-hidden` live on the shell, so content can hang a `group-hover` beam or gradient off it and have it clipped to the radius without each card re-establishing the group.',
+      'Built on Card at `size="compact"`, so its padding comes from the size ladder and a dashboard tile matches the compact rows around it.',
+    ],
+    usage: `import { CardBeamShell } from "#components/ui/card-beam-shell";
+import { CardHeader, CardTitle, CardContent } from "#components/ui/card";
+
+<CardBeamShell>
+  <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
+  <CardContent>$48,200</CardContent>
+</CardBeamShell>`,
+    props: ['children: ReactNode.', 'className?: string.'],
+  },
+  'page-transition-loader': {
+    craft: [
+      'AuthLoadingState is one aria-live="polite" region with aria-busy, announcing the title once rather than letting ThinkingIndicator\'s own cycling text (itself aria-hidden here) spam a screen reader during a route change or an auth redirect.',
+      "ThinkingIndicator goes in `aria-hidden`: its cycling text is decoration here, and the state worth announcing is the one AuthLoadingState's label already carries.",
+      'PageTransitionLoader is only the centering box, so a route-level loading.tsx can drop it in without inheriting the full-page padding AuthLoadingState adds.',
+      'AuthLoadingState keeps the title on the title step and the description on caption, the same pair a page header uses, so a loading screen does not read as a different kind of page.',
+    ],
+    usage: `import { AuthLoadingState } from "#components/ui/page-transition-loader";
+
+<AuthLoadingState title="Signing you in" description="This usually takes a second." />`,
+    props: [
+      'PageTransitionLoader — className?: string.',
+      'AuthLoadingState — title: string, description?: string, className?: string.',
+    ],
+  },
+  chart: {
+    craft: [
+      '`config` is the only theme decision a consumer makes: each data key maps to a label/icon and either one color or a light/dark pair, turned into `--color-<key>` CSS variables scoped to the chart\'s own `data-chart` id — a `<Bar fill="var(--color-revenue)" />` picks up the right value in both themes with no JS theme check anywhere else.',
+      'A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series\' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.',
+      'ChartStyle emits one scoped `<style>` per chart (`[data-chart=<id>]` plus a `.dark` copy) instead of inline colors, so the same markup swaps palettes on a theme change with no re-render.',
+      '`initialDimension` defaults to 320x200 so the ResponsiveContainer has a real box on the server, and the chart does not flash up from zero height on hydration.',
+    ],
+    usage: `import { ChartContainer, ChartTooltip, ChartTooltipContent } from "#components/ui/chart";
+import { Bar, BarChart } from "recharts";
+
+const config = { revenue: { label: "Revenue", color: "var(--fluid-accent)" } };
+
+<ChartContainer config={config}>
+  <BarChart data={data}>
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <Bar dataKey="revenue" fill="var(--color-revenue)" />
+  </BarChart>
+</ChartContainer>`,
+    props: [
+      'config: ChartConfig. Maps a data key to a label/icon and a color or light/dark pair.',
+      'ChartTooltipContent — indicator?: "line" | "dot" | "dashed" (default "dot"), hideLabel?, hideIndicator?, nameKey?, labelKey?.',
+    ],
+  },
+  'confirm-dialog': {
+    craft: [
+      "ConfirmDialog is one shape, not a configurable Dialog: an icon in a circle tinted with the destructive color (Trash2 by default), a title and description, and a footer that is always Cancel then the destructive action, right-aligned. It owns no open state — the caller's onOpenChange closes it on cancel, confirm, Esc, or an outside click, exactly like a plain Dialog.",
+      'The icon circle is 36px, mt-0.5 so it aligns with the first line of the title rather than the block center, since a two-line title would otherwise pull the icon down.',
+      'showCloseButton is false: a confirmation has exactly two ways out (Cancel, confirm), so the corner × is removed rather than giving a third.',
+      'isPending disables both buttons, not just the confirm one — a cancel mid-request would leave the pending action orphaned with nothing listening for its result.',
+      'children renders between the header and the footer for anything the confirmation needs inline, such as an ErrorState after a failed attempt, without the caller re-building the dialog shell around it.',
+    ],
+    usage: `import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useState } from "react";
+
+const [open, setOpen] = useState(false);
+
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Delete this project?"
+  description="This can't be undone."
+  onConfirm={() => {
+    deleteProject();
+    setOpen(false);
+  }}
+/>`,
+    props: [
+      'open: boolean, onOpenChange: (open: boolean) => void. Owned by the caller.',
+      'title: ReactNode, description: ReactNode.',
+      'onConfirm: () => void. Called by the destructive button; close the dialog from here if the action is synchronous.',
+      'isPending?: boolean (default false). Disables both buttons.',
+      'cancelLabel?: string (default "Cancel"), confirmLabel?: string (default "Delete").',
+      'icon?: IconComponent (default Trash2). titleClassName?: string. children?: ReactNode, rendered between the header and the footer.',
+    ],
+  },
+  'table-row-actions-menu': {
+    craft: [
+      'The "..." trigger is an icon-only ghost Button at size="icon", so it inherits the button system\'s focus ring and disabled state instead of a hand-rolled icon wrapper.',
+      "items is the data-driven path: each entry becomes a MenuItem with its index assigned from array order (after hidden entries are filtered out, so a conditionally hidden action never leaves a gap in the fluid hover sequence), and separatorBefore inserts a DropdownSeparator ahead of that one row.",
+      'children (TableRowMenuItem) is the escape hatch for a submenu or a one-off row the items shape can\'t express — it reads its index from the same counter items would have used, through context, so the two paths never collide.',
+      'loading swaps the trigger icon for a spinner and disables it, for a row action menu gated on data that is still arriving (e.g. permissions).',
+    ],
+    usage: `import { TableRowActionsMenu } from "@/components/ui/table-row-actions-menu";
+import { Pencil, Trash2 } from "lucide-react";
+
+<TableRowActionsMenu
+  items={[
+    { id: "rename", label: "Rename", icon: Pencil, onSelect: rename },
+    { id: "delete", label: "Delete", icon: Trash2, onSelect: remove, destructive: true, separatorBefore: true },
+  ]}
+/>`,
+    props: [
+      'items?: TableRowActionItem[] — id, label, icon?, onSelect, disabled?, destructive?, hidden?, separatorBefore?.',
+      'children?: ReactNode — TableRowMenuItem elements, takes over from items when given.',
+      'label?: string (default "Actions"), the trigger\'s aria-label. disabled?: boolean. loading?: boolean, shows a spinner and disables the trigger.',
+    ],
+  },
+  'spotlight-tour': {
+    craft: [
+      "The scrim is one element shadowed out to 999vmax, not a full-screen overlay with a hole cut into it: a motion.div's box-shadow springs to the hole's rect on every step (spring.slow), so the cutout itself glides rather than jumping.",
+      "The hole tracks its target with a ResizeObserver on the element and its parent, plus a resize/scroll listener — not a single measurement on mount. A target that isn't in the DOM yet (a route still loading) is polled every 50ms for up to 1.8s before the tour gives up on it.",
+      "The card's side is recomputed every step from all four candidates (right, bottom, left, top, in that preference order for 'auto'), picking whichever overflows the viewport least — never a single hardcoded side that then gets clamped and looks pinned to an edge.",
+      'Found target scrolls into view (`block: "nearest"`) before the hole is measured, respecting prefers-reduced-motion for the scroll behavior itself, not just the card and scrim animation.',
+      'Focus moves to the Next/Done button on every step change (keyed on step.id), so Enter alone walks the whole tour without the keyboard leaving the card.',
+      'Escape, →, and ← are the only tour-level key bindings, and ← only works when a back button is showing — the tour never swallows arrow keys on a step with no way back.',
+      'SpotlightTourProvider is optional: SpotlightTour alone takes open/steps/onOpenChange like any controlled overlay. The provider only adds a start(steps)/stop() pair in context for the common case of triggering a tour from deep in the tree.',
+    ],
+    usage: `import { SpotlightTourProvider, useSpotlightTour, SpotlightTarget } from "@/components/ui/spotlight-tour";
+
+function StartButton() {
+  const tour = useSpotlightTour();
+  return (
+    <button onClick={() => tour.start([
+      { id: "inbox", target: "inbox", title: "Your inbox", description: "Everything lands here." },
+    ])}>
+      Show me around
+    </button>
+  );
+}
+
+<SpotlightTourProvider>
+  <SpotlightTarget id="inbox"><button>Inbox</button></SpotlightTarget>
+  <StartButton />
+</SpotlightTourProvider>`,
+    props: [
+      'SpotlightTour — open, steps: SpotlightStep[], step?/defaultStep?, onStepChange?, onOpenChange?, onComplete?, onSkip?, onBack?, labels?, dots?, showDots? (default true), showSkip? (default true), showBack?.',
+      'SpotlightStep — id, target: string | (() => Element | null), title, description?, eyebrow?, side? (default "auto"), padding? (default 10), radius?, onEnter?.',
+      'SpotlightTarget — id, children: a single element, given data-spotlight.',
+      'useSpotlightTour() — { start(steps, { onComplete? }), stop(), running }. Needs a SpotlightTourProvider above it.',
+    ],
+  },
+  'form-shell': {
+    craft: [
+      'FormSection groups fields with a left accent rule instead of a full-width divider, so long multi-section forms read as grouped without a line cutting across the eye between sections.',
+      'The accent rule is `--fluid-accent` mixed to 25% against transparent, not a flat low-opacity border color, so it holds its hue instead of washing out to gray.',
+      'card defaults to true: the form gets the border, padding and shape radius without the caller repeating them. Pass card={false} to lay out fields yourself and keep only the width/min-width reset.',
+      'FormShellSkeleton and TableShellSkeleton render the exact same card (same border, padding, radius) with pulsing rows, so a loading form or a loading table never changes the card size when the real content mounts.',
+    ],
+    usage: `import { FormShell, FormSection } from "#components/ui/form-shell";
+import { Field, FieldLabel } from "#components/ui/field";
+import { Input } from "#components/ui/input";
+
+<FormShell>
+  <FormSection title="Profile">
+    <Field>
+      <FieldLabel htmlFor="name">Name</FieldLabel>
+      <Input id="name" />
+    </Field>
+  </FormSection>
+</FormShell>`,
+    props: [
+      'FormShell — card? (default true), containerClassName?, plus every <form> prop.',
+      'FormSection — title, description?, actions? (switches the header to a row layout).',
+      'FormShellSkeleton / TableShellSkeleton — rows? (default 6 / 4).',
+    ],
+  },
+  'form-fields': {
+    craft: [
+      "FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.",
+      "A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.",
+      'InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field\'s label, description and error line up with every other Field in the form.',
+      'Checkbox without a label prop renders the bare registry Checkbox with nothing extra — the label wrapper only exists once there is a label to attach it to.',
+    ],
+    usage: `import { useForm } from "react-hook-form";
+import { FormInputField, Checkbox, InputGroup } from "#components/ui/form-fields";
+
+type Values = { email: string; remember: boolean };
+
+function Example() {
+  const { control } = useForm<Values>({ defaultValues: { email: "", remember: false } });
+  return (
+    <InputGroup className="gap-4">
+      <FormInputField control={control} name="email" label="Email" />
+      <Checkbox id="remember" label="Remember me" />
+    </InputGroup>
+  );
+}`,
+    props: [
+      'FormInputField — control, name, label, description?, icon?, plus every other InputField prop except value/onChange/error/onBlur/name.',
+      'InputFileField — label, onChange, onBlur?, error?, description?, disabled?.',
+      'Checkbox — label?, labelClassName?, fieldClassName?, plus every registry Checkbox prop.',
+      'InputGroup — assigns index to every field that omits one.',
+    ],
+  },
+  'entity-form-dialog-shell': {
+    craft: [
+      "The icon badge defaults to a pencil from the icon context (swappable via icon prop), never a hardcoded lucide-react import — so a project's IconProvider still controls it like every other registry icon.",
+      'isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn\'t lock the whole form.',
+      'One submit button in the footer, no cancel button: closing is onOpenChange (the X, Escape, or an outside click), so the shell never has to guess what a caller wants a cancel action to do.',
+      "The `<form>` wraps the children and the footer together with `noValidate`, so Enter submits from any field and the validation messages stay the form library's, not the browser's.",
+    ],
+    usage: `import { EntityFormDialogShell } from "#components/ui/entity-form-dialog-shell";
+import { Field, FieldLabel } from "#components/ui/field";
+import { Input } from "#components/ui/input";
+
+<EntityFormDialogShell
+  open={open}
+  onOpenChange={setOpen}
+  title="New team"
+  submitLabel="Create"
+  isSaving={isSaving}
+  onSubmit={handleSubmit}
+>
+  <Field>
+    <FieldLabel htmlFor="name">Name</FieldLabel>
+    <Input id="name" />
+  </Field>
+</EntityFormDialogShell>`,
+    props: [
+      'open, onOpenChange, title, submitLabel, savingLabel? (default "Saving…"), isSaving, onSubmit, icon? (default pencil).',
+    ],
+  },
+  'date-range-filter': {
+    craft: [
+      'Each end is independent and inclusive: `from`\'s max is the current `to` and `to`\'s min is the current `from`, so the two native date pickers can never cross without the caller writing that validation.',
+      'The Clear button only renders once either end has a value, so an empty filter row stays just the two fields with nothing to clear.',
+      'Native date inputs, not a popover calendar: the range is meant for a quick list-toolbar filter, so the OS picker on tap/click is lighter than a custom one for this use.',
+      'Both inputs take their height, padding and radius from the size and shape contexts instead of styling themselves, so the row matches the search field and the buttons beside it in a toolbar.',
+    ],
+    usage: `import { useState } from "react";
+import { DateRangeFilter } from "#components/ui/date-range-filter";
+
+function Example() {
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  return (
+    <DateRangeFilter
+      from={from}
+      to={to}
+      onFromChange={setFrom}
+      onToChange={setTo}
+      onClear={() => { setFrom(""); setTo(""); }}
+    />
+  );
+}`,
+    props: [
+      'from, to — ISO date strings.',
+      'onFromChange, onToChange — (value: string) => void.',
+      'onClear — () => void. Called by the Clear button.',
+      'fromLabel? (default "From"), toLabel? (default "To"), clearLabel? (default "Clear range").',
     ],
   },
 };

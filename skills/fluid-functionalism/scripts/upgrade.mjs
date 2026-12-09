@@ -49,7 +49,9 @@ export function normalize(text) {
     .replace(/\r\n?/g, "\n")
     .replace(/^\uFEFF?\s*(["'])use client\1;?[ \t]*\n?/, "")
     .replace(/((?:from|import)\s*\(?\s*)(["'])([^"']+)\2/g, (_, lead, quote, spec) =>
-      /^(@\/|~\/|\.{1,2}\/)/.test(spec) ? `${lead}${quote}${spec.split("/").pop()}${quote}` : `${lead}${quote}${spec}${quote}`,
+      // `#` covers a project that reaches its own files through package.json
+      // imports, where the specifier carries no slash after the prefix.
+      /^(@\/|~\/|#|\.{1,2}\/)/.test(spec) ? `${lead}${quote}${spec.split("/").pop()}${quote}` : `${lead}${quote}${spec}${quote}`,
     )
     .split("\n")
     .map((line) => line.trimEnd())

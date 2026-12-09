@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "title": "Section Header",
+  "description": "Section-level title row, plain or with a colored accent dot and a mount-triggered reveal.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/reveal.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/section-header.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { typeClass } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// SectionHeader titles a section inside a page. `plain` is a bare title row;\n// `accent` adds a colored dot (the section's own color, for a page with\n// several colored sections) and reveals in with `reveal-product-subtle`\n// (see /docs/reveal) — a mount-triggered fade/rise, not a scroll-triggered\n// one, since a section header is usually already in view when it mounts.\n// ---------------------------------------------------------------------------\n\nexport interface SectionHeaderProps {\n  title: string;\n  description?: string;\n  actions?: ReactNode;\n  variant?: 'accent' | 'plain';\n  /** Dot color for `accent`. Any valid CSS color value. */\n  dotColor?: string;\n  className?: string;\n  /** Default true for `accent`. Ignored by `plain`. */\n  animateReveal?: boolean;\n}\n\nfunction SectionHeader({\n  title,\n  description,\n  actions,\n  variant = 'plain',\n  dotColor = 'var(--fluid-accent, #6B97FF)',\n  className,\n  animateReveal = true,\n}: SectionHeaderProps) {\n  if (variant === 'accent') {\n    return (\n      <div className={cn('space-y-1 border-b border-border pb-3', className)}>\n        <div className={cn(animateReveal && 'reveal-product-subtle')}>\n          <div className=\"flex flex-wrap items-center justify-between gap-4\">\n            <div className=\"flex min-w-0 items-center gap-2\">\n              <div\n                className=\"size-2.5 shrink-0 rounded-full\"\n                style={{ backgroundColor: dotColor }}\n                aria-hidden\n              />\n              <h2\n                className={cn('text-foreground', typeClass('title'))}\n                style={{ fontVariationSettings: fontWeights.semibold }}\n              >\n                {title}\n              </h2>\n            </div>\n            {actions ? <div className=\"flex flex-wrap items-center gap-3\">{actions}</div> : null}\n          </div>\n          {description ? (\n            <p className={cn('pl-[18px] text-muted-foreground', typeClass('body'))}>\n              {description}\n            </p>\n          ) : null}\n        </div>\n      </div>\n    );\n  }\n\n  return (\n    <div className={cn('flex flex-wrap items-start justify-between gap-4', className)}>\n      <div className=\"min-w-0 space-y-1\">\n        <h2\n          className={cn('text-foreground', typeClass('title'))}\n          style={{ fontVariationSettings: fontWeights.semibold }}\n        >\n          {title}\n        </h2>\n        {description ? (\n          <p className={cn('text-muted-foreground', typeClass('body'))}>{description}</p>\n        ) : null}\n      </div>\n      {actions ? <div className=\"flex flex-wrap items-center gap-3\">{actions}</div> : null}\n    </div>\n  );\n}\n\nSectionHeader.displayName = 'SectionHeader';\n\nexport { SectionHeader };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/section-header. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#section-header.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

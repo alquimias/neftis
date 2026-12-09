@@ -12,8 +12,10 @@ import { join, relative } from "node:path";
 import ts from "typescript";
 import { inKeyboardScope, KEYBOARD_SCOPE_SELECTOR } from "../lib/keyboard-scope.ts";
 
-// Under jsdom, Vite serves this file from a `/@fs` URL; strip that prefix.
-const repoRoot = new URL("..", import.meta.url).pathname.replace(/^\/@fs/, "");
+// Under jsdom, Vite serves this file over http, so `import.meta.url` is not a
+// path into the repo and resolving `..` against it lands on `/`, which made
+// the scan silently find nothing. Vitest runs from the package root.
+const repoRoot = process.cwd();
 const SITE_DIRS = ["app", "lib", "components", "hooks"];
 const KEY_EVENTS = new Set(["keydown", "keyup", "keypress"]);
 const PAGE_TARGETS = new Set([

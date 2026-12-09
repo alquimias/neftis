@@ -32,7 +32,7 @@ describe("depUrl", () => {
 });
 
 describe("neutralizeComponentImports", () => {
-  it("rewrites component imports of every flavour to @/components/ui/*", () => {
+  it("rewrites component imports of every flavour to components/ui/*", () => {
     expect(
       neutralizeComponentImports('import { Button } from "#registry/radix/button";')
     ).toBe('import { Button } from "#components/ui/button";');

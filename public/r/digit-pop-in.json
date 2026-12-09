@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-pop-in",
+  "title": "Digit Pop In",
+  "description": "Pops a numeric string in character by character on mount, staggered left to right with an extra step past the decimal separator.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/springs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/digit-pop-in.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { spring } from '#lib/springs';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// DigitPopIn pops a numeric string in character by character on mount: each\n// character springs up from a few px below with a short stagger, so a\n// multi-digit value reads as landing left to right rather than flashing in\n// at once. Characters after the decimal separator stagger on top of the\n// whole-number stagger (one extra step per position), so the fractional\n// part always settles last and reads as the \"fine\" part of the number.\n// ---------------------------------------------------------------------------\n\nconst STEP_S = 0.03;\n\ninterface DigitPopInProps {\n  text: string;\n  className?: string;\n  /** Off renders the text with no animation — a value that just updated via\n   *  a live feed, where popping in again would read as noise. */\n  animate?: boolean;\n}\n\nfunction decimalAnchorIndex(text: string): number {\n  const comma = text.indexOf(',');\n  const dot = text.indexOf('.');\n  if (comma !== -1 && dot !== -1) return Math.max(comma, dot);\n  if (comma !== -1) return comma;\n  return dot;\n}\n\n/** 1-based stagger step for a character at `index`, counting an extra step\n *  per position once past the decimal separator. Exported so a consumer\n *  that re-implements the layout can keep the same stagger order. */\nfunction staggerStep(index: number, text: string): number {\n  const anchor = decimalAnchorIndex(text);\n  if (anchor === -1 || index <= anchor) return index;\n  return index + (index - anchor);\n}\n\nfunction DigitPopIn({ text, className, animate = true }: DigitPopInProps) {\n  if (!animate) {\n    return <span className={className}>{text}</span>;\n  }\n\n  return (\n    <span className={cn('inline-flex', className)}>\n      {text.split('').map((char, index) => (\n        <motion.span\n          key={`${index}-${char}`}\n          className=\"inline-block\"\n          initial={{ opacity: 0, y: 4 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ ...spring.fast, delay: staggerStep(index, text) * STEP_S }}\n        >\n          {char}\n        </motion.span>\n      ))}\n    </span>\n  );\n}\n\nDigitPopIn.displayName = 'DigitPopIn';\n\nexport { DigitPopIn, staggerStep };\nexport type { DigitPopInProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/digit-pop-in. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#digit-pop-in.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

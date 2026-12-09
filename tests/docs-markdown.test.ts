@@ -25,7 +25,8 @@ describe('every doc page has a Markdown version', () => {
 
   it.each(pageSlugs)('%s has a layout.tsx exporting its own metadata', (slug) => {
     const layout = readFileSync(join(docsDir, slug, 'layout.tsx'), 'utf8');
-    expect(layout).toContain(`docMetadata("${slug}")`);
+    // Prettier owns the quote style, so match either kind.
+    expect(layout).toMatch(new RegExp(`docMetadata\\(['"]${slug}['"]\\)`));
   });
 
   it.each(pageSlugs)('%s: every PropsTable on the page is in its API module', async (slug) => {
@@ -33,7 +34,7 @@ describe('every doc page has a Markdown version', () => {
     const used = [...page.matchAll(/<PropsTable props=\{(\w+)\}/g)].map((m) => m[1]);
     if (!used.length) return;
     // Tables come from lib/docs/api/<slug>.ts, the module the Markdown reads.
-    expect(page).toContain(`from "#lib/docs/api/${slug}"`);
+    expect(page).toMatch(new RegExp(`from ['"]#lib/docs/api/${slug}['"]`));
     const mod = await import(`@/lib/docs/api/${slug}`);
     expect(API_REFERENCE[slug]).toBe(mod.apiReference);
     for (const name of used) {

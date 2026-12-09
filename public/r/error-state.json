@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-state",
+  "title": "Error State",
+  "description": "Banner preset for a failed load: inline, error status, the alert glyph. Shares EmptyState's line-icon language.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/error-state.tsx",
+      "content": "'use client';\n\nimport { CircleAlert } from 'lucide-react';\nimport { Banner, BannerDescription } from '#components/ui/banner';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// ErrorState is a Banner preset for a failed load: inline, error status, the\n// alert glyph. It shares EmptyState's line-icon language so a list that\n// fails to load reads as the same system as a list that loads empty.\n// ---------------------------------------------------------------------------\n\nexport interface ErrorStateProps {\n  message: string;\n  className?: string;\n}\n\nfunction ErrorState({ message, className }: ErrorStateProps) {\n  return (\n    <Banner status=\"error\" variant=\"inline\" icon={CircleAlert} className={cn('mb-4', className)}>\n      <BannerDescription>{message}</BannerDescription>\n    </Banner>\n  );\n}\n\nErrorState.displayName = 'ErrorState';\n\nexport { ErrorState };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/error-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#error-state.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

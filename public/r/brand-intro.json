@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-intro",
+  "title": "Brand intro",
+  "description": "A mark, an eyebrow, a display title and a description for an auth screen's quiet panel — the richer alternative to AuthPanel's default letter mark. Pass it as `panel` on LoginPage or RegisterPage.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/auth/brand-intro.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { typeClass } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// A mark, an eyebrow, a display title and a description — the richer\n// alternative to AuthPanel's default letter mark, for a login or register\n// screen that wants to say more about the product. Pass it as `panel` on\n// LoginPage/RegisterPage. `logo` takes whatever mark you render (an `<img>`,\n// an inline SVG, your own component) — none renders if omitted.\n// ---------------------------------------------------------------------------\n\ninterface BrandIntroProps {\n  logo?: ReactNode;\n  eyebrow?: string;\n  title: string;\n  description: string;\n  className?: string;\n}\n\nfunction BrandIntro({ logo, eyebrow, title, description, className }: BrandIntroProps) {\n  return (\n    <div className={cn('flex flex-col gap-3', className)}>\n      {logo ? <div className=\"mb-3 flex size-16 items-center justify-center\">{logo}</div> : null}\n      {eyebrow ? (\n        <span\n          className={cn(typeClass('caption'), 'text-foreground')}\n          style={{ fontVariationSettings: fontWeights.semibold }}\n        >\n          {eyebrow}\n        </span>\n      ) : null}\n      <h2\n        className={cn(typeClass('display'), 'text-foreground')}\n        style={{ fontVariationSettings: fontWeights.semibold }}\n      >\n        {title}\n      </h2>\n      <p className={cn(typeClass('body'), 'max-w-xs text-muted-foreground')}>{description}</p>\n    </div>\n  );\n}\n\nexport { BrandIntro };\nexport type { BrandIntroProps };\n",
+      "type": "registry:component",
+      "target": "components/auth/brand-intro.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#brand-intro.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

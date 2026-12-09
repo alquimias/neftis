@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "title": "Stat Card",
+  "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on the CardBeamShell surface.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/card.json",
+    "https://www.fluidfunctionalism.com/r/card-beam-shell.json",
+    "https://www.fluidfunctionalism.com/r/reel-counter.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/stat-card.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { CardAction, CardContent, CardHeader, CardTitle } from '#components/ui/card';\nimport { CardBeamShell } from '#components/ui/card-beam-shell';\nimport { ReelCounter } from '#components/ui/reel-counter';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { typeClass } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// StatCard is a KPI tile: a label, a big value, an optional icon, trend and\n// description. A numeric value gets the ReelCounter treatment on mount\n// unless `animateValue` is off — a static label like \"No data\" never spins.\n// ---------------------------------------------------------------------------\n\nexport interface StatCardProps {\n  icon?: ReactNode;\n  label: string;\n  value: string | number;\n  description?: string;\n  trend?: ReactNode;\n  className?: string;\n  /** Default true. Off for a value that already animated in (re-renders,\n   *  live updates) or that isn't really numeric. */\n  animateValue?: boolean;\n}\n\nfunction hasDigits(value: string | number): boolean {\n  return /\\d/.test(String(value));\n}\n\nfunction StatCard({\n  icon,\n  label,\n  value,\n  description,\n  trend,\n  className,\n  animateValue = true,\n}: StatCardProps) {\n  const animated = animateValue && hasDigits(value);\n\n  return (\n    <CardBeamShell className={className}>\n      <CardHeader className=\"pb-2\">\n        <CardTitle className=\"text-muted-foreground\">\n          <span className=\"line-clamp-2\">{label}</span>\n        </CardTitle>\n        {icon ? (\n          <CardAction>\n            <div className=\"flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-foreground\">\n              {icon}\n            </div>\n          </CardAction>\n        ) : null}\n      </CardHeader>\n      <CardContent className=\"space-y-1\">\n        <p\n          className={cn('truncate text-foreground tabular-nums', typeClass('display'))}\n          style={{ fontVariationSettings: fontWeights.bold }}\n        >\n          {animated ? <ReelCounter text={String(value)} /> : value}\n        </p>\n        {description ? (\n          <p className={cn('text-muted-foreground', typeClass('body'))}>{description}</p>\n        ) : null}\n        {trend ? (\n          <div\n            className={cn('pt-1 text-foreground', typeClass('body'))}\n            style={{ fontVariationSettings: fontWeights.semibold }}\n          >\n            {trend}\n          </div>\n        ) : null}\n      </CardContent>\n    </CardBeamShell>\n  );\n}\n\nStatCard.displayName = 'StatCard';\n\nexport { StatCard };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/stat-card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#stat-card.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}

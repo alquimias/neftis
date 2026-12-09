@@ -257,10 +257,16 @@ describe("data table preset codec", () => {
 // The demo imports its helper files by alias: they resolve to the virtual
 // copies, as they will to the installed ones.
 const typecheck = createPresetTypechecker({
-  paths: {
-    "@/components/data-table-view-tabs": ["./__preset__/components/data-table-view-tabs.tsx"],
-    "@/components/undo-toast": ["./__preset__/components/undo-toast.tsx"],
-  },
+  // Both alias prefixes: the generator emits `#`, older presets carry `@/`.
+  paths: Object.fromEntries(
+    Object.entries({
+      "components/data-table-view-tabs": ["./__preset__/components/data-table-view-tabs.tsx"],
+      "components/undo-toast": ["./__preset__/components/undo-toast.tsx"],
+    }).flatMap(([spec, target]) => [
+      [`#${spec}`, target],
+      [`@/${spec}`, target],
+    ])
+  ),
 });
 
 function typecheckPreset(preset) {

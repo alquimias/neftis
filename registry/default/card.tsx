@@ -573,8 +573,11 @@ const CardTitle = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(
           )}
           style={{ fontVariationSettings: fontWeights.semibold }}
           aria-hidden="true"
+          {...(typeof children === 'string' || typeof children === 'number'
+            ? { 'data-weight-sizer': String(children) }
+            : {})}
         >
-          {children}
+          {typeof children === 'string' || typeof children === 'number' ? null : children}
         </span>
         <span
           className={cn(

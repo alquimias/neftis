@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-transition-loader",
+  "title": "Page Transition Loader",
+  "description": "Centered ThinkingIndicator for a route-level loading state, plus AuthLoadingState for a full-page loading screen with a title and description.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/thinking-indicator.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/page-transition-loader.tsx",
+      "content": "'use client';\n\nimport { ThinkingIndicator } from '#registry/default/thinking-indicator';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { typeClass } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// PageTransitionLoader centers ThinkingIndicator for a route-level loading\n// state. AuthLoadingState wraps it with a title/description for a full-page\n// loading screen (checking a session, finishing an OAuth redirect) — the\n// aria-live region announces the title once, not the indicator's own text.\n// ---------------------------------------------------------------------------\n\ninterface PageTransitionLoaderProps {\n  className?: string;\n}\n\nfunction PageTransitionLoader({ className }: PageTransitionLoaderProps) {\n  return (\n    <div className={cn('flex items-center justify-center', className)}>\n      <ThinkingIndicator aria-hidden />\n    </div>\n  );\n}\n\ninterface AuthLoadingStateProps {\n  title: string;\n  description?: string;\n  className?: string;\n}\n\nfunction AuthLoadingState({ title, description, className }: AuthLoadingStateProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-busy=\"true\"\n      aria-label={title}\n      className={cn('flex flex-col items-center justify-center py-12 text-center', className)}\n    >\n      <PageTransitionLoader className=\"mb-6\" />\n      <h2\n        className={cn('text-foreground', typeClass('title'))}\n        style={{ fontVariationSettings: fontWeights.semibold }}\n      >\n        {title}\n      </h2>\n      {description ? (\n        <p className={cn('mt-2 text-muted-foreground', typeClass('caption'))}>{description}</p>\n      ) : null}\n    </div>\n  );\n}\n\nPageTransitionLoader.displayName = 'PageTransitionLoader';\nAuthLoadingState.displayName = 'AuthLoadingState';\n\nexport { PageTransitionLoader, AuthLoadingState };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-transition-loader. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-transition-loader.",
+  "categories": [
+    "components"
+  ],
+  "type": "registry:ui"
+}
