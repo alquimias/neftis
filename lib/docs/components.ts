@@ -142,10 +142,22 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'medium',
   },
   {
+    slug: 'card-beam-shell',
+    name: 'CardBeamShell',
+    description: 'Bordered, hover-lit card shell shared by a dashboard\'s KPI and alert cards.',
+    gridSize: 'small',
+  },
+  {
     slug: 'carousel-dots',
     name: 'CarouselDots',
     description:
       'Dots for a carousel, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide.',
+    gridSize: 'large',
+  },
+  {
+    slug: 'chart',
+    name: 'Chart',
+    description: 'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
     gridSize: 'large',
   },
   {
@@ -190,10 +202,23 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'large',
   },
   {
+    slug: 'confirm-dialog',
+    name: 'ConfirmDialog',
+    description:
+      'The shape every destructive confirmation needs: icon, title, description, Cancel and a destructive action.',
+    gridSize: 'small',
+  },
+  {
     slug: 'context-menu',
     name: 'ContextMenu',
     description:
       'The Dropdown, opened where you right-click: the same items, submenus and keys, in both flavors.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'create-button',
+    name: 'CreateButton',
+    description: 'Button pinned to the shape every "new X" entry point shares.',
     gridSize: 'small',
   },
   {
@@ -211,10 +236,22 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'small',
   },
   {
+    slug: 'date-range-filter',
+    name: 'Date range filter',
+    description: 'A From/To date range for a list toolbar, inclusive and independent, with a Clear button.',
+    gridSize: 'small',
+  },
+  {
     slug: 'dialog',
     name: 'Dialog',
     description:
       'Modal dialog with smooth enter/exit animations and overlay — three widths, the largest a canvas for a sidebar.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'digit-pop-in',
+    name: 'DigitPopIn',
+    description: 'Pops a numeric string in character by character, staggered left to right.',
     gridSize: 'small',
   },
   {
@@ -225,10 +262,43 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'small',
   },
   {
+    slug: 'empty-state',
+    name: 'EmptyState',
+    description: 'Filler for a list, table or panel with nothing in it, with a create/navigate action.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'entity-form-dialog-shell',
+    name: 'Entity form dialog shell',
+    description:
+      'The Dialog shell for a small create/edit form: an icon badge, your fields, one submit button that swaps its label while saving.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'error-state',
+    name: 'ErrorState',
+    description: 'Banner preset for a failed load: inline, error status, the alert glyph.',
+    gridSize: 'small',
+  },
+  {
     slug: 'field',
     name: 'Field',
     description: 'Labels, controls, help text, and errors composed into accessible form fields.',
     gridSize: 'small',
+  },
+  {
+    slug: 'form-fields',
+    name: 'Form fields',
+    description:
+      'react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'form-shell',
+    name: 'Form shell',
+    description:
+      'The card a long form sits in, with FormSection grouping it by an accent rule instead of a full-width divider.',
+    gridSize: 'medium',
   },
   {
     slug: 'input',
@@ -257,6 +327,18 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'medium',
   },
   {
+    slug: 'page-header',
+    name: 'PageHeader',
+    description: 'Page-level title block with a trailing row of height-matched actions.',
+    gridSize: 'medium',
+  },
+  {
+    slug: 'page-transition-loader',
+    name: 'PageTransitionLoader',
+    description: 'Centered loading state for a route transition, plus a full-page AuthLoadingState.',
+    gridSize: 'small',
+  },
+  {
     slug: 'progress',
     name: 'Progress',
     description: 'Filled track that springs to a new value, with an indeterminate sweep.',
@@ -267,6 +349,18 @@ export const componentEntries: ComponentEntry[] = [
     name: 'RadioGroup',
     description: 'Radio button group with fluid hover and animated selection.',
     gridSize: 'small',
+  },
+  {
+    slug: 'reel-counter',
+    name: 'ReelCounter',
+    description: 'Slot-machine digit reveal: each column spins through 0-9 before landing.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'section-header',
+    name: 'SectionHeader',
+    description: 'Section-level title row, plain or with a colored accent dot and a mount reveal.',
+    gridSize: 'medium',
   },
   {
     slug: 'select',
@@ -295,6 +389,18 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'small',
   },
   {
+    slug: 'spotlight-tour',
+    name: 'SpotlightTour',
+    description: 'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
+    gridSize: 'large',
+  },
+  {
+    slug: 'stat-card',
+    name: 'StatCard',
+    description: 'KPI tile with a label, a ReelCounter-animated value, an icon, trend and description.',
+    gridSize: 'medium',
+  },
+  {
     slug: 'switch',
     name: 'Switch',
     description: 'Toggle switch with animated thumb and label.',
@@ -304,6 +410,12 @@ export const componentEntries: ComponentEntry[] = [
     slug: 'table',
     name: 'Table',
     description: 'Data table with row hover effects and semantic markup.',
+    gridSize: 'small',
+  },
+  {
+    slug: 'table-row-actions-menu',
+    name: 'TableRowActionsMenu',
+    description: 'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
     gridSize: 'small',
   },
   {
@@ -334,118 +446,6 @@ export const componentEntries: ComponentEntry[] = [
     slug: 'tooltip',
     name: 'Tooltip',
     description: 'Floating tooltip with spring-based animations and configurable placement.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'empty-state',
-    name: 'EmptyState',
-    description: 'Filler for a list, table or panel with nothing in it, with a create/navigate action.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'error-state',
-    name: 'ErrorState',
-    description: 'Banner preset for a failed load: inline, error status, the alert glyph.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'create-button',
-    name: 'CreateButton',
-    description: 'Button pinned to the shape every "new X" entry point shares.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'stat-card',
-    name: 'StatCard',
-    description: 'KPI tile with a label, a ReelCounter-animated value, an icon, trend and description.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'page-header',
-    name: 'PageHeader',
-    description: 'Page-level title block with a trailing row of height-matched actions.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'section-header',
-    name: 'SectionHeader',
-    description: 'Section-level title row, plain or with a colored accent dot and a mount reveal.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'digit-pop-in',
-    name: 'DigitPopIn',
-    description: 'Pops a numeric string in character by character, staggered left to right.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'reel-counter',
-    name: 'ReelCounter',
-    description: 'Slot-machine digit reveal: each column spins through 0-9 before landing.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'card-beam-shell',
-    name: 'CardBeamShell',
-    description: 'Bordered, hover-lit card shell shared by a dashboard\'s KPI and alert cards.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'page-transition-loader',
-    name: 'PageTransitionLoader',
-    description: 'Centered loading state for a route transition, plus a full-page AuthLoadingState.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'chart',
-    name: 'Chart',
-    description: 'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
-    gridSize: 'large',
-  },
-  {
-    slug: 'confirm-dialog',
-    name: 'ConfirmDialog',
-    description:
-      'The shape every destructive confirmation needs: icon, title, description, Cancel and a destructive action.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'table-row-actions-menu',
-    name: 'TableRowActionsMenu',
-    description: 'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
-    gridSize: 'small',
-  },
-  {
-    slug: 'spotlight-tour',
-    name: 'SpotlightTour',
-    description: 'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
-    gridSize: 'large',
-  },
-  {
-    slug: 'form-shell',
-    name: 'Form shell',
-    description:
-      'The card a long form sits in, with FormSection grouping it by an accent rule instead of a full-width divider.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'form-fields',
-    name: 'Form fields',
-    description:
-      'react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'entity-form-dialog-shell',
-    name: 'Entity form dialog shell',
-    description:
-      'The Dialog shell for a small create/edit form: an icon badge, your fields, one submit button that swaps its label while saving.',
-    gridSize: 'medium',
-  },
-  {
-    slug: 'date-range-filter',
-    name: 'Date range filter',
-    description: 'A From/To date range for a list toolbar, inclusive and independent, with a Clear button.',
     gridSize: 'small',
   },
 ];
