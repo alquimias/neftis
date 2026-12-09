@@ -13,7 +13,8 @@ const read = (p) => readFileSync(join(root, p), "utf-8");
 
 describe("docs snippets carry the load-bearing design details", () => {
   const gridSrc = read("registry/default/lib/sidebar-menu-grid.ts");
-  const grid = gridSrc.match(/SIDEBAR_MENU_GRID =\s*\n?\s*"([^"]+)"/)[1];
+  // Prettier owns the quote style, and picks the one the value allows.
+  const grid = gridSrc.match(/SIDEBAR_MENU_GRID =\s*\n?\s*['"]([^'"]+)['"]/)[1];
   const page = read("app/docs/sidebar/page.tsx");
   const playground = read("lib/docs/playgrounds/sidebar.tsx");
   const blocks = [
