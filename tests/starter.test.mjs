@@ -113,7 +113,7 @@ describe("starter item", () => {
     expect(starterFiles(STARTER_DEFAULTS).find((f) => f.target === "app/layout.tsx").content).toContain(`"--fluid-accent": "#6B97FF"`);
     expect(files["components/providers.tsx"]).toContain(`defaultTheme="dark"`);
     expect(files["components/providers.tsx"]).toContain(`<FluidProvider shape="pill" size="compact" icons={phosphorIcons}>`);
-    expect(files["components/sidebar-app/app-sidebar.tsx"]).toContain(`@/components/sidebar-app/nav-data`);
+    expect(files["components/sidebar-app/app-sidebar.tsx"]).toContain(`#components/sidebar-app/nav-data`);
     expect(Object.keys(files)).not.toContain("app/sidebar/page.tsx");
   });
 
@@ -133,14 +133,21 @@ describe("starter item", () => {
 
 describe("generated starter files compile", () => {
   const virtual = (p) => [`./__preset__/${p}`];
+  const SIBLINGS = [
+    "components/providers",
+    "components/theme-provider",
+    "components/fluid-root",
+    "components/sidebar-app/app-sidebar",
+    "components/sidebar-app/nav-data",
+  ];
   const typecheck = createPresetTypechecker({
-    paths: {
-      "@/components/providers": virtual("components/providers"),
-      "@/components/theme-provider": virtual("components/theme-provider"),
-      "@/components/fluid-root": virtual("components/fluid-root"),
-      "@/components/sidebar-app/app-sidebar": virtual("components/sidebar-app/app-sidebar"),
-      "@/components/sidebar-app/nav-data": virtual("components/sidebar-app/nav-data"),
-    },
+    // Both alias prefixes: the generator emits `#`, older starters `@/`.
+    paths: Object.fromEntries(
+      SIBLINGS.flatMap((p) => [
+        [`#${p}`, virtual(p)],
+        [`@/${p}`, virtual(p)],
+      ])
+    ),
   });
 
   const MATRIX = [

@@ -455,7 +455,12 @@ function shellFiles(s: StarterSettings): StarterFile[] {
         ...f,
         path: target,
         target,
-        content: f.content.replaceAll('@/components/sidebar-preset/', '@/components/sidebar-app/'),
+        // The files move, so their cross-imports move with them. Both alias
+        // prefixes: the generator emits `#`, and `@/` is still valid in a
+        // consumer app that aliases it.
+        content: f.content
+          .replaceAll('#components/sidebar-preset/', '#components/sidebar-app/')
+          .replaceAll('@/components/sidebar-preset/', '@/components/sidebar-app/'),
       };
     });
 }
