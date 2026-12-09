@@ -4103,6 +4103,257 @@
       "categories": [
         "components"
       ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm Dialog",
+      "description": "The shape every destructive confirmation needs: an icon in a tinted circle, a title and description, Cancel and a destructive action button. Owns no open state of its own; the caller's onOpenChange closes it on cancel, confirm, or outside click.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/dialog.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/icon-context.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/confirm-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "table-row-actions-menu",
+      "type": "registry:ui",
+      "title": "Table Row Actions Menu",
+      "description": "The \"...\" button a table row opens for its own actions: an icon-only trigger over a Dropdown. Pass items for a flat, data-driven list (built-in separators, destructive styling), or children (TableRowMenuItem) for a row that needs a submenu or a one-off item the data shape can't express.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/dropdown.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/icon-context.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/table-row-actions-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "spotlight-tour",
+      "type": "registry:ui",
+      "title": "Spotlight Tour",
+      "description": "A step-by-step product tour: a scrim with a hole cut around one live element at a time (tracked through resize and scroll), a border beam ring, and a card anchored to whichever side overflows the viewport least. SpotlightTourProvider runs it from anywhere under it via start(steps).",
+      "dependencies": [
+        "motion",
+        "border-beam",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/carousel-dots.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spotlight-tour.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "components"
+      ]
+    },
+    {
+      "name": "use-is-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "Breakpoint-based mobile detection (max-width media query), updating live as the viewport crosses it. For layout decisions that follow a fixed width rather than pointer/touch capability.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-is-mobile.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "categories": [
+        "hook"
+      ]
+    },
+    {
+      "name": "ui-link",
+      "type": "registry:lib",
+      "title": "UiLink",
+      "description": "Renders a link without hardcoding a router's Link component: wrap the tree once in UiLinkProvider pointing at the real one, and every UiLink inside resolves to it. Falls back to a plain anchor when nothing is wrapped.",
+      "files": [
+        {
+          "path": "registry/default/lib/ui-link.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "form-shell",
+      "type": "registry:block",
+      "title": "Form shell",
+      "description": "The card a long form sits in, with FormSection splitting it into labeled groups by an accent rule instead of a full-width divider, and a loading skeleton shaped the same way.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/form-shell.tsx",
+          "type": "registry:component",
+          "target": "components/form-shell.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-shell.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "form-fields",
+      "type": "registry:block",
+      "title": "Form fields (react-hook-form)",
+      "description": "react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs in the Field shape. Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message.",
+      "dependencies": [
+        "react-hook-form"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/input-group.json",
+        "https://www.fluidfunctionalism.com/r/checkbox.json",
+        "https://www.fluidfunctionalism.com/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/form-fields.tsx",
+          "type": "registry:component",
+          "target": "components/form-fields.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-fields. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-fields.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "entity-form-dialog-shell",
+      "type": "registry:block",
+      "title": "Entity form dialog shell",
+      "description": "The Dialog shell for a small create/edit form: an icon badge next to the title, your fields as children, and one submit button in the footer that swaps its label while saving.",
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/icon-context.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/entity-form-dialog-shell.tsx",
+          "type": "registry:component",
+          "target": "components/entity-form-dialog-shell.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#entity-form-dialog-shell.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "date-range-filter",
+      "type": "registry:block",
+      "title": "Date range filter",
+      "description": "A From/To date range for a list toolbar: two native date inputs, inclusive and independent, with a Clear button that appears once either end is set. State and URL persistence stay with the caller.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/field.json",
+        "https://www.fluidfunctionalism.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/periodo-filter.tsx",
+          "type": "registry:component",
+          "target": "components/date-range-filter.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-range-filter.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "brand-intro",
+      "type": "registry:block",
+      "title": "Brand intro",
+      "description": "A mark, an eyebrow, a display title and a description for an auth screen's quiet panel — the richer alternative to AuthPanel's default letter mark. Pass it as `panel` on LoginPage or RegisterPage.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth/brand-intro.tsx",
+          "type": "registry:component",
+          "target": "components/auth/brand-intro.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#brand-intro.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "changelog-timeline",
+      "type": "registry:block",
+      "title": "Changelog timeline",
+      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/digit-pop-in.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth/changelog-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/auth/changelog-timeline.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#changelog-timeline.",
+      "categories": [
+        "blocks"
+      ]
     }
   ]
 }
