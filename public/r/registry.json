@@ -4300,7 +4300,7 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/periodo-filter.tsx",
+          "path": "registry/blocks/date-range-filter.tsx",
           "type": "registry:component",
           "target": "components/date-range-filter.tsx"
         }

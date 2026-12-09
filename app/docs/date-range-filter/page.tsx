@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DateRangeFilter } from '#registry/blocks/periodo-filter';
+import { DateRangeFilter } from '#registry/blocks/date-range-filter';
 import { ComponentPreview } from '#lib/docs/ComponentPreview';
 import { PropsTable } from '#lib/docs/PropsTable';
 import { DocPage, DocSection } from '#lib/docs/DocPage';
