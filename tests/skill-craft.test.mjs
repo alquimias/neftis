@@ -33,7 +33,8 @@ const docSlugs = readdirSync(join(root, "app/docs")).filter(
 describe("prompt entries cover the docs", () => {
   it.each(docSlugs)("doc page %s has a PROMPT_ENTRIES entry with craft", (slug) => {
     const entry = new RegExp(
-      `^  ("?)${slug}\\1: \\{\\n    craft: \\[\\n((?:      ".*",\\n)+)    \\],`,
+      // Prettier owns the quote style: a key or a bullet may be in either.
+      `^  (['"]?)${slug}\\1: \\{\\n    craft: \\[\\n((?:      ['"].*,\\n)+)    \\],`,
       "m",
     ).exec(entriesSrc);
     expect(entry, `add a ${slug} entry (usage, props, craft) to lib/docs/prompt-entries.ts`).toBeTruthy();
@@ -65,7 +66,7 @@ describe("the craft reference covers every component", () => {
   // out of the generator with no context.
   it.each(listed)("section %s has a craft entry to render", (slug) => {
     const entry = new RegExp(
-      `^  ("?)${slug}\\1: \\{\\n    craft: \\[\\n`,
+      `^  (['"]?)${slug}\\1: \\{\\n    craft: \\[\\n`,
       "m",
     ).test(entriesSrc);
     expect(
