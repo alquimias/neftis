@@ -1708,3 +1708,8 @@ html.transitioning *::after {
 [data-preview-moving] [data-slot="scroll-area-viewport"] table {
   min-width: var(--preview-table-w) !important;
 }
+
+/* Sizer de peso: la copia semibold vive en el atributo, no en un segundo nodo de texto. */
+[data-weight-sizer]::before {
+  content: attr(data-weight-sizer);
+}
