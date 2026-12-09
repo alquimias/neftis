@@ -2612,8 +2612,8 @@ const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverProps>(
     // when that is its own emitted string coming back, lastEmitted skips
     // the re-parse.
     const isControlled = pickerProps.value !== undefined;
-    // eslint-disable-next-line no-restricted-syntax -- a starting color for the picker, not the accent
     const [internalValue, setInternalValue] = useState(
+      // eslint-disable-next-line no-restricted-syntax -- a starting color for the picker, not the accent
       pickerProps.value ?? pickerProps.defaultValue ?? '#6B97FF',
     );
     const currentValue = isControlled ? (pickerProps.value as string) : internalValue;
