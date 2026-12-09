@@ -322,6 +322,9 @@ Systems first — their craft applies across every component below.
 ## CardBeamShell
 
 - Owns only the shell (border, radius, hover tint) on top of Card's "compact" size — content is entirely the caller's, so StatCard and an alert card both sit on the same surface without redrawing it.
+- The hover is a border color change alone (`transition-colors duration-300` to the accent at 40%), never a lift or a shadow, so a grid of these does not ripple as the pointer crosses it.
+- `group` and `overflow-hidden` live on the shell, so content can hang a `group-hover` beam or gradient off it and have it clipped to the radius without each card re-establishing the group.
+- Built on Card at `size="compact"`, so its padding comes from the size ladder and a dashboard tile matches the compact rows around it.
 
 <a id="carousel-dots"></a>
 ## CarouselDots
@@ -339,6 +342,8 @@ Systems first — their craft applies across every component below.
 
 - `config` is the only theme decision a consumer makes: each data key maps to a label/icon and either one color or a light/dark pair, turned into `--color-<key>` CSS variables scoped to the chart's own `data-chart` id — a `<Bar fill="var(--color-revenue)" />` picks up the right value in both themes with no JS theme check anywhere else.
 - A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.
+- ChartStyle emits one scoped `<style>` per chart (`[data-chart=<id>]` plus a `.dark` copy) instead of inline colors, so the same markup swaps palettes on a theme change with no re-render.
+- `initialDimension` defaults to 320x200 so the ResponsiveContainer has a real box on the server, and the chart does not flash up from zero height on hydration.
 
 <a id="chat-message"></a>
 ## ChatMessage
@@ -437,6 +442,8 @@ Systems first — their craft applies across every component below.
 
 - Owns 3 Button props (variant, leadingIcon, asChild) so every create entry point in an app looks identical without each call site repeating them — the type omits all 3 from its own props so a caller can't accidentally override the shape.
 - `href` renders through asChild + a plain anchor rather than a second code path, so Button's own focus/hover/press styling never has to be duplicated for the link case.
+- A create entry point is always `primary`: it is the one action on the screen that should look like the thing to do, so the variant is pinned instead of defaulted.
+- `children` stays the label, so the verb belongs to the caller (New invoice, Add member) while the shape stays fixed: the component pins the chrome, never the wording.
 
 <a id="data-table"></a>
 ## DataTable
@@ -616,6 +623,7 @@ Systems first — their craft applies across every component below.
 - Each end is independent and inclusive: `from`'s max is the current `to` and `to`'s min is the current `from`, so the two native date pickers can never cross without the caller writing that validation.
 - The Clear button only renders once either end has a value, so an empty filter row stays just the two fields with nothing to clear.
 - Native date inputs, not a popover calendar: the range is meant for a quick list-toolbar filter, so the OS picker on tap/click is lighter than a custom one for this use.
+- Both inputs take their height, padding and radius from the size and shape contexts instead of styling themselves, so the row matches the search field and the buttons beside it in a toolbar.
 
 <a id="dialog"></a>
 ## Dialog
@@ -633,6 +641,8 @@ Systems first — their craft applies across every component below.
 
 - Each character pops from opacity 0 / y:4 on spring.fast, staggered 30ms apart left to right, so a multi-digit value reads as landing in reading order instead of flashing in at once.
 - A character past the decimal separator gets one extra stagger step per position on top of its own index, so the fractional part always settles last, reading as the "fine" part of the number.
+- `animate={false}` renders the plain string with no motion.span at all, so a value arriving from a live feed re-renders without popping in a second time.
+- `staggerStep` ships next to the component, so a consumer that rebuilds the layout (per-digit columns, a different element) can keep the same stagger order instead of re-deriving it.
 
 <a id="dropdown"></a>
 ## Dropdown
@@ -656,6 +666,7 @@ Systems first — their craft applies across every component below.
 - The icon picked by `variant` (table/search/filter/permission/document/calendar) is a line icon in a circular neutral tint, never the colored brand mark, so an empty state never reads as an error or a celebration.
 - Exactly one action at a time: `create` renders CreateButton, a bare `to` renders a link-styled Button, a bare `onClick` renders a plain Button — the type union makes the three mutually exclusive at the type level, not just by convention.
 - The description's bottom margin only applies when an action follows it, so a description-less empty state doesn't carry dead space before nothing.
+- The radius comes from the shape context (`shape.container`), not a fixed value, so an empty state inside a sharp-cornered app does not round by itself.
 
 <a id="entity-form-dialog-shell"></a>
 ## EntityFormDialogShell
@@ -663,11 +674,15 @@ Systems first — their craft applies across every component below.
 - The icon badge defaults to a pencil from the icon context (swappable via icon prop), never a hardcoded lucide-react import — so a project's IconProvider still controls it like every other registry icon.
 - isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn't lock the whole form.
 - One submit button in the footer, no cancel button: closing is onOpenChange (the X, Escape, or an outside click), so the shell never has to guess what a caller wants a cancel action to do.
+- The `<form>` wraps the children and the footer together with `noValidate`, so Enter submits from any field and the validation messages stay the form library's, not the browser's.
 
 <a id="error-state"></a>
 ## ErrorState
 
 - A Banner preset, not a new visual language: inline variant, error status, CircleAlert — the same line-icon system EmptyState uses, so a failed load and an empty load read as siblings.
+- Takes a `message` string, not children: a failed load has one line to say, and keeping it a string stops call sites from growing their own layout inside the banner.
+- Only a BannerDescription, no BannerTitle: the status icon already says error, so a title would repeat it and push the message down a line.
+- The `mb-4` is baked in rather than left to the caller, because the error always sits directly above the list it failed to load and that gap is part of the relationship.
 
 <a id="field"></a>
 ## Field
@@ -748,11 +763,17 @@ Systems first — their craft applies across every component below.
 ## PageHeader
 
 - PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control's own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.
+- `actions` is a prop, not children, so the header owns its three-part layout (title block, description, action row) and a page cannot reorder it by accident.
+- flattenActionChildren unwraps Fragments before measuring, so a conditionally rendered group of buttons still gets one height slot per action instead of one slot for the whole fragment.
+- The title column is `min-w-0` inside a wrapping flex row, so a long title wraps within its own column instead of pushing the actions off the edge.
 
 <a id="page-transition-loader"></a>
 ## PageTransitionLoader
 
 - AuthLoadingState is one aria-live="polite" region with aria-busy, announcing the title once rather than letting ThinkingIndicator's own cycling text (itself aria-hidden here) spam a screen reader during a route change or an auth redirect.
+- ThinkingIndicator goes in `aria-hidden`: its cycling text is decoration here, and the state worth announcing is the one AuthLoadingState's label already carries.
+- PageTransitionLoader is only the centering box, so a route-level loading.tsx can drop it in without inheriting the full-page padding AuthLoadingState adds.
+- AuthLoadingState keeps the title on the title step and the description on caption, the same pair a page header uses, so a loading screen does not read as a different kind of page.
 
 <a id="progress"></a>
 ## Progress
@@ -787,6 +808,8 @@ Systems first — their craft applies across every component below.
 
 - `accent` reveals in with `reveal-product-subtle` (see /docs/reveal) on mount, not on scroll into view — a section header is normally already in view when it mounts, so a scroll-triggered reveal would often never fire.
 - The dot is a plain background-color span, not a role or icon, since it only ever carries the section's own color, never a status.
+- `plain` and `accent` are two layouts, not one with a flag: accent carries the dot, the bottom border and the reveal wrapper, so a page of plain section headers ships none of that markup.
+- The accent description is indented `pl-[18px]` to clear the dot and line up with the title text, so the dot reads as a bullet for the whole block rather than for the title alone.
 
 <a id="select"></a>
 ## Select
@@ -804,6 +827,8 @@ Systems first — their craft applies across every component below.
 
 - A single 1px hairline (`bg-border/60`) in either axis, with no size-ladder step of its own: a divider between dense and comfortable rows stays 1px either way, since it's never the thing that moves.
 - decorative removes the element from the accessibility tree (role dropped in the Base UI flavor, the primitive's own `decorative` prop in the Radix flavor) for a rule that carries no semantic break, as opposed to one separating sections a screen reader should announce.
+- Horizontal takes `h-px w-full` and vertical `h-full w-px`, so the rule fills its container's cross axis instead of needing a length: dropping one into a flex row or a menu is enough.
+- `bg-border/60` rather than the full border token: a divider inside a card or a menu sits on a surface that already has a border, and landing under it keeps the two from reading as the same weight.
 
 <a id="sidebar"></a>
 ## Sidebar
@@ -849,6 +874,7 @@ Systems first — their craft applies across every component below.
 - The label clamps to 2 lines (line-clamp-2) so a long metric name doesn't break the grid's row height, while the value stays `truncate` on one line since real formatted values are always short.
 - The value only gets the ReelCounter spin when it contains a digit and `animateValue` is on — a label like "No data" never spins.
 - Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.
+- The value is `tabular-nums` on the display step in bold, so a grid of StatCards keeps its digits on one vertical rhythm even while the counter is still spinning.
 
 <a id="switch"></a>
 ## Switch
