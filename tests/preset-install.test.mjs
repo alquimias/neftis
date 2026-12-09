@@ -12,10 +12,15 @@ import {
   SIDEBAR_PRESET_FIELDS,
 } from "../lib/preset/sidebar-options.ts";
 
+const sidebarPresetDir = ["./__preset__/components/sidebar-preset/*"];
 const typecheck = createPresetTypechecker({
-  // The generated component imports its sibling by alias; map the
-  // alias into the virtual dir.
-  paths: { "@/components/sidebar-preset/*": ["./__preset__/components/sidebar-preset/*"] },
+  // The generated component imports its sibling by alias; map both prefixes
+  // into the virtual dir, since the generator emits `#` and older presets
+  // still carry `@/`.
+  paths: {
+    "#components/sidebar-preset/*": sidebarPresetDir,
+    "@/components/sidebar-preset/*": sidebarPresetDir,
+  },
 });
 
 function typecheckPreset(preset) {

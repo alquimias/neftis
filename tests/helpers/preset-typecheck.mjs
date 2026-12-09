@@ -50,11 +50,23 @@ export function createPresetTypechecker({ paths: extraPaths } = {}) {
 
   const configFile = ts.readConfigFile(path.join(root, "tsconfig.json"), ts.sys.readFile);
   const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, root);
+
+  // The repo reaches its own modules through package.json `imports` (`#*`),
+  // which TypeScript honors for files on disk but not for the virtual ones
+  // this host injects under a directory that never exists. Mirroring the map
+  // into `paths` makes a generated file resolve `#...` the way the repo does.
+  const pkg = JSON.parse(ts.sys.readFile(path.join(root, "package.json")) ?? "{}");
+  const importPaths = Object.fromEntries(
+    Object.entries(pkg.imports ?? {})
+      .filter(([, target]) => typeof target === "string")
+      .map(([spec, target]) => [spec, [target]])
+  );
+
   const options = {
     ...parsed.options,
     noEmit: true,
     skipLibCheck: true,
-    paths: { ...parsed.options.paths, ...extraPaths },
+    paths: { ...parsed.options.paths, ...importPaths, ...extraPaths },
     baseUrl: parsed.options.baseUrl ?? root,
   };
 
