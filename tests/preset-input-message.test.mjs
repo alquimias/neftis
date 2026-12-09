@@ -134,11 +134,17 @@ const typecheck = createPresetTypechecker({
   // virtual dir. The shipped queued-stack block installs to
   // components/queued-stack.tsx; in-repo its source lives under
   // registry/blocks, so map the install path onto it.
-  paths: {
-    "@/components/chat-composer": ["./__preset__/components/chat-composer.tsx"],
-    "@/components/queued-stack": ["./registry/blocks/queued-stack.tsx"],
-    "@/components/ui/chat-message": ["./registry/default/chat-message.tsx"],
-  },
+  // Both alias prefixes: the generator emits `#`, older presets carry `@/`.
+  paths: Object.fromEntries(
+    Object.entries({
+      "components/chat-composer": ["./__preset__/components/chat-composer.tsx"],
+      "components/queued-stack": ["./registry/blocks/queued-stack.tsx"],
+      "components/ui/chat-message": ["./registry/default/chat-message.tsx"],
+    }).flatMap(([spec, target]) => [
+      [`#${spec}`, target],
+      [`@/${spec}`, target],
+    ])
+  ),
 });
 
 function typecheckPreset(preset) {
