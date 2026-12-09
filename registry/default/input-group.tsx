@@ -172,11 +172,10 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
           className,
         )}
       >
-        {/* Label — sr-only when hidden so the field keeps its accessible
-            name and the htmlFor wiring. */}
-        <Field.Label className={cn(labelHidden ? 'sr-only' : 'inline-grid', sizeClasses.text)}>
-          {/* An invisible semibold copy shares the grid cell and reserves the
-              bold width, so a heavier label never shifts the layout. */}
+        {/* The semibold sizer sits beside the label, not inside it, so the
+            accessible name and label queries stay a single copy of the text.
+            sr-only on the grid keeps the name when the label is hidden. */}
+        <div className={cn(labelHidden ? 'sr-only' : 'inline-grid', sizeClasses.text)}>
           <span
             className="col-start-1 row-start-1 invisible"
             style={{ fontVariationSettings: fontWeights.semibold }}
@@ -184,18 +183,16 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
           >
             {label}
           </span>
-          <span
+          <Field.Label
             className={cn(
               'col-start-1 row-start-1',
               error ? 'text-destructive' : 'text-muted-foreground',
             )}
-            style={{
-              fontVariationSettings: fontWeights.normal,
-            }}
+            style={{ fontVariationSettings: fontWeights.normal }}
           >
             {label}
-          </span>
-        </Field.Label>
+          </Field.Label>
+        </div>
 
         {/* Input container */}
         <div
