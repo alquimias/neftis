@@ -60,7 +60,7 @@ export function renderClassMap(scale) {
   for (const v of ["default", "compact"]) {
     lines.push(`  ${v}: {`);
     for (const [role, step] of Object.entries(scale)) {
-      lines.push(`    ${role}: "${classFor(role, v, step[v])}",`);
+      lines.push(`    ${role}: '${classFor(role, v, step[v])}',`);
     }
     lines.push("  },");
   }
@@ -140,7 +140,7 @@ export function renderMergeList(scale) {
   const names = [];
   for (const role of Object.keys(scale)) names.push(`text-${role}`);
   for (const role of Object.keys(scale)) names.push(`text-site-${role}`);
-  return "\n" + names.map((n) => `        "${n}",`).join("\n") + "\n        // ";
+  return "\n" + names.map((n) => `        '${n}',`).join("\n") + "\n        // ";
 }
 
 export function registryItem(scale) {
@@ -186,6 +186,16 @@ export async function typographyItem(scale) {
   };
 }
 
+/** Prettier owns the line width in the files this writes, so the rendered
+ *  block goes through it before the comparison: without this a long class
+ *  string lands on one line here and wrapped on disk, and the drift test
+ *  reports a file that is actually up to date. */
+async function formatted(file, source) {
+  const prettier = await import("prettier");
+  const config = await prettier.resolveConfig(file);
+  return prettier.format(source, { ...config, filepath: file });
+}
+
 export async function generate() {
   const scale = await loadScale();
   const files = {};
@@ -193,7 +203,10 @@ export async function generate() {
   const scaleSrc = readFileSync(SCALE_PATH, "utf-8");
   files[SCALE_PATH] = [
     scaleSrc,
-    replaceBetween(scaleSrc, "// <generated:type-classes>", "</generated:type-classes>", renderClassMap(scale), SCALE_PATH),
+    await formatted(
+      SCALE_PATH,
+      replaceBetween(scaleSrc, "// <generated:type-classes>", "</generated:type-classes>", renderClassMap(scale), SCALE_PATH)
+    ),
   ];
 
   const { generateTypesetCss } = await loadTypeset();
@@ -205,7 +218,10 @@ export async function generate() {
   const utils = readFileSync(UTILS_PATH, "utf-8");
   files[UTILS_PATH] = [
     utils,
-    replaceBetween(utils, "// <generated:type-scale>", "</generated:type-scale>", renderMergeList(scale), UTILS_PATH),
+    await formatted(
+      UTILS_PATH,
+      replaceBetween(utils, "// <generated:type-scale>", "</generated:type-scale>", renderMergeList(scale), UTILS_PATH)
+    ),
   ];
 
   const registrySrc = readFileSync(REGISTRY_PATH, "utf-8");
