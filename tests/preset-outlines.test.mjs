@@ -53,9 +53,23 @@ describe("preset outlines", () => {
 /** A module's imports, resolved to files of this repo. */
 function importsOf(file) {
   const source = readFileSync(file, "utf8");
-  const specs = [...source.matchAll(/(?:import|export)\s[^;]*?from\s+"([^"]+)"/g)].map((m) => m[1]);
+  // Either quote style: prettier owns it, and matching only one leaves the
+  // walk with no imports to follow.
+  const specs = [...source.matchAll(/(?:import|export)\s[^;]*?from\s+['"]([^'"]+)['"]/g)].map(
+    (m) => m[1]
+  );
   return specs.flatMap((spec) => {
-    const base = spec.startsWith("@/") ? path.join(root, spec.slice(2)) : spec.startsWith(".") ? path.resolve(path.dirname(file), spec) : null;
+    // `#` is the package.json imports prefix (`"#*": "./*"`), `@/` the
+    // tsconfig paths one. Both land on the repo root; miss one and the walk
+    // stops at the entry file, which would pass this guard by reaching
+    // nothing at all.
+    const base = spec.startsWith("@/")
+      ? path.join(root, spec.slice(2))
+      : spec.startsWith("#")
+        ? path.join(root, spec.slice(1))
+        : spec.startsWith(".")
+          ? path.resolve(path.dirname(file), spec)
+          : null;
     if (!base) return [];
     const found = [base, `${base}.ts`, `${base}.tsx`, `${base}.mjs`, path.join(base, "index.ts"), path.join(base, "index.tsx")].find(
       (candidate) => existsSync(candidate) && !candidate.endsWith(path.sep) && path.extname(candidate) !== ""
