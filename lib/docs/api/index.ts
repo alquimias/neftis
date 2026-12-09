@@ -17,6 +17,7 @@ import { apiReference as chartApi } from '#lib/docs/api/chart';
 import { apiReference as chatMessageApi } from '#lib/docs/api/chat-message';
 import { apiReference as checkboxApi } from '#lib/docs/api/checkbox';
 import { apiReference as checkboxGroupApi } from '#lib/docs/api/checkbox-group';
+import { apiReference as codeBlockApi } from '#lib/docs/api/code-block';
 import { apiReference as colorPickerApi } from '#lib/docs/api/color-picker';
 import { apiReference as comboboxApi } from '#lib/docs/api/combobox';
 import { apiReference as commandMenuApi } from '#lib/docs/api/command-menu';
@@ -80,6 +81,7 @@ export const API_REFERENCE: Record<string, ApiTable[]> = {
   'chat-message': chatMessageApi,
   checkbox: checkboxApi,
   'checkbox-group': checkboxGroupApi,
+  'code-block': codeBlockApi,
   'color-picker': colorPickerApi,
   combobox: comboboxApi,
   'command-menu': commandMenuApi,

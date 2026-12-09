@@ -173,18 +173,24 @@ function appSidebarFile(p: SidebarPreset): string {
   const headerHorizontal = p.headerStack === 'horizontal';
 
   const sidebarParts = [
-    'Sidebar',
-    'SidebarHeader',
-    'SidebarContent',
-    ...(hasFooter ? ['SidebarFooter'] : []),
-    'SidebarGroup',
-    'SidebarGroupLabel',
-    ...(p.sectionActions > 0 ? ['SidebarGroupActions', 'SidebarGroupAction'] : []),
-    'SidebarMenu',
-    'SidebarMenuItem',
-    ...(menuRows || (headerHorizontal ? false : p.headerActions > 0) ? ['SidebarMenuButton'] : []),
-    ...(!loading && (p.l1Badges || (nests && p.l2Badges)) ? ['SidebarMenuBadge'] : []),
-    ...(anyRowActions ? ['SidebarMenuAction'] : []),
+    "Sidebar",
+    "SidebarHeader",
+    "SidebarContent",
+    ...(hasFooter ? ["SidebarFooter"] : []),
+    "SidebarGroup",
+    "SidebarGroupLabel",
+    ...(p.sectionActions > 0 ? ["SidebarGroupActions", "SidebarGroupAction"] : []),
+    "SidebarMenu",
+    "SidebarMenuItem",
+    // Loading rows are skeletons, but the header's and footer's vertical
+    // action rows are still menu buttons.
+    ...(menuRows ||
+    (!headerHorizontal && p.headerActions > 0) ||
+    (p.footerStack !== "horizontal" && p.footerActions > 0)
+      ? ["SidebarMenuButton"]
+      : []),
+    ...(!loading && (p.l1Badges || (nests && p.l2Badges)) ? ["SidebarMenuBadge"] : []),
+    ...(anyRowActions ? ["SidebarMenuAction"] : []),
     ...(anyRowActions && Math.max(p.l1Actions, nests ? p.l2Actions : 0) > 1
       ? ['SidebarMenuActions']
       : []),
@@ -291,8 +297,8 @@ function appSidebarFile(p: SidebarPreset): string {
   if (hasCallout) {
     l.push(`  const [callouts, setCallouts] = useState(CALLOUTS);`);
     l.push(`  const dismiss = (id: number) => setCallouts((c) => c.filter((x) => x.id !== id));`);
-    l.push(`  // The callout rests one surface step above the rail.`);
-    l.push(`  const level = Math.min(useSurface() + 1, 8);`);
+    l.push(`  // The callout rests one surface step above the rail${p.design === "floating" ? ", and a floating\n  // rail is itself a step above the page" : ""}.`);
+    l.push(`  const level = Math.min(useSurface() + ${p.design === "floating" ? 2 : 1}, 8);`);
     if (p.footerCalloutStacked) {
       l.push(`  const [expanded, setExpanded] = useState(false);`);
       l.push(`  // Front card's measured height — never an animated "auto".`);
@@ -390,7 +396,7 @@ function appSidebarFile(p: SidebarPreset): string {
   } else {
     l.push(...brand(`        `));
     l.push(`        {/* search + action rows are ONE block on the menu rows' rhythm */}`);
-    l.push(`        <div className="flex flex-col">`);
+    l.push(`        <div className="flex flex-col gap-0.5">`);
     l.push(`          <SidebarSearchField />`);
     if (p.headerActions > 0) {
       l.push(`          <SidebarMenu aria-label="Actions">`);

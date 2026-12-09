@@ -1,39 +1,34 @@
-import type { Metadata } from 'next';
-import { cookies, headers } from 'next/headers';
-import localFont from 'next/font/local';
-import { MotionConfig } from 'motion/react';
-import './globals.css';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
-import { ShapeProvider } from '#registry/default/lib/shape-context';
-import { OG_IMAGES, OG_VIDEOS } from '#lib/og-media';
-import { SizeProvider } from '#registry/default/lib/size-context';
-import { ThemeProvider } from '#registry/default/lib/theme-context';
-import { IconPlaygroundProvider } from '#lib/docs/icon-playground';
-import { ShapeShortcut } from '#lib/docs/shape-shortcut';
-import { SizeShortcut } from '#lib/docs/size-shortcut';
-import { SizeAttribute } from '#lib/docs/size-attribute';
-import { SettingsToast } from '#lib/docs/settings-toast';
-import { SettingsPersistence } from '#lib/docs/settings-persistence';
-import {
-  readCustomAccent,
-  readHeadingFont,
-  readHoverMode,
-  readMacPlatform,
-  readSettings,
-} from '#lib/docs/site-settings';
-import { AccentProvider, AccentShortcut } from '#lib/docs/accent';
-import { accentCss } from '#lib/accent';
-import { CommandMenuPlatform } from '#registry/default/command-menu';
-import { HeadingFontProvider, HeadingFontShortcut } from '#lib/docs/heading-font';
-import { HoverModeProvider, HoverModeShortcut } from '#lib/docs/hover-mode';
-import googleFonts from '#lib/docs/google-fonts.json';
-import { customHeadingVars, googleFontWeights, type GoogleFont } from '#lib/docs/google-fonts';
-import { BaseProvider } from '#lib/base-context';
-import { SidebarLayout } from '#app/components/sidebar-layout';
-import { GitHubStarsProvider } from '#app/components/right-panel';
-import { getGitHubStars } from '#lib/github-stars';
-import { latestMarks, recentNew } from '#lib/changelog/load';
+import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
+import localFont from "next/font/local";
+import { MotionConfig } from "motion/react";
+import "./globals.css";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ShapeProvider } from "#registry/default/lib/shape-context";
+import { OG_IMAGES, OG_VIDEOS } from "#lib/og-media";
+import { SizeProvider } from "#registry/default/lib/size-context";
+import { ThemeProvider } from "#registry/default/lib/theme-context";
+import { IconPlaygroundProvider } from "#lib/docs/icon-playground";
+import { ShapeShortcut } from "#lib/docs/shape-shortcut";
+import { SizeShortcut } from "#lib/docs/size-shortcut";
+import { SizeAttribute } from "#lib/docs/size-attribute";
+import { SettingsToast } from "#lib/docs/settings-toast";
+import { SettingsPersistence } from "#lib/docs/settings-persistence";
+import { readCustomAccent, readHeadingFont, readFiltersHidden, readHoverMode, readMacPlatform, readSettings } from "#lib/docs/site-settings";
+import { AccentProvider, AccentShortcut } from "#lib/docs/accent";
+import { accentCss } from "#lib/accent";
+import { CommandMenuPlatform } from "#registry/default/command-menu";
+import { HeadingFontProvider, HeadingFontShortcut } from "#lib/docs/heading-font";
+import { HoverModeProvider, HoverModeShortcut } from "#lib/docs/hover-mode";
+import { FiltersPreferenceProvider } from "#lib/docs/filters-preference";
+import googleFonts from "#lib/docs/google-fonts.json";
+import { customHeadingVars, googleFontWeights, type GoogleFont } from "#lib/docs/google-fonts";
+import { BaseProvider } from "#lib/base-context";
+import { SidebarLayout } from "#app/components/sidebar-layout";
+import { GitHubStarsProvider } from "#app/components/right-panel";
+import { getGitHubStars } from "#lib/github-stars";
+import { latestMarks, recentNew } from "#lib/changelog/load";
 
 // The optional serif for headings (right panel > Heading font, or F):
 // Vercel's display serif, one Regular cut so far and not on Google Fonts, so
@@ -114,6 +109,8 @@ export default async function RootLayout({
   const headingFont = saved.font === 'custom' && !customFont ? 'inter' : saved.font;
   // Fluid or standard hover, for every list on the site.
   const hoverMode = readHoverMode((name) => cookieStore.get(name)?.value);
+  // The tables' filter chips, shown or hidden as the reader left them.
+  const filtersHidden = readFiltersHidden((name) => cookieStore.get(name)?.value);
   // A saved weight the family doesn't have reads as Auto.
   const customWeight =
     customFont &&
@@ -169,19 +166,18 @@ export default async function RootLayout({
                           <SettingsPersistence />
                           {/* The sidebar's New dots: what the latest changelog
                             release lists as New, read from content/changelog. */}
-                          <GitHubStarsProvider stars={stars}>
-                            <CommandMenuPlatform mac={mac}>
-                              <SidebarLayout
-                                defaultOpen={sidebarDefaultOpen}
-                                marks={{ ...latestMarks(), recent: recentNew() }}
-                              >
-                                {children}
-                              </SidebarLayout>
-                            </CommandMenuPlatform>
-                          </GitHubStarsProvider>
-                          <SettingsToast />
-                          <Analytics />
-                          <SpeedInsights />
+                        <GitHubStarsProvider stars={stars}>
+                          <CommandMenuPlatform mac={mac}>
+                            <FiltersPreferenceProvider defaultHidden={filtersHidden}>
+                            <SidebarLayout defaultOpen={sidebarDefaultOpen} marks={{ ...latestMarks(), recent: recentNew() }}>
+                              {children}
+                            </SidebarLayout>
+                            </FiltersPreferenceProvider>
+                          </CommandMenuPlatform>
+                        </GitHubStarsProvider>
+                        <SettingsToast />
+                        <Analytics />
+                        <SpeedInsights />
                         </HoverModeProvider>
                       </HeadingFontProvider>
                     </AccentProvider>

@@ -126,7 +126,10 @@ const NavMenu = forwardRef<HTMLElement, NavMenuProps>(
               items[items.length - 1]?.focus();
             }
           }}
-          className={cn('relative flex flex-col w-full select-none', className)}
+          className={cn(
+            "relative flex flex-col gap-0.5 w-full select-none",
+            className
+          )}
           {...props}
         >
           {/* Active route background */}

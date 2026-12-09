@@ -171,8 +171,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
           }}
           role="group"
           className={cn(
-            `relative flex flex-col w-72 max-w-full ${shape.container} p-1 select-none`,
-            className,
+            `relative flex flex-col gap-0.5 w-72 max-w-full ${shape.container} p-1 select-none`,
+            className
           )}
           {...props}
         >

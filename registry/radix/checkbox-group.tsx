@@ -154,7 +154,10 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
           }}
           role="group"
           // select-none keeps rapid clicks on rows from selecting the label text.
-          className={cn('relative flex flex-col w-72 max-w-full select-none', className)}
+          className={cn(
+            "relative flex flex-col gap-0.5 w-72 max-w-full select-none",
+            className
+          )}
           {...props}
         >
           {/* Selected backgrounds (merged for contiguous checked items).

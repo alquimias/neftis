@@ -1301,34 +1301,36 @@ const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(
           className={cn(popupScrollAreaClass, '[&:not(:has([role=option]))]:flex-none')}
           viewportClassName={cn(popupViewportClass, 'scroll-fade')}
         >
-          <div
-            ref={(node: HTMLDivElement | null) => {
-              (containerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-              if (typeof ref === 'function') ref(node);
-              else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-            }}
-            id={listId}
-            role="listbox"
-            tabIndex={-1}
-            data-empty={empty || undefined}
-            onMouseEnter={handlers.onMouseEnter}
-            onMouseMove={handlers.onMouseMove}
-            onClick={handlers.onClick}
-            onMouseLeave={() => {
-              handlers.onMouseLeave();
-              // Leaving the list drops a pointer highlight; a keyboard one
-              // stays so Enter still means what the ring shows.
-              if (highlight && !highlight.keyboard) setHighlight(null);
-            }}
-            className={cn(
-              // The list is the overlays' offsetParent, so rows and overlays
-              // scroll together inside the ScrollArea. Padding collapses when
-              // the list is empty (ComboboxEmpty takes over).
-              'relative flex flex-col p-1 outline-none data-[empty]:p-0',
-              className,
-            )}
-          >
-            {/* The three overlays are torn down as the close begins rather
+        <div
+          ref={(node: HTMLDivElement | null) => {
+            (containerRef as React.MutableRefObject<HTMLDivElement | null>).current =
+              node;
+            if (typeof ref === "function") ref(node);
+            else if (ref)
+              (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          }}
+          id={listId}
+          role="listbox"
+          tabIndex={-1}
+          data-empty={empty || undefined}
+          onMouseEnter={handlers.onMouseEnter}
+          onMouseMove={handlers.onMouseMove}
+          onClick={handlers.onClick}
+          onMouseLeave={() => {
+            handlers.onMouseLeave();
+            // Leaving the list drops a pointer highlight; a keyboard one
+            // stays so Enter still means what the ring shows.
+            if (highlight && !highlight.keyboard) setHighlight(null);
+          }}
+          className={cn(
+            // The list is the overlays' offsetParent, so rows and overlays
+            // scroll together inside the ScrollArea. Padding collapses when
+            // the list is empty (ComboboxEmpty takes over).
+            "relative flex flex-col gap-0.5 p-1 outline-none data-[empty]:p-0",
+            className
+          )}
+        >
+          {/* The three overlays are torn down as the close begins rather
               than exit-animated: an overlay still mounted when the popup
               reopens is one AnimatePresence re-adopts under its old key and
               animates from the row it had before. */}

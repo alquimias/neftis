@@ -550,12 +550,12 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
                 >
                   {/* The list scrolls inside a ScrollArea; this wrapper is the rows'
                       offsetParent, so the overlays scroll with them. */}
-                  <ScrollArea
-                    className={popupScrollAreaClass}
-                    viewportClassName={cn(popupViewportClass, 'scroll-fade')}
-                  >
-                    <div ref={containerRef} className="relative flex flex-col p-1">
-                      {/* The three overlays are torn down as the close begins rather
+                  <ScrollArea className={popupScrollAreaClass} viewportClassName={cn(popupViewportClass, "scroll-fade")}>
+                    <div
+                      ref={containerRef}
+                      className="relative flex flex-col gap-0.5 p-1"
+                    >
+                  {/* The three overlays are torn down as the close begins rather
                       than exit-animated, because an overlay still mounted when the
                       popup reopens is one AnimatePresence re-adopts under its old
                       key: `initial` never runs again, so it keeps the position of the

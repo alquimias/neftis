@@ -1,13 +1,12 @@
 'use client';
 
-import { useRef, useEffect, forwardRef, type HTMLAttributes } from 'react';
-import Link from 'next/link';
-import { useNavMenu } from '#components/ui/nav-menu';
-import type { IconComponent } from '#lib/icon-context';
-import { cn } from '#lib/utils';
-import { fontWeights } from '#lib/font-weight';
-import { useShape } from '#lib/shape-context';
-import { useSize } from '#lib/size-context';
+import { useRef, useEffect, forwardRef, type HTMLAttributes } from "react";
+import { useNavMenu } from "#components/ui/nav-menu";
+import type { IconComponent } from "#lib/icon-context";
+import { cn } from "#lib/utils";
+import { fontWeights } from "#lib/font-weight";
+import { useShape } from "#lib/shape-context";
+import { useSize } from "#lib/size-context";
 
 interface NavItemProps extends Omit<HTMLAttributes<HTMLAnchorElement>, 'href'> {
   label: string;
@@ -50,7 +49,7 @@ const NavItem = forwardRef<HTMLAnchorElement, NavItemProps>(
     const tabIdx = isActiveRoute ? 0 : activeRouteExists ? -1 : index === 0 ? 0 : -1;
 
     return (
-      <Link
+      <a
         ref={(node) => {
           (internalRef as React.MutableRefObject<HTMLAnchorElement | null>).current = node;
           if (typeof ref === 'function') ref(node);
@@ -112,7 +111,7 @@ const NavItem = forwardRef<HTMLAnchorElement, NavItemProps>(
             ) : null}
           </span>
         </span>
-      </Link>
+      </a>
     );
   },
 );

@@ -520,7 +520,14 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 
     const root = (
       <AccordionPrimitive.Root {...radixProps} asChild>
-        <div ref={ref} className={cn('w-72 max-w-full flex flex-col', className)} {...props}>
+        <div
+          ref={ref}
+          className={cn(
+            "w-72 max-w-full flex flex-col gap-0.5",
+            className
+          )}
+          {...props}
+        >
           <StandaloneOpenContext.Provider value={openValues}>
             {children}
           </StandaloneOpenContext.Provider>
