@@ -83,7 +83,7 @@ function EmptyState({
           <CreateButton onClick={action.onClick} {...('to' in action ? { href: action.to } : {})}>
             {action.label}
           </CreateButton>
-        ) : 'to' in action ? (
+        ) : action.to !== undefined ? (
           <Button asChild>
             <UiLink to={action.to}>{action.label}</UiLink>
           </Button>
