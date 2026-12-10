@@ -3967,14 +3967,15 @@
       "description": "Filler for a list, table or panel with nothing in it: a line icon picked by context (table, search, filter, permission, document, calendar), a title, a description, and one action (create, navigate, or a plain handler).",
       "dependencies": [],
       "registryDependencies": [
-        "utils",
+        "button",
+        "create-button",
         "font-weight",
         "shape-context",
         "size-context",
-        "button",
-        "create-button",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "ui-link",
+        "utils"
       ],
       "files": [
         {
@@ -4015,8 +4016,9 @@
       "description": "Button pinned to the shape every \"new X\" entry point shares: primary variant, a leading plus, optionally a link.",
       "dependencies": [],
       "registryDependencies": [
-        "utils",
-        "button"
+        "button",
+        "ui-link",
+        "utils"
       ],
       "files": [
         {

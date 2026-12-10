@@ -15,6 +15,7 @@ import { useShape } from '#lib/shape-context';
 import { typeClass } from '#lib/size-context';
 import { Button } from '#components/ui/button';
 import { CreateButton } from '#components/ui/create-button';
+import { UiLink } from '#registry/default/lib/ui-link';
 
 // ---------------------------------------------------------------------------
 // EmptyState is the filler for a list, table or panel with nothing in it.
@@ -84,7 +85,7 @@ function EmptyState({
           </CreateButton>
         ) : 'to' in action ? (
           <Button asChild>
-            <a href={action.to}>{action.label}</a>
+            <UiLink to={action.to}>{action.label}</UiLink>
           </Button>
         ) : (
           <Button onClick={action.onClick}>{action.label}</Button>

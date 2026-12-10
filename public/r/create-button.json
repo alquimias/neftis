@@ -5,13 +5,14 @@
   "description": "Button pinned to the shape every \"new X\" entry point shares: primary variant, a leading plus, optionally a link.",
   "dependencies": [],
   "registryDependencies": [
-    "utils",
-    "https://www.fluidfunctionalism.com/r/button.json"
+    "https://www.fluidfunctionalism.com/r/button.json",
+    "https://www.fluidfunctionalism.com/r/ui-link.json",
+    "utils"
   ],
   "files": [
     {
       "path": "registry/default/create-button.tsx",
-      "content": "'use client';\n\nimport { Plus } from 'lucide-react';\nimport { Button, type ButtonProps } from '#components/ui/button';\n\n// ---------------------------------------------------------------------------\n// CreateButton is Button pinned to the one shape every \"new X\" entry point\n// shares: primary variant, a leading plus. `href` renders it as a link\n// (asChild + an anchor) instead of a button element.\n// ---------------------------------------------------------------------------\n\nexport type CreateButtonProps = Omit<ButtonProps, 'variant' | 'leadingIcon' | 'asChild'> & {\n  href?: string;\n};\n\nfunction CreateButton({ children, href, ...props }: CreateButtonProps) {\n  if (href) {\n    return (\n      <Button variant=\"primary\" leadingIcon={Plus} asChild {...props}>\n        <a href={href}>{children}</a>\n      </Button>\n    );\n  }\n  return (\n    <Button variant=\"primary\" leadingIcon={Plus} {...props}>\n      {children}\n    </Button>\n  );\n}\n\nCreateButton.displayName = 'CreateButton';\n\nexport { CreateButton };\n",
+      "content": "'use client';\n\nimport { Plus } from 'lucide-react';\nimport { Button, type ButtonProps } from '#components/ui/button';\nimport { UiLink } from '#registry/default/lib/ui-link';\n\n// ---------------------------------------------------------------------------\n// CreateButton is Button pinned to the one shape every \"new X\" entry point\n// shares: primary variant, a leading plus. `href` renders it as a link\n// (asChild + an anchor) instead of a button element.\n//\n// The link goes through UiLink, so an app that pointed UiLinkProvider at its\n// router's Link navigates in-page instead of reloading the document. With no\n// provider UiLink is a plain anchor, which is what this rendered before.\n// ---------------------------------------------------------------------------\n\nexport type CreateButtonProps = Omit<ButtonProps, 'variant' | 'leadingIcon' | 'asChild'> & {\n  href?: string;\n};\n\nfunction CreateButton({ children, href, ...props }: CreateButtonProps) {\n  if (href) {\n    return (\n      <Button variant=\"primary\" leadingIcon={Plus} asChild {...props}>\n        <UiLink to={href}>{children}</UiLink>\n      </Button>\n    );\n  }\n  return (\n    <Button variant=\"primary\" leadingIcon={Plus} {...props}>\n      {children}\n    </Button>\n  );\n}\n\nCreateButton.displayName = 'CreateButton';\n\nexport { CreateButton };\n",
       "type": "registry:ui"
     }
   ],

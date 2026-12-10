@@ -80,6 +80,7 @@ export const CUSTOM_ITEMS = new Set([
   "omit",
   "key-cap",
   "use-keyboard-nav-gate",
+  "ui-link",
   // themes (cssVars/css-only items: the elevation surface ladder and the
   // shared interaction/focus tokens)
   "surfaces",

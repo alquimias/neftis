@@ -3967,14 +3967,15 @@
       "description": "Filler for a list, table or panel with nothing in it: a line icon picked by context (table, search, filter, permission, document, calendar), a title, a description, and one action (create, navigate, or a plain handler).",
       "dependencies": [],
       "registryDependencies": [
-        "utils",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/create-button.json",
         "https://www.fluidfunctionalism.com/r/font-weight.json",
         "https://www.fluidfunctionalism.com/r/shape-context.json",
         "https://www.fluidfunctionalism.com/r/size-context.json",
-        "https://www.fluidfunctionalism.com/r/button.json",
-        "https://www.fluidfunctionalism.com/r/create-button.json",
         "https://www.fluidfunctionalism.com/r/tokens.json",
-        "https://www.fluidfunctionalism.com/r/type-scale.json"
+        "https://www.fluidfunctionalism.com/r/type-scale.json",
+        "https://www.fluidfunctionalism.com/r/ui-link.json",
+        "utils"
       ],
       "files": [
         {
@@ -4015,8 +4016,9 @@
       "description": "Button pinned to the shape every \"new X\" entry point shares: primary variant, a leading plus, optionally a link.",
       "dependencies": [],
       "registryDependencies": [
-        "utils",
-        "https://www.fluidfunctionalism.com/r/button.json"
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/ui-link.json",
+        "utils"
       ],
       "files": [
         {
