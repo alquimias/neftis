@@ -359,7 +359,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>((props, r
                 setFocusedIndex(null);
                 setActiveIndex(null);
               }}
-              className={cn('relative flex flex-col w-72 max-w-full', className)}
+              className={cn('relative flex w-full flex-col', className)}
               {...(htmlProps as HTMLAttributes<HTMLDivElement>)}
             >
               {/* Expanded item backgrounds */}
@@ -532,8 +532,12 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
             <div
               {...restRoot}
               ref={ref}
+              // Fills its container. An accordion is an in-page container, so
+              // it takes the width of whatever holds it; a width of its own
+              // sat a form's sections in 288px of a full-width card. Pass a
+              // `w-*` to size it yourself.
               className={cn(
-                "w-72 max-w-full flex flex-col gap-0.5",
+                "w-full flex flex-col gap-0.5",
                 className
               )}
               {...props}

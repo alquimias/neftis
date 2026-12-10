@@ -211,6 +211,7 @@ Systems first — their craft applies across every component below.
 
 - The trigger label renders twice in a stacked grid: an invisible semibold copy reserves the width, so the visible label animates 'wght' 400 → 550 ('opsz' 14 → 18, holding advance width within ±0.4px) on open with zero layout shift.
 - The chevron points right when collapsed and springs 90° down on expand via spring.fast; its strokeWidth also steps 1.5 → 2 when the row is open or hovered.
+- Accordion and AccordionGroup fill their container: an accordion is an in-page container, so it takes the width of whatever holds it, and a width of its own sat a form's sections in 288px of a full-width card. Pass a `w-*` to size it yourself.
 - Panel height animates to a self-measured offsetHeight pixel value, never `height:"auto"` — framer measures "auto" visually, so under a scaled ancestor the open would overshoot to scale× the real height and snap back.
 - Open uses spring.fast with bounce 0 so height "lands with the trigger's chevron" without overshoot; close takes the quicker 0.06s exit tween because "a close is a decision already made". Opacity runs ahead of height (0.06s in / 0.04s out) so the body dissolves rather than being sliced by the clip edge.
 - Reduced motion is read via useReducedMotion (not trusted to a consumer MotionConfig) and drops the height transition to duration 0; content resizing underneath an open panel (e.g. a nested accordion) also snaps, since a re-targeted spring would chase the child's animation and land late.
