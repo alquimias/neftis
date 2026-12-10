@@ -51,66 +51,114 @@
   /* Login screen's own brand palette (login-screen, changelog-timeline,
      brand-intro) — independent of the site theme; the screen handles its
      own light/dark swap through `dark:` variants instead of token-level
-     light-dark(), so these stay flat hex. */
+     light-dark(), so these stay flat hex. --brand-black names the dark fill
+     login-screen.tsx already paints by hand (bg-[#0C0D0F] and its gradient
+     stops) — the token so a consumer can reuse that exact color instead of
+     repeating the literal. */
   --brand-soft: #9395D3;
   --brand-peri: #B3B7EE;
   --brand-lavender: #A2A3BB;
   --brand-ghost: #FBF9FF;
+  --brand-black: #0C0D0F;
 }
 
 :root,
 .light,
 .dark {
+  /* ── Base seeds ──
+     The whole palette below derives from these eight colors (--fluid-accent,
+     declared separately above, is the eighth) via color-mix() — the same
+     mechanism --border already used. Override a seed from outside this file
+     (a project's own CSS, after importing globals.css) and every derived
+     token recomputes: surfaces, muted, ring/input/selected/accent, borders,
+     all of it. Defaults reproduce the exact hex this file shipped before the
+     seed system existed — this is a derivation, not a repaint.
+     --seed-destructive-light stays its own seed rather than a formula: it is
+     a hand-picked Tailwind swatch (not a linear mix of --seed-destructive
+     with the background in any simple color space — verified on both
+     themes), so deriving it would drift its tone from what shipped before. */
+  --seed-bg: light-dark(#FAFAFA, #171717);
+  --seed-fg: light-dark(#171717, #F5F5F5);
+  --seed-destructive: light-dark(#EF4444, #FCA5A5);
+  --seed-destructive-light: light-dark(#FEF2F2, #450A0A);
+  --seed-info: light-dark(#3B82F6, #93C5FD);
+  --seed-success: light-dark(#22C55E, #86EFAC);
+  --seed-warning: light-dark(#F59E0B, #FCD34D);
+
   /* ── Surfaces (8-level ladder) ──
-     Light: 2 color steps (floor, sunken) then flat #FFFFFF; shadow does the
-     work. Dark: additive white-opacity ladder over #171717. Each surface
-     pairs 1:1 with a shadow recipe (--shadow-1 .. --shadow-8). */
-  --surface-1: light-dark(#FAFAFA, #171717);
-  --surface-2: light-dark(#FCFCFC, #1E1E1E);
-  --surface-3: light-dark(#FFFFFF, #252525);
-  --surface-4: light-dark(#FFFFFF, #2C2C2C);
-  --surface-5: light-dark(#FFFFFF, #333333);
-  --surface-6: light-dark(#FFFFFF, #3A3A3A);
-  --surface-7: light-dark(#FFFFFF, #414141);
-  --surface-8: light-dark(#FFFFFF, #484848);
+     Light: 2 color steps (floor, sunken) then flat white; shadow does the
+     work. Dark: additive white-opacity ladder over --seed-bg. Each surface
+     pairs 1:1 with a shadow recipe (--shadow-1 .. --shadow-8). The mix
+     percentages are tuned so defaults (--seed-bg at its own default)
+     reproduce the exact legacy hex: `in srgb` because the dark ladder is a
+     constant +7/255 step per level, which is linear in sRGB, not oklab. */
+  --surface-1: var(--seed-bg);
+  --surface-2: light-dark(
+    color-mix(in srgb, white 40%, var(--seed-bg)),
+    color-mix(in srgb, white 3.02%, var(--seed-bg))
+  );
+  --surface-3: light-dark(white, color-mix(in srgb, white 6.03%, var(--seed-bg)));
+  --surface-4: light-dark(white, color-mix(in srgb, white 9.05%, var(--seed-bg)));
+  --surface-5: light-dark(white, color-mix(in srgb, white 12.07%, var(--seed-bg)));
+  --surface-6: light-dark(white, color-mix(in srgb, white 15.09%, var(--seed-bg)));
+  --surface-7: light-dark(white, color-mix(in srgb, white 18.10%, var(--seed-bg)));
+  --surface-8: light-dark(white, color-mix(in srgb, white 21.12%, var(--seed-bg)));
 
   /* ── Semantic tokens ── */
-  --background: var(--surface-1);
-  --foreground: light-dark(#171717, #F5F5F5);
+  --background: var(--seed-bg);
+  --foreground: var(--seed-fg);
   --card: var(--surface-3);
-  --card-foreground: light-dark(#171717, #F5F5F5);
+  --card-foreground: var(--foreground);
   /* Light `muted` decouples from surface-2: the light surface ladder is so
      compressed (#FAFAFA → #FCFCFC → #FFFFFF) that bg-muted would read as
      near-white, making anything sitting on it (Tabs track, etc.) blend
      together. A slightly more grey value gives muted real semantic presence.
-     Dark keeps the ladder value (#1E1E1E = surface-2). */
-  --muted: light-dark(#F4F4F5, #1E1E1E);
-  --muted-foreground: light-dark(#737373, #A3A3A3);
+     Dark keeps the ladder value (surface-2). */
+  --muted: light-dark(
+    color-mix(in srgb, var(--seed-fg) 2.64%, var(--seed-bg)),
+    var(--surface-2)
+  );
+  --muted-foreground: light-dark(
+    color-mix(in srgb, var(--seed-fg) 59.47%, var(--seed-bg)),
+    color-mix(in srgb, var(--seed-fg) 63.06%, var(--seed-bg))
+  );
 
-  /* ── Interactive states ── */
-  --accent: light-dark(#E5E5E5, #525252);
-  --accent-foreground: light-dark(#171717, #F5F5F5);
-  --selected: light-dark(#D4D4D4, #525252);
+  /* ── Interactive states ──
+     Deliberately neutral — a point on the --seed-fg/--seed-bg gray axis, not
+     tinted by --fluid-accent. */
+  --accent: light-dark(
+    color-mix(in srgb, var(--seed-fg) 9.25%, var(--seed-bg)),
+    color-mix(in srgb, var(--seed-fg) 26.58%, var(--seed-bg))
+  );
+  --accent-foreground: var(--foreground);
+  --selected: light-dark(
+    color-mix(in srgb, var(--seed-fg) 16.74%, var(--seed-bg)),
+    color-mix(in srgb, var(--seed-fg) 26.58%, var(--seed-bg))
+  );
 
   /* ── Borders ──
-     --border mixes from --foreground, so it tracks the theme automatically —
-     including inside nested forced scopes, where light-dark() re-resolves
-     --foreground before the mix happens. */
+     --border mixes from --foreground, so it tracks the theme (and any
+     --seed-fg override) automatically — including inside nested forced
+     scopes, where light-dark() re-resolves --foreground before the mix
+     happens. */
   --border: color-mix(in oklab, var(--foreground) 12%, transparent);
-  --ring: light-dark(#E5E5E5, #404040);
-  --input: light-dark(#E5E5E5, #404040);
+  --ring: light-dark(
+    color-mix(in srgb, var(--seed-fg) 9.25%, var(--seed-bg)),
+    color-mix(in srgb, var(--seed-fg) 18.47%, var(--seed-bg))
+  );
+  --input: var(--ring);
 
   /* ── Error / Destructive ── */
-  --destructive: light-dark(#EF4444, #FCA5A5);
-  --destructive-light: light-dark(#FEF2F2, #450A0A);
+  --destructive: var(--seed-destructive);
+  --destructive-light: var(--seed-destructive-light);
 
   /* ── Status (Banner) ──
      Error reuses --destructive. Tailwind 500s in light mode and 300s in
      dark mode (where the mark cut into a filled glyph turns dark), the same
      steps as --destructive. */
-  --info: light-dark(#3B82F6, #93C5FD);
-  --success: light-dark(#22C55E, #86EFAC);
-  --warning: light-dark(#F59E0B, #FCD34D);
+  --info: var(--seed-info);
+  --success: var(--seed-success);
+  --warning: var(--seed-warning);
 
   /* ── Accent and focus indicator ──
      --fluid-accent is the one brand color: the switch track, drop and swatch
@@ -294,6 +342,7 @@
   --color-brand-peri: var(--brand-peri);
   --color-brand-lavender: var(--brand-lavender);
   --color-brand-ghost: var(--brand-ghost);
+  --color-brand-black: var(--brand-black);
 
   /* Surface ladder — bg-surface-1..8 utilities */
   --color-surface-1: var(--surface-1);
