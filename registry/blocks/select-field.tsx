@@ -71,8 +71,9 @@ interface SelectFieldProps
   size?: ComponentProps<typeof Select>['size'];
   /** The options: SelectItem children, usually mapped from data. */
   children: ReactNode;
-  /** Lands on the trigger, so `w-full` and friends read the way they do on
-   *  SelectTrigger itself. */
+  /** Lands on the trigger, so `w-*` and friends read the way they do on
+   *  SelectTrigger itself. The trigger fills its cell by default; pass a
+   *  width here to size it to its content instead. */
   className?: string;
   /** Lands on the Field wrapper. */
   fieldClassName?: string;
@@ -141,7 +142,11 @@ const SelectField = forwardRef<HTMLButtonElement, SelectFieldProps>(function Sel
           error={error}
           placeholder={placeholder}
           icon={icon}
-          className={className}
+          // A labeled field fills its cell, as form-fields' inputs do: the
+          // bare trigger is content-wide (it also serves toolbars), which
+          // left a select short of the input beside it. A caller that wants
+          // the content's width passes its own `w-*`.
+          className={cn('w-full', className)}
           {...triggerProps}
         />
         <SelectContent className={contentClassName}>{indexed}</SelectContent>

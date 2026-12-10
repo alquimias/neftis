@@ -877,7 +877,7 @@ Systems first — their craft applies across every component below.
 - The trigger keeps the validation message: SelectField sets data-invalid on the Field so the label turns red, and hands `error` to SelectTrigger, which already draws the text under itself — one message, never two.
 - Items are indexed over one pass of the direct children, the way InputGroup indexes its fields: the popup's fluid hover walks by `index`, so a form never counts its own options. An item that already carries one keeps it, so a hand-placed option and a mapped list share a popup.
 - An item nested deeper — inside a SelectGroup, or its own wrapper component — still needs an explicit index, because the pass only reaches direct children.
-- `className` lands on the trigger, not the Field, so `w-full` reads the way it does on SelectTrigger itself; `fieldClassName` is the escape hatch for the wrapper.
+- The trigger fills its cell (`w-full`), as the text fields in form-fields do: a bare SelectTrigger is content-wide because it serves toolbars too, which left a select short of the input beside it in a form grid. `className` lands on the trigger, not the Field, so a `w-*` of your own sizes it to its content again; `fieldClassName` is the escape hatch for the wrapper.
 
 <a id="select"></a>
 ## Select

@@ -19,8 +19,11 @@ import { typeClass } from '#lib/size-context';
  *  `card={false}` to lay out the fields yourself and skip both. */
 const FORM_CARD_CLASS = 'border border-border bg-card p-6';
 
-/** 1 column, 2 from `md`, 3 from `xl`. */
-const FORM_GRID_CLASS = 'grid gap-6 md:grid-cols-2 xl:grid-cols-3';
+/** 1 column, 2 from `md`, 3 from `xl`. `w-full` is part of it: the grid
+ *  usually lands on an InputGroup, which is 288px wide on its own, and a
+ *  width is the one thing a grid class cannot leave to the host. Without it
+ *  the whole form sat in 288px of a full-width card. */
+const FORM_GRID_CLASS = 'grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3';
 
 /** Spans every column in FORM_GRID_CLASS, for a field that needs the full
  *  row (a textarea, a file input). */
