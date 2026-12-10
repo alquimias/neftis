@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-breadcrumbs",
+  "title": "Page breadcrumbs",
+  "description": "A route trail from a flat list of steps, with only the steps that changed arriving animated through the theme's reveal classes.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/standard/breadcrumb.json",
+    "https://www.fluidfunctionalism.com/r/ui-link.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/page-breadcrumbs.tsx",
+      "content": "import { useState } from 'react';\nimport {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n} from '#components/ui/breadcrumb';\nimport { UiLink } from '#registry/default/lib/ui-link';\n\n// ---------------------------------------------------------------------------\n// PageBreadcrumbs draws a route trail from a flat list of steps: every step\n// but the last is a link, the last is the current page. The app builds the\n// list from its own routes and hands it over; nothing here knows about them.\n//\n// Built on Breadcrumb, which already puts the separator inside each crumb and\n// runs one fluid hover scope across the whole trail — which is why there is no\n// separator part here.\n//\n// On a navigation only the steps that changed arrive animated, through the\n// theme's `.reveal-*` classes: the trail is diffed against the previous one\n// and everything from the first difference on is wrapped in `.reveal-items`.\n// Those steps arrive together rather than in a cascade, since the cascade's\n// step comes from `.reveal-items`' nth-child and each changed step is the only\n// child of its wrapper.\n// ---------------------------------------------------------------------------\nexport interface BreadcrumbTrailItem {\n  label: string;\n  to?: string;\n}\n\nexport function breadcrumbItemsMatch(a: BreadcrumbTrailItem, b: BreadcrumbTrailItem): boolean {\n  return a.label === b.label && (a.to ?? '') === (b.to ?? '');\n}\n\nexport function breadcrumbTrailsEqual(a: BreadcrumbTrailItem[], b: BreadcrumbTrailItem[]): boolean {\n  if (a.length !== b.length) return false;\n  return a.every((item, index) => breadcrumbItemsMatch(item, b[index]));\n}\n\n/** Índice del primer segmento que difiere respecto al trail anterior. */\nexport function getFirstChangedBreadcrumbIndex(\n  prev: BreadcrumbTrailItem[] | null,\n  next: BreadcrumbTrailItem[],\n): number {\n  if (!prev) return next.length;\n\n  let index = 0;\n  while (index < prev.length && index < next.length) {\n    if (breadcrumbItemsMatch(prev[index], next[index])) {\n      index++;\n    } else {\n      break;\n    }\n  }\n\n  return index;\n}\n\ntype BreadcrumbTrailSnapshot = {\n  items: BreadcrumbTrailItem[];\n  firstChangedIndex: number;\n};\n\nfunction createInitialTrailSnapshot(items: BreadcrumbTrailItem[]): BreadcrumbTrailSnapshot {\n  return {\n    items,\n    firstChangedIndex: items.length,\n  };\n}\n\nexport function PageBreadcrumbs({ items }: { items: BreadcrumbTrailItem[] }) {\n  const [snapshot, setSnapshot] = useState<BreadcrumbTrailSnapshot>(() =>\n    createInitialTrailSnapshot(items),\n  );\n\n  let firstChangedIndex = snapshot.firstChangedIndex;\n  if (!breadcrumbTrailsEqual(snapshot.items, items)) {\n    firstChangedIndex = getFirstChangedBreadcrumbIndex(snapshot.items, items);\n    setSnapshot({ items, firstChangedIndex });\n  }\n\n  const lastIndex = items.length - 1;\n\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        {items.map((item, index) => {\n          const isLast = index === lastIndex;\n          const crumb = isLast ? (\n            <BreadcrumbPage>{item.label}</BreadcrumbPage>\n          ) : item.to ? (\n            <BreadcrumbLink asChild>\n              <UiLink to={item.to}>{item.label}</UiLink>\n            </BreadcrumbLink>\n          ) : (\n            <span className=\"text-muted-foreground\">{item.label}</span>\n          );\n\n          return (\n            <BreadcrumbItem key={`${item.label}-${index}`}>\n              {index >= firstChangedIndex ? (\n                <span key={`${item.label}:${item.to ?? ''}`} className=\"reveal-items\">\n                  {crumb}\n                </span>\n              ) : (\n                crumb\n              )}\n            </BreadcrumbItem>\n          );\n        })}\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/page-breadcrumbs.tsx"
+    }
+  ],
+  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-breadcrumbs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-breadcrumbs.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

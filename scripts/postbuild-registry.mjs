@@ -80,6 +80,7 @@ export const CUSTOM_ITEMS = new Set([
   "omit",
   "key-cap",
   "use-keyboard-nav-gate",
+  "use-animate-when-visible",
   "ui-link",
   // themes (cssVars/css-only items: the elevation surface ladder and the
   // shared interaction/focus tokens)
@@ -96,6 +97,7 @@ export const CUSTOM_ITEMS = new Set([
   "sidebar-search-field",
   "sidebar-inset-topbar",
   "dialog-sidebar",
+  "form-fields",
   // primitive-agnostic UI components (single source under @fluid)
   "badge",
   "banner",

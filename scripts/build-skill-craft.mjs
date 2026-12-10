@@ -31,6 +31,7 @@ export const SYSTEMS = [
 export const COMPONENTS = [
   ["accordion", "Accordion"],
   ["ask-user-questions", "AskUserQuestions"],
+  ["app-status-bar", "AppStatusBar"],
   ["avatar", "Avatar"],
   ["badge", "Badge"],
   ["banner", "Banner"],
@@ -73,6 +74,7 @@ export const COMPONENTS = [
   ["radio-group", "RadioGroup"],
   ["reel-counter", "ReelCounter"],
   ["section-header", "SectionHeader"],
+  ["select-field", "Select field"],
   ["select", "Select"],
   ["separator", "Separator"],
   ["sidebar", "Sidebar"],
@@ -89,12 +91,14 @@ export const COMPONENTS = [
   ["tooltip", "Tooltip"],
 ];
 export const BLOCKS = [
+  ["page-breadcrumbs", "PageBreadcrumbs"],
   ["queued-stack", "Queued message stack (queued-stack)"],
   ["dialog-sidebar", "Settings Dialog (dialog-sidebar)"],
 ];
 export const PAGES = [
   ["sidebar-app", "App Shell (sidebar-app)"],
   ["login", "Login (login)"],
+  ["login-screen", "LoginScreen"],
   ["register", "Register (register)"],
 ];
 

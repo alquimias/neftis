@@ -67,8 +67,11 @@ export const FF_PARTS = [
   "register-page",
   "brand-intro",
   "changelog-timeline",
+  "divider",
+  "sparkle-icon",
   "ui-link",
   "use-is-mobile",
+  "use-animate-when-visible",
 ];
 
 /** Single-source items that import @base-ui/react under both flavors, so a

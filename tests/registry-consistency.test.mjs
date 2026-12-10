@@ -271,6 +271,7 @@ describe("shipped CSS variables reach installers", () => {
     /^--anchor-/, // Base UI popup positioning
     /^--available-/, // Base UI popup available-size
     /^--scroll-area-thumb-/, // Base UI ScrollArea thumb metrics
+    /^--app-status-bar-height$/, // AppStatusBar publishes its own height on its node
   ];
 
   /** Custom-property names defined by a payload's cssVars + css blocks. */

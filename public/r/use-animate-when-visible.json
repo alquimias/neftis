@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-animate-when-visible",
+  "title": "Animate when visible",
+  "description": "Flips to true once, the first time the element reaches the viewport — for entrance animations that play when a block is read, not when the page mounts.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-animate-when-visible.ts",
+      "content": "import { useEffect, useRef, useState, type RefObject } from 'react';\n\n/**\n * Flips to `true` once, the first time the element reaches the viewport — for\n * entrance animations that should play when a block is read, not when the page\n * mounts. The observer disconnects after the first hit, so the value never\n * goes back to false.\n */\nexport function useAnimateWhenVisible<T extends HTMLElement>(\n  threshold = 0.35,\n): [RefObject<T | null>, boolean] {\n  const ref = useRef<T | null>(null);\n  const [isVisible, setIsVisible] = useState(false);\n\n  useEffect(() => {\n    const element = ref.current;\n    if (!element || isVisible) return;\n\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (entry?.isIntersecting) {\n          setIsVisible(true);\n          observer.disconnect();\n        }\n      },\n      { threshold },\n    );\n\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, [isVisible, threshold]);\n\n  return [ref, isVisible];\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "categories": [
+    "hooks"
+  ],
+  "type": "registry:hook"
+}

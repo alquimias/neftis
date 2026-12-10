@@ -4381,6 +4381,128 @@
       ]
     },
     {
+      "name": "use-animate-when-visible",
+      "type": "registry:hook",
+      "title": "Animate when visible",
+      "description": "Flips to true once, the first time the element reaches the viewport — for entrance animations that play when a block is read, not when the page mounts.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-animate-when-visible.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "hooks"
+      ]
+    },
+    {
+      "name": "app-status-bar",
+      "type": "registry:block",
+      "title": "App status bar",
+      "description": "The strip at the foot of an app shell: workspace, module, user, environment, backend health and version, each in its own hoverable segment. It only paints — every value arrives as a prop.",
+      "registryDependencies": [
+        "utils",
+        "icon-context",
+        "size-context",
+        "type-scale",
+        "digit-pop-in",
+        "ui-link",
+        "surfaces",
+        "tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/app-status-bar.tsx",
+          "type": "registry:component",
+          "target": "components/app-status-bar.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/app-status-bar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#app-status-bar.",
+      "categories": [
+        "blocks"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "#22C55E"
+        },
+        "dark": {
+          "success": "#86EFAC"
+        }
+      }
+    },
+    {
+      "name": "page-breadcrumbs",
+      "type": "registry:block",
+      "title": "Page breadcrumbs",
+      "description": "A route trail from a flat list of steps, with only the steps that changed arriving animated through the theme's reveal classes.",
+      "registryDependencies": [
+        "utils",
+        "breadcrumb",
+        "ui-link"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/page-breadcrumbs.tsx",
+          "type": "registry:component",
+          "target": "components/page-breadcrumbs.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-breadcrumbs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-breadcrumbs.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "login-screen",
+      "type": "registry:block",
+      "title": "Login screen",
+      "description": "A full login page: the brand side with a staggered intro and a release timeline, the form side with email, password and the states around signing in (pending, already signed in).",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "shape-context",
+        "size-context",
+        "type-scale",
+        "button",
+        "empty-state",
+        "form-fields",
+        "page-transition-loader",
+        "digit-pop-in",
+        "use-animate-when-visible"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-screen/login-screen.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/login-screen.tsx"
+        },
+        {
+          "path": "registry/blocks/login-screen/brand-intro.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/brand-intro.tsx"
+        },
+        {
+          "path": "registry/blocks/login-screen/changelog-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/changelog-timeline.tsx"
+        },
+        {
+          "path": "registry/blocks/login-screen/divider.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/divider.tsx"
+        },
+        {
+          "path": "registry/blocks/login-screen/sparkle-icon.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/sparkle-icon.tsx"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login-screen. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#login-screen.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "select-field",
       "type": "registry:block",
       "title": "Select field",

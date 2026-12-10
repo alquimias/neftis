@@ -24,6 +24,7 @@ Systems first — their craft applies across every component below.
 - [Icons (icons-fluid)](#icons)
 - [Accordion](#accordion)
 - [AskUserQuestions](#ask-user-questions)
+- [AppStatusBar](#app-status-bar)
 - [Avatar](#avatar)
 - [Badge](#badge)
 - [Banner](#banner)
@@ -66,6 +67,7 @@ Systems first — their craft applies across every component below.
 - [RadioGroup](#radio-group)
 - [ReelCounter](#reel-counter)
 - [SectionHeader](#section-header)
+- [Select field](#select-field)
 - [Select](#select)
 - [Separator](#separator)
 - [Sidebar](#sidebar)
@@ -82,7 +84,9 @@ Systems first — their craft applies across every component below.
 - [Tooltip](#tooltip)
 - [App Shell (sidebar-app)](#sidebar-app)
 - [Login (login)](#login)
+- [LoginScreen](#login-screen)
 - [Register (register)](#register)
+- [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
 - [Settings Dialog (dialog-sidebar)](#dialog-sidebar)
 
@@ -226,6 +230,14 @@ Systems first — their craft applies across every component below.
 - A11y structure: the visible rows carry role radio/checkbox with a roving tabindex (one tab stop — first selected row, else first row), while hidden sr-only Base UI primitives carry the group plumbing; every keyboard query is scoped to `[data-fluid-hover-index]` because a bare role selector would also match the hidden primitive and land arrow focus on invisible controls.
 - Question changes restore keyboard focus to the new question's first row only when the user was actually keyboard-driving (the component's own focusedIndexRef is the modality signal, since the DOM can't distinguish); restoring after a mouse click would leave the ring stuck on screen.
 - Footer Back/Skip show ←/→ icons as keyboard hints on desktop only — mobile has no equivalent keys — while the inline per-row submit arrows stay everywhere because "those are tap affordances, not keyboard hints"; the single-select submit arrow overlays the numbered chip on hover/focus (chipPosition "left" moves it to its own right-edge slot so the action stays where the eye expects).
+
+<a id="app-status-bar"></a>
+## AppStatusBar
+
+- The bar publishes its own height as --app-status-bar-height (22px) through appStatusBarHeightStyle, so a shell can reserve the room with one var instead of repeating the number.
+- The health segment paints with var(--success) — the same semantic status colour Banner ships — so a healthy backend reads the same green across the app.
+- Segments collapse by priority as the bar narrows rather than wrapping: the bar is one line by contract, and a second line would move everything it sits under.
+- `variant="login"` drops the segments that need a session (user, tenant, module) so the same bar can sit under the login screen.
 
 <a id="avatar"></a>
 ## Avatar
@@ -858,6 +870,14 @@ Systems first — their craft applies across every component below.
 - `plain` and `accent` are two layouts, not one with a flag: accent carries the dot, the bottom border and the reveal wrapper, so a page of plain section headers ships none of that markup.
 - The accent description is indented `pl-[18px]` to clear the dot and line up with the title text, so the dot reads as a bullet for the whole block rather than for the title alone.
 
+<a id="select-field"></a>
+## Select field
+
+- The trigger keeps the validation message: SelectField sets data-invalid on the Field so the label turns red, and hands `error` to SelectTrigger, which already draws the text under itself — one message, never two.
+- Items are indexed over one pass of the direct children, the way InputGroup indexes its fields: the popup's fluid hover walks by `index`, so a form never counts its own options. An item that already carries one keeps it, so a hand-placed option and a mapped list share a popup.
+- An item nested deeper — inside a SelectGroup, or its own wrapper component — still needs an explicit index, because the pass only reaches direct children.
+- `className` lands on the trigger, not the Field, so `w-full` reads the way it does on SelectTrigger itself; `fieldClassName` is the escape hatch for the wrapper.
+
 <a id="select"></a>
 ## Select
 
@@ -1040,6 +1060,14 @@ Systems first — their craft applies across every component below.
 - Remember me is a horizontal Field, so the checkbox and its label are one target. Sign in is a full-width primary button. pending disables the fields and sets the button's loading spinner.
 - Create an account is an anchor. registerHref defaults to /register. onSubmit receives { email, password, remember } only after both fields pass, with the email trimmed.
 
+<a id="login-screen"></a>
+## LoginScreen
+
+- The brand half and the form half each reveal as they scroll into view through use-animate-when-visible, so the page settles once instead of animating everything on mount.
+- The form half sizes to 100svh minus var(--app-status-bar-height, 0px), so the screen still fits exactly when an AppStatusBar sits under it and when nothing does.
+- `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
+- The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
+
 <a id="register"></a>
 ## Register (register)
 
@@ -1050,6 +1078,13 @@ Systems first — their craft applies across every component below.
 - onSubmit runs only when name, email, and password are all clean, with { name, email, password }.
 
 # Blocks
+
+<a id="page-breadcrumbs"></a>
+## PageBreadcrumbs
+
+- Every step but the last renders as a UiLink and the last as the current page, so the trail never offers a link to where the reader already is.
+- getFirstChangedBreadcrumbIndex compares the previous trail with the next one, so only the steps that actually changed re-animate — navigating a sibling route leaves the shared prefix still.
+- breadcrumbItemsMatch compares label and target together: two steps with the same label but different routes are different steps, and the trail animates between them.
 
 <a id="queued-stack"></a>
 ## Queued message stack (queued-stack)

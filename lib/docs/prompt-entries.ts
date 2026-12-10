@@ -2367,6 +2367,127 @@ import { Input } from "#components/ui/input";
       'FormShellSkeleton / TableShellSkeleton — rows? (default 6 / 4).',
     ],
   },
+  'select-field': {
+    craft: [
+      'The trigger keeps the validation message: SelectField sets data-invalid on the Field so the label turns red, and hands `error` to SelectTrigger, which already draws the text under itself — one message, never two.',
+      "Items are indexed over one pass of the direct children, the way InputGroup indexes its fields: the popup's fluid hover walks by `index`, so a form never counts its own options. An item that already carries one keeps it, so a hand-placed option and a mapped list share a popup.",
+      'An item nested deeper — inside a SelectGroup, or its own wrapper component — still needs an explicit index, because the pass only reaches direct children.',
+      '`className` lands on the trigger, not the Field, so `w-full` reads the way it does on SelectTrigger itself; `fieldClassName` is the escape hatch for the wrapper.',
+    ],
+    usage: `import { SelectField, SelectItem } from "#components/ui/select-field";
+
+function Example() {
+  const [value, setValue] = useState("");
+  return (
+    <SelectField
+      id="tipo"
+      label="Tipo de examen"
+      placeholder="Selecciona…"
+      className="w-full"
+      value={value}
+      onValueChange={setValue}
+    >
+      {TIPOS.map((t) => (
+        <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>
+      ))}
+    </SelectField>
+  );
+}`,
+    props: [
+      'label?: ReactNode. Omitted, the trigger stands on its own and the field is label-less.',
+      'labelHidden?: boolean (default false). Keeps the label for screen readers only.',
+      'error?: string. The validation message; the trigger draws it and Field turns the label red.',
+      'placeholder?: string. Shown by the trigger while nothing is picked.',
+      'icon?: IconComponent. Leading glyph inside the trigger.',
+      'description?: ReactNode. Helper copy under the trigger, linked through aria-describedby.',
+      'value / defaultValue / onValueChange / disabled / name / required. Passed to the Select root.',
+      'size?: SizeVariant. Pins trigger and popup to one step of the size ladder.',
+      'className?: string. Lands on the trigger. fieldClassName lands on the Field, contentClassName on the popup.',
+    ],
+  },
+  'app-status-bar': {
+    craft: [
+      'The bar publishes its own height as --app-status-bar-height (22px) through appStatusBarHeightStyle, so a shell can reserve the room with one var instead of repeating the number.',
+      'The health segment paints with var(--success) — the same semantic status colour Banner ships — so a healthy backend reads the same green across the app.',
+      "Segments collapse by priority as the bar narrows rather than wrapping: the bar is one line by contract, and a second line would move everything it sits under.",
+      "`variant=\"login\"` drops the segments that need a session (user, tenant, module) so the same bar can sit under the login screen.",
+    ],
+    usage: `import { AppStatusBar } from "#components/ui/app-status-bar";
+
+function Example() {
+  return (
+    <AppStatusBar
+      environmentLabel="producción"
+      version="1.23.0"
+      productName="ERP"
+      routeLabel="Trabajadores"
+      userLabel="ana@empresa.com"
+      health={{ status: "ok", timestamp: "12:04" }}
+    />
+  );
+}`,
+    props: [
+      'environmentLabel: string. Required. The deployment the app is talking to.',
+      'version: string. Required. The build shown at the far end.',
+      "variant?: 'app' | 'login' (default 'app'). 'login' drops the session-dependent segments.",
+      'health?: AppStatusBarHealthState. Backend health; drives the success-coloured segment.',
+      'productName / moduleLabel / routeLabel / userLabel / tenantName: string. The segments, left to right.',
+      'sidebarCollapsed?: boolean. Shifts the bar to line up with a collapsed sidebar.',
+      'privacyTo / privacyLabel: string. The privacy link at the end.',
+    ],
+  },
+  'page-breadcrumbs': {
+    craft: [
+      'Every step but the last renders as a UiLink and the last as the current page, so the trail never offers a link to where the reader already is.',
+      'getFirstChangedBreadcrumbIndex compares the previous trail with the next one, so only the steps that actually changed re-animate — navigating a sibling route leaves the shared prefix still.',
+      'breadcrumbItemsMatch compares label and target together: two steps with the same label but different routes are different steps, and the trail animates between them.',
+    ],
+    usage: `import { PageBreadcrumbs } from "#components/ui/page-breadcrumbs";
+
+function Example() {
+  return (
+    <PageBreadcrumbs
+      items={[
+        { label: "Inicio", to: "/" },
+        { label: "Trabajadores", to: "/rrhh/trabajadores" },
+        { label: "Ana Pérez" },
+      ]}
+    />
+  );
+}`,
+    props: [
+      'items: BreadcrumbTrailItem[]. Each step is { label, to? }; the step without a target reads as the current page.',
+    ],
+  },
+  'login-screen': {
+    craft: [
+      'The brand half and the form half each reveal as they scroll into view through use-animate-when-visible, so the page settles once instead of animating everything on mount.',
+      'The form half sizes to 100svh minus var(--app-status-bar-height, 0px), so the screen still fits exactly when an AppStatusBar sits under it and when nothing does.',
+      '`pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.',
+      'The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.',
+    ],
+    usage: `import { LoginScreen } from "#components/ui/login-screen/login-screen";
+
+function Example() {
+  return (
+    <LoginScreen
+      brand={{ name: "ERP", tagline: "Seguridad y salud en el trabajo" }}
+      onSubmit={({ email, password }) => signIn(email, password)}
+      updates={changelog}
+      footer={<AppStatusBar variant="login" environmentLabel="producción" version="1.23.0" />}
+    />
+  );
+}`,
+    props: [
+      'onSubmit: (values: { email, password }) => void | Promise<void>. Required.',
+      'brand?: LoginBrand. Name, tagline and mark for the brand half.',
+      'showPassword?: boolean (default true). Drops the password field for a magic-link flow.',
+      'pending?: { title, description } | null. Replaces the form while a sign-in is in flight.',
+      'authenticated?: LoginScreenAuthenticated | null. Replaces the form once a session already exists.',
+      'updates?: LoginChangelogUpdate[]. Entries for the changelog timeline on the brand half.',
+      'toolbar / formFooter / footer: ReactNode. Slots above the form, under it, and under the page.',
+    ],
+  },
   'form-fields': {
     craft: [
       "FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.",
