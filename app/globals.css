@@ -47,6 +47,15 @@
   color-scheme: light dark;
   /* The accent: see "Accent and focus indicator" below. */
   --fluid-accent: #6B97FF;
+
+  /* Login screen's own brand palette (login-screen, changelog-timeline,
+     brand-intro) — independent of the site theme; the screen handles its
+     own light/dark swap through `dark:` variants instead of token-level
+     light-dark(), so these stay flat hex. */
+  --brand-soft: #9395D3;
+  --brand-peri: #B3B7EE;
+  --brand-lavender: #A2A3BB;
+  --brand-ghost: #FBF9FF;
 }
 
 :root,
@@ -279,6 +288,12 @@
   --color-destructive-light: var(--destructive-light);
   --color-hover: var(--hover);
   --color-active: var(--active);
+
+  /* Login screen brand palette — bg-brand-soft, text-brand-lavender, etc. */
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-peri: var(--brand-peri);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-ghost: var(--brand-ghost);
 
   /* Surface ladder — bg-surface-1..8 utilities */
   --color-surface-1: var(--surface-1);
@@ -1621,6 +1636,77 @@ html.transitioning *::after {
   }
 }
 /* </generated:reveal> */
+
+/* ── login-changelog-typography (changelog-timeline, login screen) ──
+   The icon in h3 has no intrinsic width/height of its own (SparkleIcon),
+   so without this rule it falls back to the browser's default SVG size. */
+
+.login-changelog-typography {
+  color: light-dark(var(--muted-foreground), var(--color-brand-lavender));
+  font-size: 0.9375rem;
+  line-height: 1.625rem;
+}
+
+.login-changelog-typography h2 {
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 1.3125rem;
+  line-height: 1.875rem;
+  letter-spacing: -0.01em;
+}
+
+.login-changelog-typography h3 {
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.login-changelog-typography h3 > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.login-changelog-typography strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.login-changelog-typography p {
+  margin-top: 0.75rem;
+}
+
+.login-changelog-typography ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.login-changelog-typography li {
+  margin-top: 0.5rem;
+  padding-left: 0.25rem;
+  line-height: 1.5rem;
+}
+
+.login-changelog-typography li::marker {
+  color: var(--color-brand-soft);
+}
+
+.login-changelog-typography > :first-child {
+  margin-top: 0;
+}
+
+.login-changelog-typography h2 + * {
+  margin-top: 0.625rem;
+}
+
+.login-changelog-typography h3 + p {
+  margin-top: 0.5rem;
+}
 
 /* ============================================================================
    7. SITE-SPECIFIC (home page bento grid, shiki code blocks)
