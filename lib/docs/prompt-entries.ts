@@ -880,6 +880,7 @@ const [value, setValue] = useState("");
   },
   'data-table': {
     craft: [
+      "The chrome's copy is the table's, not the call site's: the sort entries, the pagination bar and the empty body draw words nobody passed them, so `labels` on useDataTable sets them once and every part reads them off the table. Each count and the page phrase are functions, so plurals and word order stay the language's own; a table's own `empty` still wins over `noResults`.",
       '### State and parts',
       "TanStack Table owns every bit of state (sorting, filters, visibility, order, sizing, selection, page); the parts only read and set it, so each one is optional and any can be swapped for your own. useDataTable adds only the Columns menu's per-column text fitting, beside TanStack's state.",
       "The body is the library's Table: rows get its fluid hover highlight (rounded by the shape setting) and border fade; body rows pass their page index, header rows none.",

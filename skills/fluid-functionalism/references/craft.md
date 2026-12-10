@@ -493,6 +493,7 @@ Systems first — their craft applies across every component below.
 ## DataTable
 
 [State and parts](#data-table-state-and-parts) · [Layout and alignment](#data-table-layout-and-alignment) · [Top bar](#data-table-top-bar) · [Headers and columns](#data-table-headers-and-columns) · [Scrolling and sticky columns](#data-table-scrolling-and-sticky-columns) · [Rows, selection and keys](#data-table-rows-selection-and-keys) · [Reordering rows](#data-table-reordering-rows) · [Search, filters and empty states](#data-table-search-filters-and-empty-states) · [Saved views](#data-table-saved-views) · [Editable cells](#data-table-editable-cells) · [Sub-rows](#data-table-sub-rows) · [Loading](#data-table-loading) · [Row actions and the selection bar](#data-table-row-actions-and-the-selection-bar) · [Performance](#data-table-performance) · [Undo](#data-table-undo)
+- The chrome's copy is the table's, not the call site's: the sort entries, the pagination bar and the empty body draw words nobody passed them, so `labels` on useDataTable sets them once and every part reads them off the table. Each count and the page phrase are functions, so plurals and word order stay the language's own; a table's own `empty` still wins over `noResults`.
 
 <a id="data-table-state-and-parts"></a>
 ### State and parts

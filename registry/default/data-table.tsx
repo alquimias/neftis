@@ -272,9 +272,66 @@ interface DataTableCellEdit<TData> {
 // mutates it, so a memoized part would never see a sort or a page turn.
 // Every part that reads it opts out of the React Compiler ("use no memo").
 
+/**
+ * The copy the table's chrome draws on its own — the column header's sort
+ * entries, the pagination bar, and the body with no rows. Every table shows
+ * these without being asked to, so an app that doesn't read English has no
+ * call site to put its own words in: they are set once here, on the table,
+ * and every part reads them from it.
+ *
+ * Only the chrome. Copy that belongs to one table (a column's header, an
+ * empty body's own wording) stays where it is: `empty` on DataTable still
+ * wins over `noResults`.
+ */
+interface DataTableLabels {
+  /** The column header menu's sort entries. */
+  sortAscending?: string;
+  sortDescending?: string;
+  clearSort?: string;
+  /** The pagination bar. `page` builds the whole phrase, so a language that
+   *  orders it differently can. */
+  rowsPerPage?: string;
+  page?: (page: number, pageCount: number) => string;
+  previousPage?: string;
+  nextPage?: string;
+  /** The count at the bar's left: how many rows are selected, how many of
+   *  the result this page shows, or the result's size. Each builds the
+   *  whole phrase, so plurals and word order are the language's own. */
+  rowsSelected?: (selected: number, total: number) => string;
+  rowsOnPage?: (shown: number, total: number) => string;
+  rowTotal?: (total: number) => string;
+  /** The body with no rows, when the table doesn't pass its own `empty`. */
+  noResults?: string;
+}
+
+const DATA_TABLE_LABELS: Required<DataTableLabels> = {
+  sortAscending: 'Sort ascending',
+  sortDescending: 'Sort descending',
+  clearSort: 'Clear sort',
+  rowsPerPage: 'Rows per page',
+  page: (page, pageCount) => `Page ${page} of ${pageCount}`,
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  rowsSelected: (selected, total) =>
+    `${selected} of ${total} ${total === 1 ? 'row' : 'rows'} selected`,
+  rowsOnPage: (shown, total) => `${shown} / ${total} rows`,
+  rowTotal: (total) => `${total} ${total === 1 ? 'row' : 'rows'}`,
+  noResults: 'No results',
+};
+
+/** The labels a part reads, defaults filled in, for a part handed a table
+ *  that never went through useDataTable. */
+function labelsOf<TData>(table: TanStackTable<TData>): Required<DataTableLabels> {
+  const own = (table as Partial<DataTableExtras>).labels;
+  return own ?? DATA_TABLE_LABELS;
+}
+
 type UseDataTableOptions<TData> = Omit<TableOptions<TData>, 'getCoreRowModel'> & {
   /** Rows per page. @default 10 */
   pageSize?: number;
+  /** The copy the chrome draws on its own. Anything left out keeps its
+   *  English default. */
+  labels?: DataTableLabels;
   /** Starts with the filter chips row tucked away while filters are set
    *  (the DataTableFilters button shows it): for a table that opens on a
    *  saved view, where the view's name says what is filtered. @default false */
@@ -321,6 +378,7 @@ function useDataTable<TData>({
   pageSize = 10,
   filtersHidden: startFiltersHidden = false,
   onFiltersHiddenChange,
+  labels,
   initialState,
   ...options
 }: UseDataTableOptions<TData>) {
@@ -477,6 +535,13 @@ function useDataTable<TData>({
   // One function for the table's life too: effects keyed on it (the
   // selection bar watching the table) must not re-run on every change.
   const getRootElement = useCallback(() => rootRef.current(), []);
+  // The chrome's copy, defaults filled in. Keyed on the object the caller
+  // passes, so an app that hands over a module-level constant (the usual
+  // shape) never rebuilds the table's view for it.
+  const resolvedLabels = useMemo<Required<DataTableLabels>>(
+    () => (labels ? { ...DATA_TABLE_LABELS, ...labels } : DATA_TABLE_LABELS),
+    [labels],
+  );
   // The chips row tucked away by its button (DataTableFilters, which
   // toggles the row while filters are set). The filters stay on.
   const [filtersHidden, setFiltersHidden] = useState(startFiltersHidden);
@@ -504,6 +569,7 @@ function useDataTable<TData>({
         getRootElement,
         filterRequest,
         _registerChips: registerChips,
+        labels: resolvedLabels,
         filtersHidden,
         // The reader's own press on the DataTableFilters button: the one
         // change that is reported. Set from code (setFiltersHidden below,
@@ -546,7 +612,7 @@ function useDataTable<TData>({
         },
       }) as DataTableInstance<TData>,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- state is the trigger
-    [table, state, columnLines, filterRequest, chipsMounted, filtersHidden],
+    [table, state, columnLines, filterRequest, chipsMounted, filtersHidden, resolvedLabels],
   );
 }
 
@@ -556,6 +622,9 @@ type ColumnLines = 1 | 2 | 'wrap';
  *  per-column text fitting. */
 interface DataTableExtras {
   columnLines: Record<string, ColumnLines>;
+  /** The copy the chrome draws on its own, defaults filled in. Set through
+   *  useDataTable's `labels`. */
+  labels: Required<DataTableLabels>;
   /** Records the table's layout so the next change to it animates. Call it
    *  right before a change of your own (columns, wrapping, alignment). */
   captureLayout: () => void;
@@ -3590,7 +3659,7 @@ function DataTable<TData>({
             <TableEmpty
               columns={columnCount}
               rows={heldRows}
-              title={empty?.title ?? 'No results'}
+              title={empty?.title ?? labelsOf(table).noResults}
               // With filters set, the way back is taking one off: unless you
               // say otherwise, the body says so and offers to clear them.
               description={
@@ -4038,6 +4107,9 @@ function DataTableColumnHeader<TData, TValue>({
   const Arrow = icons['arrow-up'];
   const ctx = useContext(HeaderMenuContext);
   const table = ctx?.table as TanStackTable<TData> | undefined;
+  // A header outside a DataTable has no table to read the copy from, so it
+  // falls back to the defaults rather than rendering nothing.
+  const labels = table ? labelsOf(table) : DATA_TABLE_LABELS;
   const [menuOpen, setMenuOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   // The table keeps this header pressed while its menu is open.
@@ -4121,18 +4193,18 @@ function DataTableColumnHeader<TData, TValue>({
   if (canSort) {
     items.push(
       {
-        label: 'Sort ascending',
+        label: labels.sortAscending,
         icon: icons['arrow-up'],
         onSelect: () => column.toggleSorting(false),
       },
       {
-        label: 'Sort descending',
+        label: labels.sortDescending,
         icon: icons['arrow-down'],
         onSelect: () => column.toggleSorting(true),
       },
     );
     if (sorted)
-      items.push({ label: 'Clear sort', icon: icons.x, onSelect: () => column.clearSorting() });
+      items.push({ label: labels.clearSort, icon: icons.x, onSelect: () => column.clearSorting() });
   }
   if (canFilter)
     items.push({
@@ -8891,6 +8963,7 @@ function DataTablePagination<TData>({
   className,
 }: DataTablePaginationProps<TData>) {
   'use no memo';
+  const labels = labelsOf(table);
   const sizeClasses = useSize(size);
   const icons = useIcons();
   const Prev = icons['arrow-left'];
@@ -8916,22 +8989,25 @@ function DataTablePagination<TData>({
       {/* 8px in, on the selection checkbox's line, like the search icon. */}
       <span aria-live="polite" className="pl-2">
         {selected > 0
-          ? `${selected} of ${total} ${total === 1 ? 'row' : 'rows'} selected`
+          ? labels.rowsSelected(selected, total)
           : pageCount > 1
             ? // The rows this page shows against the result: "10 / 35 rows".
-              `${Math.max(0, Math.min(pageSize, total - (page - 1) * pageSize))} / ${total} rows`
-            : `${total} ${total === 1 ? 'row' : 'rows'}`}
+              labels.rowsOnPage(
+                Math.max(0, Math.min(pageSize, total - (page - 1) * pageSize)),
+                total,
+              )
+            : labels.rowTotal(total)}
       </span>
       {/* On a narrow bar the two groups wrap as wholes; their words don't. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 whitespace-nowrap">
         {sizes.length > 0 && (
           // A borderless select, so it reads as part of the sentence.
           <span className="flex items-center gap-1">
-            Rows per page
+            {labels.rowsPerPage}
             <Select value={String(pageSize)} onValueChange={(v) => table.setPageSize(Number(v))}>
               <SelectTrigger
                 variant="borderless"
-                aria-label="Rows per page"
+                aria-label={labels.rowsPerPage}
                 className="w-auto min-w-0 gap-1 px-2"
               />
               <SelectContent>
@@ -8946,26 +9022,26 @@ function DataTablePagination<TData>({
         )}
         <span className="flex items-center gap-1">
           <span>
-            Page {page} of {pageCount}
+            {labels.page(page, pageCount)}
           </span>
           {/* The arrows share one gliding tooltip. */}
           <TooltipGroup>
-            <Tooltip content="Previous page">
+            <Tooltip content={labels.previousPage}>
               <Button
                 variant="ghost"
                 size={iconSize}
-                aria-label="Previous page"
+                aria-label={labels.previousPage}
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
               >
                 <Prev />
               </Button>
             </Tooltip>
-            <Tooltip content="Next page">
+            <Tooltip content={labels.nextPage}>
               <Button
                 variant="ghost"
                 size={iconSize}
-                aria-label="Next page"
+                aria-label={labels.nextPage}
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
               >
@@ -9309,6 +9385,7 @@ export {
 };
 export type {
   DataTableInstance,
+  DataTableLabels,
   DataTableEditor,
   DataTableSelectOption,
   DataTableCellEdit,
