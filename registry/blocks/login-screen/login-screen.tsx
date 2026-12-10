@@ -123,7 +123,7 @@ export function LoginScreen({
         <LoginBrandIntro {...brand} />
 
         <form onSubmit={(event) => void handleSubmit(event)} className="login-form space-y-4">
-          <InputGroup className="gap-4">
+          <InputGroup className="w-full gap-4">
             <InputField
               id="login-username"
               label="Correo electrónico"
