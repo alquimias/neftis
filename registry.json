@@ -4379,6 +4379,29 @@
       ]
     },
     {
+      "name": "select-field",
+      "type": "registry:block",
+      "title": "Select field",
+      "description": "A labeled select as one form row: a FieldLabel over the trigger, the options as children, and the validation message the trigger draws under itself. Items are indexed for you, the way InputGroup indexes its fields.",
+      "registryDependencies": [
+        "utils",
+        "icon-context",
+        "select",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/select-field.tsx",
+          "type": "registry:component",
+          "target": "components/select-field.tsx"
+        }
+      ],
+      "docs": "Docs & live playground for the select it composes: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "entity-form-dialog-shell",
       "type": "registry:block",
       "title": "Entity form dialog shell",
