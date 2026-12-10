@@ -1392,6 +1392,8 @@ export function FrozenTable() {
     data,
     columns: accountColumns,
     getRowId: (a) => a.id,
+    // Named here: useDataTable freezes nothing on its own.
+    initialState: { columnPinning: { left: ['select', 'company'], right: ['actions'] } },
   });
   const ready = useFontsReady();
   // The section opens a little way into its scroll: the frozen edges'
@@ -1456,13 +1458,16 @@ const columns: ColumnDef<Account>[] = [
   rowActionsColumn<Account>((row) => <MenuItem index={0} label="Copy email" onSelect={() => copy(row.original.email)} />),
 ];
 
-// Out of the box: the boxes and the first data column stay on the left,
-// the row menus on the right, once the table scrolls sideways.
-const table = useDataTable({ data: accounts, columns });
+// Nothing is frozen until you name it: the ids to keep on each side, in
+// order. They only stick once the table scrolls sideways.
+const table = useDataTable({
+  data: accounts,
+  columns,
+  initialState: { columnPinning: { left: ["select", "company"], right: ["actions"] } },
+});
 
-// Or choose them (ids, in order), or turn pinning off:
-// useDataTable({ data, columns, initialState: { columnPinning: { left: ["select", "company", "contact"], right: [] } } })
-// useDataTable({ data, columns, enableColumnPinning: false })
+// Without it the table scrolls whole. To drop Freeze from the header
+// menus as well: useDataTable({ data, columns, enableColumnPinning: false })
 
 <DataTableTitle table={table}>Accounts</DataTableTitle>
 <DataTable table={table} resizeColumns />`;

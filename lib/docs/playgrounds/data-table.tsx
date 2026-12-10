@@ -631,8 +631,12 @@ export function buildDataTablePlaygroundCode(o: PlayState): string {
     `  initialState: {`,
     ...(o.rowReorder ? [] : [`    sorting: ${sorting},`]),
     `    columnVisibility: { fluidHover: false },`,
-    ...(o.pinning !== o.pinRight
-      ? [`    // Sticky on one side only.`, `    columnPinning: ${pinningCode(o)},`]
+    ...(o.pinning || (o.pinRight && o.rowActions)
+      ? [
+          `    // The columns that stay in view as the table scrolls sideways.`,
+          `    // useDataTable pins none of them on its own.`,
+          `    columnPinning: ${pinningCode(o)},`,
+        ]
       : []),
     `  },`,
     `});`,
@@ -983,8 +987,8 @@ export function DataTablePlayground({
     initialState: {
       sorting: [{ id: 'added', desc: true }],
       columnVisibility: { fluidHover: false },
-      // Set by hand rather than left to useDataTable, which pins nothing
-      // when the table starts with pinning off.
+      // Set by hand: useDataTable pins nothing on its own, so the
+      // playground names the columns it wants frozen.
       columnPinning: { left: ['drag', 'select', 'name'], right: ['actions'] },
     },
   });

@@ -177,9 +177,10 @@ export default function DataTableDoc() {
 
       <DocSection title="Frozen columns">
         <p className="text-site-body text-muted-foreground">
-          Scroll sideways: the boxes and the first column stay on the left, the row menus on the
-          right. A hairline marks each frozen edge while content passes under it. Open a
-          header&apos;s menu to freeze the columns up to it.
+          Nothing is frozen until you name it. Here the boxes and the first column stay on the
+          left and the row menus on the right: scroll sideways and a hairline marks each frozen
+          edge while content passes under it. Open a header&apos;s menu to freeze the columns up
+          to it.
         </p>
         <ComponentPreview code={frozenCode}>
           <FrozenTable />

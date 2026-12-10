@@ -358,20 +358,6 @@ function defId<TData>(def: ColumnDef<TData, unknown>): string | undefined {
 const LEADING_COLUMNS = ['drag', 'select'];
 const UTILITY_COLUMNS = new Set([...LEADING_COLUMNS, 'actions']);
 
-/** The definitions that become columns, through any column groups. */
-function leafDefs<TData>(defs: ColumnDef<TData, unknown>[]): ColumnDef<TData, unknown>[] {
-  return defs.flatMap((def) => ('columns' in def && def.columns ? leafDefs(def.columns) : [def]));
-}
-
-function defaultPinning<TData>(columns: ColumnDef<TData, unknown>[]) {
-  const ids = leafDefs(columns).map(defId);
-  const first = ids.find((id) => id !== undefined && !UTILITY_COLUMNS.has(id));
-  return {
-    left: [...LEADING_COLUMNS.filter((id) => ids.includes(id)), ...(first ? [first] : [])],
-    right: ids.includes('actions') ? ['actions'] : [],
-  };
-}
-
 /** useReactTable with the row models every part here reads: sorted,
  *  filtered and paginated. Anything TanStack accepts still goes through. */
 function useDataTable<TData>({
@@ -437,14 +423,15 @@ function useDataTable<TData>({
     },
     globalFilterFn: options.globalFilterFn ?? dataTableSearchFn,
     initialState: {
-      // A wide table keeps its edges in view: the boxes and the first data
-      // column on the left, the row menus on the right. They only stick
-      // once the table scrolls sideways. Pass `columnPinning` to choose
-      // others, or `enableColumnPinning: false` for none.
-      columnPinning:
-        options.enableColumnPinning === false
-          ? { left: [], right: [] }
-          : defaultPinning(options.columns),
+      // Nothing sticks on its own: a wide table scrolls whole, and its
+      // first column reads like every other one. A frozen cell is opaque
+      // at rest (PinLayers), so on a surface that is not the page color it
+      // shows as a column of a different shade. Pass `columnPinning` to
+      // keep chosen edges in view, as in
+      // `{ left: ['select', 'name'], right: ['actions'] }`, or
+      // `enableColumnPinning: false` to drop Freeze from the header menus
+      // as well.
+      columnPinning: { left: [], right: [] },
       ...initialState,
       pagination: { pageIndex: 0, pageSize, ...initialState?.pagination },
     },

@@ -477,9 +477,10 @@ function dataTableDemoFile(p: DataTablePreset): string {
   l.push(`    initialState: {`);
   if (!move) l.push(`      sorting: ${sorting},`);
   l.push(`      columnVisibility: { fluidHover: false },`);
-  if (p.pinning !== p.pinRight) {
-    // Sticky on one side only: the left the boxes and the first column,
-    // the right the row menus.
+  if (p.pinning || (p.pinRight && p.rowActions)) {
+    // The columns that stay in view as the table scrolls sideways, which
+    // useDataTable pins none of on its own: the left the boxes and the
+    // first column, the right the row menus.
     const left = p.pinning
       ? [...(move ? [`"drag"`] : []), ...(p.selection ? [`"select"`] : []), `"name"`]
       : [];
