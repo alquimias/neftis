@@ -16,6 +16,7 @@ import {
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { InputField as RegistryInputField, InputGroup as RegistryInputGroup } from '#components/ui/input-group';
 import { Checkbox as RegistryCheckbox } from '#components/ui/checkbox';
+import { DatePicker, type DatePickerSingleProps } from '#components/ui/date-picker';
 import {
   Field,
   FieldDescription,
@@ -24,7 +25,7 @@ import {
 } from '#components/ui/field';
 import { cn } from '#lib/utils';
 import { useShape } from '#lib/shape-context';
-import { useSize } from '#lib/size-context';
+import { useSize, type SizeVariant } from '#lib/size-context';
 
 // ---------------------------------------------------------------------------
 // react-hook-form bindings over InputGroup's InputField and Checkbox: each
@@ -114,6 +115,116 @@ function FormInputField<T extends FieldValues>({ control, name, ...props }: Form
   );
 }
 
+/** Local calendar date (no time, no UTC shift) as `yyyy-mm-dd`, the shape
+ *  every `type="date"` field in the app stores. Parsed from its own digits
+ *  rather than `new Date(iso)`, which reads an unqualified ISO string as UTC
+ *  midnight and can land on the previous day west of Greenwich. */
+function parseIsoDate(value: unknown): Date | undefined {
+  if (typeof value !== 'string') return undefined;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return undefined;
+  const [, year, month, day] = match;
+  return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
+function formatIsoDate(date: Date | undefined): string {
+  if (!date) return '';
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+type DateFieldProps = Pick<
+  DatePickerSingleProps,
+  'variant' | 'placeholder' | 'disabled' | 'clearable' | 'calendarProps' | 'typeable'
+> & {
+  label: ReactNode;
+  /** `yyyy-mm-dd`, the same shape a native `type="date"` field reports;
+   *  empty string is the field's "no date" state. */
+  value?: string;
+  onChange: (value: string) => void;
+  name?: string;
+  error?: string;
+  /** Keeps the label for screen readers only, for a field whose column
+   *  header already names it. */
+  hideLabel?: boolean;
+  description?: ReactNode;
+  size?: SizeVariant;
+  id?: string;
+  /** Lands on the Field wrapper. */
+  className?: string;
+};
+
+/** DatePicker in the Field shape (label, description, error), talking
+ *  `yyyy-mm-dd` strings at its edges like InputField's `type="date"` does —
+ *  DatePicker itself works in `Date` objects, converted right at the call.
+ *  The string is parsed from its own digits, never `new Date(iso)`, which
+ *  reads an unqualified ISO string as UTC midnight and can land a day early
+ *  west of Greenwich. */
+function DateField({
+  label,
+  value,
+  onChange,
+  name,
+  error,
+  hideLabel,
+  description,
+  id,
+  className,
+  // A form row's date is usually a known value (a birth date, a contract
+  // term), not one the person is browsing toward — typing it is faster than
+  // opening the calendar every time, so this block defaults DatePicker's own
+  // `typeable` to on. Pass `typeable={false}` to go back to pick-only.
+  typeable = true,
+  ...pickerProps
+}: DateFieldProps) {
+  return (
+    <Field data-invalid={error ? true : undefined} className={className}>
+      <FieldLabel htmlFor={id} className={cn(hideLabel && 'sr-only')}>
+        {label}
+      </FieldLabel>
+      <DatePicker
+        {...pickerProps}
+        id={id}
+        name={name}
+        mode="single"
+        typeable={typeable}
+        value={parseIsoDate(value)}
+        onValueChange={(date) => onChange(formatIsoDate(date))}
+      />
+      {description ? <FieldDescription className="pl-3">{description}</FieldDescription> : null}
+      <FieldError>{error}</FieldError>
+    </Field>
+  );
+}
+
+type FormDateFieldProps<T extends FieldValues> = Omit<DateFieldProps, 'value' | 'onChange' | 'error' | 'name'> & {
+  control: Control<T>;
+  name: FieldPath<T>;
+};
+
+/** Controller binding for DateField: reads and writes through react-hook-
+ *  form's field state, including the field's own validation message — the
+ *  form side never has to know the control switched to a popover calendar. */
+function FormDateField<T extends FieldValues>({ control, name, ...props }: FormDateFieldProps<T>) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => (
+        <DateField
+          {...props}
+          name={field.name}
+          value={field.value == null ? '' : String(field.value)}
+          onChange={field.onChange}
+          error={fieldState.error?.message}
+        />
+      )}
+    />
+  );
+}
+
 interface InputFileFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value'> {
   label: string;
@@ -191,5 +302,12 @@ function Checkbox({ label, labelClassName, fieldClassName, id, className, ...pro
   );
 }
 
-export { Checkbox, InputField, InputFileField, InputGroup, FormInputField };
-export type { CheckboxProps, InputFieldProps, InputFileFieldProps, FormInputFieldProps };
+export { Checkbox, DateField, InputField, InputFileField, InputGroup, FormInputField, FormDateField };
+export type {
+  CheckboxProps,
+  DateFieldProps,
+  InputFieldProps,
+  InputFileFieldProps,
+  FormInputFieldProps,
+  FormDateFieldProps,
+};

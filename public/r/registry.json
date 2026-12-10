@@ -4356,7 +4356,7 @@
       "name": "form-fields",
       "type": "registry:block",
       "title": "Form fields (react-hook-form)",
-      "description": "react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs in the Field shape. Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message.",
+      "description": "react-hook-form Controller bindings over InputField, Checkbox and DatePicker, plus InputFileField for native file inputs in the Field shape. Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message. FormDateField keeps a yyyy-mm-dd string on the form side while DatePicker works in Date objects.",
       "dependencies": [
         "react-hook-form"
       ],
@@ -4366,7 +4366,8 @@
         "https://www.fluidfunctionalism.com/r/size-context.json",
         "https://www.fluidfunctionalism.com/r/input-group.json",
         "https://www.fluidfunctionalism.com/r/checkbox.json",
-        "https://www.fluidfunctionalism.com/r/field.json"
+        "https://www.fluidfunctionalism.com/r/field.json",
+        "https://www.fluidfunctionalism.com/r/date-picker.json"
       ],
       "files": [
         {
