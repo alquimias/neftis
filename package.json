@@ -14,12 +14,13 @@
     "reveal-css": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-reveal.mjs",
     "google-fonts": "node scripts/generate-google-fonts.mjs",
     "preset:sources": "node scripts/build-preset-sources.mjs",
-    "registry:build": "npm run type-scale && npm run reveal-css && shadcn build && node scripts/postbuild-registry.mjs",
+    "registry:build": "npm run type-scale && npm run reveal-css && npm run marketing-tokens && shadcn build && node scripts/postbuild-registry.mjs",
     "deps:inventory": "node scripts/deps-watch/inventory.mjs",
     "deps:popups": "node scripts/deps-watch/verify-popups.mjs",
     "deps:install": "node scripts/deps-watch/install-check.mjs",
     "og": "node scripts/og-export.mjs",
-    "og:video": "node scripts/og-video-export.mjs"
+    "og:video": "node scripts/og-video-export.mjs",
+    "marketing-tokens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-marketing-tokens.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -96,7 +97,7 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.10"
   },
-  "description": "Neftis — registro de componentes Fluid Functionalism",
+  "description": "Neftis \u2014 registro de componentes Fluid Functionalism",
   "sideEffects": [
     "**/*.css"
   ],

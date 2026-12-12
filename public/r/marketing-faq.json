@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-faq",
+  "title": "Marketing FAQ",
+  "description": "The questions a reader needs answered before they sign up, on native details and summary: 56px targets, a 17px question, a plus that does not spin, and answers Ctrl+F can find while closed.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-faq.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// The questions a reader has to have answered before they will create an\n// account.\n//\n// This is NOT the registry's Accordion, and the reason is the same one the\n// marketing CTA is not the Button: the Accordion is an app control, pinned\n// to the 36/28px size ladder with the system's chevron and its fluid hover\n// highlight, and it is right for a settings panel. A FAQ row is a 56px\n// target carrying a 17px question, read once, on a page where nothing else\n// is hoverable. Restyling the Accordion into that shape would fight every\n// behavior it already has.\n//\n// So it is built on `details` and `summary`, which is HTML and not a second\n// component library. That buys 3 things no React disclosure gives for free:\n// it works before hydration, Ctrl+F finds text inside a closed answer in\n// Chrome, and the open state needs no component state at all.\n//\n// The marker is a `+` that does not rotate. Nothing else on this page\n// animates on open, and a spinning glyph next to still type reads as a\n// mistake.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingFaqItem {\n  /** The question, as the reader would ask it. */\n  question: ReactNode;\n  /** The answer. Held to a 56ch measure, because an answer longer than a\n   *  short paragraph means the question belongs on a page of its own. */\n  answer: ReactNode;\n  /** Open on load. At most 1, and usually none: an open row shifts every\n   *  question under it. */\n  defaultOpen?: boolean;\n}\n\nexport interface MarketingFaqProps {\n  items: readonly MarketingFaqItem[];\n  className?: string;\n}\n\nexport function MarketingFaq({ items, className }: MarketingFaqProps) {\n  return (\n    <div className={cn('border-t border-marketing-line-strong', className)}>\n      {items.map((item, index) => (\n        <details\n          // The questions are fixed copy and never reorder, so the index is\n          // a stable key. They are nodes, with no id of their own.\n          key={index}\n          open={item.defaultOpen}\n          className=\"border-b border-marketing-line-strong\"\n        >\n          <summary\n            // list-none plus the marker rule below removes the native\n            // triangle in every engine; without both, Safari keeps it.\n            className={cn(\n              marketingType('subtitle'), 'flex min-h-14 cursor-pointer list-none items-center gap-4 py-3',\n              '[&::-webkit-details-marker]:hidden [&::marker]:content-none',\n              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',\n            )}\n            style={{ fontVariationSettings: fontWeights.semibold }}\n          >\n            {item.question}\n            <span\n              aria-hidden\n              className=\"ml-auto text-[length:var(--fs-marketing-title)] text-marketing-faint\"\n              style={{ fontVariationSettings: fontWeights.normal }}\n            >\n              +\n            </span>\n          </summary>\n          <p\n            className={cn(marketingType('body'), 'mt-0 mb-5 max-w-[56ch] text-marketing-muted')}\n            style={{ fontVariationSettings: fontWeights.normal }}\n          >\n            {item.answer}\n          </p>\n        </details>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-faq.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-faq.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

@@ -4617,6 +4617,616 @@
       "categories": [
         "blocks"
       ]
+    },
+    {
+      "name": "marketing-tokens",
+      "type": "registry:item",
+      "title": "Marketing tokens",
+      "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, so it repaints with the app.",
+      "registryDependencies": [
+        "tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/marketing-type.ts",
+          "type": "registry:lib",
+          "target": "lib/marketing-type.ts"
+        }
+      ],
+      "categories": [
+        "theme"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-marketing-bg": "var(--marketing-bg)",
+          "color-marketing-surface": "var(--marketing-surface)",
+          "color-marketing-sunk": "var(--marketing-sunk)",
+          "color-marketing-ink": "var(--marketing-ink)",
+          "color-marketing-muted": "var(--marketing-muted)",
+          "color-marketing-faint": "var(--marketing-faint)",
+          "color-marketing-line": "var(--marketing-line)",
+          "color-marketing-line-strong": "var(--marketing-line-strong)",
+          "color-marketing-brand": "var(--marketing-brand)",
+          "color-marketing-brand-ink": "var(--marketing-brand-ink)",
+          "color-marketing-brand-soft": "var(--marketing-brand-soft)",
+          "color-marketing-on-brand": "var(--marketing-on-brand)",
+          "color-marketing-on-brand-invert": "var(--marketing-on-brand-invert)",
+          "color-marketing-red": "var(--marketing-red)",
+          "color-marketing-red-soft": "var(--marketing-red-soft)",
+          "color-marketing-green": "var(--marketing-green)",
+          "color-marketing-green-soft": "var(--marketing-green-soft)",
+          "radius-marketing-band": "var(--marketing-radius-band)",
+          "radius-marketing-card": "var(--marketing-radius-card)",
+          "radius-marketing-cta": "var(--marketing-radius-cta)",
+          "radius-marketing-tile": "var(--marketing-radius-tile)",
+          "radius-marketing-control": "var(--marketing-radius-control)",
+          "radius-marketing-chip": "var(--marketing-radius-chip)",
+          "radius-marketing-mark": "var(--marketing-radius-mark)",
+          "shadow-marketing": "var(--marketing-shadow)"
+        },
+        "light": {
+          "marketing-bg": "light-dark(var(--brand-ghost), var(--brand-black))",
+          "marketing-surface": "light-dark(white, color-mix(in oklab, var(--brand-peri) 6%, var(--brand-black)))",
+          "marketing-sunk": "light-dark( color-mix(in oklab, var(--brand-lavender) 10%, var(--brand-ghost)), color-mix(in oklab, var(--brand-peri) 9%, var(--brand-black)) )",
+          "marketing-ink": "light-dark(var(--brand-black), var(--brand-ghost))",
+          "marketing-muted": "light-dark( color-mix(in oklab, var(--brand-lavender) 46%, var(--brand-black)), color-mix(in oklab, var(--brand-lavender) 78%, white) )",
+          "marketing-faint": "light-dark( color-mix(in oklab, var(--brand-lavender) 63%, var(--brand-black)), color-mix(in oklab, var(--brand-lavender) 90%, var(--brand-black)) )",
+          "marketing-line": "light-dark( color-mix(in oklab, var(--brand-black) 9%, transparent), color-mix(in oklab, var(--brand-ghost) 8%, transparent) )",
+          "marketing-line-strong": "light-dark( color-mix(in oklab, var(--brand-black) 16%, transparent), color-mix(in oklab, var(--brand-ghost) 15%, transparent) )",
+          "marketing-brand": "var(--brand-soft)",
+          "marketing-brand-ink": "light-dark(var(--brand-indigo), var(--brand-peri))",
+          "marketing-brand-soft": "light-dark( color-mix(in oklab, var(--brand-soft) 13%, var(--brand-ghost)), color-mix(in oklab, var(--brand-soft) 14%, transparent) )",
+          "marketing-on-brand": "var(--brand-black)",
+          "marketing-on-brand-invert": "var(--brand-ghost)",
+          "marketing-red": "var(--destructive)",
+          "marketing-red-soft": "light-dark( color-mix(in oklab, var(--destructive) 10%, var(--brand-ghost)), color-mix(in oklab, var(--destructive) 22%, var(--brand-black)) )",
+          "marketing-green": "var(--success)",
+          "marketing-green-soft": "light-dark( color-mix(in oklab, var(--success) 12%, var(--brand-ghost)), color-mix(in oklab, var(--success) 20%, var(--brand-black)) )",
+          "marketing-shadow-light": "0 1px 2px color-mix(in oklab, var(--brand-black) 4%, transparent), 0 8px 24px -12px color-mix(in oklab, var(--brand-black) 12%, transparent)",
+          "marketing-shadow-dark": "0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6)",
+          "marketing-shadow": "var(--marketing-shadow-light)",
+          "marketing-page": "1200px",
+          "marketing-gutter": "clamp(20px, 4vw, 40px)",
+          "marketing-section-y": "clamp(72px, 10vw, 128px)",
+          "marketing-topbar-h": "60px",
+          "marketing-radius-band": "18px",
+          "marketing-radius-card": "14px",
+          "marketing-radius-cta": "10px",
+          "marketing-radius-tile": "9px",
+          "marketing-radius-control": "8px",
+          "marketing-radius-chip": "5px",
+          "marketing-radius-mark": "2px",
+          "marketing-h-cta": "48px",
+          "marketing-h-cta-plan": "46px",
+          "marketing-h-control": "36px",
+          "font-marketing-mono": "ui-monospace, Menlo, monospace",
+          "fs-marketing-display": "clamp(40px, 7vw, 84px)",
+          "lh-marketing-display": "1",
+          "ls-marketing-display": "-0.04em",
+          "fs-marketing-headline-xl": "clamp(34px, 5.4vw, 68px)",
+          "lh-marketing-headline-xl": "1.02",
+          "ls-marketing-headline-xl": "-0.04em",
+          "fs-marketing-headline-lg": "clamp(32px, 4.6vw, 56px)",
+          "lh-marketing-headline-lg": "1.04",
+          "ls-marketing-headline-lg": "-0.035em",
+          "fs-marketing-headline": "clamp(30px, 4.2vw, 50px)",
+          "lh-marketing-headline": "1.08",
+          "ls-marketing-headline": "-0.03em",
+          "fs-marketing-quote": "clamp(22px, 2.4vw, 28px)",
+          "lh-marketing-quote": "1.3",
+          "ls-marketing-quote": "-0.02em",
+          "fs-marketing-lead": "clamp(17px, 1.6vw, 20px)",
+          "lh-marketing-lead": "1.55",
+          "ls-marketing-lead": "0em",
+          "fs-marketing-price": "36px",
+          "lh-marketing-price": "1.1",
+          "ls-marketing-price": "-0.03em",
+          "fs-marketing-title": "22px",
+          "lh-marketing-title": "1.25",
+          "ls-marketing-title": "-0.02em",
+          "fs-marketing-title-sm": "20px",
+          "lh-marketing-title-sm": "1.3",
+          "ls-marketing-title-sm": "-0.015em",
+          "fs-marketing-statement": "19px",
+          "lh-marketing-statement": "1.4",
+          "ls-marketing-statement": "-0.01em",
+          "fs-marketing-subtitle": "17px",
+          "lh-marketing-subtitle": "1.4",
+          "ls-marketing-subtitle": "0em",
+          "fs-marketing-body": "16px",
+          "lh-marketing-body": "1.6",
+          "ls-marketing-body": "0em",
+          "fs-marketing-body-sm": "15px",
+          "lh-marketing-body-sm": "1.5",
+          "ls-marketing-body-sm": "0em",
+          "fs-marketing-caption": "14px",
+          "lh-marketing-caption": "1.5",
+          "ls-marketing-caption": "0em",
+          "fs-marketing-micro": "12px",
+          "lh-marketing-micro": "1.4",
+          "ls-marketing-micro": "0em",
+          "fs-marketing-mono": "12px",
+          "lh-marketing-mono": "1",
+          "ls-marketing-mono": "0em",
+          "fs-marketing-mono-sm": "10px",
+          "lh-marketing-mono-sm": "1",
+          "ls-marketing-mono-sm": "0.04em"
+        },
+        "dark": {
+          "marketing-shadow": "0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6)"
+        }
+      },
+      "css": {
+        "@utility text-marketing-display": {
+          "font-size": "var(--fs-marketing-display)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-display))",
+          "letter-spacing": "var(--ls-marketing-display)"
+        },
+        "@utility text-marketing-headline-xl": {
+          "font-size": "var(--fs-marketing-headline-xl)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-headline-xl))",
+          "letter-spacing": "var(--ls-marketing-headline-xl)"
+        },
+        "@utility text-marketing-headline-lg": {
+          "font-size": "var(--fs-marketing-headline-lg)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-headline-lg))",
+          "letter-spacing": "var(--ls-marketing-headline-lg)"
+        },
+        "@utility text-marketing-headline": {
+          "font-size": "var(--fs-marketing-headline)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-headline))",
+          "letter-spacing": "var(--ls-marketing-headline)"
+        },
+        "@utility text-marketing-quote": {
+          "font-size": "var(--fs-marketing-quote)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-quote))",
+          "letter-spacing": "var(--ls-marketing-quote)"
+        },
+        "@utility text-marketing-lead": {
+          "font-size": "var(--fs-marketing-lead)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-lead))",
+          "letter-spacing": "var(--ls-marketing-lead)"
+        },
+        "@utility text-marketing-price": {
+          "font-size": "var(--fs-marketing-price)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-price))",
+          "letter-spacing": "var(--ls-marketing-price)"
+        },
+        "@utility text-marketing-title": {
+          "font-size": "var(--fs-marketing-title)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-title))",
+          "letter-spacing": "var(--ls-marketing-title)"
+        },
+        "@utility text-marketing-title-sm": {
+          "font-size": "var(--fs-marketing-title-sm)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-title-sm))",
+          "letter-spacing": "var(--ls-marketing-title-sm)"
+        },
+        "@utility text-marketing-statement": {
+          "font-size": "var(--fs-marketing-statement)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-statement))",
+          "letter-spacing": "var(--ls-marketing-statement)"
+        },
+        "@utility text-marketing-subtitle": {
+          "font-size": "var(--fs-marketing-subtitle)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-subtitle))",
+          "letter-spacing": "var(--ls-marketing-subtitle)"
+        },
+        "@utility text-marketing-body": {
+          "font-size": "var(--fs-marketing-body)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-body))",
+          "letter-spacing": "var(--ls-marketing-body)"
+        },
+        "@utility text-marketing-body-sm": {
+          "font-size": "var(--fs-marketing-body-sm)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-body-sm))",
+          "letter-spacing": "var(--ls-marketing-body-sm)"
+        },
+        "@utility text-marketing-caption": {
+          "font-size": "var(--fs-marketing-caption)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-caption))",
+          "letter-spacing": "var(--ls-marketing-caption)"
+        },
+        "@utility text-marketing-micro": {
+          "font-size": "var(--fs-marketing-micro)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-micro))",
+          "letter-spacing": "var(--ls-marketing-micro)"
+        },
+        "@utility text-marketing-mono": {
+          "font-family": "var(--font-marketing-mono)",
+          "font-size": "var(--fs-marketing-mono)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-mono))",
+          "letter-spacing": "var(--ls-marketing-mono)"
+        },
+        "@utility text-marketing-mono-sm": {
+          "font-family": "var(--font-marketing-mono)",
+          "font-size": "var(--fs-marketing-mono-sm)",
+          "line-height": "var(--tw-leading, var(--lh-marketing-mono-sm))",
+          "letter-spacing": "var(--ls-marketing-mono-sm)"
+        },
+        "@utility marketing-container": {
+          "width": "100%",
+          "max-width": "var(--marketing-page)",
+          "margin-inline": "auto",
+          "padding-inline": "var(--marketing-gutter)"
+        },
+        "@utility marketing-section": {
+          "padding-block": "var(--marketing-section-y)"
+        },
+        "@utility marketing-hatch": {
+          "background": "repeating-linear-gradient( 135deg, transparent 0 6px, var(--marketing-sunk) 6px 7px )"
+        }
+      }
+    },
+    {
+      "name": "marketing-section",
+      "type": "registry:block",
+      "title": "Marketing section",
+      "description": "The frame a landing section is built on plus the type that opens one: the full-width band and its rules, the 1200px measure, an eyebrow, a heading at 4 marketing sizes, a lead and a footnote.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-section.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-section.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-section.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-cta",
+      "type": "registry:block",
+      "title": "Marketing CTA",
+      "description": "The 48px call to action a landing page is built around, in 5 weights (brand, outline, foreground, and the pair that sits on a brand band) and 3 heights. Renders as a routed link, a plain anchor or a button, depending on the destination.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "ui-link"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-cta.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-cta.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-cta.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-hero",
+      "type": "registry:block",
+      "title": "Marketing hero",
+      "description": "The top of a landing page: who it is for, the headline, the lead, the 2 ways in, and the product shot, laid out as the reveal preset's first child so they arrive one after another on load.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "ui-link",
+        "marketing-cta",
+        "marketing-section"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-hero.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-hero.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-hero.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-chip",
+      "type": "registry:block",
+      "title": "Marketing chip",
+      "description": "The small marks a landing page repeats inside a product mockup: a status chip in 5 tones, a column dot, the brand square at 4 sizes, an initials avatar and a 4px progress meter. Set in the app's type scale, because a picture of the product belongs in the product's sizes.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "size-context",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-chip.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-chip.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-chip.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-card",
+      "type": "registry:block",
+      "title": "Marketing card",
+      "description": "The 2 cards a landing page repeats: the small one that names a capability and lifts to a brand edge on hover, and the anchor card that names a module and then shows it on a sunk footer. Plus the grid that reflows them on content width rather than on breakpoints.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-card.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-card.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-card.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-numbered-list",
+      "type": "registry:block",
+      "title": "Marketing numbered list",
+      "description": "A numbered argument in monospaced figures: the problems a reader recognizes, or the steps to get started. Separated by the rule above each item rather than by cards, so a row of 4 reads as one list.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-numbered-list.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-numbered-list.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-numbered-list.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-placeholder",
+      "type": "registry:block",
+      "title": "Marketing placeholder",
+      "description": "A dashed, hatched tile or tag that says out loud that the real thing is not here yet: a logo nobody cleared, a price nobody set, a quote waiting on its author. Loud on purpose, so nobody ships one by accident.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-placeholder.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-placeholder.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-placeholder.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-quote",
+      "type": "registry:block",
+      "title": "Marketing quote",
+      "description": "A testimonial as a figure, with the sentence set bigger than anything on the page but the headlines and the attribution as the smallest thing under it. Marks itself as pending while the author has not authorized it.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "marketing-placeholder"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-quote.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-quote.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-quote.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-pricing-card",
+      "type": "registry:block",
+      "title": "Marketing pricing card",
+      "description": "One plan in a row of them, in a fixed reading order: who it is for, what it costs, what is in it, how to start. The recommended plan is made of a brand edge, a brand wash and a chip at once, and the price can stay a placeholder until the number is real.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "marketing-chip",
+        "marketing-placeholder"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-pricing-card.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-pricing-card.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-pricing-card.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-faq",
+      "type": "registry:block",
+      "title": "Marketing FAQ",
+      "description": "The questions a reader needs answered before they sign up, on native details and summary: 56px targets, a 17px question, a plus that does not spin, and answers Ctrl+F can find while closed.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-faq.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-faq.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-faq.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-closing",
+      "type": "registry:block",
+      "title": "Marketing closing",
+      "description": "The last block on the page: the ask on an 18px brand band, with the dark ink in both themes and the pair of calls to action that reads on a brand fill.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "ui-link",
+        "marketing-cta"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-closing.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-closing.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-closing.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-topbar",
+      "type": "registry:block",
+      "title": "Marketing topbar",
+      "description": "The sticky 60px bar at the top of a landing page: the mark, up to 5 sections, a theme control and the 2 ways in. Below 900px the links collapse into a 44px menu button, through a media query rather than a resize listener.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "ui-link",
+        "marketing-cta",
+        "marketing-chip"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-topbar.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-topbar.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-topbar.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-theme-toggle",
+      "type": "registry:block",
+      "title": "Marketing theme toggle",
+      "description": "A 2-state theme button for a landing page's top bar, labeled with the theme it switches TO. It only paints: which theme is on and whether the choice outlives the tab arrive as props, so it works over any provider or none.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-theme-toggle.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-theme-toggle.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-footer",
+      "type": "registry:block",
+      "title": "Marketing footer",
+      "description": "The foot of a landing page: the mark and how to reach a person, the site in reflowing columns each named for assistive technology, and the legal row. Sits outside the reveal preset, so nothing moves as the reader reaches for a link.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "ui-link",
+        "marketing-chip"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-footer.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-footer.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-footer.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-definition-list",
+      "type": "registry:block",
+      "title": "Marketing definition list",
+      "description": "A short table of claims as a real definition list: one word, then the line it means, separated by rules. The densest way a landing page can make 3 promises.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-definition-list.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-definition-list.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-definition-list.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "marketing-mock-frame",
+      "type": "registry:block",
+      "title": "Marketing mock frame",
+      "description": "The frame a landing page draws the product inside, with the bars, rows, tiles, columns and board that go in it. Set in the app's type scale, labeled as one image for assistive technology, and scrolling inside itself on a narrow screen so the page never overflows sideways.",
+      "registryDependencies": [
+        "utils",
+        "font-weight",
+        "marketing-tokens",
+        "size-context",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-mock-frame.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-mock-frame.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-mock-frame.tsx.",
+      "categories": [
+        "blocks"
+      ]
     }
   ]
 }

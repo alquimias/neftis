@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-quote",
+  "title": "Marketing quote",
+  "description": "A testimonial as a figure, with the sentence set bigger than anything on the page but the headlines and the attribution as the smallest thing under it. Marks itself as pending while the author has not authorized it.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
+    "https://www.fluidfunctionalism.com/r/marketing-placeholder.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-quote.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { MarketingPlaceholder } from '#registry/blocks/marketing-placeholder';\nimport { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// A testimonial.\n//\n// The quote is the biggest text on the page after the headlines, and the\n// attribution is the smallest thing under it. That ratio is the whole design:\n// a reader skimming reads the sentence and nothing else, and the sentence has\n// to be worth the room on its own.\n//\n// It is a `figure` with a `blockquote` and a `figcaption`, so the attribution\n// is tied to the quote in the accessibility tree rather than just sitting\n// near it.\n//\n// `pending` marks the quote as not yet cleared by the person who said it.\n// Shipping an uncleared testimonial is the one thing a landing page must not\n// do, so the state is visible in the layout instead of tracked in a ticket.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingQuoteProps {\n  /** The sentence, with its typographic quotes. */\n  children: ReactNode;\n  /** Who said it. A role on a page whose quotes are not cleared yet, a name\n   *  and a role once they are. */\n  attribution: ReactNode;\n  className?: string;\n  /** The author has not authorized the quote yet. Shows the tag that says\n   *  so. @default false */\n  pending?: boolean;\n  /** The tag's text. @default \"PLACEHOLDER · PENDING APPROVAL\" */\n  pendingLabel?: string;\n}\n\nexport function MarketingQuote({\n  children,\n  attribution,\n  className,\n  pending = false,\n  pendingLabel = 'PLACEHOLDER · PENDING APPROVAL',\n}: MarketingQuoteProps) {\n  return (\n    <figure\n      className={cn(\n        'm-0 flex flex-col gap-7 rounded-marketing-card p-[clamp(24px,3vw,36px)]',\n        'border border-marketing-line-strong bg-marketing-surface',\n        className,\n      )}\n    >\n      {pending ? <MarketingPlaceholder variant=\"tag\" label={pendingLabel} /> : null}\n      <blockquote\n        className={cn(marketingType('quote'), 'm-0 text-pretty')}\n        style={{ fontVariationSettings: fontWeights.semibold }}\n      >\n        {children}\n      </blockquote>\n      {/* mt-auto: 2 quotes of different lengths still line their\n          attributions up along the bottom of the row. */}\n      <figcaption\n        className={cn(marketingType('caption'), 'mt-auto text-marketing-muted')}\n        style={{ fontVariationSettings: fontWeights.normal }}\n      >\n        {attribution}\n      </figcaption>\n    </figure>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-quote.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-quote.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

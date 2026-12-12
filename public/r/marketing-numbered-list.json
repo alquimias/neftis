@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-numbered-list",
+  "title": "Marketing numbered list",
+  "description": "A numbered argument in monospaced figures: the problems a reader recognizes, or the steps to get started. Separated by the rule above each item rather than by cards, so a row of 4 reads as one list.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-numbered-list.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// A numbered argument: the 4 things that are wrong today, or the 3 steps to\n// get started.\n//\n// The number is monospaced and the only monospaced text on the page besides\n// a PLACEHOLDER label. That is what makes 01, 02, 03 read as a sequence\n// rather than as a heading: proportional digits in a sans face next to a\n// 19px statement look like part of the sentence.\n//\n// There is no card and no bullet. Each item is separated by the rule above\n// it, so a row of 4 reads as one list cut into columns instead of 4 things\n// that happen to be adjacent. Which is also why the grid reflows on width:\n// at 2 columns the rules still line up, and the list still reads as a list.\n//\n// `tone` is the whole difference between the 2 uses. A problem's number is\n// faint, because the reader is meant to read the problem and not count it. A\n// step's number is brand, because the count IS the message: there are only 3.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingNumberedItem {\n  /** The number, written out: \"01\", not 1. Two digits, so a list of 10 does\n   *  not shift its own column. */\n  number: string;\n  /** A step's title. Omitted, the item is a single statement and `body`\n   *  carries it. */\n  title?: ReactNode;\n  /** The statement, or the step's explanation. */\n  body: ReactNode;\n}\n\nexport interface MarketingNumberedListProps {\n  items: readonly MarketingNumberedItem[];\n  className?: string;\n  /** `problem` sets the number faint and the statement at 19px, for a list\n   *  of things the reader recognizes. `step` sets the number brand and adds\n   *  a title, for a list the reader is meant to follow.\n   *  @default \"problem\" */\n  tone?: 'problem' | 'step';\n  /** The width below which a column reflows. @default 240 */\n  min?: number;\n}\n\nexport function MarketingNumberedList({\n  items,\n  className,\n  tone = 'problem',\n  min = 240,\n}: MarketingNumberedListProps) {\n  const step = tone === 'step';\n  return (\n    <ol\n      className={cn('m-0 grid list-none gap-x-8 gap-y-0 p-0', className)}\n      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` }}\n    >\n      {items.map((item) => (\n        <li\n          key={item.number}\n          className={cn(\n            'grid content-start border-t border-marketing-line-strong',\n            step ? 'gap-0 pt-6 pb-2' : 'gap-3.5 pt-5 pb-7',\n          )}\n        >\n          <span\n            className={cn(\n              marketingType('mono'),\n              step ? 'text-marketing-brand-ink' : 'text-marketing-faint',\n            )}\n            style={{ fontVariationSettings: fontWeights.normal }}\n          >\n            {item.number}\n          </span>\n          {item.title ? (\n            <h3\n              className={cn(marketingType('title-sm'), 'mt-4 mb-0')}\n              style={{ fontVariationSettings: fontWeights.semibold }}\n            >\n              {item.title}\n            </h3>\n          ) : null}\n          <span\n            className={cn(\n              'text-pretty',\n              step\n                ? cn(marketingType('body'), 'mt-2 text-marketing-muted')\n                : marketingType('statement'),\n            )}\n            style={{\n              fontVariationSettings: step ? fontWeights.normal : fontWeights.semibold,\n            }}\n          >\n            {item.body}\n          </span>\n        </li>\n      ))}\n    </ol>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-numbered-list.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-numbered-list.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

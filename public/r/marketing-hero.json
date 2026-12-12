@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-hero",
+  "title": "Marketing hero",
+  "description": "The top of a landing page: who it is for, the headline, the lead, the 2 ways in, and the product shot, laid out as the reveal preset's first child so they arrive one after another on load.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
+    "https://www.fluidfunctionalism.com/r/ui-link.json",
+    "https://www.fluidfunctionalism.com/r/marketing-cta.json",
+    "https://www.fluidfunctionalism.com/r/marketing-section.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-hero.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { MarketingCtaRow } from '#registry/blocks/marketing-cta';\nimport {\n  MarketingEyebrow,\n  MarketingHeading,\n  MarketingLead,\n  MarketingNote,\n} from '#registry/blocks/marketing-section';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// The top of a landing page: who it is for, what it is, the 2 ways in, and\n// the product itself.\n//\n// It is the only section that collapses the measure into the section\n// element. Two reasons, and both come from the reveal preset: the preset\n// staggers the FIRST child's children, so the eyebrow, the headline, the\n// lead, the buttons and the product shot have to be the section's own\n// children to arrive one after another; and the hero has no background of\n// its own to escape the measure with, so there is nothing to lose.\n//\n// The product shot is part of the hero, not a section after it. It is on\n// screen at first paint, so it plays on load with the copy instead of\n// waiting half-revealed for a scroll it will never get.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingHeroProps {\n  /** Who the page is for. Carries the brand marker. */\n  eyebrow: ReactNode;\n  /** The headline. Rendered as the page's one `h1`. */\n  title: ReactNode;\n  /** Id for the headline, so the section can name itself by it. */\n  titleId?: string;\n  /** The sentence under the headline. */\n  lead: ReactNode;\n  /** The calls to action, as `MarketingCta`s. */\n  actions?: ReactNode;\n  /** The line under the buttons: the objection answered early. */\n  note?: ReactNode;\n  /** The product shot. */\n  children?: ReactNode;\n  className?: string;\n}\n\nexport function MarketingHero({\n  eyebrow,\n  title,\n  titleId,\n  lead,\n  actions,\n  note,\n  children,\n  className,\n}: MarketingHeroProps) {\n  return (\n    <section\n      aria-labelledby={titleId}\n      className={cn(\n        'marketing-container pt-[clamp(56px,9vw,112px)] pb-[clamp(56px,8vw,96px)]',\n        className,\n      )}\n    >\n      <MarketingEyebrow marker className=\"mb-5\">\n        {eyebrow}\n      </MarketingEyebrow>\n      <MarketingHeading as=\"h1\" id={titleId} size=\"display\" measure={13}>\n        {title}\n      </MarketingHeading>\n      <MarketingLead className=\"mt-7\">{lead}</MarketingLead>\n      {actions ? <MarketingCtaRow className=\"mt-9\">{actions}</MarketingCtaRow> : null}\n      {note ? <MarketingNote className=\"mt-4\">{note}</MarketingNote> : null}\n      {children ? <div className=\"mt-[clamp(48px,7vw,80px)]\">{children}</div> : null}\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-hero.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-hero.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-definition-list",
+  "title": "Marketing definition list",
+  "description": "A short table of claims as a real definition list: one word, then the line it means, separated by rules. The densest way a landing page can make 3 promises.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-definition-list.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// A short table of claims: one word, then the thing it means.\n//\n// It is the densest way a landing page can make 3 promises, and it reads\n// faster than 3 cards because the eye only tracks one column. Use it when\n// the terms are the point (\"Isolation\", \"Permissions\", \"Reports\") and the\n// explanations are a line each. Three to 5 rows; past that it stops being a\n// summary.\n//\n// A real `dl` with `dt`/`dd` pairs, so the relation between the term and its\n// definition survives into the accessibility tree instead of being 2 columns\n// of unrelated text.\n//\n// The term column is narrower than the definition's (1fr to 1.4fr), and\n// every row is separated by the rule above it. The last row carries one\n// below too, so the list reads as closed rather than as cut off.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingDefinition {\n  /** The term. One word where possible. */\n  term: ReactNode;\n  /** What it means, in one line. */\n  definition: ReactNode;\n}\n\nexport interface MarketingDefinitionListProps {\n  items: readonly MarketingDefinition[];\n  className?: string;\n}\n\nexport function MarketingDefinitionList({ items, className }: MarketingDefinitionListProps) {\n  return (\n    <dl className={cn('m-0 grid gap-0', className)}>\n      {items.map((item, index) => (\n        <div\n          // Fixed copy, never reordered.\n          key={index}\n          className={cn(\n            'grid gap-4 border-t border-marketing-line-strong py-3.5',\n            '[grid-template-columns:minmax(0,1fr)_minmax(0,1.4fr)]',\n            index === items.length - 1 && 'border-b border-marketing-line-strong',\n          )}\n        >\n          <dt\n            className={marketingType('body-sm')}\n            style={{ fontVariationSettings: fontWeights.semibold }}\n          >\n            {item.term}\n          </dt>\n          <dd\n            className={cn(marketingType('body-sm'), 'm-0 text-marketing-muted')}\n            style={{ fontVariationSettings: fontWeights.normal }}\n          >\n            {item.definition}\n          </dd>\n        </div>\n      ))}\n    </dl>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-definition-list.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-definition-list.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

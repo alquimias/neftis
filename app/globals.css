@@ -57,6 +57,12 @@
      repeating the literal. */
   --brand-soft: #9395D3;
   --brand-peri: #B3B7EE;
+  /* The accent as text on a light ground: --brand-soft itself reads washed
+     out under 50px of headline and misses AA as a link color, and no mix of
+     the other seeds reaches this chroma (the closest lands 2 steps greyer).
+     The marketing layer's --marketing-brand-ink in light, --brand-peri in
+     dark. */
+  --brand-indigo: #45478F;
   --brand-lavender: #A2A3BB;
   --brand-ghost: #FBF9FF;
   --brand-black: #0C0D0F;
@@ -281,6 +287,7 @@
     --shadow-8: var(--shadow-dark-8);
     --shadow-2-inset: var(--shadow-dark-2);
     --shadow-3-inset: var(--shadow-dark-3);
+    --marketing-shadow: var(--marketing-shadow-dark);
   }
 }
 
@@ -297,6 +304,7 @@
   --shadow-6: var(--shadow-light-6);
   --shadow-7: var(--shadow-light-7);
   --shadow-8: var(--shadow-light-8);
+  --marketing-shadow: var(--marketing-shadow-light);
 }
 
 .dark {
@@ -312,6 +320,7 @@
   --shadow-6: var(--shadow-dark-6);
   --shadow-7: var(--shadow-dark-7);
   --shadow-8: var(--shadow-dark-8);
+  --marketing-shadow: var(--marketing-shadow-dark);
 }
 
 /* ============================================================================
@@ -339,6 +348,7 @@
 
   /* Login screen brand palette — bg-brand-soft, text-brand-lavender, etc. */
   --color-brand-soft: var(--brand-soft);
+  --color-brand-indigo: var(--brand-indigo);
   --color-brand-peri: var(--brand-peri);
   --color-brand-lavender: var(--brand-lavender);
   --color-brand-ghost: var(--brand-ghost);
@@ -581,6 +591,378 @@ html[data-size="compact"] {
   line-height: var(--tw-leading, var(--lh-site-micro, 14px));
 }
 /* </generated:type-scale> */
+
+/* ── Marketing layer ──────────────────────────────────────────────────────
+   The theme a landing page reads, next to the app theme above. A landing is
+   seen once, from a distance, by someone who does not know the product yet,
+   so it needs type and controls the app ladder does not carry: a headline
+   that fills the fold, a call to action big enough to be the only thing on
+   screen worth pressing, and surfaces that read as paper rather than as
+   panels.
+
+   It is a second set of names, never a second palette. Every color below
+   derives from the 5 brand seeds in section 1 (--brand-ghost / --brand-black
+   / --brand-soft / --brand-peri / --brand-lavender / --brand-indigo), so a
+   seed change repaints the landing with the app. The greys come out of
+   --brand-lavender on purpose: a neutral grey next to a periwinkle accent
+   reads cold.
+
+   State color is the one thing it borrows rather than derives: red and green
+   come from --destructive and --success, so a chip saying "vencido" on the
+   landing is the same red the app paints it in. */
+:root,
+.light,
+.dark {
+  /* ── Surfaces ──
+     bg is the page, surface is paper on top of it (cards, mockups), sunk is
+     the ground a mockup sits in and the hover fill in the top bar. */
+  --marketing-bg: light-dark(var(--brand-ghost), var(--brand-black));
+  --marketing-surface: light-dark(white, color-mix(in oklab, var(--brand-peri) 6%, var(--brand-black)));
+  --marketing-sunk: light-dark(
+    color-mix(in oklab, var(--brand-lavender) 10%, var(--brand-ghost)),
+    color-mix(in oklab, var(--brand-peri) 9%, var(--brand-black))
+  );
+
+  /* ── Text ──
+     3 steps, by distance from the reader: ink for what they came to read,
+     muted for what explains it, faint for metadata they will not read at
+     all. Hierarchy is weight and size, never color. */
+  --marketing-ink: light-dark(var(--brand-black), var(--brand-ghost));
+  --marketing-muted: light-dark(
+    color-mix(in oklab, var(--brand-lavender) 46%, var(--brand-black)),
+    color-mix(in oklab, var(--brand-lavender) 78%, white)
+  );
+  --marketing-faint: light-dark(
+    color-mix(in oklab, var(--brand-lavender) 63%, var(--brand-black)),
+    color-mix(in oklab, var(--brand-lavender) 90%, var(--brand-black))
+  );
+
+  /* ── Lines ──
+     A 1px line is the main separator here and shadow is nearly absent, so
+     there are 2 weights: line between rows inside a surface, line-strong for
+     the edge of a surface against the page. */
+  --marketing-line: light-dark(
+    color-mix(in oklab, var(--brand-black) 9%, transparent),
+    color-mix(in oklab, var(--brand-ghost) 8%, transparent)
+  );
+  --marketing-line-strong: light-dark(
+    color-mix(in oklab, var(--brand-black) 16%, transparent),
+    color-mix(in oklab, var(--brand-ghost) 15%, transparent)
+  );
+
+  /* ── Brand ──
+     brand is the fill (primary call to action, the featured plan, the logo),
+     brand-ink the brand as text (eyebrows, links, step numbers), brand-soft
+     the wash behind a chip. on-brand is what sits on a brand fill, and it is
+     the dark ink in both themes: --brand-soft is light enough that black
+     holds AA on it either way, and a label that flips color between themes
+     makes the band read as 2 different buttons. */
+  --marketing-brand: var(--brand-soft);
+  --marketing-brand-ink: light-dark(var(--brand-indigo), var(--brand-peri));
+  --marketing-brand-soft: light-dark(
+    color-mix(in oklab, var(--brand-soft) 13%, var(--brand-ghost)),
+    color-mix(in oklab, var(--brand-soft) 14%, transparent)
+  );
+  --marketing-on-brand: var(--brand-black);
+  /* The label on a dark fill placed INSIDE a brand band: the band's own ink
+     is the dark one, so a button filled with it needs the light ink back.
+     Flat in both themes, for the same reason --marketing-on-brand is. */
+  --marketing-on-brand-invert: var(--brand-ghost);
+
+  /* ── State ──
+     Red and green mean overdue and current, nothing else. Each pairs a text
+     color with the 14% wash the app already uses behind a status chip. */
+  --marketing-red: var(--destructive);
+  --marketing-red-soft: light-dark(
+    color-mix(in oklab, var(--destructive) 10%, var(--brand-ghost)),
+    color-mix(in oklab, var(--destructive) 22%, var(--brand-black))
+  );
+  --marketing-green: var(--success);
+  --marketing-green-soft: light-dark(
+    color-mix(in oklab, var(--success) 12%, var(--brand-ghost)),
+    color-mix(in oklab, var(--success) 20%, var(--brand-black))
+  );
+
+  /* ── Elevation ──
+     One shadow, and only mockups wear it: a 1px contact edge plus a wide,
+     heavily negative-spread cast, so a phone or a board reads as lifted off
+     the page without a visible halo. Dark goes deeper and softer, the way
+     the app's shadow ladder does, because there is no white page to catch a
+     faint cast.
+
+     It cannot ride light-dark(): a shadow list is comma separated, and so are
+     light-dark()'s arguments. Same reason the --shadow-* ladder keeps a
+     manual switch, and it rides along in the same 3 places (section 2). */
+  --marketing-shadow-light:
+    0 1px 2px color-mix(in oklab, var(--brand-black) 4%, transparent),
+    0 8px 24px -12px color-mix(in oklab, var(--brand-black) 12%, transparent);
+  --marketing-shadow-dark: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --marketing-shadow: var(--marketing-shadow-light);
+
+  /* ── Measure ──
+     The page is 1200px wide with a gutter that grows with the viewport, and
+     a section breathes 72px to 128px top and bottom. The top bar's height is
+     a token because the page's scroll-padding has to clear it. */
+  --marketing-page: 1200px;
+  --marketing-gutter: clamp(20px, 4vw, 40px);
+  --marketing-section-y: clamp(72px, 10vw, 128px);
+  --marketing-topbar-h: 60px;
+
+  /* ── Shape ──
+     A ladder by size, not by component: the wider the thing, the rounder its
+     corner. band is the full-width closing block, card a section card or a
+     mockup frame, cta a 48px button, tile a card inside a mockup, control a
+     36px top-bar button, chip a status pill. */
+  --marketing-radius-band: 18px;
+  --marketing-radius-card: 14px;
+  --marketing-radius-cta: 10px;
+  --marketing-radius-tile: 9px;
+  --marketing-radius-control: 8px;
+  --marketing-radius-chip: 5px;
+  /* The brand square: a bullet, an eyebrow's mark, the dot on a tenant row.
+     At 6px across, the chip's 5px radius would round it into a circle and
+     the mark would stop reading as the logo's shape. */
+  --marketing-radius-mark: 2px;
+
+  /* ── Control heights ──
+     cta is the page's own call to action, cta-plan the one inside a pricing
+     card (2px shorter, so it does not outweigh the hero's), control the
+     36px top-bar size. */
+  --marketing-h-cta: 48px;
+  --marketing-h-cta-plan: 46px;
+  --marketing-h-control: 36px;
+
+  /* Numbering (01, 02) and PLACEHOLDER labels, the only monospaced text. */
+  --font-marketing-mono: ui-monospace, Menlo, monospace;
+}
+
+/* ── Marketing type scale ─────────────────────────────────────────────────
+   16 roles against the app's 6, because a landing spans from an 84px
+   headline to a 10px placeholder label while an app never leaves 10-28px.
+   Each role is a size, a leading and a tracking: the 3 move together, since
+   display type needs negative tracking to stay a word rather than a row of
+   letters, and body type needs none.
+
+   Every headline size is a clamp() against the viewport, so the page scales
+   without a breakpoint. Weight is not part of a role: it comes from the
+   fontWeights tokens, the same 3 the app uses. */
+:root {
+  /* The hero headline. 13ch and balanced, so it breaks into even lines. */
+  --fs-marketing-display: clamp(40px, 7vw, 84px);
+  --lh-marketing-display: 1;
+  --ls-marketing-display: -0.04em;
+  /* The closing band's headline: the one place a heading outgrows a section
+     heading, because the band is the last thing on the page. */
+  --fs-marketing-headline-xl: clamp(34px, 5.4vw, 68px);
+  --lh-marketing-headline-xl: 1.02;
+  --ls-marketing-headline-xl: -0.04em;
+  /* A section heading that carries the page's argument (the consultant band). */
+  --fs-marketing-headline-lg: clamp(32px, 4.6vw, 56px);
+  --lh-marketing-headline-lg: 1.04;
+  --ls-marketing-headline-lg: -0.035em;
+  /* Every other section heading. */
+  --fs-marketing-headline: clamp(30px, 4.2vw, 50px);
+  --lh-marketing-headline: 1.08;
+  --ls-marketing-headline: -0.03em;
+  /* A pulled quote. */
+  --fs-marketing-quote: clamp(22px, 2.4vw, 28px);
+  --lh-marketing-quote: 1.3;
+  --ls-marketing-quote: -0.02em;
+  /* The sentence under the hero headline. */
+  --fs-marketing-lead: clamp(17px, 1.6vw, 20px);
+  --lh-marketing-lead: 1.55;
+  --ls-marketing-lead: 0em;
+  /* A price. */
+  --fs-marketing-price: 36px;
+  --lh-marketing-price: 1.1;
+  --ls-marketing-price: -0.03em;
+  /* The title of a card that anchors a section. */
+  --fs-marketing-title: 22px;
+  --lh-marketing-title: 1.25;
+  --ls-marketing-title: -0.02em;
+  /* A step's title, a plan's name. */
+  --fs-marketing-title-sm: 20px;
+  --lh-marketing-title-sm: 1.3;
+  --ls-marketing-title-sm: -0.015em;
+  /* One line of an argument, read on its own: a numbered list item. */
+  --fs-marketing-statement: 19px;
+  --lh-marketing-statement: 1.4;
+  --ls-marketing-statement: -0.01em;
+  /* A small card's title, a question in the FAQ. */
+  --fs-marketing-subtitle: 17px;
+  --lh-marketing-subtitle: 1.4;
+  --ls-marketing-subtitle: 0em;
+  /* Running text. */
+  --fs-marketing-body: 16px;
+  --lh-marketing-body: 1.6;
+  --ls-marketing-body: 0em;
+  /* Running text inside a card, where the measure is shorter. */
+  --fs-marketing-body-sm: 15px;
+  --lh-marketing-body-sm: 1.5;
+  --ls-marketing-body-sm: 0em;
+  /* An eyebrow, a footnote, a nav link. */
+  --fs-marketing-caption: 14px;
+  --lh-marketing-caption: 1.5;
+  --ls-marketing-caption: 0em;
+  /* Inside a mockup: a row's metadata. */
+  --fs-marketing-micro: 12px;
+  --lh-marketing-micro: 1.4;
+  --ls-marketing-micro: 0em;
+  /* Numbering: 01, 02. Single line. */
+  --fs-marketing-mono: 12px;
+  --lh-marketing-mono: 1;
+  --ls-marketing-mono: 0em;
+  /* A PLACEHOLDER label. Tracked open, because it is read as a tag, not a
+     word, and it is the one place tracking goes positive. */
+  --fs-marketing-mono-sm: 10px;
+  --lh-marketing-mono-sm: 1;
+  --ls-marketing-mono-sm: 0.04em;
+}
+
+@utility text-marketing-display {
+  font-size: var(--fs-marketing-display);
+  line-height: var(--tw-leading, var(--lh-marketing-display));
+  letter-spacing: var(--ls-marketing-display);
+}
+@utility text-marketing-headline-xl {
+  font-size: var(--fs-marketing-headline-xl);
+  line-height: var(--tw-leading, var(--lh-marketing-headline-xl));
+  letter-spacing: var(--ls-marketing-headline-xl);
+}
+@utility text-marketing-headline-lg {
+  font-size: var(--fs-marketing-headline-lg);
+  line-height: var(--tw-leading, var(--lh-marketing-headline-lg));
+  letter-spacing: var(--ls-marketing-headline-lg);
+}
+@utility text-marketing-headline {
+  font-size: var(--fs-marketing-headline);
+  line-height: var(--tw-leading, var(--lh-marketing-headline));
+  letter-spacing: var(--ls-marketing-headline);
+}
+@utility text-marketing-quote {
+  font-size: var(--fs-marketing-quote);
+  line-height: var(--tw-leading, var(--lh-marketing-quote));
+  letter-spacing: var(--ls-marketing-quote);
+}
+@utility text-marketing-lead {
+  font-size: var(--fs-marketing-lead);
+  line-height: var(--tw-leading, var(--lh-marketing-lead));
+  letter-spacing: var(--ls-marketing-lead);
+}
+@utility text-marketing-price {
+  font-size: var(--fs-marketing-price);
+  line-height: var(--tw-leading, var(--lh-marketing-price));
+  letter-spacing: var(--ls-marketing-price);
+}
+@utility text-marketing-title {
+  font-size: var(--fs-marketing-title);
+  line-height: var(--tw-leading, var(--lh-marketing-title));
+  letter-spacing: var(--ls-marketing-title);
+}
+@utility text-marketing-title-sm {
+  font-size: var(--fs-marketing-title-sm);
+  line-height: var(--tw-leading, var(--lh-marketing-title-sm));
+  letter-spacing: var(--ls-marketing-title-sm);
+}
+@utility text-marketing-statement {
+  font-size: var(--fs-marketing-statement);
+  line-height: var(--tw-leading, var(--lh-marketing-statement));
+  letter-spacing: var(--ls-marketing-statement);
+}
+@utility text-marketing-subtitle {
+  font-size: var(--fs-marketing-subtitle);
+  line-height: var(--tw-leading, var(--lh-marketing-subtitle));
+  letter-spacing: var(--ls-marketing-subtitle);
+}
+@utility text-marketing-body {
+  font-size: var(--fs-marketing-body);
+  line-height: var(--tw-leading, var(--lh-marketing-body));
+  letter-spacing: var(--ls-marketing-body);
+}
+@utility text-marketing-body-sm {
+  font-size: var(--fs-marketing-body-sm);
+  line-height: var(--tw-leading, var(--lh-marketing-body-sm));
+  letter-spacing: var(--ls-marketing-body-sm);
+}
+@utility text-marketing-caption {
+  font-size: var(--fs-marketing-caption);
+  line-height: var(--tw-leading, var(--lh-marketing-caption));
+  letter-spacing: var(--ls-marketing-caption);
+}
+@utility text-marketing-micro {
+  font-size: var(--fs-marketing-micro);
+  line-height: var(--tw-leading, var(--lh-marketing-micro));
+  letter-spacing: var(--ls-marketing-micro);
+}
+@utility text-marketing-mono {
+  font-family: var(--font-marketing-mono);
+  font-size: var(--fs-marketing-mono);
+  line-height: var(--tw-leading, var(--lh-marketing-mono));
+  letter-spacing: var(--ls-marketing-mono);
+}
+@utility text-marketing-mono-sm {
+  font-family: var(--font-marketing-mono);
+  font-size: var(--fs-marketing-mono-sm);
+  line-height: var(--tw-leading, var(--lh-marketing-mono-sm));
+  letter-spacing: var(--ls-marketing-mono-sm);
+}
+
+/* The page's measure, as 1 class: 1200px centered, with the gutter the
+   section padding also uses. Everything on a landing sits in one of these,
+   so a full-bleed band is a section whose own background escapes it while
+   its content stays in the container. */
+@utility marketing-container {
+  width: 100%;
+  max-width: var(--marketing-page);
+  margin-inline: auto;
+  padding-inline: var(--marketing-gutter);
+}
+
+/* A section's vertical rhythm. */
+@utility marketing-section {
+  padding-block: var(--marketing-section-y);
+}
+
+/* The hatched ground under a PLACEHOLDER tile: a 135deg stripe of the sunk
+   color, 1px of ink every 7px, so the tile reads as deliberately empty
+   rather than as a failed image. */
+@utility marketing-hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    var(--marketing-sunk) 6px 7px
+  );
+}
+
+@theme inline {
+  --color-marketing-bg: var(--marketing-bg);
+  --color-marketing-surface: var(--marketing-surface);
+  --color-marketing-sunk: var(--marketing-sunk);
+  --color-marketing-ink: var(--marketing-ink);
+  --color-marketing-muted: var(--marketing-muted);
+  --color-marketing-faint: var(--marketing-faint);
+  --color-marketing-line: var(--marketing-line);
+  --color-marketing-line-strong: var(--marketing-line-strong);
+  --color-marketing-brand: var(--marketing-brand);
+  --color-marketing-brand-ink: var(--marketing-brand-ink);
+  --color-marketing-brand-soft: var(--marketing-brand-soft);
+  --color-marketing-on-brand: var(--marketing-on-brand);
+  --color-marketing-on-brand-invert: var(--marketing-on-brand-invert);
+  --color-marketing-red: var(--marketing-red);
+  --color-marketing-red-soft: var(--marketing-red-soft);
+  --color-marketing-green: var(--marketing-green);
+  --color-marketing-green-soft: var(--marketing-green-soft);
+
+  --radius-marketing-band: var(--marketing-radius-band);
+  --radius-marketing-card: var(--marketing-radius-card);
+  --radius-marketing-cta: var(--marketing-radius-cta);
+  --radius-marketing-tile: var(--marketing-radius-tile);
+  --radius-marketing-control: var(--marketing-radius-control);
+  --radius-marketing-chip: var(--marketing-radius-chip);
+  --radius-marketing-mark: var(--marketing-radius-mark);
+
+  --shadow-marketing: var(--marketing-shadow);
+}
 
 /* ── Heading font ─────────────────────────────────────────────────────────
    Right panel > Heading font, or F (cookie ff_font, mirrored on

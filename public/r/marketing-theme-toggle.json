@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-theme-toggle",
+  "title": "Marketing theme toggle",
+  "description": "A 2-state theme button for a landing page's top bar, labeled with the theme it switches TO. It only paints: which theme is on and whether the choice outlives the tab arrive as props, so it works over any provider or none.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-theme-toggle.tsx",
+      "content": "import { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// The theme control for a landing page's top bar.\n//\n// It only paints. Which theme is on, how it got there, and whether the\n// choice outlives the tab are the app's business, so they arrive as props,\n// the same way the status bar takes a health reading it does not fetch. That\n// keeps this file free of any provider: a page using the theme context, one\n// using next-themes, and one with a single useState all drive the same\n// button.\n//\n// It is a 2-state switch, even where the app holds 3 (light, dark, follow\n// the system). A visitor on a landing page is not configuring anything: they\n// want the page lighter or darker, now. Resolving \"system\" to what is\n// actually on screen is the app's job, because only the app knows how it\n// tracks the OS.\n//\n// The label names the destination, not the state: \"Dark\" on a light page is\n// what pressing it will do, which is how every OS writes this control. The\n// accessible name says it as a sentence, since \"Dark\" alone, read out of\n// context, does not say that it is a button that will change something.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingThemeToggleProps {\n  /** Which theme is on screen right now. With a follow-the-system setting,\n   *  pass the theme the system resolved to, not the setting. */\n  theme: 'light' | 'dark';\n  /** Called with the other theme. */\n  onThemeChange: (theme: 'light' | 'dark') => void;\n  /** The label shown while the page is light, naming the dark theme.\n   *  @default \"Dark\" */\n  darkLabel?: string;\n  /** The label shown while the page is dark, naming the light theme.\n   *  @default \"Light\" */\n  lightLabel?: string;\n  /** The full sentence for assistive technology, given the label of the\n   *  theme the button switches to.\n   *  @default (label) => `Switch to the ${label} theme` */\n  describe?: (label: string) => string;\n  className?: string;\n}\n\nexport function MarketingThemeToggle({\n  theme,\n  onThemeChange,\n  darkLabel = 'Dark',\n  lightLabel = 'Light',\n  describe = (label) => `Switch to the ${label} theme`,\n  className,\n}: MarketingThemeToggleProps) {\n  const isDark = theme === 'dark';\n  const label = isDark ? lightLabel : darkLabel;\n  const sentence = describe(label);\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => onThemeChange(isDark ? 'light' : 'dark')}\n      aria-label={sentence}\n      title={sentence}\n      className={cn(\n        // shrink-0 and nowrap: the bar is a tight row, and this button is\n        // the one that would otherwise give up its width first.\n        marketingType('caption'), 'h-[var(--marketing-h-control)] shrink-0 cursor-pointer px-3 whitespace-nowrap',\n        'rounded-marketing-control border border-marketing-line-strong text-marketing-muted',\n        'transition-colors duration-80 hover:bg-marketing-sunk hover:text-marketing-ink',\n        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',\n        className,\n      )}\n      style={{ fontVariationSettings: fontWeights.normal }}\n    >\n      {label}\n    </button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-theme-toggle.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-theme-toggle.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

@@ -72,6 +72,7 @@ export const FF_PARTS = [
   "ui-link",
   "use-is-mobile",
   "use-animate-when-visible",
+  "marketing-type",
 ];
 
 /** Single-source items that import @base-ui/react under both flavors, so a

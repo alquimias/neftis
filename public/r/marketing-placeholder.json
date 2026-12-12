@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-placeholder",
+  "title": "Marketing placeholder",
+  "description": "A dashed, hatched tile or tag that says out loud that the real thing is not here yet: a logo nobody cleared, a price nobody set, a quote waiting on its author. Loud on purpose, so nobody ships one by accident.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-placeholder.tsx",
+      "content": "import { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// A tile that says, out loud, that the real thing is not here yet: a client\n// logo nobody has cleared, a price nobody has set, a testimonial waiting on\n// its author.\n//\n// It exists so the page can ship honest. The alternative on a pre-launch\n// landing is an invented logo or a made-up number, and both are worse than\n// an empty frame: one is a lie the team has to remember to remove, and the\n// other sets a price the sales call then has to walk back.\n//\n// So it is loud on purpose. The border is dashed, the ground is hatched, the\n// label is monospaced and tracked open, and it says PLACEHOLDER in the\n// label itself. Nobody ships this by accident, and a reviewer scanning the\n// page finds every one of them in a glance.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingPlaceholderProps {\n  /** What is missing. Written as a tag, ending in PLACEHOLDER:\n   *  \"LOGO · PLACEHOLDER\", \"COP · PLACEHOLDER\". */\n  label: string;\n  className?: string;\n  /** Shape. `tile` is the 44px cell a logo would fill. `tag` is the inline\n   *  chip that marks a price or a quote as unconfirmed. @default \"tile\" */\n  variant?: 'tile' | 'tag';\n}\n\nexport function MarketingPlaceholder({\n  label,\n  className,\n  variant = 'tile',\n}: MarketingPlaceholderProps) {\n  if (variant === 'tag') {\n    return (\n      <span\n        className={cn(\n          marketingType('mono-sm'), 'inline-flex self-start rounded-[4px] px-1.5 py-1',\n          'border border-dashed border-marketing-line-strong text-marketing-faint',\n          className,\n        )}\n        style={{ fontVariationSettings: fontWeights.normal }}\n      >\n        {label}\n      </span>\n    );\n  }\n  return (\n    <div\n      className={cn(\n        marketingType('mono-sm'), 'marketing-hatch grid h-11 place-items-center rounded-marketing-control',\n        'border border-dashed border-marketing-line-strong text-marketing-faint',\n        className,\n      )}\n      style={{ fontVariationSettings: fontWeights.normal }}\n    >\n      {label}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-placeholder.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-placeholder.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

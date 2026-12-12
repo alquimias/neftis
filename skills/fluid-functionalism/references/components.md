@@ -145,6 +145,34 @@ Compositions that install as one item, with every component they use. A composit
 | [Settings Dialog](https://www.fluidfunctionalism.com/docs/dialog)             | `dialog-sidebar` · `base/dialog-sidebar` | The xl Dialog as a canvas, a Sidebar of sections down its left edge, and a scrolling panel of controls         | [Settings Dialog](craft.md#dialog-sidebar) |
 | [Queued message stack](https://www.fluidfunctionalism.com/docs/input-message) | `queued-stack` · `base/queued-stack`     | Sonner-style stack of queued composer messages: fan out on hover, drag to reorder, morph into the sent message | [Queued stack](craft.md#queued-stack)      |
 
+The marketing family is a landing page's own layer, single source: a theme
+(`marketing-tokens`) and the pieces that read it. A landing is seen once,
+from a distance, by someone who does not know the product, so it needs type
+and controls the app ladder does not carry: an 84px headline, a 48px call to
+action, 14px cards, and mockups drawn in the product's own components rather
+than screenshotted. The theme derives every color from the brand seeds, so a
+landing repaints with the app.
+
+| Block                     | Registry name              | What it is                                                                                                        |
+| ------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Marketing tokens          | `marketing-tokens`         | The landing theme: surfaces, 3 text steps, 2 line weights, brand as fill and ink, state red and green, a 16-role type scale, measure, shape and control heights |
+| Marketing section         | `marketing-section`        | The band a section is built on plus its eyebrow, heading, lead and footnote                                        |
+| Marketing CTA             | `marketing-cta`            | The 48px call to action, in 5 weights and 3 heights, rendering as a routed link, an anchor or a button             |
+| Marketing hero            | `marketing-hero`           | The top of the page, laid out as the reveal preset's first child so it arrives line by line                        |
+| Marketing topbar          | `marketing-topbar`         | The sticky 60px bar, collapsing to a 44px menu below 900px through a media query                                   |
+| Marketing theme toggle    | `marketing-theme-toggle`   | A 2-state theme button labeled with the theme it switches to; paints only                                          |
+| Marketing card            | `marketing-card`           | The small capability card and the anchor card that shows the product on a sunk footer, plus their reflowing grid   |
+| Marketing numbered list   | `marketing-numbered-list`  | A numbered argument in monospaced figures: the problems, or the steps                                              |
+| Marketing definition list | `marketing-definition-list`| A short table of claims: one word, then the line it means                                                          |
+| Marketing quote           | `marketing-quote`          | A testimonial, marking itself pending until its author authorizes it                                               |
+| Marketing pricing card    | `marketing-pricing-card`   | One plan in a fixed reading order, with the recommendation made of 3 signals at once                               |
+| Marketing FAQ             | `marketing-faq`            | 56px disclosure rows on native details and summary, findable by Ctrl+F while closed                                |
+| Marketing placeholder     | `marketing-placeholder`    | A dashed, hatched tile or tag that says out loud the real thing is not here yet                                    |
+| Marketing closing         | `marketing-closing`        | The ask on an 18px brand band, with the dark ink in both themes                                                    |
+| Marketing footer          | `marketing-footer`         | The foot of the page, outside the reveal preset so nothing moves under a reaching hand                             |
+| Marketing mock frame      | `marketing-mock-frame`     | The frame the product is drawn inside, with its bars, rows, tiles, columns and board                               |
+| Marketing chip            | `marketing-chip`           | The status chips, dots, brand squares, avatars and meters that go in a mockup                                      |
+
 Smaller sidebar blocks also install individually, and each has a Base UI
 flavor too: `sidebar-workspace-header` · `base/sidebar-workspace-header`,
 `sidebar-user-footer` · `base/sidebar-user-footer`, `sidebar-search-field` ·

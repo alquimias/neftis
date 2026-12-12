@@ -209,6 +209,34 @@ Compositions that install as one item each, with every component they use.
 | [Settings Dialog](https://www.fluidfunctionalism.com/docs/dialog)             | `dialog-sidebar` · `base/dialog-sidebar` | The xl Dialog as a canvas, a Sidebar of sections down its left edge, and a scrolling panel of controls                   |
 | [Queued message stack](https://www.fluidfunctionalism.com/docs/input-message) | `queued-stack` · `base/queued-stack`     | Sonner-style stack of queued composer messages: fan out on hover, drag to reorder, morph into the sent message           |
 
+### Marketing
+
+A landing page's own layer, single source. An app ladder tops out at a 36px control and a 28px display, which is right for a screen someone uses every day and wrong for one they see once: `marketing-tokens` adds an 84px headline, a 48px call to action and 14px cards, and derives every color from the brand seeds so a landing repaints with the app. The mockups are drawn in the product's own components, not screenshotted.
+
+```bash
+npx shadcn@latest add @fluid/marketing-tokens @fluid/marketing-hero
+```
+
+| Block                     | Registry name               | What it is                                                                                      |
+| ------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| Marketing tokens          | `marketing-tokens`          | The landing theme: surfaces, text steps, brand as fill and ink, state color, a 16-role type scale, measure, shape and control heights |
+| Marketing section         | `marketing-section`         | The band a section is built on, plus its eyebrow, heading, lead and footnote                     |
+| Marketing CTA             | `marketing-cta`             | The 48px call to action, in 5 weights and 3 heights                                               |
+| Marketing hero            | `marketing-hero`            | The top of the page, arriving line by line through the reveal preset                              |
+| Marketing topbar          | `marketing-topbar`          | The sticky 60px bar, collapsing to a 44px menu below 900px                                        |
+| Marketing theme toggle    | `marketing-theme-toggle`    | A 2-state theme button labeled with the theme it switches to                                      |
+| Marketing card            | `marketing-card`            | The capability card, the anchor card that shows the product, and their reflowing grid             |
+| Marketing numbered list   | `marketing-numbered-list`   | A numbered argument in monospaced figures                                                         |
+| Marketing definition list | `marketing-definition-list` | A short table of claims: one word, then the line it means                                         |
+| Marketing quote           | `marketing-quote`           | A testimonial, marking itself pending until its author authorizes it                              |
+| Marketing pricing card    | `marketing-pricing-card`    | One plan in a fixed reading order, with the recommendation made of 3 signals at once              |
+| Marketing FAQ             | `marketing-faq`             | 56px disclosure rows on native details and summary                                                |
+| Marketing placeholder     | `marketing-placeholder`     | A dashed, hatched tile that says out loud the real thing is not here yet                          |
+| Marketing closing         | `marketing-closing`         | The ask on an 18px brand band                                                                     |
+| Marketing footer          | `marketing-footer`          | The foot of the page, outside the reveal preset                                                   |
+| Marketing mock frame      | `marketing-mock-frame`      | The frame the product is drawn inside, with its bars, rows, tiles, columns and board               |
+| Marketing chip            | `marketing-chip`            | The status chips, dots, brand squares, avatars and meters that go in a mockup                     |
+
 ## Presets
 
 The Sidebar, Card, InputMessage, AskUserQuestions, Dropdown, Combobox, and CommandMenu playgrounds encode the configuration you build in the rail into a short code. Nothing is stored: the code is the configuration itself. Install it as one block that composes the component with the options you picked:

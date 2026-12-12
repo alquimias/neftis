@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marketing-closing",
+  "title": "Marketing closing",
+  "description": "The last block on the page: the ask on an 18px brand band, with the dark ink in both themes and the pair of calls to action that reads on a brand fill.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
+    "https://www.fluidfunctionalism.com/r/ui-link.json",
+    "https://www.fluidfunctionalism.com/r/marketing-cta.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/marketing-closing.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { MarketingCtaRow } from '#registry/blocks/marketing-cta';\nimport { fontWeights } from '#lib/font-weight';\nimport { marketingType } from '#registry/default/lib/marketing-type';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// The last thing on the page: the ask, on a brand field.\n//\n// Everything above it is on the page's own ground, so the one place the\n// brand fills a whole block is the place the reader is meant to act. It is\n// the page's only large color field, which is what makes it the end of the\n// argument rather than another section.\n//\n// Its ink is the dark one in BOTH themes, not the theme's foreground. The\n// brand fill is the same color in light and dark, so a label that flipped\n// with the theme would turn the block into 2 different designs, and dark\n// text on --brand-soft is the pair that holds AA either way.\n//\n// It is 18px round, the roundest shape on the page: the shape ladder goes by\n// size, and this is the widest single surface.\n// ---------------------------------------------------------------------------\n\nexport interface MarketingClosingProps {\n  /** The ask, as a heading. The biggest text on the page after the hero's. */\n  title: ReactNode;\n  /** Id for the heading, so the section can name itself by it. */\n  titleId?: string;\n  /** One sentence naming the first thing they will do. */\n  children: ReactNode;\n  /** The calls to action, as `MarketingCta`s with `on-brand` variants. */\n  actions?: ReactNode;\n  /** The way to reach a person instead, under the buttons. */\n  footnote?: ReactNode;\n  className?: string;\n}\n\nexport function MarketingClosing({\n  title,\n  titleId,\n  children,\n  actions,\n  footnote,\n  className,\n}: MarketingClosingProps) {\n  return (\n    <div\n      className={cn(\n        'rounded-marketing-band bg-marketing-brand text-marketing-on-brand',\n        'px-[clamp(24px,6vw,72px)] py-[clamp(40px,7vw,88px)]',\n        className,\n      )}\n    >\n      <h2\n        id={titleId}\n        className={cn(marketingType('headline-xl'), 'm-0 max-w-[14ch] text-balance')}\n        style={{ fontVariationSettings: fontWeights.semibold }}\n      >\n        {title}\n      </h2>\n      <p\n        className={cn(marketingType('lead'), 'mt-5 mb-0 max-w-[36em]')}\n        style={{ fontVariationSettings: fontWeights.normal }}\n      >\n        {children}\n      </p>\n      {actions ? <MarketingCtaRow className=\"mt-9\">{actions}</MarketingCtaRow> : null}\n      {footnote ? (\n        <p\n          className={cn(marketingType('caption'), 'mt-4 mb-0')}\n          style={{ fontVariationSettings: fontWeights.normal }}\n        >\n          {footnote}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/marketing-closing.tsx"
+    }
+  ],
+  "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-closing.tsx.",
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}
