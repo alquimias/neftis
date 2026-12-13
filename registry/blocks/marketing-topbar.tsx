@@ -23,7 +23,7 @@ import { cn } from '#lib/utils';
 // bigger than the 36px controls beside it.
 //
 // The theme control goes into the panel rather than staying in the bar
-// because of arithmetic, not taste: at 390px the mark, a theme label, a
+// because of arithmetic, not taste: at 390px the mark, a theme control, a
 // sign-up label and a 44px button come to more than the viewport, and a
 // landing whose top bar pushes the page sideways is broken in a way no
 // amount of nowrap fixes. Sign-up is what the sticky bar is for, so the
@@ -60,8 +60,8 @@ export interface MarketingTopbarProps {
    *  is sticky. */
   signUp?: { label: ReactNode; to?: string; href?: string };
   /** The theme control, as `MarketingThemeToggle` or the app's own. Sits
-   *  ahead of the 2 actions at full width, so it never separates them, and
-   *  moves into the menu panel below 900px. */
+   *  after the 2 actions at full width, beside sign-up, and moves into the
+   *  menu panel below 900px. */
   themeToggle?: ReactNode;
   /** Accessible name for the menu button. @default "Menu" */
   menuLabel?: string;
@@ -119,7 +119,6 @@ export function MarketingTopbar({
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden min-[900px]:contents">{themeToggle}</span>
           {signIn ? (
             signIn.to ? (
               <UiLink
@@ -142,6 +141,7 @@ export function MarketingTopbar({
               {signUp.label}
             </MarketingCta>
           ) : null}
+          <span className="hidden min-[900px]:contents">{themeToggle}</span>
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}

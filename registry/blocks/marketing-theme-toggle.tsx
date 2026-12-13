@@ -1,5 +1,4 @@
-import { fontWeights } from '#lib/font-weight';
-import { marketingType } from '#registry/default/lib/marketing-type';
+import { useIcons } from '#lib/icon-context';
 import { cn } from '#lib/utils';
 
 // ---------------------------------------------------------------------------
@@ -18,10 +17,11 @@ import { cn } from '#lib/utils';
 // actually on screen is the app's job, because only the app knows how it
 // tracks the OS.
 //
-// The label names the destination, not the state: "Dark" on a light page is
+// The icon names the destination, not the state: a sun on a dark page is
 // what pressing it will do, which is how every OS writes this control. The
-// accessible name says it as a sentence, since "Dark" alone, read out of
-// context, does not say that it is a button that will change something.
+// accessible name still says it as a sentence built from the destination's
+// label, since the icon alone does not announce that it is a button that
+// will change something.
 // ---------------------------------------------------------------------------
 
 export interface MarketingThemeToggleProps {
@@ -30,10 +30,12 @@ export interface MarketingThemeToggleProps {
   theme: 'light' | 'dark';
   /** Called with the other theme. */
   onThemeChange: (theme: 'light' | 'dark') => void;
-  /** The label shown while the page is light, naming the dark theme.
+  /** The accessible label for the dark theme, used to build the sentence for
+   *  assistive technology while the page is light.
    *  @default "Dark" */
   darkLabel?: string;
-  /** The label shown while the page is dark, naming the light theme.
+  /** The accessible label for the light theme, used to build the sentence
+   *  for assistive technology while the page is dark.
    *  @default "Light" */
   lightLabel?: string;
   /** The full sentence for assistive technology, given the label of the
@@ -51,9 +53,10 @@ export function MarketingThemeToggle({
   describe = (label) => `Switch to the ${label} theme`,
   className,
 }: MarketingThemeToggleProps) {
+  const icons = useIcons();
   const isDark = theme === 'dark';
-  const label = isDark ? lightLabel : darkLabel;
-  const sentence = describe(label);
+  const sentence = describe(isDark ? lightLabel : darkLabel);
+  const Icon = isDark ? icons.sun : icons.moon;
 
   return (
     <button
@@ -62,17 +65,16 @@ export function MarketingThemeToggle({
       aria-label={sentence}
       title={sentence}
       className={cn(
-        // shrink-0 and nowrap: the bar is a tight row, and this button is
-        // the one that would otherwise give up its width first.
-        marketingType('caption'), 'h-[var(--marketing-h-control)] shrink-0 cursor-pointer px-3 whitespace-nowrap',
+        // shrink-0: the bar is a tight row, and this button is the one that
+        // would otherwise give up its width first.
+        'grid aspect-square h-[var(--marketing-h-control)] shrink-0 cursor-pointer place-items-center',
         'rounded-marketing-control border border-marketing-line-strong text-marketing-muted',
         'transition-colors duration-80 hover:bg-marketing-sunk hover:text-marketing-ink',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',
         className,
       )}
-      style={{ fontVariationSettings: fontWeights.normal }}
     >
-      {label}
+      <Icon size={16} strokeWidth={1.75} />
     </button>
   );
 }
