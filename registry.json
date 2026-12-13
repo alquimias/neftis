@@ -4552,14 +4552,12 @@
       "name": "date-range-filter",
       "type": "registry:block",
       "title": "Date range filter",
-      "description": "A From/To date range for a list toolbar: two native date inputs, inclusive and independent, with a Clear button that appears once either end is set. State and URL persistence stay with the caller.",
+      "description": "A From/To date range for a list toolbar: one DatePicker in range mode, both ends inclusive and reported together in a single change event, with a Clear button that appears once the range is set. State and URL persistence stay with the caller.",
       "registryDependencies": [
         "utils",
-        "shape-context",
-        "size-context",
         "button",
         "field",
-        "input"
+        "date-picker"
       ],
       "files": [
         {

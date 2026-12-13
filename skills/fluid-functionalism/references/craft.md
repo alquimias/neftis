@@ -666,10 +666,15 @@ Systems first — their craft applies across every component below.
 <a id="date-range-filter"></a>
 ## DateRangeFilter
 
-- Each end is independent and inclusive: `from`'s max is the current `to` and `to`'s min is the current `from`, so the two native date pickers can never cross without the caller writing that validation.
-- The Clear button only renders once either end has a value, so an empty filter row stays just the two fields with nothing to clear.
-- Native date inputs, not a popover calendar: the range is meant for a quick list-toolbar filter, so the OS picker on tap/click is lighter than a custom one for this use.
-- Both inputs take their height, padding and radius from the size and shape contexts instead of styling themselves, so the row matches the search field and the buttons beside it in a toolbar.
+- One DatePicker in range mode, not 2 date fields: the range is picked in the registry's calendar, 2 months with the band that follows the pointer while the end is chosen, so a period reads as one shape instead of 2 numbers to compare.
+- Both ends are inclusive, and the picker reports them together: 1 control, 1 change event. A caller that writes its filter to the URL builds those params in a single pass, where 2 callbacks firing in the same tick would each write over the other query string.
+- Dates cross the edge as `yyyy-mm-dd` strings, the shape a filter keeps in its URL, parsed from their own digits rather than `new Date(iso)`, which reads an unqualified ISO string as UTC midnight and can land a day early west of Greenwich.
+- Range mode only reports complete ranges, so a half-picked range never reaches the filter. A lone end can still arrive from a URL: a start alone reads "Oct 21 →" in the trigger, an end alone has no shape to draw and falls back to the placeholder, and either way the Clear button is there to drop it.
+- `typeable` stays on: a filter's dates are often ones the person already knows, so typing the range ("Nov 4 → Nov 11") is faster than walking the calendar to it, and it keeps the keyboard entry the native date inputs had.
+- The Clear button renders only once an end has a value, so an empty filter row is just the field with nothing to clear. It reports 2 empty strings, the same event a clear from the trigger reports.
+- `presets` passes through to the ranges listed beside the calendar, for the periods a list is filtered by most ("Last 7 days"), since picking one is a click where the calendar is four.
+- The label points at an id derived from `useId`, so 2 filter rows can sit on one page, and the trigger takes the label as its `aria-label` too: in typeable mode the trigger is an input whose own label would otherwise be the placeholder.
+- The field takes its height, padding and radius from the DatePicker's outline trigger, which follows the size and shape contexts, so the row matches the search field and the buttons beside it in a toolbar.
 
 <a id="dialog"></a>
 ## Dialog

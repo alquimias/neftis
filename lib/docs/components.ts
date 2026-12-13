@@ -195,7 +195,7 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'date-range-filter',
     name: 'Date range filter',
-    description: 'A From/To date range for a list toolbar, inclusive and independent, with a Clear button.',
+    description: 'A From/To date range for a list toolbar: one range calendar, both ends inclusive, with a Clear button.',
     gridSize: 'small',
   },
   {

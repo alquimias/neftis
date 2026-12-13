@@ -11,34 +11,13 @@ const basicCode = `import { useState } from "react";
 import { DateRangeFilter } from "@/components/date-range-filter";
 
 function Example() {
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  return (
-    <DateRangeFilter
-      from={from}
-      to={to}
-      onFromChange={setFrom}
-      onToChange={setTo}
-      onClear={() => { setFrom(""); setTo(""); }}
-    />
-  );
+  const [range, setRange] = useState({ from: "", to: "" });
+  return <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />;
 }`;
 
 function Example() {
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
-  return (
-    <DateRangeFilter
-      from={from}
-      to={to}
-      onFromChange={setFrom}
-      onToChange={setTo}
-      onClear={() => {
-        setFrom('');
-        setTo('');
-      }}
-    />
-  );
+  const [range, setRange] = useState({ from: '', to: '' });
+  return <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />;
 }
 
 export default function DateRangeFilterDoc() {
@@ -46,7 +25,7 @@ export default function DateRangeFilterDoc() {
     <DocPage
       title="Date range filter"
       slug="date-range-filter"
-      description="A From/To date range for a list toolbar: two native date inputs, inclusive and independent, with a Clear button that appears once either end is set."
+      description="A From/To date range for a list toolbar: one DatePicker in range mode, both ends inclusive and reported together, with a Clear button that appears once the range is set."
     >
       <DocSection title="Basic">
         <ComponentPreview code={basicCode}>
