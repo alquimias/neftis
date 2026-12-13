@@ -91,6 +91,7 @@ export const COMPONENTS = [
   ["tooltip", "Tooltip"],
 ];
 export const BLOCKS = [
+  ["detail-rows", "Detail rows (detail-rows)"],
   ["page-breadcrumbs", "PageBreadcrumbs"],
   ["queued-stack", "Queued message stack (queued-stack)"],
   ["dialog-sidebar", "Settings Dialog (dialog-sidebar)"],

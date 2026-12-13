@@ -86,6 +86,7 @@ Systems first — their craft applies across every component below.
 - [Login (login)](#login)
 - [LoginScreen](#login-screen)
 - [Register (register)](#register)
+- [Detail rows (detail-rows)](#detail-rows)
 - [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
 - [Settings Dialog (dialog-sidebar)](#dialog-sidebar)
@@ -1085,6 +1086,17 @@ Systems first — their craft applies across every component below.
 - onSubmit runs only when name, email, and password are all clean, with { name, email, password }.
 
 # Blocks
+
+<a id="detail-rows"></a>
+## Detail rows (detail-rows)
+
+- Two families, one surface: DetailRow is a fact (a muted label, its value on the trailing edge, as one `dt`/`dd` entry of the list's `dl`) and SettingRow is a setting (label over description, control on the trailing edge). Both lists draw a hairline between rows and none after the last, so a block of facts and a block of controls read as one panel rather than two.
+- Geometry is the size ladder, not a set of picked numbers: the ladder's row padding (8px, 6px compact) above and below puts a one-line fact row at exactly the control height (8 + 20 + 8 = 36), so a row of facts lines up with any control beside it, and a setting row at 8 + 38 + 8 = 54 around a 20px label over a 16px caption.
+- No fluid hover, on purpose: a row is not one of a set of alternatives, only part of it is clickable, and some of those clicks (signing out, revoking an invite) are ones a stray pointer must never make. Those are three of the cases the hover system's own skip-list names.
+- The lists open a container scope (`@container/detail-rows`), so a row stacks its value under its label on the width of the LIST, never the viewport: the same row works in a page, in a dialog and in a narrow column.
+- Both roles are body text and the hierarchy is color, not weight: a fact's label is muted and its value is foreground, a setting's label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.
+- A value is children, not a string: the `dd` lays its children out on the ladder's gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.
+- A setting's control keeps its own accessible name. The row's label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.
 
 <a id="page-breadcrumbs"></a>
 ## PageBreadcrumbs

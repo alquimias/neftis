@@ -4572,6 +4572,28 @@
       ]
     },
     {
+      "name": "detail-rows",
+      "type": "registry:block",
+      "title": "Detail rows",
+      "description": "Two row families for a panel that reports instead of asking: DetailRow, a label and its value as one entry of a definition list, and SettingRow, a label and description with a control on the trailing edge. Both hairline-separated, both on the size ladder, and both stacking on the list's own width.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/detail-rows.tsx",
+          "type": "registry:component",
+          "target": "components/detail-rows.tsx"
+        }
+      ],
+      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#detail-rows.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "brand-intro",
       "type": "registry:block",
       "title": "Brand intro",
