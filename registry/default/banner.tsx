@@ -442,6 +442,14 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
     const described = Children.toArray(children).some(
       (child) => isValidElement(child) && child.type === BannerDescription,
     );
+    // A banner with no BannerTitle — just a one-off message in
+    // BannerDescription — has nothing in row 1. BannerDescription falls back
+    // to that row (see its own classes) so the icon lines up with the first
+    // line of the only text there is, instead of floating over an empty
+    // title row.
+    const titled = Children.toArray(children).some(
+      (child) => isValidElement(child) && child.type === BannerTitle,
+    );
 
     const body = (
       <div
@@ -454,6 +462,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
         data-contrast={contrast}
         data-variant={variant}
         data-described={described ? '' : undefined}
+        data-no-title={titled ? undefined : ''}
         className={cn(
           'group/banner @container/banner relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center text-foreground',
           // With a description the icon and ✕ hold to the title line instead
@@ -572,6 +581,9 @@ const BannerDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPa
         data-slot="banner-description"
         className={cn(
           'col-start-2 row-start-2 mt-0.5 min-w-0 text-foreground',
+          // No BannerTitle above it: this is the first line, so it shares
+          // the icon's row instead of sitting under an empty one.
+          'group-data-no-title/banner:row-start-1 group-data-no-title/banner:mt-0',
           typeClass('subtitle', compact ? 'compact' : 'default'),
           className,
         )}
