@@ -107,36 +107,27 @@ function TenantStatusColumn({ name, collapsed }: { name: string; collapsed: bool
 }
 
 function HealthSegment({ health }: { health: AppStatusBarHealthState }) {
-  if (health.status === 'loading') {
-    return (
-      <StatusSegment
-        title="Verificando estado del sistema"
-        className={healthSegmentResponsiveClass}
-      >
-        <span>Verificando estado del sistema…</span>
-      </StatusSegment>
-    );
-  }
-
-  if (health.status === 'error') {
-    return (
-      <StatusSegment
-        title="No se pudo verificar el estado del sistema"
-        className={cn('text-destructive', healthSegmentResponsiveClass)}
-      >
-        <span>No se pudo verificar el estado del sistema</span>
-      </StatusSegment>
-    );
-  }
-
-  const label = health.timestamp ? `Sistema operativo · ${health.timestamp}` : 'Sistema operativo';
+  const label =
+    health.status === 'loading'
+      ? 'Verificando estado del sistema'
+      : health.status === 'error'
+        ? 'No se pudo verificar el estado del sistema'
+        : health.timestamp
+          ? `Sistema operativo · ${health.timestamp}`
+          : 'Sistema operativo';
 
   return (
-    <StatusSegment
-      title={label}
-      className={cn('text-[var(--success)]', healthSegmentResponsiveClass)}
-    >
-      <span>{label}</span>
+    <StatusSegment title={label} className={healthSegmentResponsiveClass}>
+      <span
+        aria-hidden
+        className={cn(
+          'size-1.5 rounded-full',
+          health.status === 'loading' && 'bg-muted-foreground',
+          health.status === 'error' && 'bg-destructive',
+          health.status === 'ok' && 'bg-[var(--success)]',
+        )}
+      />
+      <span className="sr-only">{label}</span>
     </StatusSegment>
   );
 }
@@ -223,10 +214,10 @@ export function AppStatusBar({
           <StatusSegment title={`Entorno: ${environmentLabel}`} accent>
             <span>{environmentLabel}</span>
           </StatusSegment>
-          {health ? <HealthSegment health={health} /> : null}
           <StatusSegment title={`Versión ${version}`}>
             <DigitPopIn text={`v${version}`} />
           </StatusSegment>
+          {health ? <HealthSegment health={health} /> : null}
         </div>
       </div>
     </footer>
