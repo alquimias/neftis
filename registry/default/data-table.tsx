@@ -302,6 +302,11 @@ interface DataTableLabels {
   rowTotal?: (total: number) => string;
   /** The body with no rows, when the table doesn't pass its own `empty`. */
   noResults?: string;
+  /** DataTableSearch's placeholder. It doubles as the collapsed button's
+   *  accessible name (minus the ellipsis), so it belongs with the rest of
+   *  the chrome's copy rather than being retyped at every call site. A
+   *  `placeholder` prop on the search itself still wins. */
+  searchPlaceholder?: string;
 }
 
 const DATA_TABLE_LABELS: Required<DataTableLabels> = {
@@ -317,6 +322,7 @@ const DATA_TABLE_LABELS: Required<DataTableLabels> = {
   rowsOnPage: (shown, total) => `${shown} / ${total} rows`,
   rowTotal: (total) => `${total} ${total === 1 ? 'row' : 'rows'}`,
   noResults: 'No results',
+  searchPlaceholder: 'Search…',
 };
 
 /** The labels a part reads, defaults filled in, for a part handed a table
@@ -7190,6 +7196,7 @@ interface DataTableSearchProps<TData> {
   table: TanStackTable<TData>;
   /** The column id to search. Omitted, the field searches every column. */
   column?: string;
+  /** Omitted, it comes from the table's `searchPlaceholder` label. */
   placeholder?: string;
   /** Starts as a ghost search button that opens into the field, and
    *  closes back once the field is empty and loses focus. `false` keeps
@@ -7208,7 +7215,7 @@ interface DataTableSearchProps<TData> {
 function DataTableSearch<TData>({
   table,
   column,
-  placeholder = 'Search…',
+  placeholder,
   collapsible = true,
   width = 224,
   size,
@@ -7220,12 +7227,13 @@ function DataTableSearch<TData>({
   const sizeClasses = useSize(size);
   const compact = sizeClasses.variant === 'compact';
   const target = column ? table.getColumn(column) : undefined;
+  const resolvedPlaceholder = placeholder ?? labelsOf(table).searchPlaceholder;
   // The search keeps to the table's global filter, apart from the column
   // filters DataTableFilters sets: on one column it holds { column, query },
   // so a filter chip on that same column stays its own filter.
   const raw = table.getState().globalFilter as DataTableSearchValue | undefined;
   const value = typeof raw === 'string' ? raw : (raw?.query ?? '');
-  const label = placeholder.replace(/…$/, '');
+  const label = resolvedPlaceholder.replace(/…$/, '');
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotion();
@@ -7294,7 +7302,7 @@ function DataTableSearch<TData>({
         ref={inputRef}
         type="search"
         size={size}
-        placeholder={placeholder}
+        placeholder={resolvedPlaceholder}
         aria-label={label}
         tabIndex={expanded ? undefined : -1}
         aria-hidden={expanded ? undefined : true}
