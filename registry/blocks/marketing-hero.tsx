@@ -29,6 +29,12 @@ export interface MarketingHeroProps {
   eyebrow: ReactNode;
   /** The headline. Rendered as the page's one `h1`. */
   title: ReactNode;
+  /** The headline's size, from `MarketingHeading`. A page that frames its
+   *  sections in a narrow column wants `headline`; `display` is for a hero
+   *  that has the whole viewport. @default "display" */
+  titleSize?: 'display' | 'xl' | 'lg' | 'default';
+  /** The headline's measure in characters. @default 13 */
+  titleMeasure?: number;
   /** Id for the headline, so the section can name itself by it. */
   titleId?: string;
   /** The sentence under the headline. */
@@ -46,6 +52,8 @@ export function MarketingHero({
   eyebrow,
   title,
   titleId,
+  titleSize = 'display',
+  titleMeasure = 13,
   lead,
   actions,
   note,
@@ -63,7 +71,7 @@ export function MarketingHero({
       <MarketingEyebrow marker className="mb-5">
         {eyebrow}
       </MarketingEyebrow>
-      <MarketingHeading as="h1" id={titleId} size="display" measure={13}>
+      <MarketingHeading as="h1" id={titleId} size={titleSize} measure={titleMeasure}>
         {title}
       </MarketingHeading>
       <MarketingLead className="mt-7">{lead}</MarketingLead>

@@ -5225,6 +5225,29 @@
       ]
     },
     {
+      "name": "marketing-frame",
+      "type": "registry:block",
+      "title": "Marketing frame",
+      "description": "The framed landing layout: a centered column ruled on both sides, a sticky section index that follows the reader, ruled sections, a two-tone statement, category index rows and a copy-plus-product split.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
+        "https://www.fluidfunctionalism.com/r/table-of-contents.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/marketing-frame.tsx",
+          "type": "registry:component",
+          "target": "components/marketing-frame.tsx"
+        }
+      ],
+      "docs": "Part of the marketing block family. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/registry/blocks/marketing-frame.tsx.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "marketing-mock-frame",
       "type": "registry:block",
       "title": "Marketing mock frame",
