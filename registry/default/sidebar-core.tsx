@@ -1588,7 +1588,7 @@ const SidebarGroupLabel = forwardRef<HTMLDivElement, SidebarGroupLabelProps>(
                 animate={{ rotate: group.open ? 90 : 0 }}
                 transition={spring.fast}
               >
-                <ChevronRightIcon size={sizeClasses.icon} strokeWidth={1.5} className="shrink-0" />
+                <ChevronRightIcon size={Math.round(sizeClasses.icon * 0.75)} strokeWidth={1.5} className="shrink-0" />
               </motion.span>
             </span>
           </>
