@@ -1438,8 +1438,10 @@ const SidebarMenuSub = forwardRef<HTMLUListElement, SidebarMenuSubProps>(
             // ml-[15px] (a margin, not a translate, so the rows' measured
             // rects include it) + 1px border + pl-2 lands the sub-row label
             // (+ the row's own pl-2 = 32px) exactly on the parent label's x
-            // (px-2 + 16px icon + gap-2 = 32px).
-            "relative ml-[15px] flex min-w-0 flex-col gap-0.5 border-l border-border pl-2 select-none",
+            // (px-2 + 16px icon + gap-2 = 32px). pt-0.5 repeats the rows'
+            // gap-0.5 above the first sub-row, so its hover never touches the
+            // parent row's; it sits inside the measured height.
+            "relative ml-[15px] flex min-w-0 flex-col gap-0.5 border-l border-border pt-0.5 pl-2 select-none",
             className
           )}
           {...props}
