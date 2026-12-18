@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "title": "Timeline",
+  "description": "A vertical record of dated entries joined by a hairline: a date, a title, an optional description and note, and a marker that can flag the entry in force today. It reports and takes no hover or motion; every value arrives formatted, so the page keeps the data.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/timeline.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { cn } from '#lib/utils';\nimport { useSize } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// A vertical record of things that happened, newest first or oldest first as\n// the page orders them. Each entry has a date on the leading edge, a title, an\n// optional description and an optional trailing note. A hairline joins the\n// markers and stops at the last one.\n//\n// The list reports, so it takes no hover and no motion of its own: an entry is\n// not one of a set of alternatives, and nothing in it changes state. Every\n// value arrives as a child or a string, so the block never formats a date or\n// fetches anything. The page keeps that part.\n//\n// Geometry and type come from the size ladder, like DetailRow. The marker is a\n// plain dot on the border colour, with the foreground colour for the entry the\n// page marks as current.\n// ---------------------------------------------------------------------------\n\nexport interface TimelineProps {\n  children: ReactNode;\n  className?: string;\n  /** Names the list for assistive tech, e.g. \"Historial laboral\". */\n  'aria-label'?: string;\n}\n\nexport interface TimelineItemProps {\n  /** The date or time of the entry, already formatted. */\n  date: string;\n  title: string;\n  description?: ReactNode;\n  /** Small text under the description, such as who registered it. */\n  note?: string;\n  /** Marks the entry as the one in force today. */\n  current?: boolean;\n  className?: string;\n}\n\n/** The list that holds the entries. */\nfunction Timeline({ children, className, 'aria-label': ariaLabel }: TimelineProps) {\n  return (\n    <ol\n      data-slot=\"timeline\"\n      aria-label={ariaLabel}\n      className={cn('flex w-full min-w-0 flex-col', className)}\n    >\n      {children}\n    </ol>\n  );\n}\n\n/** One entry: a marker on the hairline, then the date, title and detail. */\nfunction TimelineItem({\n  date,\n  title,\n  description,\n  note,\n  current = false,\n  className,\n}: TimelineItemProps) {\n  const sizeClasses = useSize();\n\n  return (\n    <li\n      data-slot=\"timeline-item\"\n      aria-current={current ? 'step' : undefined}\n      className={cn('group/timeline-item relative flex min-w-0 gap-3 pb-6 last:pb-0', className)}\n    >\n      <span aria-hidden className=\"relative flex w-3 shrink-0 justify-center\">\n        <span className=\"absolute top-3 -bottom-6 w-px bg-border group-last/timeline-item:hidden\" />\n        <span\n          className={cn(\n            'relative mt-1.5 size-2 rounded-full',\n            current ? 'bg-foreground' : 'bg-border',\n          )}\n        />\n      </span>\n      <div className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n        <span className={cn('text-muted-foreground', sizeClasses.type.caption)}>{date}</span>\n        <span className={cn('text-foreground', sizeClasses.type.body)}>{title}</span>\n        {description ? (\n          <div className={cn('text-muted-foreground', sizeClasses.type.body)}>{description}</div>\n        ) : null}\n        {note ? (\n          <span className={cn('text-muted-foreground', sizeClasses.type.caption)}>{note}</span>\n        ) : null}\n      </div>\n    </li>\n  );\n}\n\nTimeline.displayName = 'Timeline';\nTimelineItem.displayName = 'TimelineItem';\n\nexport { Timeline, TimelineItem };\n",
+      "type": "registry:component",
+      "target": "components/timeline.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}

@@ -4594,6 +4594,27 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "A vertical record of dated entries joined by a hairline: a date, a title, an optional description and note, and a marker that can flag the entry in force today. It reports and takes no hover or motion; every value arrives formatted, so the page keeps the data.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/timeline.tsx",
+          "type": "registry:component",
+          "target": "components/timeline.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "brand-intro",
       "type": "registry:block",
       "title": "Brand intro",
