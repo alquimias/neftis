@@ -135,7 +135,7 @@ export function LoginScreen({
                 if (emailError) setEmailError(undefined);
               }}
               error={emailError}
-              placeholder="usuario@empresa.com"
+              placeholder="Ingresa tu correo electrónico"
               autoComplete="username"
             />
             {showPassword ? (
@@ -144,6 +144,7 @@ export function LoginScreen({
                 label="Contraseña"
                 icon={Lock}
                 type="password"
+                placeholder="Ingresa tu contraseña"
                 value={password}
                 onChange={(value) => {
                   setPassword(value);
