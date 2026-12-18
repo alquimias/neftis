@@ -18,14 +18,72 @@ export interface SystemEntry {
 }
 
 export const systemList: SystemEntry[] = [
-  { slug: "fluid-hover", name: "Fluid Hover", description: "Hover that glides from item to item under your cursor instead of blinking between them.", installSlug: "use-fluid-hover", installNote: "The useFluidHover hook and its highlight, already in every list and menu." },
-  { slug: "icons", name: "Icons", description: "68 icons for every slot the components look up, on one 24 grid. Their corners follow the Radius setting.", installSlug: "icons-fluid", installNote: "Installs the 68 Fluid icons. Pass fluidIcons to FluidProvider's icons prop and every component draws them." },
-  { slug: "motion", name: "Motion", description: "Spring tokens, faster exits, fluid hover, and reflow-free weight animation — the motion rules shared by every component.", installSlug: "springs", installNote: "Installs the springs lib — the fast / moderate / slow spring presets every component animates with." },
-  { slug: "reveal", name: "Reveal", description: "1 class reveals a whole page, on load and on scroll.", installNote: "Installs the 4 preset classes, reveal-landing, reveal-product, and their -subtle steps, plus shadcn's Skeleton for slow data." },
-  { slug: "scrollbars", name: "Scrollbars", description: "A scrollbar that stays out of the way but never disappears, over shadcn's scroll-fade baseline — restyled to the shape system, native scroll on touch.", installSlug: "scroll-area", installNote: "Installs the ScrollArea component with the shape-system scrollbar and the scroll-fade edge treatment." },
-  { slug: "sizes", name: "Sizes", description: "A two-step size ladder — a 36px default and a 28px compact — shared by buttons, inputs, selects, tabs, and rows.", installSlug: "size-context", installNote: "Installs the size-context lib: SizeProvider, the useSize and useTypeScale hooks, the token maps behind both steps, and the type-scale tokens." },
-  { slug: "surfaces", name: "Surfaces", description: "Eight-level surface and shadow ladder for elevation in light and dark mode.", installSlug: "elevated", installNote: "Installs the Elevated primitive plus the surface-context and surface-classes libs — the elevation ladder as code." },
-  { slug: "typography", name: "Typography", description: "Bold rules that create consistency across the whole component library.", installSlug: "typography", installNote: "The 5 styles for any text, markdown included." },
+  {
+    slug: 'fluid-hover',
+    name: 'Fluid Hover',
+    description:
+      'Hover that glides from item to item under your cursor instead of blinking between them.',
+    installSlug: 'use-fluid-hover',
+    installNote: 'The useFluidHover hook and its highlight, already in every list and menu.',
+  },
+  {
+    slug: 'icons',
+    name: 'Icons',
+    description:
+      '68 icons for every slot the components look up, on one 24 grid. Their corners follow the Radius setting.',
+    installSlug: 'icons-fluid',
+    installNote:
+      "Installs the 68 Fluid icons. Pass fluidIcons to FluidProvider's icons prop and every component draws them.",
+  },
+  {
+    slug: 'motion',
+    name: 'Motion',
+    description:
+      'Spring tokens, faster exits, fluid hover, and reflow-free weight animation — the motion rules shared by every component.',
+    installSlug: 'springs',
+    installNote:
+      'Installs the springs lib — the fast / moderate / slow spring presets every component animates with.',
+  },
+  {
+    slug: 'reveal',
+    name: 'Reveal',
+    description: '1 class reveals a whole page, on load and on scroll.',
+    installNote:
+      "Installs the 4 preset classes, reveal-landing, reveal-product, and their -subtle steps, plus shadcn's Skeleton for slow data.",
+  },
+  {
+    slug: 'scrollbars',
+    name: 'Scrollbars',
+    description:
+      "A scrollbar that stays out of the way but never disappears, over shadcn's scroll-fade baseline — restyled to the shape system, native scroll on touch.",
+    installSlug: 'scroll-area',
+    installNote:
+      'Installs the ScrollArea component with the shape-system scrollbar and the scroll-fade edge treatment.',
+  },
+  {
+    slug: 'sizes',
+    name: 'Sizes',
+    description:
+      'A two-step size ladder — a 36px default and a 28px compact — shared by buttons, inputs, selects, tabs, and rows.',
+    installSlug: 'size-context',
+    installNote:
+      'Installs the size-context lib: SizeProvider, the useSize and useTypeScale hooks, the token maps behind both steps, and the type-scale tokens.',
+  },
+  {
+    slug: 'surfaces',
+    name: 'Surfaces',
+    description: 'Eight-level surface and shadow ladder for elevation in light and dark mode.',
+    installSlug: 'elevated',
+    installNote:
+      'Installs the Elevated primitive plus the surface-context and surface-classes libs — the elevation ladder as code.',
+  },
+  {
+    slug: 'typography',
+    name: 'Typography',
+    description: 'Bold rules that create consistency across the whole component library.',
+    installSlug: 'typography',
+    installNote: 'The 5 styles for any text, markdown included.',
+  },
 ];
 
 /** Every component doc page, listed or not: for lookups by slug (page
@@ -95,7 +153,7 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'card-beam-shell',
     name: 'CardBeamShell',
-    description: 'Bordered, hover-lit card shell shared by a dashboard\'s KPI and alert cards.',
+    description: "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards.",
     gridSize: 'small',
   },
   {
@@ -103,12 +161,13 @@ export const componentEntries: ComponentEntry[] = [
     name: 'CarouselDots',
     description:
       'Dots for a carousel, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide.',
-    gridSize: 'large',
+    gridSize: 'medium',
   },
   {
     slug: 'chart',
     name: 'Chart',
-    description: 'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
+    description:
+      'Theme-aware color layer over Recharts, exposed as CSS variables scoped to the chart.',
     gridSize: 'large',
   },
   {
@@ -195,7 +254,8 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'date-range-filter',
     name: 'Date range filter',
-    description: 'A From/To date range for a list toolbar: one range calendar, both ends inclusive, with a Clear button.',
+    description:
+      'A From/To date range for a list toolbar: one range calendar, both ends inclusive, with a Clear button.',
     gridSize: 'small',
   },
   {
@@ -221,7 +281,8 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'empty-state',
     name: 'EmptyState',
-    description: 'Filler for a list, table or panel with nothing in it, with a create/navigate action.',
+    description:
+      'Filler for a list, table or panel with nothing in it, with a create/navigate action.',
     gridSize: 'medium',
   },
   {
@@ -292,7 +353,8 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'page-transition-loader',
     name: 'PageTransitionLoader',
-    description: 'Centered loading state for a route transition, plus a full-page AuthLoadingState.',
+    description:
+      'Centered loading state for a route transition, plus a full-page AuthLoadingState.',
     gridSize: 'small',
   },
   {
@@ -348,13 +410,15 @@ export const componentEntries: ComponentEntry[] = [
   {
     slug: 'spotlight-tour',
     name: 'SpotlightTour',
-    description: 'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
+    description:
+      'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
     gridSize: 'large',
   },
   {
     slug: 'stat-card',
     name: 'StatCard',
-    description: 'KPI tile with a label, a ReelCounter-animated value, an icon, trend and description.',
+    description:
+      'KPI tile with a label, a ReelCounter-animated value, an icon, trend and description.',
     gridSize: 'medium',
   },
   {
@@ -370,9 +434,17 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'small',
   },
   {
+    slug: 'table-of-contents',
+    name: 'TableOfContents',
+    description:
+      "A rail of bars in the page margin, one per heading, that opens into links on hover: the row under the pointer stays put, the current section follows the scroll, and the open list sits on the menus' surface.",
+    gridSize: 'medium',
+  },
+  {
     slug: 'table-row-actions-menu',
     name: 'TableRowActionsMenu',
-    description: 'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
+    description:
+      'The "..." button a table row opens for its own actions, built on Dropdown and MenuItem.',
     gridSize: 'small',
   },
   {
@@ -449,9 +521,7 @@ export const COMPOUND_SLUGS: ReadonlySet<string> = new Set([
   'tooltip',
 ]);
 
-const listedEntries: ComponentEntry[] = componentEntries.filter(
-  (c) => !UNLISTED_SLUGS.has(c.slug),
-);
+const listedEntries: ComponentEntry[] = componentEntries.filter((c) => !UNLISTED_SLUGS.has(c.slug));
 
 /** The sidebar's Compounds group, alphabetical. */
 export const compoundList: ComponentEntry[] = listedEntries.filter((c) =>
@@ -487,7 +557,7 @@ export const systemNavList: SystemEntry[] = [...systemList, skillEntry]
 /** System pages announced in the sidebar before they exist: a disabled row
  *  marked Soon, in alphabetical place, and nowhere else (no URL, ⌘K,
  *  prev/next or count). Move an entry to `systemList` when its page ships. */
-export const systemSoonList: Pick<SystemEntry, "slug" | "name">[] = [];
+export const systemSoonList: Pick<SystemEntry, 'slug' | 'name'>[] = [];
 
 /**
  * A page fills the screen. It installs as one registry item and has its own
@@ -504,8 +574,7 @@ export const pageList: ComponentEntry[] = [
   {
     slug: 'login',
     name: 'Login',
-    description:
-      'A sign-in screen: email, password, remember me, and a link to create an account.',
+    description: 'A sign-in screen: email, password, remember me, and a link to create an account.',
   },
   {
     slug: 'register',

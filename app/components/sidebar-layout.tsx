@@ -12,6 +12,7 @@ import {
   useSidebar,
 } from '#components/flavored/sidebar';
 import { SiteSidebar } from '#app/components/sidebar';
+import { MobileNav } from '#app/components/mobile-nav';
 import { SiteCommandMenu, SiteCommandMenuProvider } from '#app/components/site-command-menu';
 import { RightPanel } from '#app/components/right-panel';
 import { RightRailProvider } from '#lib/right-rail';
@@ -61,7 +62,7 @@ function SidebarShortcutToast() {
 
 /** Desktop reopen affordance: collapsing the rail (the "[" key, the rail
  *  click) would otherwise leave NO visible way back — the layout's only
- *  trigger is the xl:hidden mobile one. The trigger fades in at the rail's
+ *  mobile chrome is the floating bar, xl:hidden. The trigger fades in at the rail's
  *  top-left, carrying its own "Expand sidebar [" tooltip, and fades away
  *  once the rail is open again — the mirror of the right panel's
  *  "Properties panel" reopen button. */
@@ -208,18 +209,15 @@ export function SidebarLayout({
             <SiteSidebar />
             <CloseSheetOnNavigate />
 
-            {/* Mobile trigger for the sheet; desktop collapse uses [ or the rail.
-            It floats over the page, so a blurred page-colored ground keeps
-            the icon legible over headings scrolling under it. */}
-            <SidebarTrigger
-              className="xl:hidden fixed top-4 left-4 z-[calc(var(--z-sticky,30)+1)] bg-background/70 backdrop-blur-md"
-              aria-label="Open navigation"
-            />
+            {/* Below xl the rail gives way to a bar floating at the bottom:
+            the page you are on, every other page, and search. */}
+            <MobileNav />
             <DesktopReopenTrigger />
             <SidebarShortcutToast />
 
             {/* Main content */}
-            <SidebarInset className="min-w-0">{children}</SidebarInset>
+            {/* Room under the last line of a page for the floating bar. */}
+            <SidebarInset className="min-w-0 max-xl:pb-20">{children}</SidebarInset>
 
             {/* Desktop right panel. The 404 page hides it with a style tag of
             its own (app/not-found.tsx), not a `:has()` on this wrapper:

@@ -93,6 +93,7 @@ const REFERENCE_TIERS = [
       { label: 'Selection merge / split', slug: '/docs/checkbox-group' },
       { label: 'Reveal (product)', slug: '/docs/reveal' },
       { label: 'Spotlight tour card', slug: '/docs/spotlight-tour' },
+      { label: 'Table of contents', slug: '/docs/table-of-contents' },
     ],
   },
   {

@@ -44,6 +44,7 @@ export const SHOWCASE_PREVIEW_SLUGS = new Set([
   'slider',
   'switch',
   'table',
+  'table-of-contents',
   'tabs',
   'thinking-indicator',
   'thinking-steps',
@@ -84,20 +85,31 @@ const SkillPreview = dynamic(() => import('#app/docs/skill/examples').then((m) =
   ssr: false,
 });
 
-const docPreview = (name: "CheckboxPreview" | "CodeBlockPreview" | "ContextMenuPreview" | "FieldPreview" | "InputPreview" | "TextareaPreview") =>
-  dynamic(() => import("@/app/changelog/doc-previews").then((m) => m[name]), { ssr: false });
+const docPreview = (
+  name:
+    | 'CheckboxPreview'
+    | 'CodeBlockPreview'
+    | 'ContextMenuPreview'
+    | 'FieldPreview'
+    | 'InputPreview'
+    | 'TextareaPreview',
+) => dynamic(() => import('#app/changelog/doc-previews').then((m) => m[name]), { ssr: false });
 
 /** The DataTable as its doc page opens it: the playground's table in its
  *  default preset, without the rail of controls. */
 const DataTablePreview = dynamic(
   () =>
-    import("@/lib/docs/playgrounds/data-table").then(({ DataTablePlayground }) => {
+    import('#lib/docs/playgrounds/data-table').then(({ DataTablePlayground }) => {
       function DataTablePreview() {
-        return <DataTablePlayground urlSync={false}>{({ demoPreview }) => demoPreview}</DataTablePlayground>;
+        return (
+          <DataTablePlayground urlSync={false}>
+            {({ demoPreview }) => demoPreview}
+          </DataTablePlayground>
+        );
       }
       return DataTablePreview;
     }),
-  { ssr: false }
+  { ssr: false },
 );
 
 /** Previews taken from a component's doc page instead of the Showcase: the
@@ -105,13 +117,13 @@ const DataTablePreview = dynamic(
  *  (app/changelog/doc-previews.tsx), and the DataTable's playground table
  *  in place of its smaller tile. */
 const DOC_PREVIEWS: Record<string, ComponentType> = {
-  checkbox: docPreview("CheckboxPreview"),
-  "code-block": docPreview("CodeBlockPreview"),
-  "context-menu": docPreview("ContextMenuPreview"),
-  "data-table": DataTablePreview,
-  field: docPreview("FieldPreview"),
-  input: docPreview("InputPreview"),
-  textarea: docPreview("TextareaPreview"),
+  checkbox: docPreview('CheckboxPreview'),
+  'code-block': docPreview('CodeBlockPreview'),
+  'context-menu': docPreview('ContextMenuPreview'),
+  'data-table': DataTablePreview,
+  field: docPreview('FieldPreview'),
+  input: docPreview('InputPreview'),
+  textarea: docPreview('TextareaPreview'),
 };
 
 /** System pages have no Showcase tile: their own page's demo stands in. */
@@ -134,13 +146,13 @@ export function ChangelogPreview({ slug }: { slug: string }) {
 /** Stage padding by slug, where a preview needs more room than the default
  *  px-6 py-12 leaves (the Showcase grid's overrides, same reasons). */
 export const STAGE_PADDING: Record<string, string> = {
-  sidebar: "px-4 py-8",
-  card: "px-6 py-5",
-  "command-menu": "px-6 py-8",
-  "data-table": "px-4 py-8 sm:px-6",
-  "fluid-hover": "px-6 py-8",
-  sizes: "px-6 py-8",
-  skill: "px-4 py-6",
+  sidebar: 'px-4 py-8',
+  card: 'px-6 py-5',
+  'command-menu': 'px-6 py-8',
+  'data-table': 'px-4 py-8 sm:px-6',
+  'fluid-hover': 'px-6 py-8',
+  sizes: 'px-6 py-8',
+  skill: 'px-4 py-6',
 };
 
 /** The previews that animate by themselves, and so read

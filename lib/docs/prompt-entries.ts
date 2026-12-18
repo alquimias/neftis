@@ -24,9 +24,55 @@ export interface PromptEntry {
 }
 
 export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
+  'table-of-contents': {
+    craft: [
+      'The bars and the labels are the same links. A bar is a link drawn small, so the Tab key and a screen reader reach every section while the rail is closed, and nothing mounts or unmounts on hover. The current section\'s link carries aria-current="location".',
+      "Bars are 2px high and 10px apart (8px compact), 16px, 12px and 6px long for levels 1 to 3, and line up on the rail's outer edge. The current section's bar is foreground and the others foreground at 25%, every bar at its own length: a mark that grew would change the rail's outline as it moves, and tone alone reads at a glance. The rail is 16px wide, as wide as its longest bar, and takes the pointer 8px past each side.",
+      "A mouse rests 100ms on the rail before it opens, so a pointer that only crosses the margin opens nothing, and it closes 150ms after the pointer leaves: Dropdown's hover delays. A tap or a click opens it at once, and a press anywhere else closes it. A click or tap on a link closes it too: a pick is done with the list. A pointer still on the rail after the pick is no new hover, since the list folds back under it: the list opens again the moment the pointer comes back onto the rail from anywhere off it, beside it where the list was included, or clicks the rail.",
+      "It opens around the row under the pointer: that row stays on its bar's line and the list grows out of it, so what was pointed at is what a click hits. The list is then brought back inside the view, with 8px to spare.",
+      "The view is found, not passed: the nearest element around the headings that scrolls on the y axis and holds more than it shows, or the window. It is looked up on each use, so a pane that starts to scroll as its content grows is picked up, and an overflow-x wrapper that scrolls nothing is passed over. Scrolls are heard from the whole page and only the ones that move the headings count, so the open list's own scroll or a code block's never moves the mark.",
+      "More headings than the view has room for: the rail is cut to the view's height less 24px a side (the element that scrolls the headings, or the window), the same room it is placed from the side with (left-6), so it sits in the margin with as much air above and below as beside it, and becomes a window on its bars. It keeps the current section's bar at its middle, and bars fade over 32px at an edge with more past it, never at the first or last bar. Its list is cut to the view less 8px a side and scrolls under the library's scroll-fade, with no scrollbar. It opens scrolled so the row pointed at is still under the pointer, and the list glides to that scroll position with the rows instead of jumping.",
+      "The list is the rail, magnified. Closed, it is drawn at the scale that puts its rows a bar apart (10px over 30px of row and gap, 1 third), each on its bar's line. Opening scales it up as 1 thing, card, rows and text together, so the text grows with its card instead of rows growing on their own. Rows are moved and labels scaled as transforms: nothing is measured and nothing animates a layout property.",
+      "Opening is 1 shared value, 0 to 1, on spring.moderate and back on its exit tween, that every part reads its scale, place and opacity from: no animation per row, and a pointer that turns back mid-way starts from the frame it is on. The list is whole by 30% of the way, while still close to the rail's size, and the bars are gone well ahead of it, keeping to their own lines as their rows leave, so no bar is left inside a list that reads.",
+      "Text never shows past the card. A list cut to its view is cropped by its scroller only at full size, so while it scales each label is clipped to the view itself: rows out of it are hidden and the 2 at its edges cut at the card's edge, exactly where the scroller cuts them once it lands.",
+      "The fluid hover highlight is on the pointed row from the first frame: it is laid out where the row will be, so on the way there it rides that row and takes the list's scale.",
+      "Open rows are one fluid hover scope: 28px rows (24px compact), 2px apart, the ladder's row padding, muted-foreground at rest and foreground under the highlight. The current section is foreground at the semibold weight, over a hidden copy at that weight so its row never changes width. Levels 2 and 3 indent 12px each (10px compact).",
+      "The open list sits on the menus' surface: Elevated, 2 levels above the page with the surfaces' 1px hairline and the menus' shadow, the popup radius and 4px of padding, so text behind it never runs through a label. It scales with the rows, from the bars' starting line and the top of the first row, so it grows around what it holds. There is 1 open look, with no variant: a list without a surface lets the page's text run through its labels.",
+      'The list is as wide as its longest label, from 128px up to 280px. A longer label is cut with an ellipsis and shows whole in the library Tooltip on the text side, read as the pointer or keyboard focus arrives and closed while the label fits.',
+      'side="right" moves the rail, not the reading order: bars line up on the right edge, the list opens toward the left and the tooltip moves to the left, while labels stay left-aligned and levels still indent from the left, like any list.',
+      "The mark is 1 thing that glides along the rail, not a state each bar switches. Its head runs to the current section on spring.fast, and its tail follows where the head was last drawn, closing on it over spring.moderate's length. Every bar between the 2 is drawn marked, so a slow scroll hands the mark from a bar to the next and a fast one stretches it over the bars it crosses: none is skipped, even across a stalled frame. The scroll spy aims the mark in the frame it reads the scroll, ahead of the React render. Bars read the mark, the cut rail's window and the open and closed states from shared motion values: no animation per row, and a new current section re-renders 2 rows. With reduced motion the mark is put on its bar.",
+      'The scroll spy marks the last heading whose top has reached the line a click lands it on, the first section above that, and the last one at the end of the scroll, read once per frame. A click marks its section at once and scrolls there; the spy stands aside until that scroll ends (scrollend, or 150ms with no scroll where the browser has no such event), and reads again only on the next scroll, so a section too close to the end to reach the top keeps the mark the click gave it.',
+      "A click scrolls the view so the heading lands at its own scroll-margin-top, the line the browser's hash links and find use too, or 24px below the top without one: no offset prop to keep in step with the CSS. It scrolls smoothly unless motion is reduced, and replaces the address hash without a history entry. A modified click is left to the browser. When an element scrolls the headings, a preview or a pane, the address is left alone: it is not that element's to change.",
+      "useHeadings lists a heading only when it carries an id and some text, and the first of a repeated id. It watches the container's children, text and ids, so the rail follows a heading as it is typed, renamed or removed. Levels count from the highest heading found.",
+      'Every distance crosses the drawn scale: rects are read in drawn px and transforms are set in layout px, so the rail opens on the right row inside a scaled stage.',
+      'With reduced motion nothing scales or travels: the list is put in place at its own size and fades in over 160ms, fades out over 120ms before it is put back on the rail, and the mark is put on its bar. The click scroll is instant.',
+      "Keyboard focus landing on a link opens the list around that link; arrows, Home and End move between links, Escape closes it and keeps focus. As in the library's menus, the hover highlight follows focus and is the focus indicator of an open row, with no ring: closed, the focused link's bar takes the focus color. A link followed from the keyboard (a click count of 0) hands focus to its heading, as the browser's own hash links do, so the next Tab goes on from that section, without a ring round it (focusVisible: false); a heading without a tabindex gets -1 until it loses focus. In text being edited, the caret goes to the heading's start instead, as an editor's outline does.",
+    ],
+    usage: `import { TableOfContents } from "@/components/ui/table-of-contents";
+
+<TableOfContents
+  className="fixed left-6 top-1/2 -translate-y-1/2"
+  items={[
+    { id: "install", label: "Install" },
+    { id: "requirements", label: "Requirements", level: 2 },
+    { id: "usage", label: "Usage" },
+  ]}
+/>
+
+// Read the headings off the page instead (only headings with an id):
+// const article = useRef<HTMLElement>(null);
+// const items = useHeadings(article);`,
+    props: [
+      "items: TableOfContentsItem[]. The sections, in page order: { id, label, level? }. id is the heading's id; level 1 to 3 sets the bar's length and the label's indent. A click lands a heading at its scroll-margin-top (scroll-mt-* in Tailwind), or 24px below the top without one: set it to a sticky header's height plus some air.",
+      'side: "left" | "right" (default "left"). The margin the rail sits in. Labels stay left-aligned on both.',
+      'activeId: string | null. The current section, when you track it yourself. Omitted, the rail follows the scroll; null marks none. onActiveChange reports every change.',
+      'No scroll container or size to pass: the rail finds what scrolls the headings, and follows the surrounding SizeProvider (28px rows, 24px compact).',
+      'useHeadings(container, selector = "h2, h3"): TableOfContentsItem[]. The headings inside an element that have an id and some text, kept in step with its content.',
+    ],
+  },
   'fluid-hover': {
     craft: [
-      "Rows sharing one scope (menus, selects, tabs, sidebar rows) sit 2px apart (`gap-0.5`), so a lit row and a selected neighbour read as two shapes. That seam is not empty space: within 4px of the lit row and of another row, the lit row holds (the highlight glides on instead of going dark) and a click there lands on it.",
+      'Rows sharing one scope (menus, selects, tabs, sidebar rows) sit 2px apart (`gap-0.5`), so a lit row and a selected neighbour read as two shapes. That seam is not empty space: within 4px of the lit row and of another row, the lit row holds (the highlight glides on instead of going dark) and a click there lands on it.',
       "By default only the item the pointer is inside lights: empty space (a wider gap, the container padding, past the last row) puts the highlight out, and the next item lit fades it in fresh instead of sliding over. Where the highlight is hover only (a table's rows), pass `followScroll: true`: when the items scroll under a pointer at rest, the highlight goes to the item now under it (as the browser's own `:hover` does) and glides there, so on screen it stays at the pointer. Leave it off where the highlight is also where focus is (menus, selects, list boxes): moving the fill without the focus lights an item that Enter doesn't pick. A highlight set from the keyboard or focus is not the pointer's: a scroll leaves it alone until the pointer moves. Never on touch screens, which have no pointer at rest. Whatever an item shows under the pointer (a row's checkbox, its drag handle) keys off the item's highlight (`is-active`), not `:hover`: the browser updates `:hover` only when the pointer moves again, so after a scroll it sits on the item that scrolled away. `nearest: true` swaps in one pure function: an item the pointer is inside always wins; otherwise the item whose center is nearest does, so a cursor in a gap still lands. Ties keep the first item. Axes, for `nearest`: `y` for lists, `x` for strips, `xy` for grids (Euclidean distance to centers).",
       "One highlight per list: a single absolutely positioned `bg-hover` element pinned to the container's padding corner, travelling on a transform (framer `x`/`y`) on `spring.fast` so per-frame work stays on the compositor; width/height are layout values but only change when the target rect's size does \u2014 in most lists never.",
       'The pointer session counter increments on `onMouseEnter` and re-keys the highlight, so a fresh entry fades in at the row it lands on instead of sliding over from wherever it was last; `from` sets where that fresh entry fades in from, for a fill the hover extends: the calendar passes the start of the range being picked, with `fadeIn={false}` so the highlight starts opaque and slides out of it.',
@@ -81,9 +127,9 @@ function List({ rows }: { rows: string[] }) {
       'Animate `transform` and `opacity`, never `top`/`left`/`width`/`height`: that keeps motion on the compositor AND lets root MotionConfig auto-reduce it \u2014 a component that animates layout properties gets neither.',
       "A menu should open in the frame it's asked for. No `:has()` keyed on an attribute that toggles as you interact (`data-popup-open`, `aria-expanded`, `data-state=open`, `:hover`), and no Tailwind `group-has-*` (it compiles to `:is(.group:has(...) *)`): Chrome then restyles the whole page on every toggle, or on every DOM insertion anywhere (a menu's portal, Base UI's focus guards), about 25ms each on a long page. Read the state in React instead and put it on the element that changes as a data attribute (a row's `data-action-open`, a Banner's `data-described` read from its children), or watch the one trigger with a MutationObserver. Measure with `long-animation-frame` entries (`forcedStyleAndLayoutDuration`).",
       "No sibling selector that ends in a bare `*` (`h2 + *`, `hr + *`, Tailwind `[&>*+*]:…`): the browser can't narrow it, so every child added to or removed from <body> (each menu, popover and tooltip portals there) restyles the whole page. Name what can follow (`h2 + :is(p, ul, ol, …)`), or count from the parent (`[&>*:not(:first-child)]:…`). And a Radix ScrollArea's viewport rewrites its <style> on every render: memoize it, its children passed through context.",
-      "One key cap everywhere: a filled chip with a 5px radius that keeps that radius under every shape setting, in the sans font. On a normal surface it is `bg-hover` with muted text (CommandMenuShortcut); on an inverted one (tooltip, toast) the same chip in `bg-background/15` with `text-background`. No outlined caps and no pill caps: two looks read as two kinds of key.",
-      "No `:has()` on a page-level wrapper with a descendant target (`[&:has(x)_y]`): whenever anything mounts inside it, the browser restyles everything under it, on every menu, tooltip and popover. Let the page that needs the exception render its own rule (a `<style>` that lives and dies with it).",
-      "Never set an inherited property (`cursor`, `pointer-events`, `user-select`) on the root or a large container for the length of a gesture: the browser restyles every element under it at each end. Put a fixed layer over the page for the cursor and to block hover.",
+      'One key cap everywhere: a filled chip with a 5px radius that keeps that radius under every shape setting, in the sans font. On a normal surface it is `bg-hover` with muted text (CommandMenuShortcut); on an inverted one (tooltip, toast) the same chip in `bg-background/15` with `text-background`. No outlined caps and no pill caps: two looks read as two kinds of key.',
+      'No `:has()` on a page-level wrapper with a descendant target (`[&:has(x)_y]`): whenever anything mounts inside it, the browser restyles everything under it, on every menu, tooltip and popover. Let the page that needs the exception render its own rule (a `<style>` that lives and dies with it).',
+      'Never set an inherited property (`cursor`, `pointer-events`, `user-select`) on the root or a large container for the length of a gesture: the browser restyles every element under it at each end. Put a fixed layer over the page for the cursor and to block hover.',
       "Don't switch a container's `display` (block to flex) in the frame a transition starts: the browser rebuilds the layout of everything inside it in that frame. Give it its final `display` from the start and change only sizes.",
       "Read nothing from the DOM in a per-frame callback. A read right after a write forces a layout in the middle of the frame, and the write after it a second one. Measure once (layout offsets, not boxes, so a transform in flight doesn't skew it) and keep it until the layout can have changed: new children, a resize, rows added or removed.",
       'A job longer than a frame (coloring a code sample) runs in a worker, not on the main thread beside a transition; where it must run on the main thread, it waits until the page is quiet.',
@@ -184,10 +230,10 @@ import { Skeleton } from "#components/ui/skeleton";
   },
   icons: {
     craft: [
-      "Corners follow the Radius setting: Sharp draws sharp corners with flat ends and mitred joins, Rounded rounds them a little, Pill rounder still. The icons read `useShape()`, so the one ShapeProvider that shapes the components shapes their icons too.",
-      "A ShapeProvider inside another scopes its subtree only, so a demo can draw one column per shape while the page keeps its own radius (the outer provider alone publishes `--shape-input-radius`).",
-      "One 24 grid with 2 units of padding and four keyshapes (circle 20, square 18, landscape 20x16, portrait 16x20), at a 1.5 stroke: the stroke every component draws its icons at, so icons and text sit at one weight.",
-      "A part drawn over another knocks out clear space around itself, 5 strokes wide, so separate parts never merge at 16px. The cut scales with `strokeWidth`.",
+      'Corners follow the Radius setting: Sharp draws sharp corners with flat ends and mitred joins, Rounded rounds them a little, Pill rounder still. The icons read `useShape()`, so the one ShapeProvider that shapes the components shapes their icons too.',
+      'A ShapeProvider inside another scopes its subtree only, so a demo can draw one column per shape while the page keeps its own radius (the outer provider alone publishes `--shape-input-radius`).',
+      'One 24 grid with 2 units of padding and four keyshapes (circle 20, square 18, landscape 20x16, portrait 16x20), at a 1.5 stroke: the stroke every component draws its icons at, so icons and text sit at one weight.',
+      'A part drawn over another knocks out clear space around itself, 5 strokes wide, so separate parts never merge at 16px. The cut scales with `strokeWidth`.',
       "The set fills every IconName slot: pass `fluidIcons` to FluidProvider's `icons` prop (or IconProvider) and every component draws Fluid at once. No npm dependency, only icon-context and shape-context.",
     ],
     usage: `import { FluidProvider } from "@/lib/fluid-provider";
@@ -202,8 +248,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 }`,
     props: [
-      "fluidIcons: Record<IconName, IconComponent>. One Fluid icon per slot; each reads the surrounding ShapeProvider for its corners.",
-      "IconComponent props: size (default 24), strokeWidth (default 1.5), className.",
+      'fluidIcons: Record<IconName, IconComponent>. One Fluid icon per slot; each reads the surrounding ShapeProvider for its corners.',
+      'IconComponent props: size (default 24), strokeWidth (default 1.5), className.',
     ],
   },
   sizes: {
@@ -321,7 +367,7 @@ import { nestedRadius, useShape } from "#lib/shape-context";
     craft: [
       "The trigger label renders twice in a stacked grid: an invisible semibold copy reserves the width, so the visible label animates 'wght' 400 \u2192 550 ('opsz' 14 \u2192 18, holding advance width within \u00b10.4px) on open with zero layout shift.",
       'The chevron points right when collapsed and springs 90\u00b0 down on expand via spring.fast; its strokeWidth also steps 1.5 \u2192 2 when the row is open or hovered.',
-      'Accordion and AccordionGroup fill their container: an accordion is an in-page container, so it takes the width of whatever holds it, and a width of its own sat a form\'s sections in 288px of a full-width card. Pass a `w-*` to size it yourself.',
+      "Accordion and AccordionGroup fill their container: an accordion is an in-page container, so it takes the width of whatever holds it, and a width of its own sat a form's sections in 288px of a full-width card. Pass a `w-*` to size it yourself.",
       'Panel height animates to a self-measured offsetHeight pixel value, never `height:"auto"` \u2014 framer measures "auto" visually, so under a scaled ancestor the open would overshoot to scale\u00d7 the real height and snap back.',
       'Open uses spring.fast with bounce 0 so height "lands with the trigger\'s chevron" without overshoot; close takes the quicker 0.06s exit tween because "a close is a decision already made". Opacity runs ahead of height (0.06s in / 0.04s out) so the body dissolves rather than being sliced by the clip edge.',
       "Reduced motion is read via useReducedMotion (not trusted to a consumer MotionConfig) and drops the height transition to duration 0; content resizing underneath an open panel (e.g. a nested accordion) also snaps, since a re-targeted spring would chase the child's animation and land late.",
@@ -465,13 +511,13 @@ const questions: AskUserQuestion[] = [
       'Presence is hand-rolled with `usePresence`, and `safeToRemove` is read through a ref: AnimatePresence hands out a new one on every render while a child leaves, so depending on it would restart the close on every parent re-render and a page that re-renders often would never finish a dismiss.',
       'Appear and dismiss start from wherever the banner is: re-opening mid-dismiss continues the scale and fade instead of snapping, and a dismiss mid-appear fades from the current opacity and never lets the banner outgrow the closing row.',
       "A banner that is mostly faded (under 50%) takes no clicks, so one appearing can't catch clicks meant for what's under it and one leaving can't be clicked twice. When a banner closes with keyboard focus inside, focus moves to the next focusable element after it (else the one before), not back to the top of the page.",
-      "Errors and warnings get `role=\"alert\"` and interrupt a screen reader; the rest get `role=\"status\"`. Uncontrolled, the \u2715 hides the banner on its own; pass `open` to bring a dismissed banner back.",
-      "Confirmation (`@/components/ui/confirmation`, installs as `confirmation`) is a Banner that asks a yes or no question, not a new surface: the neutral low-contrast fill, the 4-column grid, BannerTitle, BannerDescription and BannerAction. A question in a transcript reads like every other message the app raises, and it inherits the layout rules: actions trail a title-only question and drop under the text when there is a description or the column is under 24rem.",
-      "A confirmation is a question, so it sits in the transcript as its own row and never as a step inside a list. The title is phrased so the buttons answer it (\"Run pnpm build?\"), and the description says what approving does.",
+      'Errors and warnings get `role="alert"` and interrupt a screen reader; the rest get `role="status"`. Uncontrolled, the \u2715 hides the banner on its own; pass `open` to bring a dismissed banner back.',
+      'Confirmation (`@/components/ui/confirmation`, installs as `confirmation`) is a Banner that asks a yes or no question, not a new surface: the neutral low-contrast fill, the 4-column grid, BannerTitle, BannerDescription and BannerAction. A question in a transcript reads like every other message the app raises, and it inherits the layout rules: actions trail a title-only question and drop under the text when there is a description or the column is under 24rem.',
+      'A confirmation is a question, so it sits in the transcript as its own row and never as a step inside a list. The title is phrased so the buttons answer it ("Run pnpm build?"), and the description says what approving does.',
       "Approve is the Banner's primary action and Deny its ghost: the Banner places them by variant (primary at the trailing edge on one line, first when the actions drop under the text). Approve comes first in the markup, so it is first in tab order.",
-      "Once answered, the buttons give way to the answer in the same BannerActions slot: a check or an x plus \"Approved\" or \"Denied\", entering on spring.fast (opacity, scale 0.96). The answer is 28px tall like the buttons it replaces, so the banner keeps its height and the transcript below never jumps.",
-      "The banner's role is `group`, labelled by its title and described by its description: it is a question to answer, not a status to announce. The answer is the `role=\"status\"`, so it is announced once.",
-      "The Banner's other props pass through: `status=\"warning\"` with `contrast=\"high\"` for a destructive command. In a transcript keep it mounted once answered, with `state` read from the same data that asked, so the row never disappears; the tool that then runs is a ThinkingSteps row beside it.",
+      'Once answered, the buttons give way to the answer in the same BannerActions slot: a check or an x plus "Approved" or "Denied", entering on spring.fast (opacity, scale 0.96). The answer is 28px tall like the buttons it replaces, so the banner keeps its height and the transcript below never jumps.',
+      'The banner\'s role is `group`, labelled by its title and described by its description: it is a question to answer, not a status to announce. The answer is the `role="status"`, so it is announced once.',
+      'The Banner\'s other props pass through: `status="warning"` with `contrast="high"` for a destructive command. In a transcript keep it mounted once answered, with `state` read from the same data that asked, so the row never disappears; the tool that then runs is a ThinkingSteps row beside it.',
     ],
     usage: `import {
   Banner,
@@ -491,16 +537,16 @@ const questions: AskUserQuestion[] = [
   </BannerActions>
 </Banner>`,
     props: [
-      "status: \"default\" | \"info\" | \"success\" | \"warning\" | \"error\" (default \"default\"). The status color and the glyph that carries it.",
-      "contrast: \"low\" | \"high\" (default \"low\"). low: neutral fill, colored icon. high: a light wash of the status color.",
-      "variant: \"inline\" | \"fixed\" (default \"inline\"). fixed: a full-bleed bar that sticks to the top of its scroll container and pushes the content down.",
-      "icon: IconComponent. Replaces the status icon, drawn as an outline in the status color.",
-      "dismissible: boolean (default false). Shows a ✕ button; onDismiss fires when it is pressed.",
-      "open: boolean. Controls visibility; omitted, the ✕ hides the banner on its own. Closing collapses its height.",
-      "size: \"default\" | \"compact\" (default from SizeProvider). Step on the size ladder.",
-      "motion: BannerMotionConfig (default bannerMotion). Overrides the appear and dismiss values for this banner; the exported `bannerMotion` holds the token-derived defaults.",
-      "BannerAction: the library Button at its compact size (takes Button props). variant: \"primary\" | \"secondary\" | \"ghost\" (default \"secondary\"), laid out by variant; href renders a link; external opens it in a new tab.",
-      "Confirmation: title, description, icon, state (\"requested\" | \"approved\" | \"denied\"), onApprove, onDeny, approveLabel, denyLabel, approvedLabel, deniedLabel. A Banner that asks a yes or no question; other Banner props pass through.",
+      'status: "default" | "info" | "success" | "warning" | "error" (default "default"). The status color and the glyph that carries it.',
+      'contrast: "low" | "high" (default "low"). low: neutral fill, colored icon. high: a light wash of the status color.',
+      'variant: "inline" | "fixed" (default "inline"). fixed: a full-bleed bar that sticks to the top of its scroll container and pushes the content down.',
+      'icon: IconComponent. Replaces the status icon, drawn as an outline in the status color.',
+      'dismissible: boolean (default false). Shows a ✕ button; onDismiss fires when it is pressed.',
+      'open: boolean. Controls visibility; omitted, the ✕ hides the banner on its own. Closing collapses its height.',
+      'size: "default" | "compact" (default from SizeProvider). Step on the size ladder.',
+      'motion: BannerMotionConfig (default bannerMotion). Overrides the appear and dismiss values for this banner; the exported `bannerMotion` holds the token-derived defaults.',
+      'BannerAction: the library Button at its compact size (takes Button props). variant: "primary" | "secondary" | "ghost" (default "secondary"), laid out by variant; href renders a link; external opens it in a new tab.',
+      'Confirmation: title, description, icon, state ("requested" | "approved" | "denied"), onApprove, onDeny, approveLabel, denyLabel, approvedLabel, deniedLabel. A Banner that asks a yes or no question; other Banner props pass through.',
     ],
   },
   breadcrumb: {
@@ -546,7 +592,7 @@ const questions: AskUserQuestion[] = [
       "Press effect: the surface layer sits 1px inside the button (inset-px) and a same-color 1px box-shadow spread fills it back to full bounds; pressing collapses the spread so the surface shrinks exactly 1px per side at any width \u2014 a scale would warp (2% of a 400px button is 8px sideways but under 1px vertically). Primary's fills are opaque color-mix()es; secondary's are see-through (`--tint`, black 8% / white 25%, lighter on hover), so it takes on whatever surface or tinted banner it sits on, and still never seams because an outer shadow renders only outside the surface box.",
       'The press geometry releases slowly, presses fast: box-shadow transitions at 180ms cubic-bezier(0.23,1,0.32,1) at rest, dropping to 80ms while :active; background-color always runs 80ms ease.',
       "Tertiary's border is an outer 1px shadow at rest that hands off to an inset 1px shadow when pressed, so the ring moves inward with the shrinking surface.",
-      "Icons thicken on hover instead of the label changing: strokeWidth animates 1.5 \u2192 2 over 80ms; icons also sit 4px closer to their edge than text (12px default / 8px compact vs 16px / 12px base padding). A `shortcut` counts as a trailing icon: its KeyCaps (inverted on primary) take the same tighter right padding, so the end holds an icon or a shortcut, never both.",
+      'Icons thicken on hover instead of the label changing: strokeWidth animates 1.5 \u2192 2 over 80ms; icons also sit 4px closer to their edge than text (12px default / 8px compact vs 16px / 12px base padding). A `shortcut` counts as a trailing icon: its KeyCaps (inverted on primary) take the same tighter right padding, so the end holds an icon or a shortcut, never both.',
       "Loading keeps label and icons mounted at opacity-0 so the button's width never changes; the spinner overlays them at icon size (16px, 14px compact) with the 1.5 icon stroke. It draws two opposite arcs that turn one lap per second on cubic-bezier(0.65,0,0.35,1): they stretch to 26% of the ring mid-turn and shrink back into 2 dots as they settle, the dash offset moving half the growth so both ends move. The dashes sit at 25% and 75% of the path (circle rotated -90deg) so neither crosses the path start, where a split dash gets 2 extra round caps and draws a stroke-width too long. Reduced motion slows it to 2s rather than stopping it.",
       '`active` prop forces the pressed colors at full size \u2014 for a button holding a dropdown/popover open \u2014 and the geometric press-collapse still reacts on top.',
       "Size ladder: default h-9 (36px) px-4 13px text, compact h-7 (28px) px-3 12px text; unset size follows the surrounding SizeProvider, legacy sm/md/lg resolve as aliases. asChild clones the user's element with the button's internals as children and drops `disabled` on non-button roots.",
@@ -566,13 +612,13 @@ import { Plus, ArrowRight } from "lucide-react";
     props: [
       'variant: "primary" | "secondary" | "tertiary" | "ghost" | "destructive" (default "primary"). Visual style of the button.',
       'size: "default" | "compact" | "icon" | "icon-compact" (default from SizeProvider). Step on the size ladder: 36px default, 28px compact.',
-      "loading: boolean (default false). Shows a spinner and disables the button.",
-      "active: boolean (default false). Forces the pressed visual, e.g. while a menu the button opened is showing.",
-      "leadingIcon: IconComponent. Icon displayed before the label.",
-      "trailingIcon: IconComponent. Icon displayed after the label.",
+      'loading: boolean (default false). Shows a spinner and disables the button.',
+      'active: boolean (default false). Forces the pressed visual, e.g. while a menu the button opened is showing.',
+      'leadingIcon: IconComponent. Icon displayed before the label.',
+      'trailingIcon: IconComponent. Icon displayed after the label.',
       'shortcut: string | string[]. Key caps after the label ("⌘↵", ["Ctrl", "S"]), display only: bind the keys yourself.',
-      "asChild: boolean (default false). Merge props onto the child element instead of rendering a <button>.",
-      "disabled: boolean (default false). Disables the button.",
+      'asChild: boolean (default false). Merge props onto the child element instead of rendering a <button>.',
+      'disabled: boolean (default false). Disables the button.',
     ],
   },
   calendar: {
@@ -705,14 +751,14 @@ const [slide, setSlide] = useState(0);
   },
   'chat-message': {
     craft: [
-      "Every message enters with opacity 0, y 8, scale 0.96 \u2192 settled on spring.moderate, with transformOrigin bottom-right for user messages and bottom-left for assistant, so bubbles appear to grow from the composer side they belong to.",
-      "`layout=\"position\"` is baked in so earlier messages slide up smoothly when a new one is appended to the transcript.",
-      "Messages already sent when the transcript first renders skip the entrance: wrap the list in `<AnimatePresence initial={false}>` (keyed children), so loaded history appears settled and only messages added later rise in. Layout motion starts once a message has entered, so page-load width changes never slide a bubble sideways mid-entrance.",
-      "User = right-aligned accent bubble filled with `color-mix(in oklab, var(--accent), var(--background) 45%)`; assistant = flush-left plain text with no background at all.",
-      "`text-pretty` is applied only to user bubbles and deliberately left off assistant replies: `text-wrap: pretty` re-balances the last lines on every content change, so a word-by-word stream would visibly reflow earlier words onto new lines; normal wrapping appends left-to-right and stays put.",
-      "The meta row (timestamp + icon actions) is always rendered so it reserves its height and the gap between bubbles never shifts; it fades in over 150ms on hover or focus-within, and stays permanently visible on touch where hover is unreachable.",
-      "Timestamps are a user-message-only affordance \u2014 `time` is ignored on assistant replies, which show their actions alone; the timestamp renders tabular-nums.",
-      "`files` takes Files and `{ url, mediaType, filename? }` objects in one list: a File is read locally (object URL, PDF first page), a remote image is shown from its URL, and any other remote type gets the document glyph because its bytes are not there to render.",
+      'Every message enters with opacity 0, y 8, scale 0.96 \u2192 settled on spring.moderate, with transformOrigin bottom-right for user messages and bottom-left for assistant, so bubbles appear to grow from the composer side they belong to.',
+      '`layout="position"` is baked in so earlier messages slide up smoothly when a new one is appended to the transcript.',
+      'Messages already sent when the transcript first renders skip the entrance: wrap the list in `<AnimatePresence initial={false}>` (keyed children), so loaded history appears settled and only messages added later rise in. Layout motion starts once a message has entered, so page-load width changes never slide a bubble sideways mid-entrance.',
+      'User = right-aligned accent bubble filled with `color-mix(in oklab, var(--accent), var(--background) 45%)`; assistant = flush-left plain text with no background at all.',
+      '`text-pretty` is applied only to user bubbles and deliberately left off assistant replies: `text-wrap: pretty` re-balances the last lines on every content change, so a word-by-word stream would visibly reflow earlier words onto new lines; normal wrapping appends left-to-right and stays put.',
+      'The meta row (timestamp + icon actions) is always rendered so it reserves its height and the gap between bubbles never shifts; it fades in over 150ms on hover or focus-within, and stays permanently visible on touch where hover is unreachable.',
+      'Timestamps are a user-message-only affordance \u2014 `time` is ignored on assistant replies, which show their actions alone; the timestamp renders tabular-nums.',
+      '`files` takes Files and `{ url, mediaType, filename? }` objects in one list: a File is read locally (object URL, PDF first page), a remote image is shown from its URL, and any other remote type gets the document glyph because its bytes are not there to render.',
       "Messages cap at max-w-[80%]; attachments render as square thumbnails (default 64px) in a row above the bubble, justified toward the message's own side, and an attachment-only message (no children) drops the text bubble entirely. Each thumbnail gets a 1px inset pure-black/pure-white 10% outline so bright edge pixels do not disappear into the page.",
     ],
     usage: `import { AnimatePresence } from "motion/react";
@@ -734,12 +780,12 @@ const actions = <button aria-label="Copy"><Copy size={13} /></button>;
 </div>`,
     props: [
       'from: "user" | "assistant". Who sent it: user is a right-aligned accent bubble, assistant is left-aligned plain text.',
-      "children: ReactNode. Message body. Omit for an attachment-only message.",
-      "time: ReactNode. Pre-formatted timestamp in the hover-revealed meta row. User messages only.",
-      "actions: ReactNode. Icon-only action buttons next to the timestamp. Row height is always reserved, so nothing shifts.",
-      "files: (File | { url, mediaType, filename? })[]. Attachments as square thumbnails above the bubble: Files (images, PDFs) or files at a URL, the AI SDK file part shape.",
-      "thumbnailSize: number (default 64). Side length in px of each attachment thumbnail.",
-      "className: string. Merged onto the outer motion wrapper, e.g. to tweak max-width.",
+      'children: ReactNode. Message body. Omit for an attachment-only message.',
+      'time: ReactNode. Pre-formatted timestamp in the hover-revealed meta row. User messages only.',
+      'actions: ReactNode. Icon-only action buttons next to the timestamp. Row height is always reserved, so nothing shifts.',
+      'files: (File | { url, mediaType, filename? })[]. Attachments as square thumbnails above the bubble: Files (images, PDFs) or files at a URL, the AI SDK file part shape.',
+      'thumbnailSize: number (default 64). Side length in px of each attachment thumbnail.',
+      'className: string. Merged onto the outer motion wrapper, e.g. to tweak max-width.',
     ],
   },
   checkbox: {
@@ -897,9 +943,9 @@ const [value, setValue] = useState("");
       'Nothing in a cell is ever cut at its edge: text ends in an ellipsis (or clamps to its lines), a header\'s title truncates beside its icon and sort arrow, a Badge shrinks and ellipsizes its label (overflow-x: clip, so its trimmed descenders survive), and a tags field wraps its chips when its column wraps text (`lines: "wrap"`) or, on one line, cuts them at the cell\'s edge with its last 16px faded (it does not scroll by hand).',
       'DataTablePagination wraps by group, never by word: on a narrow bar the row count, the Rows per page select and the "Page n of m" with its arrows each stay whole (`whitespace-nowrap`) and drop to the next line together, so no label ever breaks over two lines. Its two arrows share one TooltipGroup.',
       "A focus ring never gets cut: inside a cell (which clips) every ring draws inset, the row's ⋯ button's and every ring in an editor (the whole editor, not only the focused input: a Combobox field rings its wrapper), since in compact the ⋯ sits flush with the cell's edge.",
-      "### Top bar",
+      '### Top bar',
       "The top bar is all ghost: the title on the left and, at the right end, the filter button, the Columns button and the search, on one wrapping row 4px apart, their tooltips in one TooltipGroup when two or more show. The title row stands 12px above what follows (the stack's 8px plus 4: `mb-1` on it); the view tabs, the filter chips and the table keep 8px between them as one unit. Past a selection column the title, the view tabs and the chips all step in 28px (`pl-7`), to where the first data column starts: the edge they share with the table when there are no boxes. The search rests as an icon button, and a click springs it open (spring.moderate on its width, from the button's square) into a field that drops Input's hairline (hover fill on hover and while focused), the magnifying glass held at the button's center the whole time; an empty field closes on blur or Esc, a field with text stays open. A New item button is a tertiary (outline) Button with a + icon that closes the row 8px past the icons (`ml-1`); with it, the icons, the search and the button share one group (`flex min-w-0 flex-1 basis-72 justify-end`) so an open search narrows instead of pushing the button onto a line of its own, and on a narrow screen the group drops under the title together. Its dialog follows Dialog's create-form craft; the new row lands on top, on page 1, as an undoable step. The Columns menu and the page arrows are icon-only ghost buttons with aria-labels and tooltips. \"Page n of m\" sits 4px from its arrows, and Rows per page is a borderless Select sized to its value, so it reads as one sentence.",
-      "### Headers and columns",
+      '### Headers and columns',
       "A header that sorts or moves behaves like a ghost Button: its label lifts from muted to foreground on hover, and its hover fill is the header row's own fluid hover (TableHead `hoverIndex` joins a second, x-axis scope in Table, item under the pointer only, hidden while a header drags), gliding from header to header the way the row highlight runs down the body; pressed, that same fill turns `--active` (one surface, no second fill inside it), and it stops 1px above the header's bottom line. A filled table's sticky headers paint the page background over that layer, so there each header keeps its own fill the same way: `--hover`, then `--active`, clear of the bottom line.",
       "A header cell's own click (open its menu), drag start and Alt + arrow move ignore events that didn't happen inside the cell's DOM: React bubbles the header menu's portalled item clicks up through the cell, so a pick ran its action and the menu opened again at once.",
       "The sort glyph is one 14px cell, empty while the column isn't sorted (no up-down chevrons at rest, so the headers read as plain labels): the arrow arrives (blur 4px, scale 0.6) on `spring.fast` once it sorts and leaves the same way, and the arrow turns over 180° on `spring.moderate` for descending rather than swapping glyphs. Every column sorts ascending first, numbers included; sorted headers carry `aria-sort`. The sorted column's whole header (icon, label and arrow) reads `text-foreground`, so the sort shows from across the table, not just its glyph.",
@@ -946,11 +992,11 @@ const [value, setValue] = useState("");
       "DataTableFilterChips is its own row between the toolbar and the table, gone while nothing is filtered; while filters are set, the toolbar's Filter button toggles that row (pressed while it shows; a dot on the button while filters apply out of sight, so they are never hidden unmarked), and a filter asked for from a header brings it back; it ends with a + Add filter icon button (the same searchable menu, gone once every filterable column has a chip), and its children (a Save view button) sit right after that +, and ride the row without bringing it: with no filter set the row stays away, so a moved or hidden column or a sort never pushes the table down under a lone + and a button. The row comes and goes with a measured-height spring (spring.moderate from 0, never \"auto\", the column's gap folded in as a negative top margin so the table glides; its start set before the first paint, since animate() applies its first keyframe a frame late; on the page's first render it is simply there). While it moves it clips with `overflow: clip`, not `hidden`: hidden makes the row a scroll container, and a field focused inside it as it grows (a new chip's input) scrolled the row's content, which then jumped back when the clip came off.",
       "A chip springs to its content's measured width (spring.moderate, plus its border and inset) as the value changes, clipping while it catches up; 4px pad the word and the value, the × keeps its square. Each chip is built like the DatePicker field (a hairline box, its parts 2px inside with corners nested in its radius, one fluid hover gliding between the word, the value and the ×, which has a Remove filter tooltip; the chip hugs its content, its text fields sized to what's typed; its border is Field's, `border-border` at rest and `foreground/40` only while one of its text fields has focus, tracked in state as `data-typing`, since focus-within stays true on a value or word button after its menu closes and left the chip darker than every Field) It reads as one phrase, \"Status is any of Active, Invited ×\".",
       "The chips row only makes room: its height springs open from 0 (measured, the stack's gap folded in) so the table glides down, with no fade or wipe of its own. Each chip enters on its own with the library's enter (opacity, a 4px blur clearing, scale from 0.96 at its leading edge, `spring.moderate`); chips that arrive with the row (a saved view) come in left to right 40ms apart, capped at 80ms, and the + comes in one 40ms step after the last chip, so it ends the run. A chip added to a row already there enters the same way while the + slides over to make room, and a removed chip blurs out where it was (AnimatePresence `popLayout`) while the rest slide into its place. The slide and the enter sit on two nested boxes so they never write the same transform, and the slide's start is set before paint (animate() applies its first keyframe a frame late). The row is never clipped; the items time themselves to the room instead. Arriving with the row, they wait 60ms, until it is open far enough that they clear the table's header (clipped, they were cut off by the row's edge as they came in; unclipped and unwaited, they sat over the header sliding out from under them). When the row closes its items blur out together, no stagger, on the fast tier's exit, and the height closes after those 60ms. A new chip's editor opens once the chip has landed, 150ms on, not while it moves. Keep the items out of the row's own presence (a null PresenceContext around them): under it each item's exit joined the row's, and the row, waiting on them, never left the page. The whole row unrolling as one clipped block read as a panel, not as a filter arriving.",
-      "The chip's parts: the word is a menu where it has choices (is / is not for options, between / before / after for days, a single-day picker for the last two, and for text is / is not / contains / does not contain / starts with / ends with / is empty / is not empty, the last two hiding the input); text (a bare input), options (a Dropdown with merged checked rows that stays open; an option with a Badge `color`, from `meta.filter` or a select editor, shows its dot in the menu and in the chip, as the cells do; one picked value reads in full, cut short when long, and two or more read as their dots and \"N items\" so the chip keeps its width), a number from/to, or a range of days (a ghost range DatePicker with `fitLabel`, so an empty chip hugs \"any day\" instead of holding room for a full range, and `typeable`, so the days can be typed like the text chips' values; it fills the chip's inner row, 2px inside the border like the word, not a 28px control of its own).",
-      "A column of true and false values filters as two options, Yes and No. As text it could only match the words true and false, never what a cell shows for them. `meta.filter` names them otherwise.",
-      "### Saved views",
+      'The chip\'s parts: the word is a menu where it has choices (is / is not for options, between / before / after for days, a single-day picker for the last two, and for text is / is not / contains / does not contain / starts with / ends with / is empty / is not empty, the last two hiding the input); text (a bare input), options (a Dropdown with merged checked rows that stays open; an option with a Badge `color`, from `meta.filter` or a select editor, shows its dot in the menu and in the chip, as the cells do; one picked value reads in full, cut short when long, and two or more read as their dots and "N items" so the chip keeps its width), a number from/to, or a range of days (a ghost range DatePicker with `fitLabel`, so an empty chip hugs "any day" instead of holding room for a full range, and `typeable`, so the days can be typed like the text chips\' values; it fills the chip\'s inner row, 2px inside the border like the word, not a 28px control of its own).',
+      'A column of true and false values filters as two options, Yes and No. As text it could only match the words true and false, never what a cell shows for them. `meta.filter` names them otherwise.',
+      '### Saved views',
       "A filter's editor opens once per ask (the Filter menu, a header's menu): a saved view that sets the same filter again shows its chip closed, never a popover over the view just opened. The chips row shown or hidden is the reader's preference: `onFiltersHiddenChange` reports their press on the Filters button (not the row coming back for a new filter, nor `setFiltersHidden` called from code), to keep with their settings and hand back as `filtersHidden`. Saved views are yours to keep (the URL, storage, your database): a view is the table's state, named (`columnFilters`, `globalFilter`, `sorting`, `columnOrder`, `columnVisibility`), opened with `table.setState` and page 1. Show them as compact Tabs with an \"All\" first, only once a view exists (a lone All says nothing), the row springing in like the chips row. Save view sits after the chips' + and shows only while the table differs from the open view (compare hidden columns only, not the full visibility map). It is a ghost Button at the size in use, no `size` prop: the same height as the + beside it (36px, or 28px compact). A view tab's name is capped (192px), then cut with an ellipsis, typed or saved: a long name must not push the other tabs and the tools off the row; the naming field keeps to that width and scrolls. A link in a cell that cuts its text short truncates itself (`inline-block max-w-full truncate`) and draws its focus ring inside its box (`outline-offset: -1px`): a ring outside it is cut by the cell on both sides. Saving names the new tab in place: a field laid over the tab in the tab's own type role, corners (the shape setting) and text position, its name selected; Enter or a click away keeps it, Esc keeps the old one, and its × deletes the view with an undo toast. A click on the open tab renames it, inline (the click that opens a tab only opens it: gate the rename on the tab having been open when the press began, pointer or Enter/Space, since Radix tabs select on the press and the click that follows already sees it selected): the tab's label becomes the draft so the tab grows and pushes the others as you type, a bare field sits on that label in its own type and weight (the tab's fill is the only surface, no box or shadow), and a × fades in at the tab's end to delete the view. Tabs reorder like headers: 4px before a drag, a ghost in the tab's corners and type, a 2px accent bar where it lands, Alt + ← / →, All stays first.",
-      "The view tabs are the regular Tabs size and follow the size setting, like the table. With a title they sit on a row of their own under it; without one they share the row with the Filter, Columns and Search icons (tabs from the left edge, icons at the right end, the tabs scrolling sideways inside their share), and fade in with the first saved view since the row is already there.",
+      'The view tabs are the regular Tabs size and follow the size setting, like the table. With a title they sit on a row of their own under it; without one they share the row with the Filter, Columns and Search icons (tabs from the left edge, icons at the right end, the tabs scrolling sideways inside their share), and fade in with the first saved view since the row is already there.',
       "A view is renamed in its tab: click the open tab, the tab's own label becomes the draft so the tab grows as you type, and a bare field sits on the label with a × at the tab's end that deletes the view. A view just saved opens straight into naming. Saved tabs drag to reorder like column headers (a lifted copy, a 2px accent bar, the others sliding over) and Alt + ← / → moves a focused one; the first tab, the table as it starts, stays first.",
       '### Editable cells',
       "Editable cells are opt-in per column (`meta.editor`) and switch on with DataTable's `onCellEdit`, which gets `{ row, columnId, value }` on every change (each keystroke, each pick). The table shows what your data holds, so write the value back; with sub-rows, write it into the parent's children.",
@@ -980,7 +1026,7 @@ const [value, setValue] = useState("");
       "DataTableSelectionBar floats over the table while any row is selected (on any page): the count, a ghost Actions button with its ⌘K caps that opens a CommandMenuDialog of `actions` built from the selected rows, and a ghost × that clears the selection, its tooltip drawing Esc as a key cap in the tooltip's inverted colors (like the Sidebar's). ⌘K is bound only while rows are selected, so the page's palette keeps the combo the rest of the time. ",
       "The bar is portalled and fixed, centered on the table's visible box and 20px above the window's bottom edge, or the table's own once that's in view, placed by hand on scroll and resize (written to the element, no re-render), so it takes no room and needs no particular parent. On each placement it also takes the highest z-index among the table's ancestors, plus one (never below its own sticky step): a table inside a higher layer (a dialog, a full-window preview) hid it otherwise. Its surface is Elevated (offset 2, shadow 3, like Dropdown) with the shape's corners, on the sticky step of the z scale; it rises 8px from 0.96 on spring.moderate from its bottom center and leaves on the tier's exit (opacity only under reduced motion), keeping its count while it goes.",
       "The selection bar appears in place, like the library's other floating surfaces: an 8px rise, scale from 0.96 at its bottom center (where it is anchored) and a 4px blur clearing on `spring.moderate`, the fade a short ease-out tween; it leaves the same way, quicker. A toast's entrance (a slide by its own height) read as the bar travelling across the rows it floats over. Its parts don't stagger: the bar is one object. The count rolls when it changes: only the digits that changed slide out and the new ones in, half a line, upward as the count grows and downward as it shrinks, keyed from the right so the units stay the units, and the count's box springs to its measured width when a digit is added (9 to 10). The rolling digits are `aria-hidden`; the live region reads a plain copy of the phrase.",
-      "The selection bar is an elevated surface like a menu (`Elevated`, offset 2, shadow level 3), not inverted: its ghost Button and key caps keep their usual colors.",
+      'The selection bar is an elevated surface like a menu (`Elevated`, offset 2, shadow level 3), not inverted: its ghost Button and key caps keep their usual colors.',
       "It takes a menu's insets, 4px around its buttons; the count sits 8px further in than a menu item's label (20px, 18px compact), for room at the bar's rounded end. Its Actions button ends in the shortcut's key caps, so it takes Button's trailing-icon inset on that side (12px, 8px compact).",
       '### Performance',
       "Rows are compared by record (same id, same `original`, same index and parent), not by TanStack's Row object, which is rebuilt for every row whenever `data` is a new array. One edit, move, undo or delete then renders only the rows it changed. For this to hold, keep row objects and `columns` stable across edits: a `columns` memo that depends on something changing with every edit renders every cell again.",
@@ -1097,13 +1143,13 @@ export function EventWhen() {
     craft: [
       'Enters and exits on the slow tier: panel fades and scales 0.97\u21921 on a spring (0.24s, bounce 0.12); the exit is a quicker plain tween (0.16s) so a dismissal reads crisp and final rather than replaying the entrance in reverse.',
       "Radix flavor: the portal stays mounted through the exit tween (forceMount + `onAnimationComplete`), with a timeout at `exitFallbackMs(spring.slow)` (exit ms + 100) as fallback: a throttled/background tab can stall rAF callbacks, which would leave an invisible full-screen overlay and Radix's scroll lock in place. The Base UI flavor needs none of it: `DialogPrimitive.Popup` owns its own unmount and waits on `element.getAnimations()`.",
-      "Elevation: the panel sits 4 surface steps above the current substrate (capped at 8) and re-provides that level via SurfaceProvider, so popups opened inside a dialog walk further up the ladder automatically.",
-      "Three widths \u2014 sm 400, lg 540, xl 880 \u2014 each one notch narrower in compact regions (360/480/800); width only, the padding stays put. `xl` is the canvas for composed layouts (sidebar beside a panel), usually with `p-0` and a fixed height.",
-      "`position=\"top\"` anchors the panel 12dvh from the top instead of centering, so a panel whose height follows its content (a command menu) keeps its top edge still.",
-      "`container` retargets the portal and switches overlay + panel from `fixed` to `absolute`, scoping the dialog to a positioned, overflow-hidden region \u2014 usually paired with `modal={false}` (e.g. a docs preview).",
-      "`showCloseButton` (default true) renders the corner \u2715 as a ghost icon Button; drop it when the content has its own way out, e.g. a command menu that closes on Escape and on a pick.",
-      "### Create forms",
-      "A dialog that adds an item is one column of fields, never two side by side, with a title and no description line. Every field is optional: a blank name saves as \"Untitled\", a date starts on today, and the form opens empty each time. Enter in a one-line field submits; the submit button shows its `shortcut` (⌘↵, Ctrl ↵ off a Mac) and the form binds it, so it adds from any field, a textarea included.",
+      'Elevation: the panel sits 4 surface steps above the current substrate (capped at 8) and re-provides that level via SurfaceProvider, so popups opened inside a dialog walk further up the ladder automatically.',
+      'Three widths \u2014 sm 400, lg 540, xl 880 \u2014 each one notch narrower in compact regions (360/480/800); width only, the padding stays put. `xl` is the canvas for composed layouts (sidebar beside a panel), usually with `p-0` and a fixed height.',
+      '`position="top"` anchors the panel 12dvh from the top instead of centering, so a panel whose height follows its content (a command menu) keeps its top edge still.',
+      '`container` retargets the portal and switches overlay + panel from `fixed` to `absolute`, scoping the dialog to a positioned, overflow-hidden region \u2014 usually paired with `modal={false}` (e.g. a docs preview).',
+      '`showCloseButton` (default true) renders the corner \u2715 as a ghost icon Button; drop it when the content has its own way out, e.g. a command menu that closes on Escape and on a pick.',
+      '### Create forms',
+      'A dialog that adds an item is one column of fields, never two side by side, with a title and no description line. Every field is optional: a blank name saves as "Untitled", a date starts on today, and the form opens empty each time. Enter in a one-line field submits; the submit button shows its `shortcut` (⌘↵, Ctrl ↵ off a Mac) and the form binds it, so it adds from any field, a textarea included.',
       "When the fields outgrow the window, the title and the buttons stay put and only the fields scroll, their edges fading: `DialogContent` with `p-0` and a max height (`max-h-[min(720px,calc(100dvh-4rem))]`), a flex column inside, and a ScrollArea whose root is a flex column and whose viewport is `min-h-0 flex-1 !h-auto scroll-fade`. A max height alone gives the viewport no height to fill, so without the flex chain it grows with its content and never scrolls. The fields keep 2px of padding inside the scroller so their focus rings aren't cut.",
       "A form that adds a row to a table asks for its fields in the table's column order as it stands now (`getLeftLeafColumns`, center, right): a column moved in the table moves in the form. A switch field sits flush with the others, its label at their left edge and the switch at the right.",
     ],
@@ -1311,19 +1357,19 @@ const [value, setValue] = useState("");
       'The composer\'s edge is the box-shadow\'s 1px hairline ring recolored in place \u2014 drag-over accent (`var(--fluid-accent, #6B97FF)`) > focus (20% foreground) > hover (border) \u2014 so state changes bump contrast "without ever appearing to thicken" the stroke; the 0 1px 1px drop layer is kept so the lift never flickers. Applied inline because Tailwind shadow utilities mangle multi-layer arbitrary values.',
       'File drop only reacts to drags whose dataTransfer types include "Files" (text/HTML drags don\'t trigger), sets dropEffect "copy", swaps the placeholder to "Drop files here to add to chat", and ignores dragLeave into children; drops are filtered by accept and deduped by a name+size+lastModified fingerprint.',
       "Attachment thumbnails use a 1px inset image outline (pure black at 10% in light mode, pure white at 10% in dark) instead of an outside border, so light image/PDF edges stay legible without shrinking the preview or changing its box. Their radius is the composer's outer radius minus its real 8px padding, not the popup-specific 4px shape pair.",
-      "The three collapsible regions (attachments, queue, suggestions) spring to a self-measured PIXEL height, never `height:\"auto\"`, because framer resolves auto from the element's visual (transformed) size \u2014 under a scaled ancestor the region would balloon to scale\u00d7 and snap back. The suggestions region exits height-only (no opacity fade) because a simultaneous fade \"read as a height glitch\".",
-      "Send button morphs by state: Stop (streaming + empty draft) \u21c4 arrow-up; Send and Queue intentionally share the arrow glyph so only the Stop\u21c4arrow swap animates. While streaming, a submit enqueues the draft (text + attached files snapshot) instead of sending; when the reply ends (`status` back to idle or ready; submitted counts as busy, and error holds the queue so a failed reply never sends the next message; clearing the error releases it, so queued messages still go out in the order they were written) the queue head auto-dispatches through onSend with meta.queuedId, and an sr-only aria-live=\"polite\" region announces \"Message sent. N still queued.\".",
-      "Queued rows are fully keyboard-operable: Enter/F2 edits the row back into the composer, Delete/Backspace removes, Alt+\u2191/\u2193 reorders (drag via Reorder also works); the \u00d7 is hover-revealed on pointer devices but persistent on touch, detected via `(hover: none)`.",
-      "History recall is readline-style: plain ArrowUp only when the caret is on the first line, ArrowDown on the last, so multi-line editing still works; the in-progress draft is stashed and restored when walking past the newest entry, and real typing exits history mode.",
-      "The placeholder suggestion is a real overlay, not the native placeholder, so a Tab keycap can render inline after the text; its typography mirrors the textarea's step exactly \"so it sits where typed text will\", long suggestions truncate on one flex line so the chip is never cut, and an sr-only hint joins the textarea's aria-describedby. Tab fills without sending; Shift+Tab still moves focus back.",
-      "Suggestions are a listbox that never steals focus: \u2193 enters/descends, \u2191 walks back up and out, Enter or click fills the composer; the highlighted row is tracked via aria-activedescendant and shares the same sliding fluid-hover overlay as the pointer. While nothing is highlighted the first row shows a \u2193 keycap hint in the slot where the active row shows \u21b5.",
-      "MessageScroller ships with the composer (`@/components/ui/message-scroller`) and owns the scroll position of the transcript above it, nothing else: no messages, no chat state, no transport. Rows are whatever you render (ChatMessage, ThinkingSteps, Confirmation), each wrapped in a MessageScrollerItem.",
-      "Follow: while the reader is within 24px of the end, the view stays at the end as a reply streams in, written directly on resize with no animation, because a spring chasing a growing target lags behind the text. Any scroll the component did not make itself lets go; the button, or a new anchored row, picks it back up.",
-      "Anchor: a row marked `anchor` (a user turn) glides to the top of the view when it arrives, leaving `peek` (16px) of the previous message visible, and the reply grows under it without moving it. A spacer under the content makes that position reachable while the reply is short, shrinks as the reply grows, and at 0 plain following takes over. Rows present at mount are history: no glide, no spacer, the view opens at the end.",
-      "The glide runs on spring.slow with bounce 0 (a scroll that overshoots reads as a mistake) and reads its target every frame, so a reply that grows mid-flight is still caught. Wheel, touch, pointer down or a key that scrolls (arrows, Page Up/Down, Home, End, Space) stops it where it is and re-reads from the real position whether the view still follows: the reader always wins, and a stopped glide never turns into a jump on the next chunk. Under reduced motion it jumps.",
+      'The three collapsible regions (attachments, queue, suggestions) spring to a self-measured PIXEL height, never `height:"auto"`, because framer resolves auto from the element\'s visual (transformed) size \u2014 under a scaled ancestor the region would balloon to scale\u00d7 and snap back. The suggestions region exits height-only (no opacity fade) because a simultaneous fade "read as a height glitch".',
+      'Send button morphs by state: Stop (streaming + empty draft) \u21c4 arrow-up; Send and Queue intentionally share the arrow glyph so only the Stop\u21c4arrow swap animates. While streaming, a submit enqueues the draft (text + attached files snapshot) instead of sending; when the reply ends (`status` back to idle or ready; submitted counts as busy, and error holds the queue so a failed reply never sends the next message; clearing the error releases it, so queued messages still go out in the order they were written) the queue head auto-dispatches through onSend with meta.queuedId, and an sr-only aria-live="polite" region announces "Message sent. N still queued.".',
+      'Queued rows are fully keyboard-operable: Enter/F2 edits the row back into the composer, Delete/Backspace removes, Alt+\u2191/\u2193 reorders (drag via Reorder also works); the \u00d7 is hover-revealed on pointer devices but persistent on touch, detected via `(hover: none)`.',
+      'History recall is readline-style: plain ArrowUp only when the caret is on the first line, ArrowDown on the last, so multi-line editing still works; the in-progress draft is stashed and restored when walking past the newest entry, and real typing exits history mode.',
+      'The placeholder suggestion is a real overlay, not the native placeholder, so a Tab keycap can render inline after the text; its typography mirrors the textarea\'s step exactly "so it sits where typed text will", long suggestions truncate on one flex line so the chip is never cut, and an sr-only hint joins the textarea\'s aria-describedby. Tab fills without sending; Shift+Tab still moves focus back.',
+      'Suggestions are a listbox that never steals focus: \u2193 enters/descends, \u2191 walks back up and out, Enter or click fills the composer; the highlighted row is tracked via aria-activedescendant and shares the same sliding fluid-hover overlay as the pointer. While nothing is highlighted the first row shows a \u2193 keycap hint in the slot where the active row shows \u21b5.',
+      'MessageScroller ships with the composer (`@/components/ui/message-scroller`) and owns the scroll position of the transcript above it, nothing else: no messages, no chat state, no transport. Rows are whatever you render (ChatMessage, ThinkingSteps, Confirmation), each wrapped in a MessageScrollerItem.',
+      'Follow: while the reader is within 24px of the end, the view stays at the end as a reply streams in, written directly on resize with no animation, because a spring chasing a growing target lags behind the text. Any scroll the component did not make itself lets go; the button, or a new anchored row, picks it back up.',
+      'Anchor: a row marked `anchor` (a user turn) glides to the top of the view when it arrives, leaving `peek` (16px) of the previous message visible, and the reply grows under it without moving it. A spacer under the content makes that position reachable while the reply is short, shrinks as the reply grows, and at 0 plain following takes over. Rows present at mount are history: no glide, no spacer, the view opens at the end.',
+      'The glide runs on spring.slow with bounce 0 (a scroll that overshoots reads as a mistake) and reads its target every frame, so a reply that grows mid-flight is still caught. Wheel, touch, pointer down or a key that scrolls (arrows, Page Up/Down, Home, End, Space) stops it where it is and re-reads from the real position whether the view still follows: the reader always wins, and a stopped glide never turns into a jump on the next chunk. Under reduced motion it jumps.',
       "Positions come from offsetTop and offsetHeight, never client rects, so a scaled ancestor does not skew them. The scrolling element sets `layoutScroll`, so rows with layout motion (ChatMessage) never read a scroll as a move, and `overflow-anchor: none`, so the browser's own anchoring does not fight the spacer.",
-      "MessageScrollerButton is mounted only while the view is away from the end: it enters on spring.moderate (opacity, scale 0.9, 4px rise) and leaves on the quicker exit, so there is never a dead button to tab to. The scrolling region itself is focusable, labelled, and shows the focus ring inset. The content is a `role=\"log\"`: pass it `aria-busy` while a reply streams, so the reply is read once complete and not chunk by chunk.",
-      "With the AI SDK's `useChat`: map `message.parts`. A `text` part is a ChatMessage; a `file` part goes straight into ChatMessage `files`; a `reasoning` part is a ThinkingSteps with `running={part.state === \"streaming\"}`; a tool part with an `approval` is a Confirmation answering with `addToolApprovalResponse`, its `state` read back from `approval.approved` so the banner stays once answered. `status` passes straight to InputMessage and `stop` to `onStop`; show ThinkingIndicator while status is `submitted`. `sendMessage` takes a FileList, not File[]: convert the composer's files through a DataTransfer.",
+      'MessageScrollerButton is mounted only while the view is away from the end: it enters on spring.moderate (opacity, scale 0.9, 4px rise) and leaves on the quicker exit, so there is never a dead button to tab to. The scrolling region itself is focusable, labelled, and shows the focus ring inset. The content is a `role="log"`: pass it `aria-busy` while a reply streams, so the reply is read once complete and not chunk by chunk.',
+      'With the AI SDK\'s `useChat`: map `message.parts`. A `text` part is a ChatMessage; a `file` part goes straight into ChatMessage `files`; a `reasoning` part is a ThinkingSteps with `running={part.state === "streaming"}`; a tool part with an `approval` is a Confirmation answering with `addToolApprovalResponse`, its `state` read back from `approval.approved` so the banner stays once answered. `status` passes straight to InputMessage and `stop` to `onStop`; show ThinkingIndicator while status is `submitted`. `sendMessage` takes a FileList, not File[]: convert the composer\'s files through a DataTransfer.',
     ],
     usage: `import { useState } from "react";
 import { InputMessage } from "#components/ui/input-message";
@@ -1343,14 +1389,14 @@ const [value, setValue] = useState("");
       'onSend: (value: string, files: File[]) => void. Fires on Enter (without Shift) or send click, skipped when empty.',
       'placeholder: string (default "Ask me anything…"). Placeholder shown while the value is empty.',
       'size: "default" | "compact" (default from SizeProvider). Step on the size ladder.',
-      "leftSlot / rightSlot: ReactNode | (ctx) => ReactNode. Content in the bottom action areas; render-fn receives { openFilePicker, files }.",
-      "files / onFilesChange: File[] / (files: File[]) => void. Controlled attachments; enables drag-and-drop and the file picker.",
+      'leftSlot / rightSlot: ReactNode | (ctx) => ReactNode. Content in the bottom action areas; render-fn receives { openFilePicker, files }.',
+      'files / onFilesChange: File[] / (files: File[]) => void. Controlled attachments; enables drag-and-drop and the file picker.',
       'status: "idle" | "streaming" | "submitted" | "ready" | "error". While busy (streaming, submitted), the send button becomes Stop (empty draft) or Queue (non-empty draft). The AI SDK useChat status passes straight through.',
-      "suggestions: string[]. Suggested prompts listed under the action bar while the draft is empty.",
-      "disabled: boolean (default false). Disables the textarea, send button, and drag-and-drop.",
-      "MessageScroller: autoScroll (default true), peek (default 16), viewportClassName, label. The transcript scroller; give it a height.",
-      "MessageScrollerItem.anchor: boolean (default false). Marks the start of a turn: the row glides to the top when it arrives.",
-      "MessageScrollerButton / useMessageScroller(): the button back to the latest message, and { atEnd, scrollToEnd } from anywhere inside.",
+      'suggestions: string[]. Suggested prompts listed under the action bar while the draft is empty.',
+      'disabled: boolean (default false). Disables the textarea, send button, and drag-and-drop.',
+      'MessageScroller: autoScroll (default true), peek (default 16), viewportClassName, label. The transcript scroller; give it a height.',
+      'MessageScrollerItem.anchor: boolean (default false). Marks the start of a turn: the row glides to the top when it arrives.',
+      'MessageScrollerButton / useMessageScroller(): the button back to the latest message, and { atEnd, scrollToEnd } from anywhere inside.',
     ],
   },
   'radio-group': {
@@ -1476,8 +1522,8 @@ import {
       'One component, two ladder steps: default size renders the pips/scrubber design, compact the dense one; any compact-only prop (array value, `steps`, `showSteps`, `showValue`, `valuePosition`, track/fill styling, thumb colors) forces the compact engine regardless of size "so no capability is ever lost".',
       'Compact thumb snaps to the step grid continuously during drag (pixel \u2192 snapped value \u2192 pixel on every move); a track click spring-animates the thumb to the snapped position (`spring.moderate`), and release spring-settles to the final quantized position.',
       "The compact engine's value label is click-to-edit: clicking swaps in a number input, auto-selected; Enter/blur commits (clamped to min/max then snapped to step or nearest `steps` entry), Escape cancels; an invisible ghost of the widest possible value reserves width so nothing shifts.",
-      "Hovering the track previews the change: a 40%-accent bar runs from the nearest thumb center to the snapped hover value (extended to the track edge at min/max \"so there's no gap\", rounded only on its leading edge), plus a tooltip that appears after a 100ms delay and hides while pressed. Where steps sit at least 16px apart on average (so a `steps` list with one close pair still counts) each one is a Tooltip in one TooltipGroup, so the bubble glides from step to step and changes width with the value instead of jumping; closer steps keep a bubble that follows the pointer, since a glide would trail it. The gliding bubble's anchor is as tall as the track, so with no room above it flips to below the track, never onto it.",
-      "That same compact value display shifts normal \u2192 semibold while hovering/pressing (fontVariationSettings, 100ms transition) with tabular-nums, so interaction is signalled without layout shift; the comfortable design instead animates its value color muted \u2192 foreground on `spring.fast`.",
+      'Hovering the track previews the change: a 40%-accent bar runs from the nearest thumb center to the snapped hover value (extended to the track edge at min/max "so there\'s no gap", rounded only on its leading edge), plus a tooltip that appears after a 100ms delay and hides while pressed. Where steps sit at least 16px apart on average (so a `steps` list with one close pair still counts) each one is a Tooltip in one TooltipGroup, so the bubble glides from step to step and changes width with the value instead of jumping; closer steps keep a bubble that follows the pointer, since a glide would trail it. The gliding bubble\'s anchor is as tall as the track, so with no room above it flips to below the track, never onto it.',
+      'That same compact value display shifts normal \u2192 semibold while hovering/pressing (fontVariationSettings, 100ms transition) with tabular-nums, so interaction is signalled without layout shift; the comfortable design instead animates its value color muted \u2192 foreground on `spring.fast`.',
       "Range mode: pointer-down grabs the nearest thumb, and thumbs can't cross \u2014 each is clamped half a thumb-width (10px of the 20px thumb) from the other.",
       "Step dots are masked out on the filled side of the track with a 2px feather (a moving linear-gradient mask driven by the thumb's motion value) and grow 1.25x on hover; an invisible Radix slider supplies ARIA + keyboard, and non-uniform `steps` runs it on indices so arrow keys walk the list, with `aria-valuetext` reporting the formatted value.",
       'Comfortable (default-size) designs use a 2px handle line that grows 2px taller (inset 8 \u2192 7) and darkens 25% \u2192 50% \u2192 100% foreground across rest/hover/focus; at min a zeroOffset (8px pips, 17px scrubber) keeps the line visible; scrubber drag sets fill directly (glued, no spring) while pips springs per snap; both add an 8px-beyond-each-edge hit area.',
@@ -1662,13 +1708,13 @@ import { Field, FieldLabel } from "#components/ui/field";
   },
   'thinking-steps': {
     craft: [
-      "Each step enters in two phases: an outer wrapper opens height on spring.slow (to a measured pixel height, never \"auto\") while the inner content fades in after a default 0.08s delay \u2014 space opens first, then content appears. Pixel targets are used because framer resolves an \"auto\" height from the element's visual (transformed) size, so under a scaled ancestor the whole list would overshoot and snap back.",
-      "Steps with `status=\"pending\"` render nothing at all; flipping them to active/complete is what streams the list in. The active step's label gets `.shimmer-text` plus an appended \"\u2026\". `upcoming` is the visible kind of not-started, for a plan known ahead: muted label at normal weight. `error` turns the icon and label red, and the label must also say it failed, because color alone is not a status.",
+      'Each step enters in two phases: an outer wrapper opens height on spring.slow (to a measured pixel height, never "auto") while the inner content fades in after a default 0.08s delay \u2014 space opens first, then content appears. Pixel targets are used because framer resolves an "auto" height from the element\'s visual (transformed) size, so under a scaled ancestor the whole list would overshoot and snap back.',
+      'Steps with `status="pending"` render nothing at all; flipping them to active/complete is what streams the list in. The active step\'s label gets `.shimmer-text` plus an appended "\u2026". `upcoming` is the visible kind of not-started, for a plan known ahead: muted label at normal weight. `error` turns the icon and label red, and the label must also say it failed, because color alone is not a status.',
       "`running` on the root ties the list to the work: the header shimmers and the list is open while it runs, then closes. The open state is `open ?? the reader's last toggle ?? running`, so a reader who opened or closed it by hand is never overridden when the stream ends.",
-      "The same parts cover an agent's whole trace: reasoning is a root with `running` and a header `meta` for the duration (\"Thought\", \"12s\"); a tool call is a step whose label changes tense with its state (Running, Ran, Failed to run) with its output in ThinkingStepDetails; sources are steps with `href` (only http(s) addresses and site paths are linked, since the value often comes from a model); a plan is `upcoming` steps under a header whose `meta` counts the done ones.",
-      "The header trigger stacks an invisible semibold label layer to reserve bold width, animates weight normal\u2192semibold when open, recolors muted\u2192foreground on hover/open, thickens the chevron stroke 1.5\u21922, and rotates the chevron 0\u219290\u00b0 on spring.fast.",
-      "The collapse panel keeps content force-mounted: Radix/Base UI would apply `hidden` (display:none) the moment it closes, freezing the exit mid-flight, so the component applies `hidden` itself only after the framer exit completes, preserving the trigger\u2194panel aria-controls contract.",
-      "A panel that is already open at mount SNAPs (duration 0) to its first measured pixel target instead of springing \u2014 the auto\u2192pixel hand-off would otherwise animate on load; later opens spring normally with `bounce: 0` because \"pure height looks better without overshoot\".",
+      'The same parts cover an agent\'s whole trace: reasoning is a root with `running` and a header `meta` for the duration ("Thought", "12s"); a tool call is a step whose label changes tense with its state (Running, Ran, Failed to run) with its output in ThinkingStepDetails; sources are steps with `href` (only http(s) addresses and site paths are linked, since the value often comes from a model); a plan is `upcoming` steps under a header whose `meta` counts the done ones.',
+      'The header trigger stacks an invisible semibold label layer to reserve bold width, animates weight normal\u2192semibold when open, recolors muted\u2192foreground on hover/open, thickens the chevron stroke 1.5\u21922, and rotates the chevron 0\u219290\u00b0 on spring.fast.',
+      'The collapse panel keeps content force-mounted: Radix/Base UI would apply `hidden` (display:none) the moment it closes, freezing the exit mid-flight, so the component applies `hidden` itself only after the framer exit completes, preserving the trigger\u2194panel aria-controls contract.',
+      'A panel that is already open at mount SNAPs (duration 0) to its first measured pixel target instead of springing \u2014 the auto\u2192pixel hand-off would otherwise animate on load; later opens spring normally with `bounce: 0` because "pure height looks better without overshoot".',
       "Each step's icon column is a fixed 14px cell with a 1px connector line stretching from below the icon to the step's bottom; `isLast` hides the line so the rail terminates cleanly.",
       'Source badges enter with a blur(4px)\u21920 + scale 0.85\u21921 + fade on spring.moderate, staggerable via per-badge `delay` (docs use 0.05s increments); step images use the same blur-in without the scale, plus a 1px inset pure-black/pure-white 10% outline so screenshots keep a visible edge on either theme.',
     ],
@@ -1688,19 +1734,19 @@ import { Field, FieldLabel } from "#components/ui/field";
   </ThinkingStepsContent>
 </ThinkingSteps>`,
     props: [
-      "defaultOpen: boolean (default true). Whether the accordion starts expanded (uncontrolled).",
-      "open: boolean. Controlled open state. Use with onOpenChange.",
-      "onOpenChange: (open: boolean) => void. Callback when the open state changes.",
-      "size: \"default\" | \"compact\" (default from SizeProvider). Step on the size ladder.",
-      "ThinkingStepsHeader.children: ReactNode (default \"Thinking\"). Header label text.",
-      "ThinkingStep.label: string. Step label text.",
-      "ThinkingStep.icon: IconName (default \"dot\"). Icon name from the icon library.",
-      "ThinkingStep.status: \"complete\" | \"active\" | \"pending\" | \"upcoming\" | \"error\" (default \"complete\"). Pending steps are hidden; upcoming steps show muted; active steps shimmer; error steps turn red.",
-      "ThinkingStep.meta / href: ReactNode / string. Muted text after the label (a duration, a count), and a link target that opens in a new tab.",
-      "running: boolean. The header shimmers and the list stays open while true, then closes; a manual toggle wins from then on.",
-      "ThinkingStepsHeader.meta: ReactNode. Muted text after the header label, such as \"12s\".",
-      "ThinkingStep.isLast: boolean (default false). Hides the connector line below this step.",
-      "ThinkingStepDetails.summary / details: string / string[]. Collapsed label and the detail lines rendered inside the nested accordion.",
+      'defaultOpen: boolean (default true). Whether the accordion starts expanded (uncontrolled).',
+      'open: boolean. Controlled open state. Use with onOpenChange.',
+      'onOpenChange: (open: boolean) => void. Callback when the open state changes.',
+      'size: "default" | "compact" (default from SizeProvider). Step on the size ladder.',
+      'ThinkingStepsHeader.children: ReactNode (default "Thinking"). Header label text.',
+      'ThinkingStep.label: string. Step label text.',
+      'ThinkingStep.icon: IconName (default "dot"). Icon name from the icon library.',
+      'ThinkingStep.status: "complete" | "active" | "pending" | "upcoming" | "error" (default "complete"). Pending steps are hidden; upcoming steps show muted; active steps shimmer; error steps turn red.',
+      'ThinkingStep.meta / href: ReactNode / string. Muted text after the label (a duration, a count), and a link target that opens in a new tab.',
+      'running: boolean. The header shimmers and the list stays open while true, then closes; a manual toggle wins from then on.',
+      'ThinkingStepsHeader.meta: ReactNode. Muted text after the header label, such as "12s".',
+      'ThinkingStep.isLast: boolean (default false). Hides the connector line below this step.',
+      'ThinkingStepDetails.summary / details: string / string[]. Collapsed label and the detail lines rendered inside the nested accordion.',
     ],
   },
   tooltip: {
@@ -1756,16 +1802,16 @@ import { Tooltip, TooltipGroup } from "#components/ui/tooltip";
       'TooltipGroup.skipDelayDuration: number (default 300). After a tooltip closes, the others in the group open without the delay for this many milliseconds.',
     ],
   },
-  "code-block": {
+  'code-block': {
     craft: [
       "It is made of the library's own parts, so it behaves like everything around it: the copy control is the ghost icon Button (24px) in a Tooltip, and the body scrolls in the ScrollArea, with its thin thumb that widens on hover and native scrolling on touch.",
       "It ships no highlighter, so installing it adds no parser to the bundle. `code` is always the plain string: rendered as is when there are no children, and what the button copies when highlighted markup (Shiki, a markdown renderer's code output) is passed as children.",
       "The copy icon swaps the way every icon swap does: two glyphs in one 14px cell crossfading with scale 0.6 and blur 4px, the arriving one on the fast tier's duration and the leaving one on its exit, so the slot never resizes. The check then draws itself (pathLength 0 to 1 in 0.08s); a failed copy draws a red x in the same cell, and stays a red x through its fade out (the result is stored apart from whether it shows). The result holds 2000ms and the tooltip reads Copied; copying again inside that window replays the draw.",
-      "The button's accessible name stays \"Copy code\"; the result is announced once from a visually hidden `aria-live=\"polite\"` region beside the button, not inside it, where it can go unannounced.",
-      "It is the markdown code block of the typeset sheet (`.typeset pre`) with a header and a copy button added, so a fenced block in a reply and a CodeBlock beside it are one design: a 7% tint of the text color with no border, the mono face in the caption role (12px on 16px, 11px on 14px compact), 0.75em of padding above and below and 1em at the sides. Change one and change the other.",
+      'The button\'s accessible name stays "Copy code"; the result is announced once from a visually hidden `aria-live="polite"` region beside the button, not inside it, where it can go unannounced.',
+      'It is the markdown code block of the typeset sheet (`.typeset pre`) with a header and a copy button added, so a fenced block in a reply and a CodeBlock beside it are one design: a 7% tint of the text color with no border, the mono face in the caption role (12px on 16px, 11px on 14px compact), 0.75em of padding above and below and 1em at the sides. Change one and change the other.',
       "The tint is see-through, so the block holds on the page and inside a dialog without a hard-coded background. Corners are the shape system's inner radius (8px rounded, 20px pill), the typeset's 8px in the default shape.",
-      "Long lines scroll sideways by default, because wrapped code misreads, and `scroll-fade-x` dissolves the edge that has more. `wrap` is for output and logs. `maxHeight` caps the body and switches the fade to the vertical `scroll-fade`. The ScrollArea viewport takes keyboard focus, so the code scrolls without a pointer.",
-      "The header is 36px (32px compact) with the language or a `title` in the caption role, on the same tint as the code with no divider under it. `hideHeader` drops it: the button floats in the top right corner and the body keeps 40px of right padding, so no line runs under it and the button needs no fill of its own.",
+      'Long lines scroll sideways by default, because wrapped code misreads, and `scroll-fade-x` dissolves the edge that has more. `wrap` is for output and logs. `maxHeight` caps the body and switches the fade to the vertical `scroll-fade`. The ScrollArea viewport takes keyboard focus, so the code scrolls without a pointer.',
+      'The header is 36px (32px compact) with the language or a `title` in the caption role, on the same tint as the code with no divider under it. `hideHeader` drops it: the button floats in the top right corner and the body keeps 40px of right padding, so no line runs under it and the button needs no fill of its own.',
       "Line numbers sit in a gutter as wide as the last line's number, `aria-hidden` and `select-none`, so a selection or a screen reader gets the code alone. They apply to plain code only: highlighted children own their line markup.",
     ],
     usage: `import { CodeBlock } from "#components/ui/code-block";
@@ -1781,18 +1827,18 @@ import { Tooltip, TooltipGroup } from "#components/ui/tooltip";
 // Command output: wrapped, capped, no header.
 <CodeBlock code={stdout} wrap maxHeight={240} hideHeader />`,
     props: [
-      "code: string. The plain code. Rendered when there are no children, and always what the copy button copies.",
-      "language: string. Language label in the header.",
-      "title: ReactNode. Header text in place of the language: a file name, a command.",
-      "children: ReactNode. Highlighted markup rendered in place of the plain code.",
-      "lineNumbers: boolean (default false). Number the lines of plain code.",
-      "wrap: boolean (default false). Wrap long lines instead of scrolling sideways.",
+      'code: string. The plain code. Rendered when there are no children, and always what the copy button copies.',
+      'language: string. Language label in the header.',
+      'title: ReactNode. Header text in place of the language: a file name, a command.',
+      'children: ReactNode. Highlighted markup rendered in place of the plain code.',
+      'lineNumbers: boolean (default false). Number the lines of plain code.',
+      'wrap: boolean (default false). Wrap long lines instead of scrolling sideways.',
       "maxHeight: number. Cap the body's height in px; taller code scrolls.",
-      "hideHeader: boolean (default false). Drop the header; the copy button floats top right.",
-      "onCopy: () => void. Called after a successful copy.",
+      'hideHeader: boolean (default false). Drop the header; the copy button floats top right.',
+      'onCopy: () => void. Called after a successful copy.',
     ],
   },
-  "context-menu": {
+  'context-menu': {
     craft: [
       "ContextMenu is the Dropdown opened at the pointer, not a second menu: a zero-size trigger is portalled to the body at the click point (fixed, so a scaled or scrolled ancestor can't offset it) and the flavored DropdownMenu opens from it. Items, fluid hover, typeahead, submenus and motion are the Dropdown's own in both flavors, with nothing duplicated.",
       "The menu opens down and to the right of the pointer, 2px off it, and flips at the window's edges like any Dropdown.",
@@ -1940,11 +1986,11 @@ export default function Page() {
   login: {
     craft: [
       "The screen is one column until this element's own container reaches the xl step. Then a muted panel takes the trailing two fifths (w-2/5), with a hairline on its leading edge. Below that width the form is the whole screen, so a phone and a narrow frame keep the same column.",
-      "The mark is the first letter of brand (default Acme), drawn on the button radius from the shape ladder and hidden from assistive tech. Replace that element to use a real logo. The line under it is the title role at semibold.",
-      "The page title is the display role at semibold. The description and the footer line are body, muted. The link in the footer is foreground and semibold. Sizes come from the type scale.",
-      "Fields stay quiet until submit. A missing password or a bad email sets data-invalid on that Field and mounts FieldError under the control. Editing the field clears only its message. emailError is the same check Register uses.",
+      'The mark is the first letter of brand (default Acme), drawn on the button radius from the shape ladder and hidden from assistive tech. Replace that element to use a real logo. The line under it is the title role at semibold.',
+      'The page title is the display role at semibold. The description and the footer line are body, muted. The link in the footer is foreground and semibold. Sizes come from the type scale.',
+      'Fields stay quiet until submit. A missing password or a bad email sets data-invalid on that Field and mounts FieldError under the control. Editing the field clears only its message. emailError is the same check Register uses.',
       "Remember me is a horizontal Field, so the checkbox and its label are one target. Sign in is a full-width primary button. pending disables the fields and sets the button's loading spinner.",
-      "Create an account is an anchor. registerHref defaults to /register. onSubmit receives { email, password, remember } only after both fields pass, with the email trimmed.",
+      'Create an account is an anchor. registerHref defaults to /register. onSubmit receives { email, password, remember } only after both fields pass, with the email trimmed.',
     ],
     usage: `import { LoginPage } from "#components/auth/login-page";
 
@@ -1964,11 +2010,11 @@ export default function Page() {
   },
   register: {
     craft: [
-      "Register uses the same AuthPanel as Login, so the split, the mark, and the type stay one place. Change the shell once and both screens follow.",
-      "The fields are name, email, and password. Email uses the shared emailError check. The password field asks the browser for a new password (autocomplete new-password). The submitted name and email are trimmed.",
-      "Remember me stays on Login. This screen collects the account itself: name, email, and password.",
-      "Create account is a full-width primary button. pending disables the fields and sets its spinner. The way back is an anchor, loginHref, default /login.",
-      "onSubmit runs only when name, email, and password are all clean, with { name, email, password }.",
+      'Register uses the same AuthPanel as Login, so the split, the mark, and the type stay one place. Change the shell once and both screens follow.',
+      'The fields are name, email, and password. Email uses the shared emailError check. The password field asks the browser for a new password (autocomplete new-password). The submitted name and email are trimmed.',
+      'Remember me stays on Login. This screen collects the account itself: name, email, and password.',
+      'Create account is a full-width primary button. pending disables the fields and sets its spinner. The way back is an anchor, loginHref, default /login.',
+      'onSubmit runs only when name, email, and password are all clean, with { name, email, password }.',
     ],
     usage: `import { RegisterPage } from "#components/auth/register-page";
 
@@ -2042,7 +2088,7 @@ export function Settings() {
   separator: {
     craft: [
       "A single 1px hairline (`bg-border/60`) in either axis, with no size-ladder step of its own: a divider between dense and comfortable rows stays 1px either way, since it's never the thing that moves.",
-      'decorative removes the element from the accessibility tree (role dropped in the Base UI flavor, the primitive\'s own `decorative` prop in the Radix flavor) for a rule that carries no semantic break, as opposed to one separating sections a screen reader should announce.',
+      "decorative removes the element from the accessibility tree (role dropped in the Base UI flavor, the primitive's own `decorative` prop in the Radix flavor) for a rule that carries no semantic break, as opposed to one separating sections a screen reader should announce.",
       "Horizontal takes `h-px w-full` and vertical `h-full w-px`, so the rule fills its container's cross axis instead of needing a length: dropping one into a flex row or a menu is enough.",
       '`bg-border/60` rather than the full border token: a divider inside a card or a menu sits on a surface that already has a border, and landing under it keeps the two from reading as the same weight.',
     ],
@@ -2097,7 +2143,7 @@ export function Settings() {
   'create-button': {
     craft: [
       "Owns 3 Button props (variant, leadingIcon, asChild) so every create entry point in an app looks identical without each call site repeating them — the type omits all 3 from its own props so a caller can't accidentally override the shape.",
-      '`href` renders through asChild + a plain anchor rather than a second code path, so Button\'s own focus/hover/press styling never has to be duplicated for the link case.',
+      "`href` renders through asChild + a plain anchor rather than a second code path, so Button's own focus/hover/press styling never has to be duplicated for the link case.",
       'A create entry point is always `primary`: it is the one action on the screen that should look like the thing to do, so the variant is pinned instead of defaulted.',
       '`children` stays the label, so the verb belongs to the caller (New invoice, Add member) while the shape stays fixed: the component pins the chrome, never the wording.',
     ],
@@ -2136,7 +2182,7 @@ import { Users } from "lucide-react";
   },
   'page-header': {
     craft: [
-      'PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control\'s own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.',
+      "PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control's own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.",
       '`actions` is a prop, not children, so the header owns its three-part layout (title block, description, action row) and a page cannot reorder it by accident.',
       'flattenActionChildren unwraps Fragments before measuring, so a conditionally rendered group of buttons still gets one height slot per action instead of one slot for the whole fragment.',
       'The title column is `min-w-0` inside a wrapping flex row, so a long title wraps within its own column instead of pushing the actions off the edge.',
@@ -2158,7 +2204,7 @@ import { Button } from "#components/ui/button";
   'section-header': {
     craft: [
       '`accent` reveals in with `reveal-product-subtle` (see /docs/reveal) on mount, not on scroll into view — a section header is normally already in view when it mounts, so a scroll-triggered reveal would often never fire.',
-      'The dot is a plain background-color span, not a role or icon, since it only ever carries the section\'s own color, never a status.',
+      "The dot is a plain background-color span, not a role or icon, since it only ever carries the section's own color, never a status.",
       '`plain` and `accent` are two layouts, not one with a flag: accent carries the dot, the bottom border and the reveal wrapper, so a page of plain section headers ships none of that markup.',
       'The accent description is indented `pl-[18px]` to clear the dot and line up with the title text, so the dot reads as a bullet for the whole block rather than for the title alone.',
     ],
@@ -2188,7 +2234,7 @@ import { Button } from "#components/ui/button";
   },
   'reel-counter': {
     craft: [
-      "A one-time mount reveal, not UI chrome, so it rides its own ~1.2s tween rather than one of the 3 spring tiers — a spinning reel reads right well outside what spring.* targets.",
+      'A one-time mount reveal, not UI chrome, so it rides its own ~1.2s tween rather than one of the 3 spring tiers — a spinning reel reads right well outside what spring.* targets.',
       'Each digit column is a strip of 0-9 repeated for `spins` full turns, translated up past every intermediate value before landing on the real digit, with a Gaussian blur that peaks mid-spin and clears on landing — the odometer read.',
       'Columns stagger 90ms apart left to right, and the whole thing renders as `role="img"` with the final text as `aria-label`, since the strips themselves are presentational.',
       'Respects prefers-reduced-motion and `animate={false}` by rendering the plain final text.',
@@ -2236,7 +2282,7 @@ import { CardHeader, CardTitle, CardContent } from "#components/ui/card";
   chart: {
     craft: [
       '`config` is the only theme decision a consumer makes: each data key maps to a label/icon and either one color or a light/dark pair, turned into `--color-<key>` CSS variables scoped to the chart\'s own `data-chart` id — a `<Bar fill="var(--color-revenue)" />` picks up the right value in both themes with no JS theme check anywhere else.',
-      'A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series\' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.',
+      "A bare wrapper around Recharts otherwise: ChartContainer is a ResponsiveContainer with the theme layer, ChartTooltipContent and ChartLegendContent read a series' config entry by its dataKey/name so a label or icon set once in `config` shows up in the tooltip, the legend and the series itself.",
       'ChartStyle emits one scoped `<style>` per chart (`[data-chart=<id>]` plus a `.dark` copy) instead of inline colors, so the same markup swaps palettes on a theme change with no re-render.',
       '`initialDimension` defaults to 320x200 so the ResponsiveContainer has a real box on the server, and the chart does not flash up from zero height on hydration.',
     ],
@@ -2291,8 +2337,8 @@ const [open, setOpen] = useState(false);
   'table-row-actions-menu': {
     craft: [
       'The "..." trigger is an icon-only ghost Button at size="icon", so it inherits the button system\'s focus ring and disabled state instead of a hand-rolled icon wrapper.',
-      "items is the data-driven path: each entry becomes a MenuItem with its index assigned from array order (after hidden entries are filtered out, so a conditionally hidden action never leaves a gap in the fluid hover sequence), and separatorBefore inserts a DropdownSeparator ahead of that one row.",
-      'children (TableRowMenuItem) is the escape hatch for a submenu or a one-off row the items shape can\'t express — it reads its index from the same counter items would have used, through context, so the two paths never collide.',
+      'items is the data-driven path: each entry becomes a MenuItem with its index assigned from array order (after hidden entries are filtered out, so a conditionally hidden action never leaves a gap in the fluid hover sequence), and separatorBefore inserts a DropdownSeparator ahead of that one row.',
+      "children (TableRowMenuItem) is the escape hatch for a submenu or a one-off row the items shape can't express — it reads its index from the same counter items would have used, through context, so the two paths never collide.",
       'loading swaps the trigger icon for a spinner and disables it, for a row action menu gated on data that is still arriving (e.g. permissions).',
     ],
     usage: `import { TableRowActionsMenu } from "@/components/ui/table-row-actions-menu";
@@ -2410,8 +2456,8 @@ function Example() {
     craft: [
       'The bar publishes its own height as --app-status-bar-height (22px) through appStatusBarHeightStyle, so a shell can reserve the room with one var instead of repeating the number.',
       'The health segment paints with var(--success) — the same semantic status colour Banner ships — so a healthy backend reads the same green across the app.',
-      "Segments collapse by priority as the bar narrows rather than wrapping: the bar is one line by contract, and a second line would move everything it sits under.",
-      "`variant=\"login\"` drops the segments that need a session (user, tenant, module) so the same bar can sit under the login screen.",
+      'Segments collapse by priority as the bar narrows rather than wrapping: the bar is one line by contract, and a second line would move everything it sits under.',
+      '`variant="login"` drops the segments that need a session (user, tenant, module) so the same bar can sit under the login screen.',
     ],
     usage: `import { AppStatusBar } from "#components/ui/app-status-bar";
 
@@ -2492,8 +2538,8 @@ function Example() {
   'form-fields': {
     craft: [
       "FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.",
-      "A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.",
-      'InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field\'s label, description and error line up with every other Field in the form.',
+      'A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.',
+      "InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field's label, description and error line up with every other Field in the form.",
       'Checkbox without a label prop renders the bare registry Checkbox with nothing extra — the label wrapper only exists once there is a label to attach it to.',
     ],
     usage: `import { useForm } from "react-hook-form";
@@ -2520,7 +2566,7 @@ function Example() {
   'entity-form-dialog-shell': {
     craft: [
       "The icon badge defaults to a pencil from the icon context (swappable via icon prop), never a hardcoded lucide-react import — so a project's IconProvider still controls it like every other registry icon.",
-      'isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn\'t lock the whole form.',
+      "isSaving only disables the submit button and swaps its label; the dialog itself stays open and the fields stay interactive, so a slow save doesn't lock the whole form.",
       'One submit button in the footer, no cancel button: closing is onOpenChange (the X, Escape, or an outside click), so the shell never has to guess what a caller wants a cancel action to do.',
       "The `<form>` wraps the children and the footer together with `noValidate`, so Enter submits from any field and the validation messages stay the form library's, not the browser's.",
     ],
@@ -2573,13 +2619,13 @@ function Example() {
   },
   'detail-rows': {
     craft: [
-      'Two families, one surface: DetailRow is a fact (a muted label, its value on the trailing edge, as one `dt`/`dd` entry of the list\'s `dl`) and SettingRow is a setting (label over description, control on the trailing edge). Both lists draw a hairline between rows and none after the last, so a block of facts and a block of controls read as one panel rather than two.',
-      'Geometry is the size ladder, not a set of picked numbers: the ladder\'s row padding (8px, 6px compact) above and below puts a one-line fact row at exactly the control height (8 + 20 + 8 = 36), so a row of facts lines up with any control beside it, and a setting row at 8 + 38 + 8 = 54 around a 20px label over a 16px caption.',
-      'No fluid hover, on purpose: a row is not one of a set of alternatives, only part of it is clickable, and some of those clicks (signing out, revoking an invite) are ones a stray pointer must never make. Those are three of the cases the hover system\'s own skip-list names.',
+      "Two families, one surface: DetailRow is a fact (a muted label, its value on the trailing edge, as one `dt`/`dd` entry of the list's `dl`) and SettingRow is a setting (label over description, control on the trailing edge). Both lists draw a hairline between rows and none after the last, so a block of facts and a block of controls read as one panel rather than two.",
+      "Geometry is the size ladder, not a set of picked numbers: the ladder's row padding (8px, 6px compact) above and below puts a one-line fact row at exactly the control height (8 + 20 + 8 = 36), so a row of facts lines up with any control beside it, and a setting row at 8 + 38 + 8 = 54 around a 20px label over a 16px caption.",
+      "No fluid hover, on purpose: a row is not one of a set of alternatives, only part of it is clickable, and some of those clicks (signing out, revoking an invite) are ones a stray pointer must never make. Those are three of the cases the hover system's own skip-list names.",
       'The lists open a container scope (`@container/detail-rows`), so a row stacks its value under its label on the width of the LIST, never the viewport: the same row works in a page, in a dialog and in a narrow column.',
-      'Both roles are body text and the hierarchy is color, not weight: a fact\'s label is muted and its value is foreground, a setting\'s label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.',
-      'A value is children, not a string: the `dd` lays its children out on the ladder\'s gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.',
-      'A setting\'s control keeps its own accessible name. The row\'s label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.',
+      "Both roles are body text and the hierarchy is color, not weight: a fact's label is muted and its value is foreground, a setting's label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.",
+      "A value is children, not a string: the `dd` lays its children out on the ladder's gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.",
+      "A setting's control keeps its own accessible name. The row's label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.",
     ],
     usage: `import { Button } from "@/components/ui/button";
 import {
