@@ -40,15 +40,15 @@
  *    item, renamed. Same API, so the components' sources are unchanged.
  */
 
-import { mkdir, readdir, readFile, writeFile, rm } from "node:fs/promises";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
-import { DUAL_FLAVOR_SLUGS } from "../lib/dual-flavor-slugs.mjs";
-import { fluidHoverClosure, standardHoverUrl } from "../lib/registry-urls.mjs";
+import { mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { DUAL_FLAVOR_SLUGS } from '../lib/dual-flavor-slugs.mjs';
+import { fluidHoverClosure, standardHoverUrl } from '../lib/registry-urls.mjs';
 
-const REGISTRY_DIR = new URL("../public/r", import.meta.url).pathname;
-export const BASE_URL = "https://www.fluidfunctionalism.com/r";
+const REGISTRY_DIR = new URL('../public/r', import.meta.url).pathname;
+export const BASE_URL = 'https://www.fluidfunctionalism.com/r';
 
 // Single source of truth lives in lib/dual-flavor-slugs.mjs.
 const DUAL_FLAVOR_ITEMS = new Set(DUAL_FLAVOR_SLUGS);
@@ -58,103 +58,104 @@ const DUAL_FLAVOR_ITEMS = new Set(DUAL_FLAVOR_SLUGS);
 // an item in registry.json (enforced by tests/registry-consistency.test.mjs).
 export const CUSTOM_ITEMS = new Set([
   // libs / hooks (primitive-agnostic, single source under @fluid)
-  "font-weight",
-  "shape-context",
-  "size-context",
-  "surface-context",
-  "surface-classes",
-  "icon-context",
-  "icons-tabler",
-  "icons-phosphor",
-  "icons-hugeicons",
-  "icons-untitledui",
-  "icons-fluid",
-  "fluid-provider",
-  "springs",
-  "sidebar-menu-grid",
-  "use-fluid-hover",
-  "use-merge-split",
-  "use-touch-primary",
-  "elevated",
-  "popup",
-  "omit",
-  "key-cap",
-  "use-keyboard-nav-gate",
-  "use-animate-when-visible",
-  "ui-link",
+  'font-weight',
+  'shape-context',
+  'size-context',
+  'surface-context',
+  'surface-classes',
+  'icon-context',
+  'icons-tabler',
+  'icons-phosphor',
+  'icons-hugeicons',
+  'icons-untitledui',
+  'icons-fluid',
+  'fluid-provider',
+  'springs',
+  'sidebar-menu-grid',
+  'use-fluid-hover',
+  'use-merge-split',
+  'use-touch-primary',
+  'elevated',
+  'popup',
+  'omit',
+  'key-cap',
+  'use-keyboard-nav-gate',
+  'use-animate-when-visible',
+  'ui-link',
   // themes (cssVars/css-only items: the elevation surface ladder and the
   // shared interaction/focus tokens)
-  "surfaces",
-  "tokens",
-  "type-scale",
-  "typography",
-  "reveal",
+  'surfaces',
+  'tokens',
+  'type-scale',
+  'typography',
+  'reveal',
   // primitive-touching components (have both Radix and Base flavours)
   ...DUAL_FLAVOR_SLUGS,
   // blocks (single-source compositions over flavoured components)
-  "sidebar-workspace-header",
-  "sidebar-user-footer",
-  "sidebar-search-field",
-  "sidebar-inset-topbar",
-  "dialog-sidebar",
-  "form-fields",
+  'sidebar-workspace-header',
+  'sidebar-user-footer',
+  'sidebar-search-field',
+  'sidebar-inset-topbar',
+  'dialog-sidebar',
+  'form-fields',
   // blocks (the marketing family: a landing page's own layer)
-  "marketing-tokens",
-  "marketing-section",
-  "marketing-cta",
-  "marketing-hero",
-  "marketing-chip",
-  "marketing-card",
-  "marketing-numbered-list",
-  "marketing-placeholder",
-  "marketing-quote",
-  "marketing-pricing-card",
-  "marketing-faq",
-  "marketing-closing",
-  "marketing-topbar",
-  "marketing-theme-toggle",
-  "marketing-footer",
-  "marketing-definition-list",
-  "marketing-mock-frame",
+  'marketing-tokens',
+  'marketing-section',
+  'marketing-cta',
+  'marketing-hero',
+  'marketing-chip',
+  'marketing-card',
+  'marketing-numbered-list',
+  'marketing-placeholder',
+  'marketing-quote',
+  'marketing-pricing-card',
+  'marketing-faq',
+  'marketing-closing',
+  'marketing-topbar',
+  'marketing-theme-toggle',
+  'marketing-footer',
+  'marketing-definition-list',
+  'marketing-mock-frame',
   // primitive-agnostic UI components (single source under @fluid)
-  "badge",
-  "banner",
-  "breadcrumb",
-  "calendar",
-  "card",
-  "card-beam-shell",
-  "carousel-dots",
-  "chart",
-  "chat-message",
-  "code-block",
-  "color-picker",
-  "command-menu",
-  "confirmation",
-  "context-menu",
-  "create-button",
-  "data-table",
-  "digit-pop-in",
-  "dropdown",
-  "empty-state",
-  "error-state",
-  "field",
-  "file-thumbnail",
-  "input",
-  "input-copy",
-  "input-group",
-  "input-message",
-  "message-scroller",
-  "page-header",
-  "page-transition-loader",
-  "reel-counter",
-  "section-header",
-  "select",
-  "stat-card",
-  "table",
-  "tabs",
-  "textarea",
-  "thinking-indicator",
-  "thinking-steps",
+  'badge',
+  'banner',
+  'breadcrumb',
+  'calendar',
+  'card',
+  'card-beam-shell',
+  'carousel-dots',
+  'chart',
+  'chat-message',
+  'code-block',
+  'color-picker',
+  'command-menu',
+  'confirmation',
+  'context-menu',
+  'create-button',
+  'data-table',
+  'digit-pop-in',
+  'dropdown',
+  'empty-state',
+  'error-state',
+  'field',
+  'file-thumbnail',
+  'input',
+  'input-copy',
+  'input-group',
+  'input-message',
+  'message-scroller',
+  'page-header',
+  'page-transition-loader',
+  'reel-counter',
+  'section-header',
+  'select',
+  'stat-card',
+  'table',
+  'table-of-contents',
+  'tabs',
+  'textarea',
+  'thinking-indicator',
+  'thinking-steps',
 ]);
 
 /**
@@ -166,18 +167,18 @@ export const CUSTOM_ITEMS = new Set([
  * the emit loop actually clones.
  */
 const REGISTRY_MANIFEST = JSON.parse(
-  readFileSync(new URL("../registry.json", import.meta.url), "utf-8")
+  readFileSync(new URL('../registry.json', import.meta.url), 'utf-8'),
 );
 export const FLAVORED_SINGLE_SOURCE = new Set(
   REGISTRY_MANIFEST.items
     .filter(
       (i) =>
-        typeof i.name === "string" &&
-        !i.name.endsWith("-base") &&
+        typeof i.name === 'string' &&
+        !i.name.endsWith('-base') &&
         !DUAL_FLAVOR_ITEMS.has(i.name) &&
-        (i.registryDependencies ?? []).some((d) => DUAL_FLAVOR_ITEMS.has(d))
+        (i.registryDependencies ?? []).some((d) => DUAL_FLAVOR_ITEMS.has(d)),
     )
-    .map((i) => i.name)
+    .map((i) => i.name),
 );
 
 /**
@@ -190,8 +191,8 @@ export const FLAVORED_SINGLE_SOURCE = new Set(
 export function depUrl(dep, flavor /* 'flat' | 'radix' | 'base' */) {
   if (!CUSTOM_ITEMS.has(dep)) return dep; // e.g. "utils"
   if (DUAL_FLAVOR_ITEMS.has(dep) || FLAVORED_SINGLE_SOURCE.has(dep)) {
-    if (flavor === "base") return `${BASE_URL}/base/${dep}.json`;
-    if (flavor === "radix") return `${BASE_URL}/radix/${dep}.json`;
+    if (flavor === 'base') return `${BASE_URL}/base/${dep}.json`;
+    if (flavor === 'radix') return `${BASE_URL}/radix/${dep}.json`;
     return `${BASE_URL}/${dep}.json`; // flat / back-compat
   }
   return `${BASE_URL}/${dep}.json`;
@@ -220,37 +221,37 @@ function rewriteDeps(item, flavor) {
 export function neutralizeComponentImports(content) {
   return content.replace(
     /(@\/|#)registry\/(?:default|radix|base)\/(?!lib\/|hooks\/)/g,
-    (_match, prefix) => `${prefix}components/ui/`
+    (_match, prefix) => `${prefix}components/ui/`,
   );
 }
 
 /** Pick the right flavour to use when rewriting an individual item. */
 export function flavorForItem(item) {
-  if (typeof item.name !== "string") return "flat";
-  return item.name.endsWith("-base") || item.name.startsWith("base/") ? "base" : "flat";
+  if (typeof item.name !== 'string') return 'flat';
+  return item.name.endsWith('-base') || item.name.startsWith('base/') ? 'base' : 'flat';
 }
 
 async function readJson(path) {
-  return JSON.parse(await readFile(path, "utf-8"));
+  return JSON.parse(await readFile(path, 'utf-8'));
 }
 
 async function writeJson(path, data) {
-  await writeFile(path, JSON.stringify(data, null, 2) + "\n");
+  await writeFile(path, JSON.stringify(data, null, 2) + '\n');
 }
 
 export async function processRegistry(registryDir = REGISTRY_DIR) {
-  const radixDir = join(registryDir, "radix");
-  const baseDir = join(registryDir, "base");
+  const radixDir = join(registryDir, 'radix');
+  const baseDir = join(registryDir, 'base');
   await mkdir(radixDir, { recursive: true });
   await mkdir(baseDir, { recursive: true });
 
   const files = await readdir(registryDir);
 
-  for (const file of files.filter((f) => f.endsWith(".json"))) {
+  for (const file of files.filter((f) => f.endsWith('.json'))) {
     const filePath = join(registryDir, file);
     const data = await readJson(filePath);
-    const isBaseFile = file.endsWith("-base.json");
-    const baseName = file.replace(/-base\.json$/, ".json").replace(/\.json$/, "");
+    const isBaseFile = file.endsWith('-base.json');
+    const baseName = file.replace(/-base\.json$/, '.json').replace(/\.json$/, '');
 
     // Top-level registry index file (`registry.json` mirror) — rewrite each
     // item's deps using the flavour matching that item's name. `dialog-base`
@@ -265,7 +266,7 @@ export async function processRegistry(registryDir = REGISTRY_DIR) {
         rewriteDeps(item, flavorForItem(item));
         // Only declared flavours: an item that merely ends in "-base" keeps
         // its name (registry-consistency also refuses such an item).
-        const flavourOf = typeof item.name === "string" ? item.name.replace(/-base$/, "") : "";
+        const flavourOf = typeof item.name === 'string' ? item.name.replace(/-base$/, '') : '';
         if (item.name !== flavourOf && DUAL_FLAVOR_ITEMS.has(flavourOf)) {
           item.name = `base/${flavourOf}`;
         }
@@ -278,7 +279,7 @@ export async function processRegistry(registryDir = REGISTRY_DIR) {
     // Per-item file
     if (isBaseFile) {
       // Move <name>-base.json → base/<name>.json with base-flavoured deps.
-      rewriteDeps(data, "base");
+      rewriteDeps(data, 'base');
       // Strip the "-base" suffix from the registry item name so installs work.
       data.name = baseName;
       await writeJson(join(baseDir, `${baseName}.json`), data);
@@ -288,9 +289,7 @@ export async function processRegistry(registryDir = REGISTRY_DIR) {
       // For dual-flavour items, clone before the flat rewrite: depUrl only
       // rewrites plain names, so a copy taken after the rewrite would keep the
       // flat URLs instead of getting radix/* ones.
-      const radixCopy = DUAL_FLAVOR_ITEMS.has(baseName)
-        ? JSON.parse(JSON.stringify(data))
-        : null;
+      const radixCopy = DUAL_FLAVOR_ITEMS.has(baseName) ? JSON.parse(JSON.stringify(data)) : null;
 
       // Single-source item that depends on dual-flavour components (e.g.
       // InputMessage → Button/Tooltip): clone before the flat rewrite too, so
@@ -307,28 +306,28 @@ export async function processRegistry(registryDir = REGISTRY_DIR) {
           : null;
 
       // Flat file: rewrite deps as "flat" (back-compat URLs).
-      rewriteDeps(data, "flat");
+      rewriteDeps(data, 'flat');
       await writeJson(filePath, data);
       console.log(`  ✓ ${file}`);
 
       // Also emit radix/<name>.json with radix URLs.
       if (radixCopy) {
-        rewriteDeps(radixCopy, "radix");
+        rewriteDeps(radixCopy, 'radix');
         await writeJson(join(radixDir, `${baseName}.json`), radixCopy);
         console.log(`  ✓ radix/${baseName}.json`);
       }
 
       // Emit both flavoured variants of a single-source item with dual deps.
       if (flavourClone) {
-        for (const flavor of ["base", "radix"]) {
+        for (const flavor of ['base', 'radix']) {
           const copy = JSON.parse(JSON.stringify(flavourClone));
           rewriteDeps(copy, flavor);
           for (const f of copy.files ?? []) {
-            if (typeof f.content === "string") {
+            if (typeof f.content === 'string') {
               f.content = neutralizeComponentImports(f.content);
             }
           }
-          const outDir = flavor === "base" ? baseDir : radixDir;
+          const outDir = flavor === 'base' ? baseDir : radixDir;
           await writeJson(join(outDir, `${baseName}.json`), copy);
           console.log(`  ✓ ${flavor}/${baseName}.json`);
         }
@@ -341,11 +340,13 @@ export async function processRegistry(registryDir = REGISTRY_DIR) {
 export const FLUID_HOVER_CLOSURE = fluidHoverClosure(REGISTRY_MANIFEST.items);
 
 /** The standard-hover item, as shadcn build writes it, and where it is served. */
-const STANDARD_HOVER_ITEM = "use-fluid-hover-standard";
+const STANDARD_HOVER_ITEM = 'use-fluid-hover-standard';
 
 function toStandard(item, closure) {
   if (Array.isArray(item.registryDependencies)) {
-    item.registryDependencies = item.registryDependencies.map((dep) => standardHoverUrl(dep, closure));
+    item.registryDependencies = item.registryDependencies.map((dep) =>
+      standardHoverUrl(dep, closure),
+    );
   }
 }
 
@@ -355,7 +356,7 @@ function toStandard(item, closure) {
  * `base/`; anything else (a nested `standard/` from an earlier run) is left.
  */
 export async function emitStandardHover(registryDir = REGISTRY_DIR, closure = FLUID_HOVER_CLOSURE) {
-  const standardDir = join(registryDir, "standard");
+  const standardDir = join(registryDir, 'standard');
   await rm(standardDir, { recursive: true, force: true });
 
   const hoverFile = join(registryDir, `${STANDARD_HOVER_ITEM}.json`);
@@ -367,19 +368,19 @@ export async function emitStandardHover(registryDir = REGISTRY_DIR, closure = FL
   }
   if (hover) {
     await mkdir(standardDir, { recursive: true });
-    hover.name = "use-fluid-hover";
-    await writeJson(join(standardDir, "use-fluid-hover.json"), hover);
+    hover.name = 'use-fluid-hover';
+    await writeJson(join(standardDir, 'use-fluid-hover.json'), hover);
     await rm(hoverFile);
-    console.log("  ✓ standard/use-fluid-hover.json");
+    console.log('  ✓ standard/use-fluid-hover.json');
   }
 
   // The served index lists the standard item where it now lives.
-  const indexFile = join(registryDir, "registry.json");
+  const indexFile = join(registryDir, 'registry.json');
   try {
     const index = await readJson(indexFile);
     if (Array.isArray(index.items)) {
       for (const item of index.items) {
-        if (item.name === STANDARD_HOVER_ITEM) item.name = "standard/use-fluid-hover";
+        if (item.name === STANDARD_HOVER_ITEM) item.name = 'standard/use-fluid-hover';
       }
       await writeJson(indexFile, index);
     }
@@ -388,7 +389,7 @@ export async function emitStandardHover(registryDir = REGISTRY_DIR, closure = FL
   }
 
   if (!hover) return;
-  for (const sub of ["", "radix", "base"]) {
+  for (const sub of ['', 'radix', 'base']) {
     const dir = sub ? join(registryDir, sub) : registryDir;
     let files;
     try {
@@ -396,16 +397,16 @@ export async function emitStandardHover(registryDir = REGISTRY_DIR, closure = FL
     } catch {
       continue;
     }
-    for (const file of files.filter((f) => f.endsWith(".json"))) {
-      const name = file.replace(/\.json$/, "");
-      if (name === "use-fluid-hover" || !closure.has(name)) continue;
+    for (const file of files.filter((f) => f.endsWith('.json'))) {
+      const name = file.replace(/\.json$/, '');
+      if (name === 'use-fluid-hover' || !closure.has(name)) continue;
       const data = await readJson(join(dir, file));
       if (Array.isArray(data.items)) continue;
       toStandard(data, closure);
       const outDir = sub ? join(standardDir, sub) : standardDir;
       await mkdir(outDir, { recursive: true });
       await writeJson(join(outDir, file), data);
-      console.log(`  ✓ standard/${sub ? `${sub}/` : ""}${file}`);
+      console.log(`  ✓ standard/${sub ? `${sub}/` : ''}${file}`);
     }
   }
 }

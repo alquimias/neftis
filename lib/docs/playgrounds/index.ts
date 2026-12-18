@@ -1,18 +1,19 @@
-import { AccordionPlayground } from "./accordion";
-import { AskUserQuestionsPlayground } from "./ask-user-questions";
-import { BannerPlayground } from "./banner";
-import { BreadcrumbPlayground } from "./breadcrumb";
-import { ButtonPlayground } from "./button";
-import { CalendarPlayground } from "./calendar";
-import { CardPlayground } from "./card";
-import { ComboboxPlayground } from "./combobox";
-import { CommandMenuPlayground } from "./command-menu";
-import { DataTableDemoPlayground, DataTablePlayground } from "./data-table";
-import { DatePickerPlayground } from "./date-picker";
-import { DropdownPlayground } from "./dropdown";
-import { InputMessagePlayground } from "./input-message";
-import { SidebarPlayground } from "./sidebar";
-import type { PlaygroundComponent } from "./types";
+import { AccordionPlayground } from './accordion';
+import { AskUserQuestionsPlayground } from './ask-user-questions';
+import { BannerPlayground } from './banner';
+import { BreadcrumbPlayground } from './breadcrumb';
+import { ButtonPlayground } from './button';
+import { CalendarPlayground } from './calendar';
+import { CardPlayground } from './card';
+import { ComboboxPlayground } from './combobox';
+import { CommandMenuPlayground } from './command-menu';
+import { DataTableDemoPlayground, DataTablePlayground } from './data-table';
+import { DatePickerPlayground } from './date-picker';
+import { DropdownPlayground } from './dropdown';
+import { InputMessagePlayground } from './input-message';
+import { SidebarPlayground } from './sidebar';
+import { TableOfContentsPlayground } from './table-of-contents';
+import type { PlaygroundComponent } from './types';
 
 export type { PlaygroundParts, PlaygroundProps, PlaygroundComponent } from './types';
 
@@ -42,6 +43,7 @@ export const playgroundMap: Record<string, PlaygroundComponent> = {
   dropdown: DropdownPlayground,
   'input-message': InputMessagePlayground,
   sidebar: SidebarPlayground,
+  'table-of-contents': TableOfContentsPlayground,
 };
 
 /** What the /demo deck renders: the same playgrounds, with a card-sized
@@ -49,5 +51,5 @@ export const playgroundMap: Record<string, PlaygroundComponent> = {
  *  docs playgrounds, which the preset parity tests compare installs with. */
 export const demoPlaygroundMap: Record<string, PlaygroundComponent> = {
   ...playgroundMap,
-  "data-table": DataTableDemoPlayground,
+  'data-table': DataTableDemoPlayground,
 };

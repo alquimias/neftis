@@ -58,6 +58,7 @@ import { apiReference as spotlightTourApi } from '#lib/docs/api/spotlight-tour';
 import { apiReference as statCardApi } from '#lib/docs/api/stat-card';
 import { apiReference as switchApi } from '#lib/docs/api/switch';
 import { apiReference as tableApi } from '#lib/docs/api/table';
+import { apiReference as tableOfContentsApi } from '#lib/docs/api/table-of-contents';
 import { apiReference as tableRowActionsMenuApi } from '#lib/docs/api/table-row-actions-menu';
 import { apiReference as tabsApi } from '#lib/docs/api/tabs';
 import { apiReference as textareaApi } from '#lib/docs/api/textarea';
@@ -122,6 +123,7 @@ export const API_REFERENCE: Record<string, ApiTable[]> = {
   'stat-card': statCardApi,
   switch: switchApi,
   table: tableApi,
+  'table-of-contents': tableOfContentsApi,
   'table-row-actions-menu': tableRowActionsMenuApi,
   tabs: tabsApi,
   textarea: textareaApi,

@@ -111,7 +111,7 @@ One optional line that says what the month was about.
   Leave out a section with no entries.
 - **Order**: New entries go by page views of their page since the month
   began, most viewed first (`vercel api
-  "/v1/query/web-analytics/visits/aggregate?by=requestPath&..."`, the
+"/v1/query/web-analytics/visits/aggregate?by=requestPath&..."`, the
   `pageviews` column). In Breaking and Updated, system pages first (the
   sidebar's System group: Fluid Hover, Motion, Skill, ...), then component
   pages, then other site routes, then bold labels, each A to Z.
@@ -142,9 +142,12 @@ One optional line that says what the month was about.
   the site. A `/docs/` label under New dots its sidebar row and badges its
   Showcase card; one under Updated or Breaking reads Updated in ⌘K. The
   markers move on when the next release merges. A page that lands after a
-  release can keep its New badge and sidebar dot through
-  `AHEAD_OF_RELEASE` in `lib/changelog/load.ts`; its entry lapses once the
-  release for its month exists, and the routine deletes it in its PR.
+  release can keep its New badge through `AHEAD_OF_RELEASE` in
+  `lib/changelog/load.ts`; its entry lapses once the release for its month
+  exists, and the routine deletes it in its PR. The sidebar dot is apart
+  from releases: every new page gets its merge day in `PAGES_OUT`, in the
+  same file, and keeps its dot for 30 days from that day. The routine
+  never deletes those.
 
 ## Voice
 
