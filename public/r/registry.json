@@ -4615,6 +4615,32 @@
       ]
     },
     {
+      "name": "org-tree",
+      "type": "registry:block",
+      "title": "Org Tree",
+      "description": "An org chart as a nested, foldable list: each node shows a name, a line of detail and an optional note, and a node with reports folds them with a turning chevron. It is a tree in the ARIA sense and takes no data logic; the page hands over the ordered tree.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json",
+        "https://www.fluidfunctionalism.com/r/icon-context.json",
+        "https://www.fluidfunctionalism.com/r/springs.json"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/org-tree.tsx",
+          "type": "registry:component",
+          "target": "components/org-tree.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "brand-intro",
       "type": "registry:block",
       "title": "Brand intro",

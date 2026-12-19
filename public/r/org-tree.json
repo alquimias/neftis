@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "org-tree",
+  "title": "Org Tree",
+  "description": "An org chart as a nested, foldable list: each node shows a name, a line of detail and an optional note, and a node with reports folds them with a turning chevron. It is a tree in the ARIA sense and takes no data logic; the page hands over the ordered tree.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json",
+    "https://www.fluidfunctionalism.com/r/icon-context.json",
+    "https://www.fluidfunctionalism.com/r/springs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/org-tree.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState, type ReactNode } from 'react';\nimport { useIcons } from '#lib/icon-context';\nimport { useSize } from '#lib/size-context';\nimport { spring } from '#lib/springs';\nimport { cn } from '#lib/utils';\n\n// ---------------------------------------------------------------------------\n// An org chart as a nested list: each node shows a name and a line of detail,\n// and a node with reports folds and unfolds them. It is a tree in the ARIA\n// sense (`role=\"tree\"`, `aria-expanded` on the nodes that fold), so a screen\n// reader announces depth and state.\n//\n// Folding is the only thing that moves: the chevron turns on `spring.fast`.\n// The reports appear and disappear without animation, because the page holds\n// the data and a long tree should not replay a transition per level. A hairline\n// runs down the left of each group of reports to show who reports to whom.\n//\n// Every value arrives as a prop or a child. The block never formats, sorts or\n// fetches: the page hands over the tree already ordered.\n// ---------------------------------------------------------------------------\n\nexport interface OrgTreeProps {\n  children: ReactNode;\n  className?: string;\n  /** Names the tree for assistive tech, e.g. \"Organigrama\". */\n  'aria-label'?: string;\n}\n\nexport interface OrgTreeNodeProps {\n  /** The person or unit, e.g. a worker's name. */\n  title: string;\n  /** A line under the title, e.g. the job title and area. */\n  description?: string;\n  /** Small text on the trailing edge, e.g. how many reports the node has. */\n  note?: string;\n  /** Starts unfolded. Only matters for a node that has reports. */\n  defaultOpen?: boolean;\n  /** The nodes that report to this one. Without them the node does not fold. */\n  children?: ReactNode;\n  className?: string;\n}\n\n/** The root list that holds the top-level nodes. */\nfunction OrgTree({ children, className, 'aria-label': ariaLabel }: OrgTreeProps) {\n  return (\n    <ul\n      role=\"tree\"\n      data-slot=\"org-tree\"\n      aria-label={ariaLabel}\n      className={cn('flex w-full min-w-0 flex-col gap-1', className)}\n    >\n      {children}\n    </ul>\n  );\n}\n\n/** One node: a row with the name and detail, and its reports folded beneath. */\nfunction OrgTreeNode({\n  title,\n  description,\n  note,\n  defaultOpen = true,\n  children,\n  className,\n}: OrgTreeNodeProps) {\n  const [open, setOpen] = useState(defaultOpen);\n  const icons = useIcons();\n  const sizeClasses = useSize();\n  const ChevronRight = icons['chevron-right'];\n  const folds = children !== undefined && children !== null && children !== false;\n\n  const contenido = (\n    <>\n      <span aria-hidden className=\"flex size-5 shrink-0 items-center justify-center text-muted-foreground\">\n        {folds ? (\n          <motion.span\n            className=\"inline-flex\"\n            initial={false}\n            animate={{ rotate: open ? 90 : 0 }}\n            transition={spring.fast}\n          >\n            <ChevronRight size={sizeClasses.icon - 2} />\n          </motion.span>\n        ) : null}\n      </span>\n      <span className=\"flex min-w-0 flex-1 flex-col text-left\">\n        <span className={cn('truncate text-foreground', sizeClasses.type.body)}>{title}</span>\n        {description ? (\n          <span className={cn('truncate text-muted-foreground', sizeClasses.type.caption)}>\n            {description}\n          </span>\n        ) : null}\n      </span>\n      {note ? (\n        <span className={cn('shrink-0 text-muted-foreground', sizeClasses.type.caption)}>{note}</span>\n      ) : null}\n    </>\n  );\n\n  const fila = 'flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1.5';\n\n  return (\n    <li\n      role=\"treeitem\"\n      aria-expanded={folds ? open : undefined}\n      aria-selected={false}\n      data-slot=\"org-tree-node\"\n      className={cn('min-w-0', className)}\n    >\n      {folds ? (\n        <button\n          type=\"button\"\n          onClick={() => setOpen((o) => !o)}\n          className={cn(fila, 'cursor-pointer focus-visible:ring-1 focus-visible:outline-none')}\n        >\n          {contenido}\n        </button>\n      ) : (\n        <div className={fila}>{contenido}</div>\n      )}\n      {folds && open ? (\n        <ul role=\"group\" className=\"ml-4 flex flex-col gap-1 border-l border-border pl-2\">\n          {children}\n        </ul>\n      ) : null}\n    </li>\n  );\n}\n\nexport { OrgTree, OrgTreeNode };\n",
+      "type": "registry:component",
+      "target": "components/org-tree.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}
