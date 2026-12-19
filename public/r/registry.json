@@ -4641,6 +4641,27 @@
       ]
     },
     {
+      "name": "population-pyramid",
+      "type": "registry:block",
+      "title": "Population Pyramid",
+      "description": "A population pyramid: one row per age band with one group growing left of a centre axis and another right, bars scaled against the largest cell. A cell can be withheld (value null) and says so in words instead of drawing a bar, so a hidden count is never read as zero. It takes no data logic and no motion.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/population-pyramid.tsx",
+          "type": "registry:component",
+          "target": "components/population-pyramid.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "brand-intro",
       "type": "registry:block",
       "title": "Brand intro",
