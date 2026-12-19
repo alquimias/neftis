@@ -91,6 +91,18 @@
   --seed-success: light-dark(#22C55E, #86EFAC);
   --seed-warning: light-dark(#F59E0B, #FCD34D);
 
+  /* ── Chart series ──
+     Five categorical hues for Recharts series (chart.tsx reads them through
+     chartConfig as var(--chart-N)). Every one derives from a seed above, so
+     they follow the light/dark swap and the accent without a new hex. Order
+     is the reading order: the accent first, then the status hues, then the
+     soft brand tone. */
+  --chart-1: var(--fluid-accent);
+  --chart-2: var(--seed-success);
+  --chart-3: var(--seed-warning);
+  --chart-4: var(--seed-destructive);
+  --chart-5: var(--brand-soft);
+
   /* ── Surfaces (8-level ladder) ──
      Light: 2 color steps (floor, sunken) then flat white; shadow does the
      work. Dark: additive white-opacity ladder over --seed-bg. Each surface
