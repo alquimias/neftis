@@ -4594,6 +4594,74 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "A vertical record of dated entries joined by a hairline: a date, a title, an optional description and note, and a marker that can flag the entry in force today. It reports and takes no hover or motion; every value arrives formatted, so the page keeps the data.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/timeline.tsx",
+          "type": "registry:component",
+          "target": "components/timeline.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "org-tree",
+      "type": "registry:block",
+      "title": "Org Tree",
+      "description": "An org chart as a nested, foldable list: each node shows a name, a line of detail and an optional note, and a node with reports folds them with a turning chevron. It is a tree in the ARIA sense and takes no data logic; the page hands over the ordered tree.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale",
+        "icon-context",
+        "springs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/org-tree.tsx",
+          "type": "registry:component",
+          "target": "components/org-tree.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "population-pyramid",
+      "type": "registry:block",
+      "title": "Population Pyramid",
+      "description": "A population pyramid: one row per age band with one group growing left of a centre axis and another right, bars scaled against the largest cell. A cell can be withheld (value null) and says so in words instead of drawing a bar, so a hidden count is never read as zero. It takes no data logic and no motion.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/population-pyramid.tsx",
+          "type": "registry:component",
+          "target": "components/population-pyramid.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "brand-intro",
       "type": "registry:block",
       "title": "Brand intro",
