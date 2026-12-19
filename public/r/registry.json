@@ -3675,6 +3675,35 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row or column of related controls with one tab stop: arrows, Home and End move between items, one fluid hover fill glides under the pointer, icon buttons name themselves with a tooltip, and typed groups make single or multiple toggles.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/tooltip.json",
+        "https://www.fluidfunctionalism.com/r/tokens.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/toolbar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#toolbar.",
+      "categories": [
+        "components"
+      ]
+    },
+    {
       "name": "base/tooltip",
       "type": "registry:ui",
       "title": "Tooltip (Base UI)",
@@ -4634,6 +4663,39 @@
           "path": "registry/blocks/org-tree.tsx",
           "type": "registry:component",
           "target": "components/org-tree.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:block",
+      "title": "Org Chart",
+      "description": "An org chart on a pan-and-zoom canvas: one card per person (avatar, name, detail, up to two tags) joined top-down by right-angled lines. A flat team hangs in a few columns off shared trunks with a compact card and a line per member; unit cards group people without a manager and unfold on a click, outlining their members in the group's hue; branches fold from a report count. React Flow draws the canvas with Neftis cards and a Neftis Toolbar for zoom; the page hands over the ordered tree.",
+      "registryDependencies": [
+        "utils",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json",
+        "https://www.fluidfunctionalism.com/r/icon-context.json",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/springs.json",
+        "https://www.fluidfunctionalism.com/r/badge.json",
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/toolbar.json",
+        "https://www.fluidfunctionalism.com/r/surfaces.json"
+      ],
+      "dependencies": [
+        "motion",
+        "@xyflow/react"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/org-chart.tsx",
+          "type": "registry:component",
+          "target": "components/org-chart.tsx"
         }
       ],
       "categories": [

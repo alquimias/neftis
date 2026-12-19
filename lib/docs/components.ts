@@ -477,6 +477,13 @@ export const componentEntries: ComponentEntry[] = [
     description: 'Floating tooltip with spring-based animations and configurable placement.',
     gridSize: 'small',
   },
+  {
+    slug: 'toolbar',
+    name: 'Toolbar',
+    description:
+      'A row of controls with one tab stop: arrow keys between items, one gliding fill, tooltips on one side, and single or multiple toggle groups.',
+    gridSize: 'small',
+  },
 ];
 
 /** Pages live at their URL but listed nowhere yet, so a link can go to a

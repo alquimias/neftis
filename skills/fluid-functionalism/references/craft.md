@@ -82,12 +82,14 @@ Systems first — their craft applies across every component below.
 - [Textarea](#textarea)
 - [ThinkingIndicator](#thinking-indicator)
 - [ThinkingSteps](#thinking-steps)
+- [Toolbar](#toolbar)
 - [Tooltip](#tooltip)
 - [App Shell (sidebar-app)](#sidebar-app)
 - [Login (login)](#login)
 - [LoginScreen](#login-screen)
 - [Register (register)](#register)
 - [Detail rows (detail-rows)](#detail-rows)
+- [Org Chart (org-chart)](#org-chart)
 - [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
 - [Settings Dialog (dialog-sidebar)](#dialog-sidebar)
@@ -1056,6 +1058,17 @@ Systems first — their craft applies across every component below.
 - Each step's icon column is a fixed 14px cell with a 1px connector line stretching from below the icon to the step's bottom; `isLast` hides the line so the rail terminates cleanly.
 - Source badges enter with a blur(4px)→0 + scale 0.85→1 + fade on spring.moderate, staggerable via per-badge `delay` (docs use 0.05s increments); step images use the same blur-in without the scale, plus a 1px inset pure-black/pure-white 10% outline so screenshots keep a visible edge on either theme.
 
+<a id="toolbar"></a>
+## Toolbar
+
+- One tab stop for the whole toolbar: the item focused last, else the first enabled one. Left and Right (Up and Down when vertical) move focus, Home and End jump to the ends, loop wraps, disabled items are skipped. Tab indexes are written to the DOM and a MutationObserver keeps exactly one stop as items come, go or get disabled. Keys typed into a field inside the toolbar stay the field's.
+- Items are the library's ghost Button, so they press, thicken their icons and show key caps like every button; any element with data-toolbar-item joins the focus ring.
+- One fluid hover scope per toolbar, its axis along the orientation, items 2px apart (gap-0.5) so the seam holds and the fill glides. The button's own hover fill steps aside inside a toolbar (its press and held fills stay), so there is never a second fill under the pointer.
+- A pressed toggle takes no part in hover: the fill hides over it, and the next item lit fades in fresh instead of sliding across it. Pressed toggles use Button's active look (bg-active) with foreground text.
+- Icon buttons name themselves with label: it is their aria-label and their tooltip, with shortcut as key caps in the bubble. Every tooltip in a toolbar shares one TooltipGroup on one side (tooltipSide: top, or right when vertical), so the bubble never glides across the buttons.
+- ToolbarGroup type="single" is a radio group (role radiogroup, items role radio with aria-checked) that never empties; multiple uses aria-pressed. Separators are 1px hairlines, 20px long (16px compact) with 4px either side, turned to the orientation.
+- variant="outline" frames the items 4px in with a hairline, its corners the items' radius plus 5px (pill stays a full pill); ghost draws nothing, for a toolbar inside another surface.
+
 <a id="tooltip"></a>
 ## Tooltip
 
@@ -1123,6 +1136,15 @@ Systems first — their craft applies across every component below.
 - Both roles are body text and the hierarchy is color, not weight: a fact's label is muted and its value is foreground, a setting's label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.
 - A value is children, not a string: the `dd` lays its children out on the ladder's gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.
 - A setting's control keeps its own accessible name. The row's label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.
+
+<a id="org-chart"></a>
+## Org Chart (org-chart)
+
+- React Flow draws the canvas and nothing else: only `base.css` is imported, its Controls, MiniMap and theme are left out, the cards are Avatar, Badge and Button, and the one control over the canvas is a Toolbar (zoom out, the zoom level, zoom in, fit) centred at the bottom. Colors come from the theme: edges and the dotted plane are `var(--border)`, cards sit on `var(--card)` with the surfaces shadow.
+- The layout is the block's own, not a library's: a parent sits centred over the row its children span and each subtree takes the width it needs. A flat team (four or more people with no reports showing) hangs instead of stretching: a bus under the parent, a near-square set of trunks, and one short branch per member into the side of a compact one-row card (208x64, against 240x96), so the card it hangs from reads as the larger unit and every member keeps its own line.
+- A unit card (an area, a team) has no avatar and a dashed outline. The whole card is pressed: a click unfolds its members and outlines them, and the unit, in the group's Badge hue at full strength over a 6% tint mixed into `--card`; a second click folds it. The members button inside does the same for the keyboard and stops the click so the fold happens once.
+- Cards never move and are never selected, but React Flow turns pointer events off on a node that is neither draggable, selectable nor connectable; each node sets `pointerEvents: all` so the fold controls still take clicks.
+- Only the camera moves on its own: zoom, fit and the glide onto a branch just unfolded run on `spring.moderate`, never zooming in past where the reader is; reduced motion jumps instead. Re-layout after a fold is not animated, the same call OrgTree makes, and new data (a filter) refits the whole chart.
 
 <a id="page-breadcrumbs"></a>
 ## PageBreadcrumbs

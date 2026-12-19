@@ -141,6 +141,7 @@ Install with `npx shadcn@latest add @fluid/<name>`. A second name means the comp
 | [TableOfContents](https://www.fluidfunctionalism.com/docs/table-of-contents)                 | `table-of-contents` · `base/table-of-contents`               | A rail of bars in the page margin, one per heading, that opens into links on hover, with the current section following the scroll                    |
 | [Textarea](https://www.fluidfunctionalism.com/docs/textarea)                                 | `textarea`                                                   | Multi-line text field with the Input's hairline that grows with its content                                                                          |
 | [ThinkingIndicator](https://www.fluidfunctionalism.com/docs/thinking-indicator)              | `thinking-indicator`                                         | Animated status indicator with morphing SVG and cycling text                                                                                         |
+| [Toolbar](https://www.fluidfunctionalism.com/docs/toolbar)                                   | `toolbar`                                                    | Row or column of controls with one tab stop, arrow-key focus, one fluid hover fill, shared tooltips, and single or multiple toggle groups            |
 
 ## Compounds
 

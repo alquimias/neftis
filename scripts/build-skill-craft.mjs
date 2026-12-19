@@ -87,10 +87,12 @@ export const COMPONENTS = [
   ['textarea', 'Textarea'],
   ['thinking-indicator', 'ThinkingIndicator'],
   ['thinking-steps', 'ThinkingSteps'],
+  ['toolbar', 'Toolbar'],
   ['tooltip', 'Tooltip'],
 ];
 export const BLOCKS = [
   ['detail-rows', 'Detail rows (detail-rows)'],
+  ['org-chart', 'Org Chart (org-chart)'],
   ['page-breadcrumbs', 'PageBreadcrumbs'],
   ['queued-stack', 'Queued message stack (queued-stack)'],
   ['dialog-sidebar', 'Settings Dialog (dialog-sidebar)'],

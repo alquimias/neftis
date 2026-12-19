@@ -1749,6 +1749,37 @@ import { Field, FieldLabel } from "#components/ui/field";
       'ThinkingStepDetails.summary / details: string / string[]. Collapsed label and the detail lines rendered inside the nested accordion.',
     ],
   },
+  toolbar: {
+    craft: [
+      "One tab stop for the whole toolbar: the item focused last, else the first enabled one. Left and Right (Up and Down when vertical) move focus, Home and End jump to the ends, loop wraps, disabled items are skipped. Tab indexes are written to the DOM and a MutationObserver keeps exactly one stop as items come, go or get disabled. Keys typed into a field inside the toolbar stay the field's.",
+      "Items are the library's ghost Button, so they press, thicken their icons and show key caps like every button; any element with data-toolbar-item joins the focus ring.",
+      "One fluid hover scope per toolbar, its axis along the orientation, items 2px apart (gap-0.5) so the seam holds and the fill glides. The button's own hover fill steps aside inside a toolbar (its press and held fills stay), so there is never a second fill under the pointer.",
+      "A pressed toggle takes no part in hover: the fill hides over it, and the next item lit fades in fresh instead of sliding across it. Pressed toggles use Button's active look (bg-active) with foreground text.",
+      'Icon buttons name themselves with label: it is their aria-label and their tooltip, with shortcut as key caps in the bubble. Every tooltip in a toolbar shares one TooltipGroup on one side (tooltipSide: top, or right when vertical), so the bubble never glides across the buttons.',
+      'ToolbarGroup type="single" is a radio group (role radiogroup, items role radio with aria-checked) that never empties; multiple uses aria-pressed. Separators are 1px hairlines, 20px long (16px compact) with 4px either side, turned to the orientation.',
+      'variant="outline" frames the items 4px in with a hairline, its corners the items\' radius plus 5px (pill stays a full pill); ghost draws nothing, for a toolbar inside another surface.',
+    ],
+    usage: `import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarToggle } from "@/components/ui/toolbar";
+import { Bold, Italic, Link2, Undo2 } from "lucide-react";
+
+<Toolbar aria-label="Formatting">
+  <ToolbarButton label="Undo" shortcut="⌘Z"><Undo2 /></ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarGroup type="multiple" aria-label="Style">
+    <ToolbarToggle value="bold" label="Bold" shortcut="⌘B"><Bold /></ToolbarToggle>
+    <ToolbarToggle value="italic" label="Italic" shortcut="⌘I"><Italic /></ToolbarToggle>
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToolbarButton label="Add link" shortcut="⌘K"><Link2 /></ToolbarButton>
+</Toolbar>`,
+    props: [
+      'Toolbar orientation: "horizontal" | "vertical" (default horizontal); loop (default true); variant: "outline" | "ghost" (default outline); size; tooltipSide.',
+      'ToolbarButton label: string. Makes it an icon button named by its tooltip; shortcut shows as key caps there (inline on a text button). Every Button prop passes through, render included.',
+      'ToolbarToggle pressed / defaultPressed / onPressedChange, or value inside a typed ToolbarGroup.',
+      'ToolbarGroup type: "single" | "multiple"; value / defaultValue / onValueChange.',
+      'ToolbarSeparator: a hairline turned to the orientation.',
+    ],
+  },
   tooltip: {
     craft: [
       'Enters on the fast tier (0.08s spring) with a 4px slide toward the trigger from the chosen side (top\u2192y:4, bottom\u2192y:-4, left\u2192x:4, right\u2192x:-4) and fades out on the quicker 0.06s exit tween; default `sideOffset` is 8.',
@@ -2615,6 +2646,38 @@ function Example() {
       'onChange — (range: { from: string; to: string }) => void. Both ends together, 2 empty strings on a clear.',
       'label? (default "Period"), clearLabel? (default "Clear range"), placeholder? (default "Pick dates").',
       'typeable? (default true), presets?, locale?, className?.',
+    ],
+  },
+  'org-chart': {
+    craft: [
+      'React Flow draws the canvas and nothing else: only `base.css` is imported, its Controls, MiniMap and theme are left out, the cards are Avatar, Badge and Button, and the one control over the canvas is a Toolbar (zoom out, the zoom level, zoom in, fit) centred at the bottom. Colors come from the theme: edges and the dotted plane are `var(--border)`, cards sit on `var(--card)` with the surfaces shadow.',
+      "The layout is the block's own, not a library's: a parent sits centred over the row its children span and each subtree takes the width it needs. A flat team (four or more people with no reports showing) hangs instead of stretching: a bus under the parent, a near-square set of trunks, and one short branch per member into the side of a compact one-row card (208x64, against 240x96), so the card it hangs from reads as the larger unit and every member keeps its own line.",
+      "A unit card (an area, a team) has no avatar and a dashed outline. The whole card is pressed: a click unfolds its members and outlines them, and the unit, in the group's Badge hue at full strength over a 6% tint mixed into `--card`; a second click folds it. The members button inside does the same for the keyboard and stops the click so the fold happens once.",
+      'Cards never move and are never selected, but React Flow turns pointer events off on a node that is neither draggable, selectable nor connectable; each node sets `pointerEvents: all` so the fold controls still take clicks.',
+      'Only the camera moves on its own: zoom, fit and the glide onto a branch just unfolded run on `spring.moderate`, never zooming in past where the reader is; reduced motion jumps instead. Re-layout after a fold is not animated, the same call OrgTree makes, and new data (a filter) refits the whole chart.',
+    ],
+    usage: `import { OrgChart } from "@/components/org-chart";
+
+<div className="h-[600px]">
+  <OrgChart
+    aria-label="Org chart"
+    groups={[{ id: "design", label: "Design", color: "violet" }]}
+    roots={[
+      {
+        id: "1",
+        name: "Ana Ruiz",
+        detail: "Head of Product",
+        children: [{ id: "2", name: "Luis Paz", detail: "Designer", group: "design" }],
+      },
+    ]}
+  />
+</div>`,
+    props: [
+      'roots: OrgChartPerson[]. The ordered tree; several roots sit side by side.',
+      "groups: OrgChartGroup[]. Badge hues by group id; an open unit card outlines its members in its group's.",
+      "defaultExpandedDepth: number (default 3). Levels open on first render; a node's `defaultOpen` overrides it.",
+      'labels: Partial<OrgChartLabels>. Zoom toolbar names and the report and member counts, translated by the page.',
+      'aria-label: string. Names the canvas region.',
     ],
   },
   'detail-rows': {

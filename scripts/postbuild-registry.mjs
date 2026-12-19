@@ -156,6 +156,7 @@ export const CUSTOM_ITEMS = new Set([
   'textarea',
   'thinking-indicator',
   'thinking-steps',
+  'toolbar',
 ]);
 
 /**

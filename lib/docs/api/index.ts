@@ -65,6 +65,7 @@ import { apiReference as textareaApi } from '#lib/docs/api/textarea';
 import { apiReference as thinkingIndicatorApi } from '#lib/docs/api/thinking-indicator';
 import { apiReference as thinkingStepsApi } from '#lib/docs/api/thinking-steps';
 import { apiReference as tooltipApi } from '#lib/docs/api/tooltip';
+import { apiReference as toolbarApi } from '#lib/docs/api/toolbar';
 
 export const API_REFERENCE: Record<string, ApiTable[]> = {
   accordion: accordionApi,
@@ -130,4 +131,5 @@ export const API_REFERENCE: Record<string, ApiTable[]> = {
   'thinking-indicator': thinkingIndicatorApi,
   'thinking-steps': thinkingStepsApi,
   tooltip: tooltipApi,
+  toolbar: toolbarApi,
 };

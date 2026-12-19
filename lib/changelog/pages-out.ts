@@ -23,4 +23,5 @@ export const PAGES_OUT: Record<string, string> = {
   'code-block': '2026-11-15',
   icons: '2026-12-07',
   'table-of-contents': '2026-12-14',
+  toolbar: '2026-12-18',
 };
