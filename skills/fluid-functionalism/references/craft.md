@@ -1025,6 +1025,7 @@ Systems first — their craft applies across every component below.
 - The expanding label animates `marginLeft` to 8px, 6px compact: the default matches the ladder's `gap-2`, while the compact value is its own, 2px wider than the ladder's `gap-1`.
 - One ResizeObserver on the root watches every registered tab button, and each item runs a second one on its label span, so pill rects re-measure when a label expands/collapses in activeLabel mode; a collapsed tab keeps its name for AT via `aria-label`.
 - The list wears `-mx-1 px-1 / -my-1 py-1` so the 2px-outset focus ring can draw inside `overflow-x-auto` without clipping, and `max-w-[calc(100%_+_8px)]` because fit-content parents size against the margin box — a plain max-w-full would clamp the list 8px too small and clip the first/last tab's ring.
+- `iconOnly` drops the label from every tab that has an icon, never animating it in, and makes the tab a square on the control height; the label stays as `aria-label` and the native `title` tooltip. It wins over `activeLabel`.
 - Activation is manual, `activationMode="manual"` on Radix and `activateOnFocus={false}` on Base UI: arrows move focus, Enter/Space selects. The primitive owns role="tablist", roving tabindex, and Arrow/Home/End.
 
 <a id="textarea"></a>
@@ -1113,7 +1114,11 @@ Systems first — their craft applies across every component below.
 - The brand half and the form half each reveal as they scroll into view through use-animate-when-visible, so the page settles once instead of animating everything on mount.
 - The form half sizes to 100svh minus var(--app-status-bar-height, 0px), so the screen still fits exactly when an AppStatusBar sits under it and when nothing does.
 - `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
-- The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
+- The login draws no rule between its halves: the brand half's own surface already marks where the form ends. `divider.tsx` stays in the block for screens that want the rule; it is static, not a lit beam, because the brand half already carries the motion.
+- `promo` adds the product's advert to the brand half and a compact icon-only Tabs (LayoutGrid for Producto, History for Novedades) next to the toolbar, opening on the advert; without it the brand half is the timeline alone and no switch is drawn. The switch is `lg`-only because the brand half is.
+- TabsPanel mounts only the selected view, so the swap is an entrance alone: the incoming view rises 8px and fades in on `spring.slow`, the tier for a panel this size; there is no exit to wait for.
+- The advert is a six-tile bento framed by L-shaped corner marks: a headline over a chart, the emblem on the accent, the modules, the wordmark on a faint grid, and two short lines, one beside a pixel glyph and one beside a card of the product. Its palette is fixed in both themes (brand-black, brand-soft, two light grounds); on the dark panel the black tiles take a white/10 hairline and on the light panel the white tile takes a black/10 one, so no tile melts into the ground.
+- Photos are optional slots (top-right, bottom-right) shown in grayscale. The bento sits at the foot of the brand half and takes its full width, with an optional `intro` (display heading and subtitle lead) right above it; when the intro is there it owns the banner's one h2 and the headline tile drops to a paragraph; without one a tile shows the product, never a stock picture. The chart line fades in rather than drawing: a pathLength draw relies on a dash pattern in user units, and the non-scaling stroke the stretched viewBox needs measures it on screen, which leaves the line cut in pieces.
 
 <a id="register"></a>
 ## Register (register)

@@ -1,10 +1,13 @@
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { ArrowRight, History, LayoutGrid, Lock, Mail } from 'lucide-react';
+import { motion } from 'motion/react';
 import { AuthLoadingState } from '#registry/default/page-transition-loader';
 
 import { EmptyState } from '#components/ui/empty-state';
 
 import { Button } from '#components/ui/button';
+import { Tabs, TabsItem, TabsPanel } from '#components/ui/tabs';
+import { spring } from '#lib/springs';
 
 import { Checkbox } from '#registry/blocks/form-fields';
 
@@ -13,7 +16,16 @@ import { InputField, InputGroup } from '#registry/blocks/form-fields';
 import { LoginBrandIntro, type LoginBrand } from './brand-intro';
 
 import { LoginChangelogTimeline, type LoginChangelogUpdate } from './changelog-timeline';
-import { LoginScreenDivider } from './divider';
+import { LoginPromoBanner, type LoginPromo } from './promo-banner';
+
+/** The two views of the brand side, in tab order. The switch shows only
+ *  the icons; the labels are the tabs' accessible names and tooltips. */
+const ASIDE_VIEWS = [
+  { id: 'promo', label: 'Producto', icon: LayoutGrid },
+  { id: 'changelog', label: 'Novedades', icon: History },
+] as const;
+
+const ASIDE_TABS_ID = 'login-aside';
 
 export type LoginScreenAuthenticated = {
   title: string;
@@ -30,6 +42,10 @@ export type LoginScreenProps = {
   pending?: { title: string; description: string } | null;
   authenticated?: LoginScreenAuthenticated | null;
   updates?: LoginChangelogUpdate[];
+  /** The product's advert. Given, the brand side gets a Producto /
+   *  Novedades switch next to the toolbar and opens on the advert;
+   *  omitted, it shows the release timeline alone. */
+  promo?: LoginPromo;
   toolbar?: ReactNode;
   /** Se pinta bajo el boton de envio: el enlace de contrasena olvidada en el
    *  modo de autenticacion nativo. */
@@ -55,6 +71,7 @@ export function LoginScreen({
   pending = null,
   authenticated = null,
   updates = [],
+  promo,
   toolbar,
   formFooter,
   footer,
@@ -65,6 +82,7 @@ export function LoginScreen({
   const [emailError, setEmailError] = useState<string | undefined>();
   const [passwordError, setPasswordError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
+  const [asideIndex, setAsideIndex] = useState(0);
 
   const busy =
     pending ??
@@ -190,11 +208,28 @@ export function LoginScreen({
       }}
     >
       <div className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto lg:flex-row lg:overflow-hidden">
-        {toolbar ? (
-          <div className="absolute top-4 right-4 z-20 md:top-6 md:right-6">{toolbar}</div>
+        {toolbar || promo ? (
+          <div className="absolute top-4 right-4 z-20 flex items-center gap-2 md:top-6 md:right-6">
+            {promo ? (
+              // The brand side only exists from lg up, so its switch does too.
+              <div className="hidden lg:block">
+                <Tabs
+                  selectedIndex={asideIndex}
+                  onSelect={setAsideIndex}
+                  idPrefix={ASIDE_TABS_ID}
+                  size="compact"
+                  iconOnly
+                  aria-label="Contenido del panel"
+                >
+                  {ASIDE_VIEWS.map((view, index) => (
+                    <TabsItem key={view.id} index={index} label={view.label} icon={view.icon} />
+                  ))}
+                </Tabs>
+              </div>
+            ) : null}
+            {toolbar}
+          </div>
         ) : null}
-
-        <LoginScreenDivider />
 
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto p-4 md:p-8 lg:w-[44%] lg:shrink-0 lg:flex-none">
           <div className="w-full max-w-lg px-4 py-6 md:px-8">{renderFormContent()}</div>
@@ -212,9 +247,40 @@ export function LoginScreen({
             />
             <div className="pointer-events-none absolute top-0 right-0 size-80 rounded-full bg-brand-soft/15 blur-3xl dark:bg-white/[0.04]" />
 
-            <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-              <LoginChangelogTimeline updates={updates} className="h-full min-h-0" />
-            </div>
+            {promo ? (
+              <div className="relative z-10 flex min-h-0 flex-1 flex-col pt-10">
+                {ASIDE_VIEWS.map((view, index) => (
+                  <TabsPanel
+                    key={view.id}
+                    index={index}
+                    selectedIndex={asideIndex}
+                    idPrefix={ASIDE_TABS_ID}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    {/* TabsPanel mounts only the selected view, so the swap
+                        is an entrance alone: the outgoing view leaves at
+                        once and the incoming one rises in on the slow
+                        spring, the tier for a panel this size. */}
+                    <motion.div
+                      className="flex h-full min-h-0 flex-1 flex-col"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={spring.slow}
+                    >
+                      {view.id === 'promo' ? (
+                        <LoginPromoBanner {...promo} />
+                      ) : (
+                        <LoginChangelogTimeline updates={updates} className="h-full min-h-0" />
+                      )}
+                    </motion.div>
+                  </TabsPanel>
+                ))}
+              </div>
+            ) : (
+              <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+                <LoginChangelogTimeline updates={updates} className="h-full min-h-0" />
+              </div>
+            )}
           </div>
         </div>
       </div>

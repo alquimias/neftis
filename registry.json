@@ -4486,7 +4486,7 @@
       "name": "login-screen",
       "type": "registry:block",
       "title": "Login screen",
-      "description": "A full login page: the brand side with a staggered intro and a release timeline, the form side with email, password and the states around signing in (pending, already signed in).",
+      "description": "A full login page: the brand side with a staggered intro, a release timeline and an optional product advert behind a Producto / Novedades switch, the form side with email, password and the states around signing in (pending, already signed in).",
       "registryDependencies": [
         "utils",
         "font-weight",
@@ -4498,7 +4498,9 @@
         "form-fields",
         "page-transition-loader",
         "digit-pop-in",
-        "use-animate-when-visible"
+        "use-animate-when-visible",
+        "tabs",
+        "springs"
       ],
       "files": [
         {
@@ -4520,6 +4522,11 @@
           "path": "registry/blocks/login-screen/divider.tsx",
           "type": "registry:component",
           "target": "components/login-screen/divider.tsx"
+        },
+        {
+          "path": "registry/blocks/login-screen/promo-banner.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/promo-banner.tsx"
         },
         {
           "path": "registry/blocks/login-screen/sparkle-icon.tsx",
