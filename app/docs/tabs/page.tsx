@@ -99,6 +99,24 @@ const [selected, setSelected] = useState(0);
   ))}
 </Tabs>`;
 
+const iconOnlyCode = `import { Tabs, TabsItem } from "./components";
+import { LayoutGrid, History } from "lucide-react";
+import { useState } from "react";
+
+const [selected, setSelected] = useState(0);
+
+<Tabs
+  iconOnly
+  size="compact"
+  idPrefix="demo"
+  selectedIndex={selected}
+  onSelect={setSelected}
+  aria-label="Panel content"
+>
+  <TabsItem index={0} icon={LayoutGrid} label="Product" />
+  <TabsItem index={1} icon={History} label="What's new" />
+</Tabs>`;
+
 export default function TabsDoc() {
   const SquareLibrary = useIcon('square-library');
   const Clock = useIcon('clock');
@@ -115,6 +133,7 @@ export default function TabsDoc() {
   const [basicSelected, setBasicSelected] = useState(0);
   const [iconsSelected, setIconsSelected] = useState(0);
   const [activeLabelSelected, setActiveLabelSelected] = useState(0);
+  const [iconOnlySelected, setIconOnlySelected] = useState(0);
 
   return (
     <DocPage title="Tabs" slug="tabs" description="Tab navigation with smooth pill animations.">
@@ -187,6 +206,23 @@ export default function TabsDoc() {
               </TabsPanel>
             ))}
           </div>
+        </ComponentPreview>
+      </DocSection>
+
+      <DocSection title="Icon Only">
+        <ComponentPreview code={iconOnlyCode}>
+          <Tabs
+            iconOnly
+            size="compact"
+            idPrefix="icon-only-demo"
+            selectedIndex={iconOnlySelected}
+            onSelect={setIconOnlySelected}
+            aria-label="Panel content"
+          >
+            {tabs.slice(0, 2).map((tab, i) => (
+              <TabsItem key={tab.label} index={i} icon={tab.icon} label={tab.label} />
+            ))}
+          </Tabs>
         </ComponentPreview>
       </DocSection>
 

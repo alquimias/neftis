@@ -16,6 +16,13 @@ export const tabProps: PropDef[] = [
     default: 'false',
     description: 'When true, only the selected tab shows its text label. Requires icons on tabs.',
   },
+  {
+    name: 'iconOnly',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'When true, tabs with an icon show only the icon in a square cell; the label becomes the accessible name and tooltip. Wins over activeLabel.',
+  },
   { name: 'children', type: 'ReactNode', description: 'TabsItem children.' },
 ];
 

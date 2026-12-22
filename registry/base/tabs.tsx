@@ -28,6 +28,7 @@ interface TabsContextValue {
   selectedIndex: number;
   idPrefix: string | undefined;
   activeLabel: boolean;
+  iconOnly: boolean;
 }
 
 const TabsContext = createContext<TabsContextValue | null>(null);
@@ -45,6 +46,10 @@ interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
   idPrefix?: string;
   /** When true, only the selected tab shows its text label. Requires icons on tabs. */
   activeLabel?: boolean;
+  /** When true, tabs that have an icon show only the icon, in a square
+   *  cell; the label stays as the tab's accessible name and its tooltip.
+   *  For a switch of two or three views where the icons say it alone. */
+  iconOnly?: boolean;
   /** Pins the tabs to one step of the size ladder (default 36px, compact
    *  28px — see /docs/sizes). Omitted, they follow the surrounding
    *  SizeProvider. */
@@ -53,7 +58,17 @@ interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
 
 const Tabs = forwardRef<HTMLDivElement, TabsProps>(
   (
-    { children, selectedIndex, onSelect, idPrefix, activeLabel = false, size, className, ...props },
+    {
+      children,
+      selectedIndex,
+      onSelect,
+      idPrefix,
+      activeLabel = false,
+      iconOnly = false,
+      size,
+      className,
+      ...props
+    },
     ref,
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -148,7 +163,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 
     const root = (
       <TabsContext.Provider
-        value={{ registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel }}
+        value={{ registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel, iconOnly }}
       >
         {/* Root is merged into List via `render` so a single <div> is emitted,
             matching the previous DOM structure. Base UI owns role="tablist",
@@ -312,7 +327,8 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
     }, []);
     const shape = useShape();
     const sizeClasses = useSize();
-    const { registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel } = useTabs();
+    const { registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel, iconOnly } =
+      useTabs();
 
     useEffect(() => {
       registerTab(index, internalRef.current);
@@ -321,7 +337,10 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
 
     const isSelected = selectedIndex === index;
     const isActive = hoveredIndex === index || isSelected;
-    const collapseLabel = activeLabel && !!Icon;
+    // iconOnly wins over activeLabel: no label is drawn at all, not even on
+    // the selected tab.
+    const hideLabel = iconOnly && !!Icon;
+    const collapseLabel = activeLabel && !!Icon && !hideLabel;
     const showLabel = !collapseLabel || isSelected;
 
     const labelContent = (
@@ -365,15 +384,17 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
         data-fluid-hover-index={index}
         id={idPrefix ? `${idPrefix}-tab-${index}` : undefined}
         aria-controls={idPrefix ? `${idPrefix}-panel-${index}` : undefined}
-        aria-label={collapseLabel && !showLabel ? label : undefined}
+        aria-label={hideLabel || (collapseLabel && !showLabel) ? label : undefined}
+        title={hideLabel ? label : undefined}
         className={cn(
           // Fixed heights (was py-2 around a 19.5px line box ≈ 35.5px) so the
           // text-box trim on the label doesn't shrink the tab. Standalone
           // pills sit directly on the ladder's control height.
           'relative z-10 flex items-center cursor-pointer bg-transparent border-none outline-none',
           sizeClasses.control,
-          sizeClasses.px,
-          !collapseLabel && sizeClasses.gap,
+          // An icon-only tab is a square on the ladder's control height.
+          hideLabel ? 'aspect-square justify-center' : sizeClasses.px,
+          !collapseLabel && !hideLabel && sizeClasses.gap,
           shape.bg,
           className,
         )}
@@ -422,7 +443,7 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
               </motion.span>
             )}
           </AnimatePresence>
-        ) : (
+        ) : hideLabel ? null : (
           labelContent
         )}
       </TabsPrimitive.Tab>
