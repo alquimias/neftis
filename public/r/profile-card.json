@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "profile-card",
+  "title": "Profile card",
+  "description": "The identity card of one person: a tinted banner, the avatar over its edge, the name, a row of figures, actions and a closing block.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/font-weight.json",
+    "https://www.fluidfunctionalism.com/r/shape-context.json",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json",
+    "https://www.fluidfunctionalism.com/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/profile-card.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { cn } from '#lib/utils';\nimport { fontWeights } from '#lib/font-weight';\nimport { useShape } from '#lib/shape-context';\nimport { typeClass, useSize } from '#lib/size-context';\n\n// ---------------------------------------------------------------------------\n// The identity card of one person: a banner tinted from the theme tokens, the\n// avatar over its lower edge, the name, a row of figures, the actions and a\n// free closing block. It reports only; every value arrives formatted, so the\n// page keeps the data.\n// ---------------------------------------------------------------------------\n\nexport interface ProfileCardStat {\n  label: string;\n  value: string | number;\n}\n\nexport interface ProfileCardProps {\n  avatar: ReactNode;\n  name: string;\n  subtitle?: string;\n  stats?: ProfileCardStat[];\n  actions?: ReactNode;\n  children?: ReactNode;\n  className?: string;\n}\n\n// Theme tokens only, so the banner follows light, dark and a re-seeded theme.\nconst BANNER_BACKGROUND =\n  'linear-gradient(115deg, color-mix(in srgb, var(--fluid-accent) 55%, var(--card)), color-mix(in srgb, var(--destructive) 30%, var(--card)) 35%, color-mix(in srgb, var(--fluid-accent) 20%, var(--card)) 65%, color-mix(in srgb, var(--destructive) 20%, var(--card)))';\n\nfunction ProfileCard({\n  avatar,\n  name,\n  subtitle,\n  stats,\n  actions,\n  children,\n  className,\n}: ProfileCardProps) {\n  const shape = useShape();\n  const sizeClasses = useSize();\n  return (\n    <aside\n      data-slot=\"profile-card\"\n      className={cn(\n        'flex w-full min-w-0 flex-col gap-4 border border-border bg-card p-3',\n        shape.container,\n        className,\n      )}\n    >\n      <div>\n        <div aria-hidden className={cn('h-28', shape.bg)} style={{ background: BANNER_BACKGROUND }} />\n        <div className=\"relative -mt-8 ml-3 w-fit rounded-full bg-card p-1\">{avatar}</div>\n      </div>\n      <div className=\"flex min-w-0 flex-col px-3\">\n        <p\n          className={cn('truncate text-foreground', typeClass('title'))}\n          style={{ fontVariationSettings: fontWeights.semibold }}\n        >\n          {name}\n        </p>\n        {subtitle ? (\n          <p className={cn('truncate text-muted-foreground', sizeClasses.type.body)}>{subtitle}</p>\n        ) : null}\n      </div>\n      {stats?.length ? (\n        <dl className=\"flex flex-wrap gap-6 px-3\">\n          {stats.map((stat) => (\n            <div key={stat.label} className=\"flex flex-col\">\n              <dt className={cn('text-muted-foreground', sizeClasses.type.caption)}>\n                {stat.label}\n              </dt>\n              <dd\n                className={cn('text-foreground', typeClass('subtitle'))}\n                style={{ fontVariationSettings: fontWeights.semibold }}\n              >\n                {stat.value}\n              </dd>\n            </div>\n          ))}\n        </dl>\n      ) : null}\n      {actions ? <div className=\"flex flex-wrap gap-2 px-3\">{actions}</div> : null}\n      {children ? (\n        <div className=\"flex min-w-0 flex-col gap-2 border-t border-border/60 px-3 pt-4 pb-1\">\n          {children}\n        </div>\n      ) : null}\n    </aside>\n  );\n}\n\nProfileCard.displayName = 'ProfileCard';\n\nexport { ProfileCard };\n",
+      "type": "registry:component",
+      "target": "components/profile-card.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}
