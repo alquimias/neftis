@@ -4585,6 +4585,29 @@
       ]
     },
     {
+      "name": "dashboard-panel",
+      "type": "registry:block",
+      "title": "Dashboard panel",
+      "description": "The two pieces a module dashboard repeats under its stat cards: DashboardPanel, an outlined card with a title, a line of context and one action, and ShareList, parts of a whole ranked with their value and a bar for their share. Values arrive formatted; the block takes no data logic.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale",
+        "card",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/dashboard-panel.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard-panel.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "date-range-filter",
       "type": "registry:block",
       "title": "Date range filter",

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-panel",
+  "title": "Dashboard panel",
+  "description": "The two pieces a module dashboard repeats under its stat cards: DashboardPanel, an outlined card with a title, a line of context and one action, and ShareList, parts of a whole ranked with their value and a bar for their share. Values arrive formatted; the block takes no data logic.",
+  "registryDependencies": [
+    "utils",
+    "https://www.fluidfunctionalism.com/r/size-context.json",
+    "https://www.fluidfunctionalism.com/r/type-scale.json",
+    "https://www.fluidfunctionalism.com/r/standard/card.json",
+    "https://www.fluidfunctionalism.com/r/radix/progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/dashboard-panel.tsx",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardGroup,\n  CardHeader,\n  CardTitle,\n} from '#components/ui/card';\nimport { typeClass } from '#lib/size-context';\nimport { cn } from '#lib/utils';\nimport { Progress } from '#components/ui/progress';\n\n// ---------------------------------------------------------------------------\n// The two pieces a module dashboard repeats under its StatCards.\n//\n// DashboardPanel is one outlined card: what it shows, a line of context, and\n// one action that leads to the page where the reader acts on it. Its hover\n// highlight is off because the panel itself is not a click target.\n//\n// ShareList ranks parts of a whole, each with its formatted value and a bar\n// for its share. The caller formats values and computes shares, so exact\n// decimals never pass through this block.\n// ---------------------------------------------------------------------------\n\nexport interface DashboardPanelProps {\n  title: string;\n  description?: string;\n  /** One control on the trailing edge, usually a compact ghost Button. */\n  action?: ReactNode;\n  children: ReactNode;\n  className?: string;\n}\n\nfunction DashboardPanel({ title, description, action, children, className }: DashboardPanelProps) {\n  return (\n    <CardGroup border=\"outlined\" fluidHover={false} className={cn('h-full', className)}>\n      <Card>\n        <CardHeader>\n          <CardTitle>{title}</CardTitle>\n          {description ? <CardDescription>{description}</CardDescription> : null}\n          {action ? <CardAction>{action}</CardAction> : null}\n        </CardHeader>\n        <CardContent className=\"pb-4\">{children}</CardContent>\n      </Card>\n    </CardGroup>\n  );\n}\n\nDashboardPanel.displayName = 'DashboardPanel';\n\nexport interface ShareListItem {\n  id: string;\n  label: string;\n  /** Already formatted for reading. */\n  value: string;\n  /** Percentage of the whole, 0 to 100. */\n  share: number;\n}\n\nexport interface ShareListProps {\n  items: ShareListItem[];\n  className?: string;\n}\n\nfunction ShareList({ items, className }: ShareListProps) {\n  return (\n    <ul className={cn('space-y-4', typeClass('body'), className)}>\n      {items.map((item) => (\n        <li key={item.id} className=\"space-y-2\">\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <span className=\"min-w-0 truncate\">{item.label}</span>\n            <span className=\"shrink-0 tabular-nums\">{item.value}</span>\n          </div>\n          <Progress\n            value={item.share}\n            size=\"compact\"\n            label={`${item.label}: ${Math.round(item.share)} %`}\n          />\n        </li>\n      ))}\n    </ul>\n  );\n}\n\nShareList.displayName = 'ShareList';\n\nexport { DashboardPanel, ShareList };\n",
+      "type": "registry:component",
+      "target": "components/dashboard-panel.tsx"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ],
+  "type": "registry:block"
+}
