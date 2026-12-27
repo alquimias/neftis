@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES = {
-  VIEW_TABS_SOURCE: "lib/docs/playgrounds/view-tabs.tsx",
+  VIEW_TABS_SOURCE: "registry/blocks/data-table-view-tabs.tsx",
   UNDO_TOAST_SOURCE: "lib/docs/undo-toast.tsx",
   NEW_ITEM_DIALOG_SOURCE: "lib/docs/playgrounds/new-item-dialog.tsx",
 };
