@@ -4608,6 +4608,42 @@
       ]
     },
     {
+      "name": "data-table-toolbar",
+      "type": "registry:block",
+      "title": "Data table toolbar",
+      "description": "The rows over a DataTable, composed: saved views as tabs you rename, delete and reorder, the Filter, Columns and Search buttons at the right end, and the filter chips under them with a Save view button. The table owns its state and the caller keeps the views, so both can live in a URL, in storage or on a server.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "springs",
+        "shape-context",
+        "icon-context",
+        "size-context",
+        "data-table",
+        "button",
+        "tabs",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/data-table-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/data-table-toolbar.tsx"
+        },
+        {
+          "path": "registry/blocks/data-table-view-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/data-table-view-tabs.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "date-range-filter",
       "type": "registry:block",
       "title": "Date range filter",

@@ -320,7 +320,7 @@ describe("data table preset install generator", () => {
   // install gets an older view-tabs or undo-toast than the site runs.
   it("the shipped helper sources match the files they copy", () => {
     const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf-8");
-    expect(VIEW_TABS_SOURCE, "run `npm run preset:sources`").toBe(read("lib/docs/playgrounds/view-tabs.tsx"));
+    expect(VIEW_TABS_SOURCE, "run `npm run preset:sources`").toBe(read("registry/blocks/data-table-view-tabs.tsx"));
     expect(UNDO_TOAST_SOURCE, "run `npm run preset:sources`").toBe(read("lib/docs/undo-toast.tsx"));
     expect(NEW_ITEM_DIALOG_SOURCE, "run `npm run preset:sources`").toBe(read("lib/docs/playgrounds/new-item-dialog.tsx"));
   });

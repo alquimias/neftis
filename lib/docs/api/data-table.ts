@@ -50,9 +50,9 @@ export const columnMetaProps: PropDef[] = [
   },
   {
     name: 'filter',
-    type: '"text" | "number" | "date" | { type: "options", options } | false',
+    type: '"text" | "number" | "date" | { type: "date", operators? } | { type: "options", options, multiple?, operators? } | false',
     description:
-      'How DataTableFilters filters the column. Omitted, it follows the editor, then the values. `false` leaves it out.',
+      'How DataTableFilters filters the column. Omitted, it follows the editor, then the values. `false` leaves it out. For a server that answers less, `multiple: false` takes one option at a time and `operators: false` drops the condition menu.',
   },
 ];
 

@@ -122,6 +122,7 @@ import {
   CommandMenuList,
   CommandMenuShortcut,
   useIsMac,
+  type CommandMenuHint,
   type CommandMenuItemData,
 } from '#components/ui/command-menu';
 import { Elevated } from '#lib/elevated';
@@ -211,6 +212,14 @@ const TEXT_OPS = [
 ] as const;
 type DataTableTextOp = (typeof TEXT_OPS)[number];
 
+/** A date filter's condition, in the order its menu lists them. */
+const DATE_OPS = ['between', 'before', 'after'] as const;
+type DataTableDateOp = (typeof DATE_OPS)[number];
+
+/** The ranges a date filter lists beside its calendar. */
+type DataTableDatePreset =
+  'today' | 'last7Days' | 'last30Days' | 'thisMonth' | 'last3Months' | 'thisYear';
+
 /** The search's text, on every column (a string) or on one. */
 type DataTableSearchValue = string | { column: string; query: string };
 
@@ -227,7 +236,25 @@ function dataTableSearchFn<TData>(row: Row<TData>, columnId: string, search: Dat
 
 /** How a column filters (see `meta.filter`). */
 type DataTableFilterKind =
-  'text' | 'number' | 'date' | { type: 'options'; options: readonly DataTableSelectOption[] };
+  | 'text'
+  | 'number'
+  | 'date'
+  | {
+      type: 'date';
+      /** `false` offers only a range of days, without before and after: for
+       *  rows a server filters by a first and a last day. @default true */
+      operators?: boolean;
+    }
+  | {
+      type: 'options';
+      options: readonly DataTableSelectOption[];
+      /** `false` picks one option at a time, and the menu closes on the
+       *  pick. @default true */
+      multiple?: boolean;
+      /** `false` drops "is not": for rows a server can only match.
+       *  @default true */
+      operators?: boolean;
+    };
 
 /** A column's filter value, as DataTableFilters sets it. A plain string
  *  (DataTableSearch on one column) means "contains". */
@@ -302,6 +329,68 @@ interface DataTableLabels {
   rowTotal?: (total: number) => string;
   /** The body with no rows, when the table doesn't pass its own `empty`. */
   noResults?: string;
+  /** The body with no rows while filters are set, and the button there that
+   *  clears them. */
+  removeFilterHint?: string;
+  clearFilters?: (count: number) => string;
+  /** The column header menu's other entries. */
+  filterColumn?: string;
+  moveLeft?: string;
+  moveRight?: string;
+  freeze?: string;
+  unfreeze?: string;
+  /** DataTableFilters: its button, the button that shows or hides the chips
+   *  row, the chips' + and the menu of columns. */
+  filter?: string;
+  filters?: string;
+  showFilters?: (count: number) => string;
+  hideFilters?: string;
+  addFilter?: string;
+  filterBy?: string;
+  noColumnsMatch?: string;
+  /** A filter chip: its × and the words between the column and its value. */
+  removeFilter?: string;
+  removeColumnFilter?: (column: string) => string;
+  textOperators?: Record<DataTableTextOp, string>;
+  dateOperators?: Record<DataTableDateOp, string>;
+  optionOperators?: Record<'is' | 'is not' | 'is any of' | 'is none of', string>;
+  textPlaceholder?: string;
+  anyOption?: string;
+  anyDay?: string;
+  optionCount?: (count: number) => string;
+  numberFrom?: string;
+  numberTo?: string;
+  numberMin?: string;
+  numberMax?: string;
+  /** A true-or-false column's two options. */
+  yes?: string;
+  no?: string;
+  /** The ranges listed beside a date filter's calendar. */
+  datePresets?: Record<DataTableDatePreset, string>;
+  /** BCP 47 locale for the days a date filter shows. Default: the browser's. */
+  locale?: string;
+  /** DataTableViewOptions: its button and title, and its wrap switch. */
+  columns?: string;
+  wrapText?: string;
+  /** The selection column's boxes. */
+  selectAll?: (count: number) => string;
+  unselectAll?: (count: number) => string;
+  selectAllRows?: string;
+  select?: string;
+  unselect?: string;
+  selectRow?: string;
+  /** DataTableSelectionBar: the word after the count, its buttons and its
+   *  menu of actions. */
+  selectedRows?: string;
+  selected?: (count: number) => string;
+  actions?: string;
+  clearSelection?: string;
+  selectionActions?: string;
+  selectionActionsFor?: (count: number) => string;
+  actOn?: (count: number) => string;
+  noActionMatches?: string;
+  /** Replaces the key hints under that menu. Default: CommandMenuFooter's. */
+  menuHints?: readonly CommandMenuHint[];
   /** DataTableSearch's placeholder. It doubles as the collapsed button's
    *  accessible name (minus the ellipsis), so it belongs with the rest of
    *  the chrome's copy rather than being retyped at every call site. A
@@ -309,7 +398,14 @@ interface DataTableLabels {
   searchPlaceholder?: string;
 }
 
-const DATA_TABLE_LABELS: Required<DataTableLabels> = {
+/** The labels as the parts read them: every one filled in but the locale
+ *  and the menu's hints, where none means the default of what draws them. */
+type ResolvedLabels = Required<Omit<DataTableLabels, 'locale' | 'menuHints'>> &
+  Pick<DataTableLabels, 'locale' | 'menuHints'>;
+
+const rowsNoun = (count: number) => (count === 1 ? 'row' : 'rows');
+
+const DATA_TABLE_LABELS: ResolvedLabels = {
   sortAscending: 'Sort ascending',
   sortDescending: 'Sort descending',
   clearSort: 'Clear sort',
@@ -322,12 +418,79 @@ const DATA_TABLE_LABELS: Required<DataTableLabels> = {
   rowsOnPage: (shown, total) => `${shown} / ${total} rows`,
   rowTotal: (total) => `${total} ${total === 1 ? 'row' : 'rows'}`,
   noResults: 'No results',
+  removeFilterHint: 'Remove a filter to see more.',
+  clearFilters: (count) => (count === 1 ? 'Clear filter' : 'Clear filters'),
+  filterColumn: 'Filter',
+  moveLeft: 'Move left',
+  moveRight: 'Move right',
+  freeze: 'Freeze up to here',
+  unfreeze: 'Unfreeze columns',
+  filter: 'Filter',
+  filters: 'Filters',
+  showFilters: (count) => `Show ${count} ${count === 1 ? 'filter' : 'filters'}`,
+  hideFilters: 'Hide filters',
+  addFilter: 'Add filter',
+  filterBy: 'Filter by…',
+  noColumnsMatch: 'No columns match',
+  removeFilter: 'Remove filter',
+  removeColumnFilter: (column) => `Remove the ${column} filter`,
+  textOperators: {
+    is: 'is',
+    'is not': 'is not',
+    contains: 'contains',
+    'does not contain': 'does not contain',
+    'starts with': 'starts with',
+    'ends with': 'ends with',
+    'is empty': 'is empty',
+    'is not empty': 'is not empty',
+  },
+  dateOperators: { between: 'between', before: 'before', after: 'after' },
+  optionOperators: {
+    is: 'is',
+    'is not': 'is not',
+    'is any of': 'is any of',
+    'is none of': 'is none of',
+  },
+  textPlaceholder: 'text',
+  anyOption: 'any',
+  anyDay: 'any day',
+  optionCount: (count) => `${count} items`,
+  numberFrom: 'from',
+  numberTo: 'to',
+  numberMin: 'min',
+  numberMax: 'max',
+  yes: 'Yes',
+  no: 'No',
+  datePresets: {
+    today: 'Today',
+    last7Days: 'Last 7 days',
+    last30Days: 'Last 30 days',
+    thisMonth: 'This month',
+    last3Months: 'Last 3 months',
+    thisYear: 'This year',
+  },
+  columns: 'Columns',
+  wrapText: 'Wrap text',
+  selectAll: (count) => `Select all ${count}`,
+  unselectAll: (count) => `Unselect all ${count}`,
+  selectAllRows: 'Select all rows',
+  select: 'Select',
+  unselect: 'Unselect',
+  selectRow: 'Select row',
+  selectedRows: 'Selected rows',
+  selected: () => 'selected',
+  actions: 'Actions',
+  clearSelection: 'Clear selection',
+  selectionActions: 'Selection actions',
+  selectionActionsFor: (count) => `Actions for the ${count} selected ${rowsNoun(count)}.`,
+  actOn: (count) => `Act on ${count} ${rowsNoun(count)}…`,
+  noActionMatches: 'No action matches.',
   searchPlaceholder: 'Search…',
 };
 
 /** The labels a part reads, defaults filled in, for a part handed a table
  *  that never went through useDataTable. */
-function labelsOf<TData>(table: TanStackTable<TData>): Required<DataTableLabels> {
+function labelsOf<TData>(table: TanStackTable<TData>): ResolvedLabels {
   const own = (table as Partial<DataTableExtras>).labels;
   return own ?? DATA_TABLE_LABELS;
 }
@@ -531,7 +694,7 @@ function useDataTable<TData>({
   // The chrome's copy, defaults filled in. Keyed on the object the caller
   // passes, so an app that hands over a module-level constant (the usual
   // shape) never rebuilds the table's view for it.
-  const resolvedLabels = useMemo<Required<DataTableLabels>>(
+  const resolvedLabels = useMemo<ResolvedLabels>(
     () => (labels ? { ...DATA_TABLE_LABELS, ...labels } : DATA_TABLE_LABELS),
     [labels],
   );
@@ -617,7 +780,7 @@ interface DataTableExtras {
   columnLines: Record<string, ColumnLines>;
   /** The copy the chrome draws on its own, defaults filled in. Set through
    *  useDataTable's `labels`. */
-  labels: Required<DataTableLabels>;
+  labels: ResolvedLabels;
   /** Records the table's layout so the next change to it animates. Call it
    *  right before a change of your own (columns, wrapping, alignment). */
   captureLayout: () => void;
@@ -3656,13 +3819,14 @@ function DataTable<TData>({
               // With filters set, the way back is taking one off: unless you
               // say otherwise, the body says so and offers to clear them.
               description={
-                empty?.description ?? (filterCount > 0 ? 'Remove a filter to see more.' : undefined)
+                empty?.description ??
+                (filterCount > 0 ? labelsOf(table).removeFilterHint : undefined)
               }
               action={
                 empty?.action ??
                 (filterCount > 0 ? (
                   <Button variant="ghost" size="compact" onClick={() => table.resetColumnFilters()}>
-                    {filterCount === 1 ? 'Clear filter' : 'Clear filters'}
+                    {labelsOf(table).clearFilters(filterCount)}
                   </Button>
                 ) : undefined)
               }
@@ -4201,7 +4365,7 @@ function DataTableColumnHeader<TData, TValue>({
   }
   if (canFilter)
     items.push({
-      label: 'Filter',
+      label: labels.filterColumn,
       icon: icons.filter,
       onSelect: () => (table as Partial<DataTableExtras>).openFilter?.(column.id),
     });
@@ -4209,14 +4373,14 @@ function DataTableColumnHeader<TData, TValue>({
     items.push(
       // The keys that do the same from the focused header.
       {
-        label: 'Move left',
+        label: labels.moveLeft,
         icon: icons['arrow-left'],
         onSelect: () => move('before'),
         disabled: at <= 0,
         shortcut: [alt, '\u2190'],
       },
       {
-        label: 'Move right',
+        label: labels.moveRight,
         icon: icons['arrow-right'],
         onSelect: () => move('after'),
         disabled: at === -1 || at >= order.length - 1,
@@ -4226,7 +4390,7 @@ function DataTableColumnHeader<TData, TValue>({
   }
   if (canPin)
     items.push({
-      label: frozenHere ? 'Unfreeze columns' : 'Freeze up to here',
+      label: frozenHere ? labels.unfreeze : labels.freeze,
       icon: icons['panel-left'],
       onSelect: freeze,
     });
@@ -4966,6 +5130,7 @@ function selectColumn<TData>(): ColumnDef<TData> {
     // line runs above or below a box.
     meta: { className: 'w-0 pl-2 pr-1 border-b-transparent!' },
     header: ({ table }) => {
+      const labels = labelsOf(table);
       // Every row the search leaves, on every page: a page is a view, not
       // a scope, so "all" means the whole result.
       const rows = selectableRows(table);
@@ -4981,13 +5146,13 @@ function selectColumn<TData>(): ColumnDef<TData> {
         // pointer only, as the rows' boxes: focused again after Escape
         // clears a selection, it opened with the pointer far away.
         <PointerTooltip
-          content={`${all ? 'Unselect' : 'Select'} all ${count}`}
+          content={all ? labels.unselectAll(count) : labels.selectAll(count)}
           side="top"
           hoverable={false}
         >
           <SelectHit className={SELECT_REVEAL} onToggle={() => selectAllRows(table, !all)}>
             <Checkbox
-              aria-label="Select all rows"
+              aria-label={labels.selectAllRows}
               checked={all}
               indeterminate={some}
               onCheckedChange={(checked) => selectAllRows(table, checked)}
@@ -5010,7 +5175,7 @@ function selectColumn<TData>(): ColumnDef<TData> {
         // Over the row above: the pointer passes through to it.
         hoverable={false}
         side="top"
-        content={row.getIsSelected() ? 'Unselect' : 'Select'}
+        content={row.getIsSelected() ? labelsOf(table).unselect : labelsOf(table).select}
         shortcut="X"
       >
         <SelectHit
@@ -5038,7 +5203,7 @@ function selectColumn<TData>(): ColumnDef<TData> {
           }}
         >
           <Checkbox
-            aria-label="Select row"
+            aria-label={labelsOf(table).selectRow}
             checked={row.getIsSelected()}
             // Some of its sub-rows picked, not all: the dash.
             indeterminate={!row.getIsSelected() && row.getIsSomeSelected()}
@@ -7612,8 +7777,22 @@ function dataTableFilterFn<TData>(row: Row<TData>, columnId: string, filter: Dat
 }
 
 type ResolvedFilter =
-  | { type: 'text' | 'number' | 'date' }
-  | { type: 'options'; options: { value: string; label: string; color?: BadgeColor }[] };
+  | { type: 'text' | 'number' }
+  | { type: 'date'; operators: boolean }
+  | {
+      type: 'options';
+      options: { value: string; label: string; color?: BadgeColor }[];
+      multiple: boolean;
+      operators: boolean;
+    };
+
+/** A filter over options as a column gets it unless it says otherwise. */
+const optionsFilter = (options: readonly DataTableSelectOption[]): ResolvedFilter => ({
+  type: 'options',
+  options: options.map(optionOf),
+  multiple: true,
+  operators: true,
+});
 
 const optionOf = (o: DataTableSelectOption) =>
   typeof o === 'string'
@@ -7629,26 +7808,31 @@ function filterOf<TData>(
   const meta = column.columnDef.meta;
   if (meta?.filter === false) return null;
   if (meta?.filter) {
-    return typeof meta.filter === 'string'
-      ? { type: meta.filter }
-      : { type: 'options', options: meta.filter.options.map(optionOf) };
+    const kind = meta.filter;
+    if (kind === 'date') return { type: 'date', operators: true };
+    if (typeof kind === 'string') return { type: kind };
+    if (kind.type === 'date') return { type: 'date', operators: kind.operators ?? true };
+    return {
+      type: 'options',
+      options: kind.options.map(optionOf),
+      multiple: kind.multiple ?? true,
+      operators: kind.operators ?? true,
+    };
   }
   const editor = meta?.editor;
   if (editor) {
     const type = editorType(editor);
     if (type === 'select' && typeof editor === 'object' && 'options' in editor && editor.options)
-      return {
-        type: 'options',
-        options: (editor.options as readonly DataTableSelectOption[]).map(optionOf),
-      };
+      return optionsFilter(editor.options as readonly DataTableSelectOption[]);
     if (
       type === 'tags' &&
       typeof editor === 'object' &&
       'options' in editor &&
       editor.options?.length
     )
-      return { type: 'options', options: (editor.options as readonly string[]).map(optionOf) };
-    if (type === 'number' || type === 'date') return { type };
+      return optionsFilter(editor.options as readonly string[]);
+    if (type === 'date') return { type, operators: true };
+    if (type === 'number') return { type };
     if (type === 'text') return { type: 'text' };
   }
   // Read from the data through the accessor, not a row model: building a
@@ -7666,20 +7850,17 @@ function filterOf<TData>(
   // True or false: two options to pick from. As text it could only match
   // "true" and "false", never the Yes and No a cell shows for them.
   if (values.every((v) => typeof v === 'boolean'))
-    return {
-      type: 'options',
-      options: [
-        { value: 'true', label: 'Yes' },
-        { value: 'false', label: 'No' },
-      ],
-    };
-  if (values.every((v) => dayOf(v) !== undefined)) return { type: 'date' };
+    return optionsFilter([
+      { value: 'true', label: labelsOf(table).yes },
+      { value: 'false', label: labelsOf(table).no },
+    ]);
+  if (values.every((v) => dayOf(v) !== undefined)) return { type: 'date', operators: true };
   const flat = values.flatMap((v) => (Array.isArray(v) ? v : [v]));
   if (flat.every((v) => typeof v === 'string')) {
     const distinct = [...new Set(flat as string[])];
     // A few values, each repeated: a set to pick from rather than text.
     if (distinct.length <= 12 && distinct.length < flat.length)
-      return { type: 'options', options: distinct.sort().map((v) => ({ value: v, label: v })) };
+      return optionsFilter(distinct.sort());
   }
   return { type: 'text' };
 }
@@ -7754,19 +7935,19 @@ function DataTableFilters<TData>({
   const available = filterable.filter(({ column }) => !active.some((f) => f.id === column.id));
   const q = query.trim().toLowerCase();
   const matches = available.filter(({ column }) => columnLabel(column).toLowerCase().includes(q));
-  const label = add ? 'Add filter' : 'Filter';
+  const labels = labelsOf(table);
+  const label = add ? labels.addFilter : labels.filter;
   if (add && available.length === 0) return null;
   const extras = table as Partial<DataTableExtras>;
   const hidden = !!extras.filtersHidden;
   if (!add && active.length > 0 && extras.canOpenFilter?.()) {
-    const count = `${active.length} ${active.length === 1 ? 'filter' : 'filters'}`;
     return (
-      <Tooltip content={hidden ? `Show ${count}` : 'Hide filters'}>
+      <Tooltip content={hidden ? labels.showFilters(active.length) : labels.hideFilters}>
         <span data-slot="data-table-filters" className={cn('relative inline-flex', className)}>
           <Button
             variant="ghost"
             size={compact ? 'icon-compact' : 'icon'}
-            aria-label="Filters"
+            aria-label={labels.filters}
             aria-pressed={!hidden}
             active={!hidden}
             onClick={() => extras._pressFiltersHidden?.(!hidden)}
@@ -7809,7 +7990,11 @@ function DataTableFilters<TData>({
             }
           />
           <DropdownContent align={add ? 'start' : 'end'} className="w-56">
-            <DropdownSearch value={query} onValueChange={setQuery} placeholder="Filter by…" />
+            <DropdownSearch
+              value={query}
+              onValueChange={setQuery}
+              placeholder={labels.filterBy}
+            />
             {matches.map(({ column }, i) => (
               <MenuItem
                 key={column.id}
@@ -7819,7 +8004,7 @@ function DataTableFilters<TData>({
                 onSelect={() => (table as Partial<DataTableExtras>).openFilter?.(column.id)}
               />
             ))}
-            {matches.length === 0 && <DropdownEmpty>No columns match</DropdownEmpty>}
+            {matches.length === 0 && <DropdownEmpty>{labels.noColumnsMatch}</DropdownEmpty>}
           </DropdownContent>
         </DropdownMenu>
       </span>
@@ -8102,6 +8287,7 @@ function DataTableFilterChips<TData>({
                   <FilterChip
                     key={asked ? `${f.id}:${request.n}` : f.id}
                     label={columnLabel(entry.column)}
+                    labels={labelsOf(table)}
                     filter={entry.filter}
                     value={f.value as Exclude<DataTableFilterValue, string>}
                     autoOpen={asked}
@@ -8132,6 +8318,7 @@ function DataTableFilterChips<TData>({
 
 interface FilterChipProps {
   label: string;
+  labels: ResolvedLabels;
   filter: ResolvedFilter;
   value: Exclude<DataTableFilterValue, string>;
   autoOpen: boolean;
@@ -8161,33 +8348,34 @@ function BadgeDot({ color }: { color: BadgeColor }) {
 /** Ranges a date filter offers beside its calendar, ending today. Made
  *  when the chip renders (a chip only exists after a click, so never on
  *  the server). */
-function datePresets() {
+function datePresets(labels: Record<DataTableDatePreset, string>) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const back = (days: number) =>
     new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
   return [
-    { label: 'Today', range: { from: today, to: today } },
-    { label: 'Last 7 days', range: { from: back(6), to: today } },
-    { label: 'Last 30 days', range: { from: back(29), to: today } },
+    { label: labels.today, range: { from: today, to: today } },
+    { label: labels.last7Days, range: { from: back(6), to: today } },
+    { label: labels.last30Days, range: { from: back(29), to: today } },
     {
-      label: 'This month',
+      label: labels.thisMonth,
       range: { from: new Date(today.getFullYear(), today.getMonth(), 1), to: today },
     },
     {
-      label: 'Last 3 months',
+      label: labels.last3Months,
       range: {
         from: new Date(today.getFullYear(), today.getMonth() - 3, today.getDate()),
         to: today,
       },
     },
-    { label: 'This year', range: { from: new Date(today.getFullYear(), 0, 1), to: today } },
+    { label: labels.thisYear, range: { from: new Date(today.getFullYear(), 0, 1), to: today } },
   ];
 }
 
 /** One filter: "Status is Active, Invited ×". */
 function FilterChip({
   label,
+  labels,
   filter,
   value,
   autoOpen,
@@ -8261,15 +8449,16 @@ function FilterChip({
   let opControl: ReactNode = null;
   if (value.kind === 'text') {
     const textOp = value.op ?? 'contains';
-    op = textOp;
+    op = labels.textOperators[textOp];
     opControl = (
       <OpMenu
         triggerRef={verbRef}
         className={segment}
         label={label}
-        word={textOp}
+        word={op}
         size={size}
         ops={TEXT_OPS}
+        opLabels={labels.textOperators}
         current={textOp}
         onPick={(next) => onChange({ ...value, op: next as DataTableTextOp })}
       />
@@ -8278,17 +8467,17 @@ function FilterChip({
     control =
       textOp === 'is empty' || textOp === 'is not empty' ? null : (
         <input
-          aria-label={`${label} ${textOp}`}
+          aria-label={`${label} ${op}`}
           autoFocus={autoOpen}
           value={value.query}
-          placeholder="text"
+          placeholder={labels.textPlaceholder}
           onChange={(e) => onChange({ ...value, query: e.target.value })}
           // Hugs what's typed (the placeholder when empty).
           className={cn(CHIP_FIELD, sizeClasses.field, '[field-sizing:content] max-w-48 min-w-6')}
         />
       );
   } else if (value.kind === 'number') {
-    op = 'from';
+    op = labels.numberFrom;
     const num = (raw: string) =>
       raw === '' || Number.isNaN(Number(raw)) ? undefined : Number(raw);
     control = (
@@ -8296,20 +8485,20 @@ function FilterChip({
         <input
           type="number"
           inputMode="decimal"
-          aria-label={`${label} from`}
+          aria-label={`${label} ${labels.numberFrom}`}
           autoFocus={autoOpen}
           value={value.min ?? ''}
-          placeholder="min"
+          placeholder={labels.numberMin}
           onChange={(e) => onChange({ ...value, min: num(e.target.value) })}
           className={cn(CHIP_FIELD, sizeClasses.field, '[field-sizing:content] max-w-24 min-w-4')}
         />
-        <span className="text-muted-foreground">to</span>
+        <span className="text-muted-foreground">{labels.numberTo}</span>
         <input
           type="number"
           inputMode="decimal"
-          aria-label={`${label} to`}
+          aria-label={`${label} ${labels.numberTo}`}
           value={value.max ?? ''}
-          placeholder="max"
+          placeholder={labels.numberMax}
           onChange={(e) => onChange({ ...value, max: num(e.target.value) })}
           className={cn(CHIP_FIELD, sizeClasses.field, '[field-sizing:content] max-w-24 min-w-4')}
         />
@@ -8317,7 +8506,7 @@ function FilterChip({
     );
   } else if (value.kind === 'date') {
     const dateOp = value.op ?? 'between';
-    op = dateOp;
+    op = labels.dateOperators[dateOp];
     const single = dateOp === 'before' ? value.to : dateOp === 'after' ? value.from : undefined;
     const range =
       value.from || value.to
@@ -8327,7 +8516,7 @@ function FilterChip({
           }
         : undefined;
     // Changing the word keeps the day: "between" starts its range there.
-    const setOp = (next: 'between' | 'before' | 'after') => {
+    const setOp = (next: DataTableDateOp) => {
       const day = single ?? value.from ?? value.to;
       onChange(
         next === 'before'
@@ -8337,28 +8526,31 @@ function FilterChip({
             : { kind: 'date', op: next, from: day },
       );
     };
-    opControl = (
-      <OpMenu
-        triggerRef={verbRef}
-        className={segment}
-        label={label}
-        word={dateOp}
-        size={size}
-        ops={['between', 'before', 'after']}
-        current={dateOp}
-        onPick={(next) => setOp(next as 'between' | 'before' | 'after')}
-      />
-    );
+    if (filter.type !== 'date' || filter.operators)
+      opControl = (
+        <OpMenu
+          triggerRef={verbRef}
+          className={segment}
+          label={label}
+          word={op}
+          size={size}
+          ops={DATE_OPS}
+          opLabels={labels.dateOperators}
+          current={dateOp}
+          onPick={(next) => setOp(next as DataTableDateOp)}
+        />
+      );
     control =
       dateOp === 'between' ? (
         <DatePicker
           mode="range"
           variant="ghost"
           size={size}
-          presets={datePresets()}
-          aria-label={`${label} between`}
+          presets={datePresets(labels.datePresets)}
+          locale={labels.locale}
+          aria-label={`${label} ${op}`}
           value={range}
-          placeholder="any day"
+          placeholder={labels.anyDay}
           // The chip springs to its content: no room held for a longer date.
           // Typed like the text chips' values, or picked.
           fitLabel
@@ -8379,9 +8571,10 @@ function FilterChip({
         <DatePicker
           variant="ghost"
           size={size}
-          aria-label={`${label} ${dateOp}`}
+          locale={labels.locale}
+          aria-label={`${label} ${op}`}
           value={single ? toDate(single) : undefined}
-          placeholder="any day"
+          placeholder={labels.anyDay}
           fitLabel
           typeable
           onValueChange={(next) => {
@@ -8400,7 +8593,11 @@ function FilterChip({
   } else {
     const negate = value.op === 'is not';
     const many = value.values.length > 1;
-    op = negate ? (many ? 'is none of' : 'is not') : many ? 'is any of' : 'is';
+    op =
+      labels.optionOperators[
+        negate ? (many ? 'is none of' : 'is not') : many ? 'is any of' : 'is'
+      ];
+    const single = filter.type === 'options' && !filter.multiple;
     const options = filter.type === 'options' ? filter.options : [];
     const picked = options.filter((o) => value.values.includes(o.value));
     const toggle = (v: string) =>
@@ -8408,20 +8605,24 @@ function FilterChip({
         ...value,
         values: value.values.includes(v)
           ? value.values.filter((x) => x !== v)
-          : [...value.values, v],
+          : single
+            ? [v]
+            : [...value.values, v],
       });
-    opControl = (
-      <OpMenu
-        triggerRef={verbRef}
-        className={segment}
-        label={label}
-        word={op}
-        size={size}
-        ops={['is', 'is not']}
-        current={negate ? 'is not' : 'is'}
-        onPick={(next) => onChange({ ...value, op: next as 'is' | 'is not' })}
-      />
-    );
+    if (filter.type !== 'options' || filter.operators)
+      opControl = (
+        <OpMenu
+          triggerRef={verbRef}
+          className={segment}
+          label={label}
+          word={op}
+          size={size}
+          ops={['is', 'is not']}
+          opLabels={labels.optionOperators}
+          current={negate ? 'is not' : 'is'}
+          onPick={(next) => onChange({ ...value, op: next as 'is' | 'is not' })}
+        />
+      );
     control = (
       <>
         <DropdownMenu size={size} open={open} onOpenChange={setOpen}>
@@ -8430,7 +8631,7 @@ function FilterChip({
               <button
                 ref={valueRef as RefObject<HTMLButtonElement>}
                 type="button"
-                aria-label={`${label} ${op} ${picked.length ? picked.map((o) => o.label).join(', ') : 'any'}`}
+                aria-label={`${label} ${op} ${picked.length ? picked.map((o) => o.label).join(', ') : labels.anyOption}`}
                 className={cn(segment, 'max-w-56 cursor-pointer')}
               >
                 {/* One value reads in full, cut short when it's long; more
@@ -8442,7 +8643,7 @@ function FilterChip({
                     picked.length ? 'text-foreground' : 'text-muted-foreground',
                   )}
                 >
-                  {picked.length === 0 && 'any'}
+                  {picked.length === 0 && labels.anyOption}
                   {picked.length === 1 && (
                     <>
                       {picked[0].color && <BadgeDot color={picked[0].color} />}
@@ -8460,7 +8661,9 @@ function FilterChip({
                             )}
                         </span>
                       )}
-                      <span className="shrink-0 whitespace-nowrap">{picked.length} items</span>
+                      <span className="shrink-0 whitespace-nowrap">
+                        {labels.optionCount(picked.length)}
+                      </span>
                     </>
                   )}
                 </span>
@@ -8479,7 +8682,10 @@ function FilterChip({
                 // Options with a Badge color show its dot, as the cells do.
                 leading={o.color ? <BadgeDot color={o.color} /> : undefined}
                 checked={value.values.includes(o.value)}
-                onSelect={() => toggle(o.value)}
+                onSelect={() => {
+                  toggle(o.value);
+                  if (single) setOpen(false);
+                }}
               />
             ))}
           </DropdownContent>
@@ -8543,11 +8749,11 @@ function FilterChip({
             {control}
           </label>
         )}
-        <Tooltip content="Remove filter">
+        <Tooltip content={labels.removeFilter}>
           <button
             ref={clearRef}
             type="button"
-            aria-label={`Remove the ${label} filter`}
+            aria-label={labels.removeColumnFilter(label)}
             onClick={onRemove}
             className={cn(
               'relative z-[1] inline-flex h-full shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none hover:text-foreground',
@@ -8572,6 +8778,7 @@ function OpMenu({
   label,
   word,
   ops,
+  opLabels,
   current,
   size,
   onPick,
@@ -8581,6 +8788,8 @@ function OpMenu({
   label: string;
   word: string;
   ops: readonly string[];
+  /** Each op's word, in the table's language. */
+  opLabels: Record<string, string>;
   current: string;
   size?: SizeVariant;
   onPick: (op: string) => void;
@@ -8608,7 +8817,7 @@ function OpMenu({
             <MenuItem
               key={o}
               index={i}
-              label={o.charAt(0).toUpperCase() + o.slice(1)}
+              label={opLabels[o].charAt(0).toUpperCase() + opLabels[o].slice(1)}
               checked={o === current}
               onSelect={() => onPick(o)}
             />
@@ -8623,8 +8832,8 @@ function OpMenu({
 
 interface DataTableViewOptionsProps<TData> {
   table: TanStackTable<TData>;
-  /** The icon button's accessible name, tooltip, and menu title.
-   *  @default "Columns" */
+  /** The icon button's accessible name, tooltip, and menu title. Defaults
+   *  to the table's `labels.columns`. */
   label?: string;
   size?: SizeVariant;
   className?: string;
@@ -8747,13 +8956,15 @@ function ColumnMenuRow<TData>({
  *  accessor and doesn't set `enableHiding: false`. */
 function DataTableViewOptions<TData>({
   table,
-  label = 'Columns',
+  label: ownLabel,
   size,
   className,
 }: DataTableViewOptionsProps<TData>) {
   'use no memo';
   const icons = useIcons();
   const Sliders = icons['sliders-horizontal'];
+  const labels = labelsOf(table);
+  const label = ownLabel ?? labels.columns;
   const compact = useSize(size).variant === 'compact';
   // In the table's display order, so the list reads like the header row.
   const order = drawnOrderOf(table);
@@ -8819,7 +9030,7 @@ function DataTableViewOptions<TData>({
               <>
                 {/* A setting for the whole table, so it leads the menu. */}
                 <Switch
-                  label="Wrap text"
+                  label={labels.wrapText}
                   checked={wrapped}
                   onToggle={toggleWrap}
                   className="w-full flex-row-reverse justify-between px-2"
@@ -9226,7 +9437,7 @@ function DataTableSelectionBar<TData>({
     table.resetRowSelection();
     selectionAnchors.delete(table.getState);
   };
-  const noun = shown === 1 ? 'row' : 'rows';
+  const labels = labelsOf(table);
 
   const bar = (
     <AnimatePresence>
@@ -9272,7 +9483,7 @@ function DataTableSelectionBar<TData>({
             offset={2}
             shadowLevel={3}
             role="toolbar"
-            aria-label="Selected rows"
+            aria-label={labels.selectedRows}
             className={cn(
               'flex items-center whitespace-nowrap',
               // A menu's own insets, 4px around the buttons; the count sits
@@ -9290,9 +9501,11 @@ function DataTableSelectionBar<TData>({
           >
             <span aria-live="polite" className="tabular-nums text-foreground">
               {/* Read as one phrase; the digits that roll are for the eye. */}
-              <span className="sr-only">{shown} selected</span>
+              <span className="sr-only">
+                {shown} {labels.selected(shown)}
+              </span>
               <span aria-hidden>
-                <RollingCount value={shown} /> selected
+                <RollingCount value={shown} /> {labels.selected(shown)}
               </span>
             </span>
             {items.length > 0 && (
@@ -9311,15 +9524,15 @@ function DataTableSelectionBar<TData>({
                 // in place of the label's 16px.
                 className={cn('ml-1', shortcut && (compact ? 'pr-2' : 'pr-3'))}
               >
-                Actions
+                {labels.actions}
                 {shortcut && <CommandMenuShortcut keys={shortcut} className="ml-1" />}
               </Button>
             )}
-            <Tooltip content="Clear selection" shortcut="Esc">
+            <Tooltip content={labels.clearSelection} shortcut="Esc">
               <Button
                 variant="ghost"
                 size={compact ? 'icon-compact' : 'icon'}
-                aria-label="Clear selection"
+                aria-label={labels.clearSelection}
                 aria-keyshortcuts="Escape"
                 onClick={clear}
               >
@@ -9342,15 +9555,15 @@ function DataTableSelectionBar<TData>({
           // Bound only while rows are selected, so ⌘K reaches the page's
           // own palette the rest of the time.
           shortcut={count > 0 ? shortcut : null}
-          title="Selection actions"
-          description={`Actions for the ${shown} selected ${noun}.`}
+          title={labels.selectionActions}
+          description={labels.selectionActionsFor(shown)}
         >
           <CommandMenu items={items}>
-            <CommandMenuInput placeholder={placeholder ?? `Act on ${shown} ${noun}…`} />
+            <CommandMenuInput placeholder={placeholder ?? labels.actOn(shown)} />
             <CommandMenuList>
-              <CommandMenuEmpty>No action matches.</CommandMenuEmpty>
+              <CommandMenuEmpty>{labels.noActionMatches}</CommandMenuEmpty>
             </CommandMenuList>
-            <CommandMenuFooter />
+            <CommandMenuFooter hints={labels.menuHints} />
           </CommandMenu>
         </CommandMenuDialog>
       )}

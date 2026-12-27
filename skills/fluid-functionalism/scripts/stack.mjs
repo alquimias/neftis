@@ -47,6 +47,7 @@ export const FF_MODULES = [
 export const FF_PARTS = [
   "popup",
   "omit",
+  "data-table-view-tabs",
   "key-cap",
   "menu-item",
   "dropdown-search",
