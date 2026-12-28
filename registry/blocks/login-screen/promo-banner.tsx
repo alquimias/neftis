@@ -1,8 +1,13 @@
 'use client';
 
+import { useState, type CSSProperties } from 'react';
+import { motion } from 'motion/react';
+
+import { CarouselDots } from '#components/ui/carousel-dots';
 import type { IconComponent } from '#lib/icon-context';
 import { fontWeights } from '#lib/font-weight';
 import { typeClass } from '#lib/size-context';
+import { spring } from '#lib/springs';
 import { cn } from '#lib/utils';
 
 export type LoginPromoHighlight = {
@@ -10,7 +15,7 @@ export type LoginPromoHighlight = {
   title: string;
 };
 
-export type LoginPromo = {
+export type LoginPromoSlide = {
   /** Words above the banner, outside it, at the top of the brand side. */
   intro?: { title: string; lead?: string };
   /** The promise, set large. A line break splits it. */
@@ -20,31 +25,29 @@ export type LoginPromo = {
   /** The picture that fills the banner. Keep its left half calm and dark:
    *  the words sit there. About 1.9:1; it is cropped from the right side. */
   art: { src: string; alt?: string };
-  /** The product's modules, as a row of round icons. They name what is
-   *  inside; they are not links. */
+  /** What the slide talks about, as a row of round icons. They name it;
+   *  they are not links. */
   highlights?: LoginPromoHighlight[];
 };
 
-/**
- * The product's own advert on the brand side of the login: an optional
- * heading at the top and, at the very bottom, one wide banner with a picture
- * edge to edge, the promise on its left half and the modules
- * as a row of round icons. It stays dark in both themes, like the picture
- * it frames.
- */
-export function LoginPromoBanner({
-  intro,
-  title,
-  lead,
-  art,
-  highlights = [],
-  className,
-}: LoginPromo & { className?: string }) {
-  // One heading per side: the intro's when there is one, else the banner's.
+export type LoginPromo = {
+  /** The views of the brand side, in order. With one, it stays still. */
+  slides: LoginPromoSlide[];
+};
+
+/** How long each view stays before the next one comes in. */
+const SLIDE_MS = 6000;
+
+// The dots draw from --foreground, which is dark on the light theme; on the
+// banner, dark in both, they take the light ink of their own text color.
+const DOTS_INK = { '--foreground': 'currentColor' } as CSSProperties;
+
+function Slide({ intro, title, lead, art, highlights = [] }: LoginPromoSlide) {
+  // One heading per view: the intro's when there is one, else the banner's.
   const TitleTag = intro ? 'p' : 'h2';
 
   return (
-    <div className={cn('flex h-full min-h-0 flex-col gap-6', className)}>
+    <div className="flex h-full min-h-0 flex-col gap-6">
       {intro ? (
         <div className="flex max-w-xl flex-col gap-2 text-foreground dark:text-brand-ghost">
           <h2
@@ -63,7 +66,7 @@ export function LoginPromoBanner({
           ) : null}
         </div>
       ) : null}
-      <div className="@container relative isolate mt-auto flex shrink-0 aspect-[1.9/1] w-full overflow-hidden rounded-2xl bg-brand-black text-brand-ghost ring-1 ring-brand-ghost/10 ring-inset">
+      <div className="@container relative isolate mt-auto flex aspect-[1.9/1] w-full shrink-0 overflow-hidden rounded-2xl bg-brand-black text-brand-ghost ring-1 ring-brand-ghost/10 ring-inset">
         <img
           src={art.src}
           alt={art.alt ?? ''}
@@ -110,6 +113,64 @@ export function LoginPromoBanner({
           ) : null}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The product's own advert on the brand side of the login, played as a
+ * carousel: each view is a heading at the top and, at the very bottom, a
+ * wide banner with a picture edge to edge and the promise on its left half.
+ * The whole side changes with the view. The dots, on the banner's corner,
+ * move it on their own and by click; the pointer or the keyboard focus over
+ * it holds it, and reduced motion keeps it still.
+ */
+export function LoginPromoBanner({ slides, className }: LoginPromo & { className?: string }) {
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const current = index < slides.length ? index : 0;
+  const carousel = slides.length > 1;
+
+  return (
+    <div
+      role={carousel ? 'region' : undefined}
+      aria-roledescription={carousel ? 'carrusel' : undefined}
+      aria-label={carousel ? 'Vistas del producto' : undefined}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+      className={cn('relative h-full min-h-0', className)}
+    >
+      {/* Every view stays mounted, so its picture is already loaded when its
+          turn comes. They cross on the slow spring. */}
+      {slides.map((slide, position) => (
+        <motion.div
+          key={slide.title}
+          aria-hidden={position === current ? undefined : true}
+          className={cn('absolute inset-0', position !== current && 'pointer-events-none')}
+          initial={false}
+          animate={{ opacity: position === current ? 1 : 0 }}
+          transition={spring.slow}
+        >
+          <Slide {...slide} />
+        </motion.div>
+      ))}
+      {carousel ? (
+        <CarouselDots
+          count={slides.length}
+          value={current}
+          onValueChange={setIndex}
+          autoplay={{ duration: SLIDE_MS, paused: hovered || focused }}
+          getLabel={(position) => `Ver la vista ${position + 1} de ${slides.length}`}
+          aria-label="Vistas"
+          className="absolute right-3 bottom-2 z-10 text-brand-ghost"
+          style={DOTS_INK}
+        />
+      ) : null}
     </div>
   );
 }
