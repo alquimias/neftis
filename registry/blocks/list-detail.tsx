@@ -232,8 +232,7 @@ function ListDetail({
           className="hidden min-w-0 flex-1 flex-col gap-3 group-data-[detail-open]/list-detail:flex @3xl/list-detail:flex"
         >
           <div ref={backRef} className="@3xl/list-detail:hidden">
-            <Button variant="ghost" onClick={onBack}>
-              <Back strokeWidth={1.5} />
+            <Button variant="ghost" leadingIcon={Back} onClick={onBack}>
               {copy.back}
             </Button>
           </div>
