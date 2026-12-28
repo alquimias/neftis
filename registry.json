@@ -4608,6 +4608,34 @@
       ]
     },
     {
+      "name": "notification-bell",
+      "type": "registry:block",
+      "title": "Notification Bell",
+      "description": "A bell for the app header: a count of what is unread, a menu of the latest notifications with an unread dot, Mark all as read, and one link to the full list. The count is in the button's name and announced when it changes. The page keeps the data, the reads and the navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "springs",
+        "size-context",
+        "icon-context",
+        "button",
+        "dropdown",
+        "type-scale"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/notification-bell.tsx",
+          "type": "registry:component",
+          "target": "components/notification-bell.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "data-table-toolbar",
       "type": "registry:block",
       "title": "Data table toolbar",

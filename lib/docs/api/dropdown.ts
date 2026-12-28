@@ -233,6 +233,11 @@ export const menuItemProps: PropDef[] = [
     description: 'Popup only: close on select. Defaults to false under checkedIndices.',
   },
   {
+    name: 'description',
+    type: 'string',
+    description: "A second line under the label. It joins the row's accessible name.",
+  },
+  {
     name: 'leading',
     type: 'ReactNode',
     description: "Content before the icon, e.g. a drag handle. Its clicks don't activate the item.",
