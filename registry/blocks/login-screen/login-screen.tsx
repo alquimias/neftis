@@ -237,9 +237,9 @@ export function LoginScreen({
 
         <div className="hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex lg:w-[56%]">
           <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden border border-border bg-gradient-to-br from-white via-brand-ghost to-[#F0F1FA] p-6 text-foreground shadow-xl md:p-8 lg:border-l-0 lg:p-10 dark:border-transparent dark:bg-[#0C0D0F] dark:from-[#0C0D0F] dark:via-[#0C0D0F] dark:to-[#0C0D0F] dark:text-white dark:shadow-2xl">
-            <div className="pointer-events-none absolute -top-10 -right-10 size-[500px] bg-gradient-to-br from-brand-soft/35 via-brand-peri/15 to-transparent opacity-70 dark:hidden" />
+            <div className="pointer-events-none absolute -top-10 -right-10 size-[500px] rounded-full bg-gradient-to-br from-brand-soft/35 via-brand-peri/15 to-transparent opacity-70 blur-3xl dark:hidden" />
             <div
-              className="pointer-events-none absolute -top-10 -right-10 hidden size-[500px] opacity-30 dark:block"
+              className="pointer-events-none absolute -top-10 -right-10 hidden size-[500px] rounded-full opacity-30 blur-3xl dark:block"
               style={{
                 backgroundImage:
                   'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(147,149,211,0.2) 20%, transparent 60%)',
