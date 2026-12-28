@@ -12,6 +12,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
   type Ref,
+  useId,
 } from 'react';
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { InputField as RegistryInputField, InputGroup as RegistryInputGroup } from '#components/ui/input-group';
@@ -23,16 +24,17 @@ import {
   FieldError,
   FieldLabel,
 } from '#components/ui/field';
+import { Input } from '#components/ui/input';
 import { cn } from '#lib/utils';
-import { useShape } from '#lib/shape-context';
-import { useSize, type SizeVariant } from '#lib/size-context';
+import { type SizeVariant } from '#lib/size-context';
 
 // ---------------------------------------------------------------------------
 // react-hook-form bindings over InputGroup's InputField and Checkbox: each
 // field stays an uncontrolled registry component underneath, Controller
-// just wires value/onChange/error from the form's state. InputFileField is
-// the one control InputGroup has no equivalent for (a file input reports a
-// FileList, not a string), so it goes through Field directly.
+// just wires value/onChange/error from the form's state. InputFileField and
+// InputNumberField are the controls InputGroup has no equivalent for (a file
+// input reports a FileList, and a number input carries stepper buttons), so
+// they put Input inside Field.
 // ---------------------------------------------------------------------------
 
 type GroupProps = HTMLAttributes<HTMLDivElement> & { size?: 'default' | 'compact' };
@@ -61,9 +63,45 @@ type InputFieldProps = Omit<RegistryFieldProps, 'index' | 'onChange'> & {
   onChange?: (value: string) => void;
 };
 
+type InputNumberFieldProps = Omit<InputFieldProps, 'type' | 'icon' | 'size'>;
+
+/** Number input in the Field shape, with Input's stepper buttons. InputField
+ *  renders it for `type="number"`. */
+const InputNumberField = forwardRef<HTMLDivElement, InputNumberFieldProps>(function InputNumberField(
+  // `index` is InputGroup's slot, which only its own InputField registers.
+  { index: _index, label, labelHidden, value, onChange, error, description, disabled, className, id, ...props },
+  ref,
+) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  return (
+    <Field
+      ref={ref}
+      data-invalid={error ? true : undefined}
+      className={cn(disabled && 'pointer-events-none opacity-50', className)}
+    >
+      <FieldLabel htmlFor={inputId} className={cn(labelHidden && 'sr-only')}>
+        {label}
+      </FieldLabel>
+      <Input
+        {...props}
+        id={inputId}
+        type="number"
+        value={value}
+        disabled={disabled}
+        aria-invalid={error ? true : undefined}
+        onChange={(event) => onChange?.(event.target.value)}
+      />
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldError>{error}</FieldError>
+    </Field>
+  );
+});
+
 /** InputField with an optional `index` — drop it inside an InputGroup and
  *  it claims the next slot automatically. Used outside one, it opens its
- *  own single-field InputGroup (RegistryInputField always needs one). */
+ *  own single-field InputGroup (RegistryInputField always needs one).
+ *  `type="number"` renders InputNumberField. */
 const InputField = forwardRef<HTMLDivElement, InputFieldProps>(function InputFieldImpl(
   // Named apart from the const: the recursive call below has to reach the
   // forwardRef component, and a same-named function expression shadows it
@@ -71,6 +109,17 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(function InputFie
   { index, description, onChange, ...props },
   ref,
 ) {
+  if (props.type === 'number') {
+    const { type: _type, icon: _icon, size: _size, ...numberProps } = props;
+    return (
+      <InputNumberField
+        ref={ref}
+        description={description}
+        onChange={onChange}
+        {...numberProps}
+      />
+    );
+  }
   if (index === undefined) {
     return (
       <InputGroup>
@@ -226,7 +275,7 @@ function FormDateField<T extends FieldValues>({ control, name, ...props }: FormD
 }
 
 interface InputFileFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value'> {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value' | 'size'> {
   label: string;
   onChange: (event: ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
@@ -238,15 +287,11 @@ interface InputFileFieldProps
   inputRef?: Ref<HTMLInputElement>;
 }
 
-/** File input in the Field shape (label, description, error), styled like
- *  Input's own file: variant. No registry primitive wraps a native file
- *  input today, so this talks to the DOM control directly. */
+/** Input's file variant in the Field shape (label, description, error). */
 const InputFileField = forwardRef<HTMLDivElement, InputFileFieldProps>(function InputFileField(
   { className, label, onChange, onBlur, error, disabled, hideLabel, description, inputRef, id, ...props },
   ref,
 ) {
-  const shape = useShape();
-  const sizeClasses = useSize();
   return (
     <Field
       ref={ref}
@@ -256,7 +301,7 @@ const InputFileField = forwardRef<HTMLDivElement, InputFileFieldProps>(function 
       <FieldLabel htmlFor={id} className={cn(hideLabel && 'sr-only')}>
         {label}
       </FieldLabel>
-      <input
+      <Input
         ref={inputRef}
         id={id}
         type="file"
@@ -264,15 +309,6 @@ const InputFileField = forwardRef<HTMLDivElement, InputFileFieldProps>(function 
         onChange={onChange}
         onBlur={onBlur}
         aria-invalid={error ? true : undefined}
-        className={cn(
-          'w-full min-w-0 border border-border bg-transparent text-foreground outline-none',
-          'hover:bg-hover transition-[background-color,border-color] duration-80',
-          'aria-invalid:border-destructive/50 focus:border-foreground/40',
-          'file:mr-2 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:text-foreground',
-          shape.input,
-          sizeClasses.control,
-          sizeClasses.px,
-        )}
         {...props}
       />
       {description ? <FieldDescription>{description}</FieldDescription> : null}
@@ -302,12 +338,22 @@ function Checkbox({ label, labelClassName, fieldClassName, id, className, ...pro
   );
 }
 
-export { Checkbox, DateField, InputField, InputFileField, InputGroup, FormInputField, FormDateField };
+export {
+  Checkbox,
+  DateField,
+  InputField,
+  InputFileField,
+  InputNumberField,
+  InputGroup,
+  FormInputField,
+  FormDateField,
+};
 export type {
   CheckboxProps,
   DateFieldProps,
   InputFieldProps,
   InputFileFieldProps,
+  InputNumberFieldProps,
   FormInputFieldProps,
   FormDateFieldProps,
 };
