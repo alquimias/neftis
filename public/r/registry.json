@@ -4814,7 +4814,7 @@
       "name": "org-chart",
       "type": "registry:block",
       "title": "Org Chart",
-      "description": "An org chart on a pan-and-zoom canvas: one card per person (avatar, name, detail, up to two tags) joined top-down by right-angled lines. A flat team hangs in a few columns off shared trunks with a compact card and a line per member; unit cards group people without a manager and unfold on a click, outlining their members in the group's hue; branches fold from a report count. React Flow draws the canvas with Neftis cards and a Neftis Toolbar for zoom; the page hands over the ordered tree.",
+      "description": "An org chart on a pan-and-zoom canvas: one card per person (avatar, name, detail, up to two tags) joined top-down by right-angled lines. A flat team hangs in a few columns off shared trunks with a compact card and a line per member; unit cards group people without a manager and unfold on a click, outlining their members in the group's hue; branches fold from a report count, and an optional search takes the camera to a person's card. React Flow draws the canvas with Neftis cards and a Neftis Toolbar for zoom; the page hands over the ordered tree.",
       "registryDependencies": [
         "utils",
         "https://www.fluidfunctionalism.com/r/size-context.json",
@@ -4825,6 +4825,7 @@
         "https://www.fluidfunctionalism.com/r/springs.json",
         "https://www.fluidfunctionalism.com/r/badge.json",
         "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/combobox.json",
         "https://www.fluidfunctionalism.com/r/toolbar.json",
         "https://www.fluidfunctionalism.com/r/surfaces.json"
       ],

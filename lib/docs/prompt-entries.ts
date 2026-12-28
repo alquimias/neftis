@@ -2650,11 +2650,12 @@ function Example() {
   },
   'org-chart': {
     craft: [
-      'React Flow draws the canvas and nothing else: only `base.css` is imported, its Controls, MiniMap and theme are left out, the cards are Avatar, Badge and Button, and the one control over the canvas is a Toolbar (zoom out, the zoom level, zoom in, fit) centred at the bottom. Colors come from the theme: edges and the dotted plane are `var(--border)`, cards sit on `var(--card)` with the surfaces shadow.',
-      "The layout is the block's own, not a library's: a parent sits centred over the row its children span and each subtree takes the width it needs. A flat team (four or more people with no reports showing) hangs instead of stretching: a bus under the parent, a near-square set of trunks, and one short branch per member into the side of a compact one-row card (208x64, against 240x96), so the card it hangs from reads as the larger unit and every member keeps its own line.",
+      'React Flow draws the canvas and nothing else: only `base.css` is imported, its Controls, MiniMap and theme are left out, the cards are Avatar, Badge and Button, and the controls over the canvas are a Toolbar (zoom out, the zoom level, zoom in, fit) centred at the bottom and, with `searchable`, a Combobox at the top left. Colors come from the theme: edges and the dotted plane are `var(--border)`, cards sit on `var(--card)` with the surfaces shadow.',
+      "The layout is the block's own, not a library's: a parent sits centred over the row its children span and each subtree takes the width it needs. A flat team (four or more people with no reports showing) hangs instead of stretching: a bus under the parent, a set of trunks about twice as wide as tall, and one short branch per member into the side of a compact one-row card (240x64, against 240x96), so the card it hangs from reads as the larger unit and every member keeps its own line. Unit cards never hang, and several roots wrap into rows past five cards.",
       "A unit card (an area, a team) has no avatar and a dashed outline. The whole card is pressed: a click unfolds its members and outlines them, and the unit, in the group's Badge hue at full strength over a 6% tint mixed into `--card`; a second click folds it. The members button inside does the same for the keyboard and stops the click so the fold happens once.",
       'Cards never move and are never selected, but React Flow turns pointer events off on a node that is neither draggable, selectable nor connectable; each node sets `pointerEvents: all` so the fold controls still take clicks.',
-      'Only the camera moves on its own: zoom, fit and the glide onto a branch just unfolded run on `spring.moderate`, never zooming in past where the reader is; reduced motion jumps instead. Re-layout after a fold is not animated, the same call OrgTree makes, and new data (a filter) refits the whole chart.',
+      'Only the camera moves on its own: zoom, fit and the glides onto an unfolded branch or a searched person run on `spring.moderate`; reduced motion jumps instead. The camera never picks a zoom under 80% by itself: a chart that does not fit starts at its top card, and the fit button shows it whole. Folding keeps the pressed card where it is on screen. Re-layout after a fold is not animated, the same call OrgTree makes, and new data (a filter) starts the view over.',
+      'Search ignores accents and matches the name and the detail; a pick unfolds every branch above the person, centres the card at full size and outlines it in `--foreground`. With `onPersonPress` the whole card takes the pointer and the name is a real button for the keyboard.',
     ],
     usage: `import { OrgChart } from "@/components/org-chart";
 
@@ -2676,7 +2677,9 @@ function Example() {
       'roots: OrgChartPerson[]. The ordered tree; several roots sit side by side.',
       "groups: OrgChartGroup[]. Badge hues by group id; an open unit card outlines its members in its group's.",
       "defaultExpandedDepth: number (default 3). Levels open on first render; a node's `defaultOpen` overrides it.",
-      'labels: Partial<OrgChartLabels>. Zoom toolbar names and the report and member counts, translated by the page.',
+      'searchable: boolean (default false). Adds a field that finds a person and takes the camera to their card.',
+      "onPersonPress: (person) => void. Makes each person's card pressable; unit cards keep folding.",
+      'labels: Partial<OrgChartLabels>. Zoom toolbar names, the report and member counts and the search copy, translated by the page.',
       'aria-label: string. Names the canvas region.',
     ],
   },
