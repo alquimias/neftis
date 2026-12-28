@@ -396,6 +396,12 @@ interface DataTableLabels {
    *  the chrome's copy rather than being retyped at every call site. A
    *  `placeholder` prop on the search itself still wins. */
   searchPlaceholder?: string;
+  /** The chevron of a row with sub-rows: its tooltip, and its accessible
+   *  name, which says what the count counts. */
+  expand?: (count: number) => string;
+  collapse?: (count: number) => string;
+  expandSubRows?: (count: number) => string;
+  collapseSubRows?: (count: number) => string;
 }
 
 /** The labels as the parts read them: every one filled in but the locale
@@ -486,6 +492,10 @@ const DATA_TABLE_LABELS: ResolvedLabels = {
   actOn: (count) => `Act on ${count} ${rowsNoun(count)}…`,
   noActionMatches: 'No action matches.',
   searchPlaceholder: 'Search…',
+  expand: (count) => `Expand ${count}`,
+  collapse: (count) => `Collapse ${count}`,
+  expandSubRows: (count) => `Expand ${count} ${count === 1 ? 'sub-row' : 'sub-rows'}`,
+  collapseSubRows: (count) => `Collapse ${count} ${count === 1 ? 'sub-row' : 'sub-rows'}`,
 };
 
 /** The labels a part reads, defaults filled in, for a part handed a table
@@ -5447,6 +5457,7 @@ function ExpandToggle({
   count,
   sharp,
   onToggle,
+  labels,
 }: {
   expanded: boolean;
   /** How many sub-rows it opens: the tooltip names the next click with
@@ -5454,17 +5465,17 @@ function ExpandToggle({
   count: number;
   sharp: boolean;
   onToggle: () => void;
+  labels: ResolvedLabels;
 }) {
   const icons = useIcons();
   const Chevron = icons['chevron-right'];
-  const action = expanded ? 'Collapse' : 'Expand';
   return (
-    <Tooltip content={`${action} ${count}`} side="top" hoverable={false}>
+    <Tooltip content={(expanded ? labels.collapse : labels.expand)(count)} side="top" hoverable={false}>
       <button
         type="button"
         tabIndex={-1}
         aria-expanded={expanded}
-        aria-label={`${action} ${count} ${count === 1 ? 'sub-row' : 'sub-rows'}`}
+        aria-label={(expanded ? labels.collapseSubRows : labels.expandSubRows)(count)}
         onClick={(e) => {
           e.stopPropagation();
           onToggle();
@@ -5673,6 +5684,7 @@ const DataTableRowCells = memo(
                 {row.getCanExpand() ? (
                   <span className={cn('flex shrink-0 items-center', alignTop && 'h-[1lh]')}>
                     <ExpandToggle
+                      labels={labelsOf(table)}
                       expanded={expanded}
                       count={row.subRows.length}
                       sharp={shapeVariant === 'sharp'}
