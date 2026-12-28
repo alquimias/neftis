@@ -239,7 +239,14 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
         role="checkbox"
         aria-checked={checked}
         aria-label={label}
-        onClick={onToggle}
+        // Inside a <form> the primitive renders a hidden <input> for form data.
+        // Radix replays every change of `checked` as a click on that input, and the
+        // replay bubbles unless the square itself was clicked; toggling on it again
+        // would loop until React gives up (a row clicked inside a <form>).
+        onClick={(e) => {
+          if (e.target instanceof HTMLInputElement) return;
+          onToggle();
+        }}
         onMouseDown={(e) => {
           // Clicking the 16px checkbox square would natively focus the hidden
           // primitive (nearest focusable ancestor of the click target), after
