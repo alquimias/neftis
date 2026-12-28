@@ -4486,7 +4486,7 @@
       "name": "login-screen",
       "type": "registry:block",
       "title": "Login screen",
-      "description": "A full login page: the brand side with a staggered intro, a release timeline and an optional product advert behind a Producto / Novedades switch, the form side with email, password and the states around signing in (pending, already signed in).",
+      "description": "A full login page: the brand side with a staggered intro, a release timeline and an optional product carousel behind a Producto / Novedades switch, the form side with email, password and the states around signing in (pending, already signed in).",
       "registryDependencies": [
         "utils",
         "https://www.fluidfunctionalism.com/r/font-weight.json",
@@ -4500,6 +4500,7 @@
         "https://www.fluidfunctionalism.com/r/digit-pop-in.json",
         "https://www.fluidfunctionalism.com/r/use-animate-when-visible.json",
         "https://www.fluidfunctionalism.com/r/tabs.json",
+        "https://www.fluidfunctionalism.com/r/carousel-dots.json",
         "https://www.fluidfunctionalism.com/r/springs.json"
       ],
       "files": [
