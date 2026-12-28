@@ -89,6 +89,7 @@ Systems first — their craft applies across every component below.
 - [LoginScreen](#login-screen)
 - [Register (register)](#register)
 - [Detail rows (detail-rows)](#detail-rows)
+- [List detail (list-detail)](#list-detail)
 - [Org Chart (org-chart)](#org-chart)
 - [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
@@ -1137,6 +1138,15 @@ Systems first — their craft applies across every component below.
 - Both roles are body text and the hierarchy is color, not weight: a fact's label is muted and its value is foreground, a setting's label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.
 - A value is children, not a string: the `dd` lays its children out on the ladder's gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.
 - A setting's control keeps its own accessible name. The row's label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.
+
+<a id="list-detail"></a>
+## List detail (list-detail)
+
+- The layout reads the BLOCK's width (`@container/list-detail`), never the viewport: with room it draws a 320px list beside the detail, without it one pane at a time, so it also works beside an open sidebar.
+- Which pane a narrow block shows is `detailOpen`, apart from `selectedId`: a wide screen can mark the first row by default while a phone still opens on the list.
+- One fluid hover highlight glides over the rows. The chosen row carries `aria-current`, the active fill and a heavier title, with a sizer so nothing reflows.
+- Rows are buttons, so Tab reaches them, and the arrows, Home and End walk them. When a narrow block switches panes, focus goes to the back button, and back to the chosen row.
+- A row's state is worded (`status`), so color is never the only signal.
 
 <a id="org-chart"></a>
 ## Org Chart (org-chart)

@@ -2685,6 +2685,42 @@ function Example() {
       'aria-label: string. Names the canvas region.',
     ],
   },
+  'list-detail': {
+    craft: [
+      "The layout reads the BLOCK's width (`@container/list-detail`), never the viewport: with room it draws a 320px list beside the detail, without it one pane at a time, so it also works beside an open sidebar.",
+      "Which pane a narrow block shows is `detailOpen`, apart from `selectedId`: a wide screen can mark the first row by default while a phone still opens on the list.",
+      "One fluid hover highlight glides over the rows. The chosen row carries `aria-current`, the active fill and a heavier title, with a sizer so nothing reflows.",
+      "Rows are buttons, so Tab reaches them, and the arrows, Home and End walk them. When a narrow block switches panes, focus goes to the back button, and back to the chosen row.",
+      "A row's state is worded (`status`), so color is never the only signal.",
+    ],
+    usage: `import { ListDetail } from "@/components/list-detail";
+
+function Example() {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  return (
+    <ListDetail
+      label="Workers"
+      items={[{ id: "a", title: "Ana", meta: "1/2", status: "1 expired" }]}
+      selectedId={selected}
+      detailOpen={selected !== null}
+      onSelect={setSelected}
+      onBack={() => setSelected(null)}
+      search={search}
+      onSearchChange={setSearch}
+    >
+      <p>Detail</p>
+    </ListDetail>
+  );
+}`,
+    props: [
+      'label (string): names the list for assistive tech.',
+      'items: { id, title, description?, meta?, status? }[], already filtered and paged.',
+      'selectedId?, onSelect(id), detailOpen?, onBack().',
+      'search, onSearchChange(value), filters? (controls under the search).',
+      'page?, totalPages?, onPageChange?(page); loading?; children (the detail); labels?; className?.',
+    ],
+  },
   'detail-rows': {
     craft: [
       "Two families, one surface: DetailRow is a fact (a muted label, its value on the trailing edge, as one `dt`/`dd` entry of the list's `dl`) and SettingRow is a setting (label over description, control on the trailing edge). Both lists draw a hairline between rows and none after the last, so a block of facts and a block of controls read as one panel rather than two.",
