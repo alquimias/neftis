@@ -11,6 +11,8 @@ export type LoginPromoHighlight = {
 };
 
 export type LoginPromo = {
+  /** Words above the banner, outside it, at the top of the brand side. */
+  intro?: { title: string; lead?: string };
   /** The promise, set large. A line break splits it. */
   title: string;
   /** What backs it, under the title. */
@@ -24,21 +26,44 @@ export type LoginPromo = {
 };
 
 /**
- * The product's own advert on the brand side of the login: one wide banner
- * with a picture edge to edge, the promise on its left half and the modules
+ * The product's own advert on the brand side of the login: an optional
+ * heading at the top and, at the very bottom, one wide banner with a picture
+ * edge to edge, the promise on its left half and the modules
  * as a row of round icons. It stays dark in both themes, like the picture
  * it frames.
  */
 export function LoginPromoBanner({
+  intro,
   title,
   lead,
   art,
   highlights = [],
   className,
 }: LoginPromo & { className?: string }) {
+  // One heading per side: the intro's when there is one, else the banner's.
+  const TitleTag = intro ? 'p' : 'h2';
+
   return (
-    <div className={cn('flex h-full min-h-0 flex-col justify-center', className)}>
-      <div className="@container relative isolate flex aspect-[1.9/1] w-full overflow-hidden rounded-2xl bg-brand-black text-brand-ghost ring-1 ring-brand-ghost/10 ring-inset">
+    <div className={cn('flex h-full min-h-0 flex-col gap-6', className)}>
+      {intro ? (
+        <div className="flex max-w-xl flex-col gap-2 text-foreground dark:text-brand-ghost">
+          <h2
+            className={cn(typeClass('display'), 'm-0 text-balance')}
+            style={{ fontVariationSettings: fontWeights.bold }}
+          >
+            {intro.title}
+          </h2>
+          {intro.lead ? (
+            <p
+              className={cn(typeClass('subtitle'), 'm-0 text-pretty text-muted-foreground')}
+              style={{ fontVariationSettings: fontWeights.normal }}
+            >
+              {intro.lead}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <div className="@container relative isolate mt-auto flex shrink-0 aspect-[1.9/1] w-full overflow-hidden rounded-2xl bg-brand-black text-brand-ghost ring-1 ring-brand-ghost/10 ring-inset">
         <img
           src={art.src}
           alt={art.alt ?? ''}
@@ -50,7 +75,7 @@ export function LoginPromoBanner({
           className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-black/80 via-brand-black/45 to-transparent"
         />
         <div className="flex w-[56%] flex-col justify-center gap-2 p-5 @2xl:gap-3 @2xl:p-8">
-          <h2
+          <TitleTag
             className={cn(
               typeClass('title'),
               'm-0 text-balance whitespace-pre-line @xl:text-display @xl:leading-(--lh-display)',
@@ -58,7 +83,7 @@ export function LoginPromoBanner({
             style={{ fontVariationSettings: fontWeights.bold }}
           >
             {title}
-          </h2>
+          </TitleTag>
           {lead ? (
             <p
               className={cn(typeClass('caption'), 'm-0 text-pretty text-brand-lavender')}
