@@ -20,6 +20,9 @@ export interface PageHeaderProps {
   title: string;
   description?: string;
   actions?: ReactNode;
+  /** `large` sets the title a step above the display role (36px), for a
+   *  page whose title is a greeting rather than a label — a home screen. */
+  size?: 'default' | 'large';
   className?: string;
 }
 
@@ -54,7 +57,7 @@ function PageHeaderActions({ children, className }: PageHeaderActionsProps) {
   );
 }
 
-function PageHeader({ title, description, actions, className }: PageHeaderProps) {
+function PageHeader({ title, description, actions, size = 'default', className }: PageHeaderProps) {
   return (
     <div
       data-slot="page-header"
@@ -65,7 +68,10 @@ function PageHeader({ title, description, actions, className }: PageHeaderProps)
     >
       <div className="min-w-0 space-y-1">
         <h1
-          className={cn('text-foreground', typeClass('display'))}
+          className={cn(
+            'text-foreground',
+            size === 'large' ? 'text-4xl tracking-tight' : typeClass('display'),
+          )}
           style={{ fontVariationSettings: fontWeights.bold }}
         >
           {title}

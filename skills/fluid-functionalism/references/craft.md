@@ -838,6 +838,7 @@ Systems first — their craft applies across every component below.
 - `actions` is a prop, not children, so the header owns its three-part layout (title block, description, action row) and a page cannot reorder it by accident.
 - flattenActionChildren unwraps Fragments before measuring, so a conditionally rendered group of buttons still gets one height slot per action instead of one slot for the whole fragment.
 - The title column is `min-w-0` inside a wrapping flex row, so a long title wraps within its own column instead of pushing the actions off the edge.
+- `size="large"` sets the title at 36px with tight tracking, one step above the display role. Keep it for a home screen whose title is a greeting; every other page stays on display, so the large title reads as a welcome, not as a louder label.
 
 <a id="page-transition-loader"></a>
 ## PageTransitionLoader

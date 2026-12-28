@@ -4,6 +4,13 @@ export const pageHeaderProps: PropDef[] = [
   { name: 'title', type: 'string', description: 'The page title.' },
   { name: 'description', type: 'string', description: 'Optional supporting line.' },
   {
+    name: 'size',
+    type: "'default' | 'large'",
+    default: "'default'",
+    description:
+      'large sets the title a step above the display role (36px), for a home screen whose title is a greeting.',
+  },
+  {
     name: 'actions',
     type: 'ReactNode',
     description:
