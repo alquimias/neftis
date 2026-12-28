@@ -4385,7 +4385,7 @@
       "name": "form-fields",
       "type": "registry:block",
       "title": "Form fields (react-hook-form)",
-      "description": "react-hook-form Controller bindings over InputField, Checkbox and DatePicker, plus InputFileField and InputNumberField, which put Input's file and number variants in the Field shape. InputField renders InputNumberField for type=\"number\". Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message. FormDateField keeps a yyyy-mm-dd string on the form side while DatePicker works in Date objects.",
+      "description": "react-hook-form Controller bindings over InputField, Checkbox and DatePicker, plus InputFileField and InputNumberField, which put Input's file and number variants in the Field shape. InputField renders InputNumberField for type=\"number\". Each control stays the registry's own underneath; react-hook-form only wires value, onChange and the validation message. FormDateField keeps a yyyy-mm-dd string on the form side while DatePicker works in Date objects, and FormDateTimeField does the same with a local yyyy-mm-ddThh:mm string through DatePicker's date and time segments.",
       "dependencies": [
         "react-hook-form"
       ],

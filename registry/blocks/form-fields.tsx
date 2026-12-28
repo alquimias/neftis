@@ -13,6 +13,8 @@ import {
   type ReactNode,
   type Ref,
   useId,
+  useRef,
+  useState,
 } from 'react';
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { InputField as RegistryInputField, InputGroup as RegistryInputGroup } from '#components/ui/input-group';
@@ -274,6 +276,110 @@ function FormDateField<T extends FieldValues>({ control, name, ...props }: FormD
   );
 }
 
+/** `yyyy-mm-ddThh:mm` split into the two halves DatePicker takes. */
+function splitDateTime(value: string | undefined): { date: string; time: string | null } {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(value ?? '');
+  return match ? { date: match[1], time: match[2] } : { date: '', time: null };
+}
+
+function joinDateTime({ date, time }: { date: string; time: string | null }): string {
+  return date && time ? `${date}T${time}` : '';
+}
+
+type DateTimeFieldProps = Omit<DateFieldProps, 'value'> &
+  Pick<DatePickerSingleProps, 'step' | 'hourCycle' | 'locale'> & {
+    /** `yyyy-mm-ddThh:mm` in local time, the shape a native
+     *  `type="datetime-local"` field reports; empty string until both the date
+     *  and the time are set. */
+    value?: string;
+  };
+
+/** DateField with a time: DatePicker's date and time segments in the Field
+ *  shape, talking local `yyyy-mm-ddThh:mm` strings at its edges. Half a value
+ *  (a date without a time, or the reverse) stays on screen and reports `""`,
+ *  so no time is ever made up for the person. */
+function DateTimeField({
+  label,
+  value,
+  onChange,
+  name,
+  error,
+  hideLabel,
+  description,
+  id,
+  className,
+  typeable = true,
+  ...pickerProps
+}: DateTimeFieldProps) {
+  const [parts, setParts] = useState(() => splitDateTime(value));
+  const [seen, setSeen] = useState(value);
+  // Only a value from outside (a loaded record, a form reset) replaces what is
+  // on screen: the "" this field reports for half a value must not clear it.
+  if (value !== seen) {
+    setSeen(value);
+    if ((value ?? '') !== joinDateTime(parts)) setParts(splitDateTime(value));
+  }
+  // Clearing sets the date and the time in the same tick, so each change
+  // builds on the latest one rather than on the last render.
+  const latest = useRef(parts);
+  latest.current = parts;
+  const update = (change: Partial<typeof parts>) => {
+    const next = { ...latest.current, ...change };
+    latest.current = next;
+    setParts(next);
+    onChange(joinDateTime(next));
+  };
+
+  return (
+    <Field data-invalid={error ? true : undefined} className={className}>
+      <FieldLabel htmlFor={id} className={cn(hideLabel && 'sr-only')}>
+        {label}
+      </FieldLabel>
+      <DatePicker
+        {...pickerProps}
+        id={id}
+        mode="single"
+        typeable={typeable}
+        aria-label={typeof label === 'string' ? label : undefined}
+        value={parseIsoDate(parts.date)}
+        onValueChange={(date) => update({ date: formatIsoDate(date) })}
+        time={parts.time}
+        onTimeChange={(time) => update({ time })}
+      />
+      {name ? <input type="hidden" name={name} value={joinDateTime(parts)} /> : null}
+      {description ? <FieldDescription className="pl-3">{description}</FieldDescription> : null}
+      <FieldError>{error}</FieldError>
+    </Field>
+  );
+}
+
+type FormDateTimeFieldProps<T extends FieldValues> = Omit<
+  DateTimeFieldProps,
+  'value' | 'onChange' | 'error' | 'name'
+> & {
+  control: Control<T>;
+  name: FieldPath<T>;
+};
+
+/** Controller binding for DateTimeField. */
+function FormDateTimeField<T extends FieldValues>({ control, name, ...props }: FormDateTimeFieldProps<T>) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => (
+        <DateTimeField
+          {...props}
+          name={field.name}
+          value={field.value == null ? '' : String(field.value)}
+          onChange={field.onChange}
+          error={fieldState.error?.message}
+        />
+      )}
+    />
+  );
+}
+
 interface InputFileFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value' | 'size'> {
   label: string;
@@ -341,19 +447,23 @@ function Checkbox({ label, labelClassName, fieldClassName, id, className, ...pro
 export {
   Checkbox,
   DateField,
+  DateTimeField,
   InputField,
   InputFileField,
   InputNumberField,
   InputGroup,
   FormInputField,
   FormDateField,
+  FormDateTimeField,
 };
 export type {
   CheckboxProps,
   DateFieldProps,
+  DateTimeFieldProps,
   InputFieldProps,
   InputFileFieldProps,
   InputNumberFieldProps,
   FormInputFieldProps,
   FormDateFieldProps,
+  FormDateTimeFieldProps,
 };

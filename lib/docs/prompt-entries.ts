@@ -2570,6 +2570,7 @@ function Example() {
     craft: [
       "FormInputField is a thin Controller wrapper: the control underneath is InputGroup's own InputField, so the field's look, hover and focus behavior never diverge from installing InputField directly.",
       'A field used outside an InputGroup opens one for itself, so FormInputField never crashes for being dropped straight into a form without a surrounding group — it just gets a single-item group.',
+      'DateTimeField never makes up a time: a date on its own stays on screen and reports "", so a required field asks for the rest.',
       "InputFileField reads through Field/FieldLabel/FieldError directly rather than a native-input wrapper library, so a file field's label, description and error line up with every other Field in the form.",
       'Checkbox without a label prop renders the bare registry Checkbox with nothing extra — the label wrapper only exists once there is a label to attach it to.',
     ],
@@ -2589,6 +2590,7 @@ function Example() {
 }`,
     props: [
       'FormInputField — control, name, label, description?, icon?, plus every other InputField prop except value/onChange/error/onBlur/name.',
+      'DateTimeField / FormDateTimeField — label, value as local yyyy-mm-ddThh:mm ("" until both halves are set), step?, hourCycle?, disabled?.',
       'InputFileField — label, onChange, onBlur?, error?, description?, disabled?.',
       'Checkbox — label?, labelClassName?, fieldClassName?, plus every registry Checkbox prop.',
       'InputGroup — assigns index to every field that omits one.',
