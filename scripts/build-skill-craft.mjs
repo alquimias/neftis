@@ -92,6 +92,7 @@ export const COMPONENTS = [
 ];
 export const BLOCKS = [
   ['detail-rows', 'Detail rows (detail-rows)'],
+  ['list-detail', 'List detail (list-detail)'],
   ['org-chart', 'Org Chart (org-chart)'],
   ['page-breadcrumbs', 'PageBreadcrumbs'],
   ['queued-stack', 'Queued message stack (queued-stack)'],

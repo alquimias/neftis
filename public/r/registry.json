@@ -4696,6 +4696,38 @@
       ]
     },
     {
+      "name": "list-detail",
+      "type": "registry:block",
+      "title": "List detail",
+      "description": "A list beside the detail of the chosen item: search, filters, rows and paging on one side, the detail on the other, and one pane at a time with a way back when the block is narrow.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.fluidfunctionalism.com/r/button.json",
+        "https://www.fluidfunctionalism.com/r/input-group.json",
+        "skeleton",
+        "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+        "https://www.fluidfunctionalism.com/r/font-weight.json",
+        "https://www.fluidfunctionalism.com/r/icon-context.json",
+        "https://www.fluidfunctionalism.com/r/shape-context.json",
+        "https://www.fluidfunctionalism.com/r/size-context.json",
+        "https://www.fluidfunctionalism.com/r/type-scale.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/list-detail.tsx",
+          "type": "registry:component",
+          "target": "components/list-detail.tsx"
+        }
+      ],
+      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#list-detail.",
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "detail-rows",
       "type": "registry:block",
       "title": "Detail rows",
