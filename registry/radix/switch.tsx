@@ -258,7 +258,12 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
         onPointerCancel={handlePointerCancel}
         // A click anywhere on the row, label included, toggles, unless it is
         // the click that ends a drag.
-        onClick={() => {
+        // Inside a <form> the primitive renders a hidden <input> for form data.
+        // Radix replays every change of `checked` as a click on that input, and
+        // the replay bubbles here; toggling on it again would loop until React
+        // gives up (the page goes blank).
+        onClick={(e) => {
+          if (e.target instanceof HTMLInputElement) return;
           if (disabled || didDrag.current) return;
           onToggle();
         }}
