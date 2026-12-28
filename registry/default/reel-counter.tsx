@@ -106,7 +106,7 @@ function ReelCounter({ text, className, animate: shouldAnimate = true, spins = D
     <span className={cn('inline-flex', className)} role="img" aria-label={text}>
       {tokenize(text).map((token) =>
         token.kind === 'static' ? (
-          <span key={token.key} className="inline-block">
+          <span key={token.key} className="inline-block whitespace-pre">
             {token.value}
           </span>
         ) : (
