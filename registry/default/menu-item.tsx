@@ -126,6 +126,9 @@ export interface MenuItemProps extends HTMLAttributes<HTMLDivElement> {
    *  reserved icon column. */
   icon?: IconComponent;
   label: string;
+  /** A second line under the label, smaller and muted. The row grows to fit
+   *  it, and the description joins the row's accessible name. */
+  description?: string;
   index: number;
   /** When a boolean, the item is a radio-style option (role="menuitemradio"
    *  with aria-checked). When undefined, it is a plain action item
@@ -153,6 +156,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
     {
       icon: Icon,
       label,
+      description,
       index,
       checked,
       onSelect,
@@ -197,8 +201,46 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
       // menu popups are max-height flex columns — without it a long list
       // compresses rows to fit instead of scrolling.
       `relative z-10 flex ${sizeClasses.control} shrink-0 items-center ${sizeClasses.gap} ${shape.item} ${sizeClasses.itemPx} cursor-pointer outline-none`,
+      // Two lines: the height follows them.
+      description && 'h-auto py-2.5',
       disabled && 'opacity-50 pointer-events-none',
       className,
+    );
+    const accessibleName = description ? `${label}, ${description}` : label;
+
+    // Both stacked spans carry the text-box trim so the invisible bold
+    // sizer and the visible label keep identical boxes. Both truncate:
+    // the popup has a fixed width and the row a fixed height, so a long
+    // label clips with an ellipsis instead of wrapping into the next
+    // row. The padding pair extends the clip box past the trim so
+    // ascenders and descenders aren't shaved.
+    const labelGrid = (
+      <span className={cn('inline-grid min-w-0 flex-1', sizeClasses.text)}>
+        <span
+          className="col-start-1 row-start-1 invisible truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] [text-box:trim-both_cap_alphabetic]"
+          style={{ fontVariationSettings: fontWeights.semibold }}
+          aria-hidden="true"
+        >
+          {label}
+        </span>
+        <span
+          className={cn(
+            'col-start-1 row-start-1 truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] transition-[color,font-variation-settings] duration-80 [text-box:trim-both_cap_alphabetic]',
+            destructive
+              ? isActive
+                ? 'text-destructive'
+                : 'text-destructive/80'
+              : isActive || checked
+                ? 'text-foreground'
+                : 'text-muted-foreground',
+          )}
+          style={{
+            fontVariationSettings: checked ? fontWeights.semibold : fontWeights.normal,
+          }}
+        >
+          {label}
+        </span>
+      </span>
     );
 
     const content = (
@@ -229,38 +271,21 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
             />
           </span>
         )}
-        {/* Both stacked spans carry the text-box trim so the invisible bold
-            sizer and the visible label keep identical boxes. Both truncate:
-            the popup has a fixed width and the row a fixed height, so a long
-            label clips with an ellipsis instead of wrapping into the next
-            row. The padding pair extends the clip box past the trim so
-            ascenders and descenders aren't shaved. */}
-        <span className={cn('inline-grid min-w-0 flex-1', sizeClasses.text)}>
-          <span
-            className="col-start-1 row-start-1 invisible truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] [text-box:trim-both_cap_alphabetic]"
-            style={{ fontVariationSettings: fontWeights.semibold }}
-            aria-hidden="true"
-          >
-            {label}
+        {description ? (
+          <span className="flex min-w-0 flex-1 flex-col gap-2">
+            {labelGrid}
+            <span
+              className={cn(
+                'truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] text-muted-foreground [text-box:trim-both_cap_alphabetic]',
+                sizeClasses.type.caption,
+              )}
+            >
+              {description}
+            </span>
           </span>
-          <span
-            className={cn(
-              'col-start-1 row-start-1 truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] transition-[color,font-variation-settings] duration-80 [text-box:trim-both_cap_alphabetic]',
-              destructive
-                ? isActive
-                  ? 'text-destructive'
-                  : 'text-destructive/80'
-                : isActive || checked
-                  ? 'text-foreground'
-                  : 'text-muted-foreground',
-            )}
-            style={{
-              fontVariationSettings: checked ? fontWeights.semibold : fontWeights.normal,
-            }}
-          >
-            {label}
-          </span>
-        </span>
+        ) : (
+          labelGrid
+        )}
         {/* initial={false}: a row checked at mount shows the finished
             check instead of drawing it, so default selections don't
             animate on page load. */}
@@ -324,7 +349,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
           <div
             ref={mergeRef}
             data-fluid-hover-index={index}
-            aria-label={label}
+            aria-label={accessibleName}
             className={itemClassName}
             {...props}
           />
@@ -348,7 +373,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
         }
         aria-checked={typeof checked === 'boolean' ? checked : undefined}
         aria-disabled={disabled || undefined}
-        aria-label={label}
+        aria-label={accessibleName}
         onClick={handleActivate}
         onKeyDown={(e) => {
           if (disabled) return;
