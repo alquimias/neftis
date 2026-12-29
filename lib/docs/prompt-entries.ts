@@ -2650,6 +2650,33 @@ function Example() {
       'typeable? (default true), presets?, locale?, className?.',
     ],
   },
+  'event-calendar': {
+    craft: [
+      'FullCalendar (v7, MIT views only: day grid, time grid, list) is the engine and nothing else: only `skeleton.css` is imported, no stock theme and no built-in toolbar. Every part it draws takes its classes from the block: lines in `--border` (a lighter mix inside the grid), text on the type scale (`caption` for events and day numbers, `micro` when a column is narrow), the "+N" popover on surface 3 with its shadow, and the focus ring in `--focus-ring`.',
+      'The controls are Neftis pieces driven through FullCalendar\'s controller: a Toolbar with previous, today and next, the period title in `title` semibold, and Tabs for the views when the page offers more than one. Moving between periods swaps the grid in place, like a table page; the block adds no motion of its own.',
+      'An event takes a Badge hue (`color`, gray by default). The fill is that hue mixed 16% into `--background` (24% under the pointer when the event is a control) and the text 35% into `--foreground`, opaque so grid lines never show through. All-day and multi-day events draw as bars; only the real start and end of a bar are rounded.',
+      'Today is the day number in a filled `--foreground` circle, semibold; days of the neighbouring months are muted on a faint fill. Weeks start on Monday and the labels are Spanish by default (`locale`, `labels`).',
+      'The page keeps the data: it hands over the events and hears `onPeriodChange` (the period on screen, the 1st of the month in month view), `onEventPress` (the id) and `onDayPress`. `date` moves the calendar when it changes, so the period can live in the URL.',
+    ],
+    usage: `import { EventCalendar } from "@/components/event-calendar";
+
+<EventCalendar
+  aria-label="Activities"
+  views={["month", "agenda"]}
+  events={[
+    { id: "1", title: "Fire drill", start: "2026-12-14", color: "amber" },
+    { id: "2", title: "Audit", start: "2026-12-16", end: "2026-12-19", color: "blue" },
+  ]}
+  onEventPress={(id) => console.log(id)}
+/>`,
+    props: [
+      'events: EventCalendarEvent[]. id, title, start (`yyyy-mm-dd` or ISO), end? (exclusive), allDay?, color? (a Badge hue).',
+      'views? (default ["month"]): "month" | "week" | "day" | "agenda", in tab order; one view hides the tabs. defaultView?.',
+      'date?: a day inside the period to show; the calendar moves when it changes.',
+      'onPeriodChange?: ({ start, end, view }) => void. onEventPress?: (id) => void. onDayPress?: (date) => void.',
+      'maxEventsPerDay? (default 3), locale? (default Spanish), firstDay? (default 1, Monday), labels?, className?, aria-label?.',
+    ],
+  },
   'org-chart': {
     craft: [
       'React Flow draws the canvas and nothing else: only `base.css` is imported, its Controls, MiniMap and theme are left out, the cards are Avatar, Badge and Button, and the controls over the canvas are a Toolbar (zoom out, the zoom level, zoom in, fit) centred at the bottom and, with `searchable`, a Combobox at the top left. Colors come from the theme: edges and the dotted plane are `var(--border)`, cards sit on `var(--card)` with the surfaces shadow.',
