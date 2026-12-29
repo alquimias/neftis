@@ -4878,6 +4878,37 @@
       ]
     },
     {
+      "name": "event-calendar",
+      "type": "registry:block",
+      "title": "Event Calendar",
+      "description": "A calendar of events by month, week, day or as an agenda. FullCalendar lays out the grid, splits multi-day events across weeks and collapses a crowded day into \"+N\"; every part it draws takes its color, type and surface from the theme, events take a Badge hue, and a Neftis Toolbar and Tabs move between periods and views. The page hands over the events and hears which period is on screen and which event or day was pressed.",
+      "registryDependencies": [
+        "utils",
+        "size-context",
+        "type-scale",
+        "icon-context",
+        "font-weight",
+        "badge",
+        "tabs",
+        "toolbar",
+        "surfaces"
+      ],
+      "dependencies": [
+        "@fullcalendar/react",
+        "temporal-polyfill"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/event-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/event-calendar.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "population-pyramid",
       "type": "registry:block",
       "title": "Population Pyramid",

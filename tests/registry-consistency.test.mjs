@@ -272,6 +272,7 @@ describe("shipped CSS variables reach installers", () => {
     /^--available-/, // Base UI popup available-size
     /^--scroll-area-thumb-/, // Base UI ScrollArea thumb metrics
     /^--app-status-bar-height$/, // AppStatusBar publishes its own height on its node
+    /^--fc-/, // FullCalendar sets an event's color inline (EventCalendar)
   ];
 
   /** Custom-property names defined by a payload's cssVars + css blocks. */

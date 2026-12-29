@@ -92,6 +92,7 @@ export const COMPONENTS = [
 ];
 export const BLOCKS = [
   ['detail-rows', 'Detail rows (detail-rows)'],
+  ['event-calendar', 'Event Calendar (event-calendar)'],
   ['list-detail', 'List detail (list-detail)'],
   ['org-chart', 'Org Chart (org-chart)'],
   ['page-breadcrumbs', 'PageBreadcrumbs'],

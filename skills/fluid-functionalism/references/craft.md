@@ -89,6 +89,7 @@ Systems first — their craft applies across every component below.
 - [LoginScreen](#login-screen)
 - [Register (register)](#register)
 - [Detail rows (detail-rows)](#detail-rows)
+- [Event Calendar (event-calendar)](#event-calendar)
 - [List detail (list-detail)](#list-detail)
 - [Org Chart (org-chart)](#org-chart)
 - [PageBreadcrumbs](#page-breadcrumbs)
@@ -838,7 +839,6 @@ Systems first — their craft applies across every component below.
 - `actions` is a prop, not children, so the header owns its three-part layout (title block, description, action row) and a page cannot reorder it by accident.
 - flattenActionChildren unwraps Fragments before measuring, so a conditionally rendered group of buttons still gets one height slot per action instead of one slot for the whole fragment.
 - The title column is `min-w-0` inside a wrapping flex row, so a long title wraps within its own column instead of pushing the actions off the edge.
-- `size="large"` sets the title at 36px with tight tracking, one step above the display role. Keep it for a home screen whose title is a greeting; every other page stays on display, so the large title reads as a welcome, not as a louder label.
 
 <a id="page-transition-loader"></a>
 ## PageTransitionLoader
@@ -1139,6 +1139,15 @@ Systems first — their craft applies across every component below.
 - Both roles are body text and the hierarchy is color, not weight: a fact's label is muted and its value is foreground, a setting's label is foreground and its description is the caption step, muted. Semibold is for headings and selected items, and a fact is neither.
 - A value is children, not a string: the `dd` lays its children out on the ladder's gap and wraps them, so a plan name with a status badge beside it needs no wrapper at the call site, and the row never formats or fetches anything itself.
 - A setting's control keeps its own accessible name. The row's label is the heading of the setting, not a label for the control, so a button says what it does and a switch that would only repeat the row hides its copy (`sr-only`) instead.
+
+<a id="event-calendar"></a>
+## Event Calendar (event-calendar)
+
+- FullCalendar (v7, MIT views only: day grid, time grid, list) is the engine and nothing else: only `skeleton.css` is imported, no stock theme and no built-in toolbar. Every part it draws takes its classes from the block: lines in `--border` (a lighter mix inside the grid), text on the type scale (`caption` for events and day numbers, `micro` when a column is narrow), the "+N" popover on surface 3 with its shadow, and the focus ring in `--focus-ring`.
+- The controls are Neftis pieces driven through FullCalendar's controller: a Toolbar with previous, today and next, the period title in `title` semibold, and Tabs for the views when the page offers more than one. Moving between periods swaps the grid in place, like a table page; the block adds no motion of its own.
+- An event takes a Badge hue (`color`, gray by default). The fill is that hue mixed 16% into `--background` (24% under the pointer when the event is a control) and the text 35% into `--foreground`, opaque so grid lines never show through. All-day and multi-day events draw as bars; only the real start and end of a bar are rounded.
+- Today is the day number in a filled `--foreground` circle, semibold; days of the neighbouring months are muted on a faint fill. Weeks start on Monday and the labels are Spanish by default (`locale`, `labels`).
+- The page keeps the data: it hands over the events and hears `onPeriodChange` (the period on screen, the 1st of the month in month view), `onEventPress` (the id) and `onDayPress`. `date` moves the calendar when it changes, so the period can live in the URL.
 
 <a id="list-detail"></a>
 ## List detail (list-detail)
