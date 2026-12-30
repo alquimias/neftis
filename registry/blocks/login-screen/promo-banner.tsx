@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { CarouselDots } from '#components/ui/carousel-dots';
 import type { IconComponent } from '#lib/icon-context';
 import { fontWeights } from '#lib/font-weight';
+import { marketingType } from '#lib/marketing-type';
 import { typeClass } from '#lib/size-context';
 import { spring } from '#lib/springs';
 import { cn } from '#lib/utils';
@@ -61,10 +62,9 @@ const heavy = { fontVariationSettings: fontWeights.bold };
 // The headline drops one marketing step on a narrow or short screen, so the
 // poster never cuts its own words.
 const headline = cn(
-  'text-[length:var(--fs-marketing-headline-lg)] leading-[var(--lh-marketing-headline-lg)] tracking-[var(--ls-marketing-headline-lg)]',
+  marketingType('headline-lg'),
   '[@media(min-width:80rem)_and_(min-height:48rem)]:text-[length:var(--fs-marketing-display)]',
   '[@media(min-width:80rem)_and_(min-height:48rem)]:leading-[var(--lh-marketing-display)]',
-  '[@media(min-width:80rem)_and_(min-height:48rem)]:tracking-[var(--ls-marketing-display)]',
 );
 
 function Poster({
@@ -93,10 +93,7 @@ function Poster({
       {/* The bottom padding leaves the corner to the dots. */}
       <div className="flex flex-col gap-4 pb-6">
         {lead ? (
-          <p
-            className="m-0 max-w-[30ch] text-pretty text-[length:var(--fs-marketing-lead)] leading-[var(--lh-marketing-lead)]"
-            style={semibold}
-          >
+          <p className={cn(marketingType('lead'), 'm-0 max-w-[30ch] text-pretty')} style={semibold}>
             {lead}
           </p>
         ) : null}
