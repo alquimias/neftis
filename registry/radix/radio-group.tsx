@@ -325,7 +325,14 @@ const RadioItem = forwardRef<HTMLDivElement, RadioItemProps>(
         role="radio"
         aria-checked={isSelected}
         aria-label={label}
-        onClick={handleSelect}
+        // Inside a <form> the primitive renders a hidden <input> for form data.
+        // Radix replays every change of `checked` as a click on that input, on
+        // the row that gains the selection and on the row that loses it, and
+        // the replay bubbles here; selecting on it would pick the old row again.
+        onClick={(e) => {
+          if (e.target instanceof HTMLInputElement) return;
+          handleSelect();
+        }}
         onMouseDown={(e) => {
           // Pin focus to the row wrapper on press: the group keydown handler
           // only finds targets among the row wrappers, so focus anywhere else
