@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
 
 import { CarouselDots } from '#components/ui/carousel-dots';
@@ -52,10 +52,6 @@ const SURFACES = [
 
 const surfaceOf = (position: number) => SURFACES[position % SURFACES.length]!;
 
-// The dots draw from --foreground, which follows the page theme. On a poster
-// they take the poster's own ink instead.
-const OWN_INK = { '--foreground': 'currentColor' } as CSSProperties;
-
 const semibold = { fontVariationSettings: fontWeights.semibold };
 const heavy = { fontVariationSettings: fontWeights.bold };
 
@@ -90,8 +86,7 @@ function Poster({
       <h2 className={cn(headline, 'm-0 max-w-[9ch] text-balance')} style={heavy}>
         {title}
       </h2>
-      {/* The bottom padding leaves the corner to the dots. */}
-      <div className="flex flex-col gap-4 pb-6">
+      <div className="flex flex-col gap-4">
         {lead ? (
           <p className={cn(marketingType('lead'), 'm-0 max-w-[30ch] text-pretty')} style={semibold}>
             {lead}
@@ -169,8 +164,9 @@ export function LoginPromoBanner({ slides, className }: LoginPromo & { className
           autoplay={{ duration: SLIDE_MS, paused: hovered || focused }}
           getLabel={(position) => `Ver la vista ${position + 1} de ${slides.length}`}
           aria-label="Vistas"
-          className={cn('absolute right-4 bottom-4 z-10', surfaceOf(current).ink)}
-          style={OWN_INK}
+          // Under the poster, in the margin of the panel around the carousel,
+          // so the poster keeps its full height.
+          className="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2"
         />
       ) : null}
     </div>
