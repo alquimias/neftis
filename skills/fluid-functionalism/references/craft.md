@@ -74,6 +74,7 @@ Systems first — their craft applies across every component below.
 - [Slider](#slider)
 - [SpotlightTour](#spotlight-tour)
 - [StatCard](#stat-card)
+- [SuccessCheck](#success-check)
 - [Switch](#switch)
 - [Table](#table)
 - [TableOfContents](#table-of-contents)
@@ -957,6 +958,18 @@ Systems first — their craft applies across every component below.
 - Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.
 - The value is `tabular-nums` on the display step in bold, so a grid of StatCards keeps its digits on one vertical rhythm even while the counter is still spinning.
 
+<a id="success-check"></a>
+## SuccessCheck
+
+- Enters in two beats: the disc rises 50% of its own height from below on spring.slow (the whole mark is the surface, so it rides the largest tier and keeps its 0.12 bounce), then the check draws itself via pathLength on spring.moderate, delayed by spring.slow.duration so it starts once the disc has landed.
+- Opacity and a 4px blur clear on a tween of spring.slow.duration with easeOut, beside the spring rise because blur is a filter string a spring cannot drive, and the 4px matches the icon swaps.
+- Exits in place, no travel: the check is gone within spring.fast.exit while the disc blurs back to 4px and fades on spring.slow.exit (easeIn), so a dismissal reads as final rather than the entrance in reverse.
+- The rise is a percentage transform (y: "50%"), so it scales with `size` instead of a fixed px offset; the check is half the diameter with a 3/24 stroke, so it scales too.
+- The check is its own SVG path, not an icon-context glyph, because the draw-on needs a single stroked path to animate pathLength.
+- Color comes from the theme: the disc is bg-[var(--success)] and the check text-background, so the mark keeps contrast in light and dark. The disc follows useShape (square under the sharp shape).
+- The wrapper is role="status" with aria-live="polite" and holds its size while the disc is gone, so replaying the mark never shifts the layout; a visually hidden `label` ("Done" by default) is what a screen reader hears.
+- Replaying is a prop flip: set `show` to false and back once the exit has finished (exitFallbackMs(spring.slow)). Reduced motion keeps the fades and drops the rise.
+
 <a id="switch"></a>
 ## Switch
 
@@ -1118,8 +1131,6 @@ Systems first — their craft applies across every component below.
 - `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
 - The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
 - The page frame is AuthScreenFrame, so the screen next to the login (sign up) shares the split and the brand half. `brandSide="left"` mirrors it: the view switch goes with the brand to the top left and the toolbar stays at the page's right edge.
-- The login and the sign up swap in place inside AuthScreenSwap. Each screen names the edge its form uses with `formEdge`: the login form leaves down and comes back up from the bottom, the sign up form drops in from the top and leaves up. The brand side keeps one identity across both screens, so it slides to its new side instead of jumping. Everything moves on the slow spring, the form leaves on the slow exit, and reduced motion turns the slide into a fade. The first screen shows without motion.
-- The page color runs under both sides: the brand side has no fill, border or shadow of its own. The glow belongs to the page and sits in the corner the brand side opens from, top right on the login and bottom left on the sign up, mirrored. On a swap it slides between the corners with the brand side.
 - The product carousel is a set of posters with one shape: a huge headline on the next brand color, so only the words and the color change between views. The headline takes the marketing display size from 1280 by 768px up and the headline-lg size under it, so a short screen never cuts it.
 - The wheel over the carousel turns one view per gesture: it adds up 40px of travel, then ignores the rest until 200ms of silence, so a trackpad swipe never skips views.
 

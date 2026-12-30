@@ -56,6 +56,7 @@ export const ADDED: Record<string, string> = {
   slider: '2026-03-06',
   'spotlight-tour': '2026-11-18',
   'stat-card': '2026-11-18',
+  'success-check': '2026-12-30',
   switch: '2026-02-16',
   table: '2026-02-16',
   'table-row-actions-menu': '2026-11-18',

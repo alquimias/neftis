@@ -150,6 +150,7 @@ export const CUSTOM_ITEMS = new Set([
   'section-header',
   'select',
   'stat-card',
+  'success-check',
   'table',
   'table-of-contents',
   'tabs',
