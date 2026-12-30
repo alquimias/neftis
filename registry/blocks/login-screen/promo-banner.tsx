@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
 import { CarouselDots } from '#components/ui/carousel-dots';
 import type { IconComponent } from '#lib/icon-context';
 import { fontWeights } from '#lib/font-weight';
-import { marketingType } from '#lib/marketing-type';
+import { marketingType } from '#registry/default/lib/marketing-type';
 import { typeClass } from '#lib/size-context';
 import { spring } from '#lib/springs';
 import { cn } from '#lib/utils';
