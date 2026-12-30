@@ -25,6 +25,18 @@ const [selected, setSelected] = useState(0);
   ))}
 </RadioGroup>`;
 
+const horizontalCode = `<RadioGroup orientation="horizontal" selectedIndex={selected}>
+  {options.map((label, i) => (
+    <RadioItem
+      key={label}
+      index={i}
+      label={label}
+      selected={selected === i}
+      onSelect={() => setSelected(i)}
+    />
+  ))}
+</RadioGroup>`;
+
 export default function RadioGroupDoc() {
   const options = ['Option A', 'Option B', 'Option C'];
   const [selected, setSelected] = useState(0);
@@ -38,6 +50,22 @@ export default function RadioGroupDoc() {
       <DocSection title="Basic">
         <ComponentPreview code={basicCode}>
           <RadioGroup selectedIndex={selected}>
+            {options.map((label, i) => (
+              <RadioItem
+                key={label}
+                index={i}
+                label={label}
+                selected={selected === i}
+                onSelect={() => setSelected(i)}
+              />
+            ))}
+          </RadioGroup>
+        </ComponentPreview>
+      </DocSection>
+
+      <DocSection title="Horizontal">
+        <ComponentPreview code={horizontalCode}>
+          <RadioGroup orientation="horizontal" selectedIndex={selected}>
             {options.map((label, i) => (
               <RadioItem
                 key={label}
