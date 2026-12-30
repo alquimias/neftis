@@ -4501,7 +4501,8 @@
         "use-animate-when-visible",
         "tabs",
         "carousel-dots",
-        "springs"
+        "springs",
+        "marketing-tokens"
       ],
       "files": [
         {
