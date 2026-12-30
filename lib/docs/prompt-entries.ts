@@ -2220,14 +2220,16 @@ import { Users } from "lucide-react";
       'The check is its own SVG path, not an icon-context glyph, because the draw-on needs a single stroked path to animate pathLength.',
       'Color comes from the theme: the disc is bg-[var(--success)] and the check text-background, so the mark keeps contrast in light and dark. The disc follows useShape (square under the sharp shape).',
       'The wrapper is role="status" with aria-live="polite" and holds its size while the disc is gone, so replaying the mark never shifts the layout; a visually hidden `label` ("Done" by default) is what a screen reader hears.',
+      'A mark that mounts already shown sits still, so a page revisited after the action does not replay it; `appear` plays the entrance on mount for the screen that replaces a form the moment it is sent.',
       'Replaying is a prop flip: set `show` to false and back once the exit has finished (exitFallbackMs(spring.slow)). Reduced motion keeps the fades and drops the rise.',
     ],
     usage: `import { SuccessCheck } from "#components/ui/success-check";
 
-<SuccessCheck show={saved} label="Guardado" />`,
+<SuccessCheck appear={justSent} label="Enviado" />`,
     props: [
       'show?: boolean (default true). Mounts the mark with its entrance, unmounts it with its exit.',
       'size?: number (default 40). Diameter in px; the check scales with it.',
+      'appear?: boolean (default false). Plays the entrance when it mounts already shown.',
       'label?: string (default "Done"). What a screen reader hears.',
     ],
   },
