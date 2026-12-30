@@ -14,6 +14,12 @@ export const successCheckProps: PropDef[] = [
     description: 'Diameter in px. The check and its stroke scale with it.',
   },
   {
+    name: 'appear',
+    type: 'boolean',
+    default: 'false',
+    description: 'Plays the entrance when the mark mounts already shown, for the screen that replaces a form the moment it is sent. Off, it mounts still.',
+  },
+  {
     name: 'label',
     type: 'string',
     default: '"Done"',

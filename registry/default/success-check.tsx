@@ -22,6 +22,9 @@ import { cn } from '#lib/utils';
 // the entrance replayed backwards.
 //
 // `show` drives it. Flip it to false and back (or change `key`) to replay.
+// A mark that mounts already shown sits still (a page revisited after the
+// action), unless `appear` asks it to play the entrance on mount (the
+// screen that replaces a form the moment it is sent).
 // Reduced motion (MotionConfig reducedMotion="user") drops the rise and
 // keeps the fades.
 // ---------------------------------------------------------------------------
@@ -65,10 +68,13 @@ interface SuccessCheckProps
   size?: number;
   /** What a screen reader hears when the mark appears. */
   label?: string;
+  /** Plays the entrance when the mark mounts already shown. Off, it mounts
+   *  still and only animates later changes of `show`. */
+  appear?: boolean;
 }
 
 const SuccessCheck = React.forwardRef<HTMLSpanElement, SuccessCheckProps>(
-  ({ show = true, size = 40, label = 'Done', className, style, ...props }, ref) => {
+  ({ show = true, size = 40, label = 'Done', appear = false, className, style, ...props }, ref) => {
     const round = useShape().variant === 'sharp' ? 'rounded-none' : 'rounded-full';
 
     return (
@@ -80,7 +86,7 @@ const SuccessCheck = React.forwardRef<HTMLSpanElement, SuccessCheckProps>(
         style={{ width: size, height: size, ...style }}
         {...props}
       >
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={appear}>
           {show && (
             <motion.span
               key="success-check"
