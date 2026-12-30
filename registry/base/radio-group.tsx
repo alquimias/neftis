@@ -337,7 +337,13 @@ const RadioItem = forwardRef<HTMLDivElement, RadioItemProps>(
         role="radio"
         aria-checked={isSelected}
         aria-label={label}
-        onClick={handleSelect}
+        // Inside a <form> the primitive renders a hidden <input> for form data.
+        // Base UI stops its own replay on that input today; skipping it here too
+        // keeps both flavors safe if a version lets it bubble.
+        onClick={(e) => {
+          if (e.target instanceof HTMLInputElement) return;
+          handleSelect();
+        }}
         onMouseDown={(e) => {
           // Pin focus to the row wrapper on press: the group keydown handler
           // only finds targets among the row wrappers, so focus anywhere else
