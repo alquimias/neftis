@@ -98,6 +98,7 @@ export const BLOCKS = [
   ['page-breadcrumbs', 'PageBreadcrumbs'],
   ['queued-stack', 'Queued message stack (queued-stack)'],
   ['dialog-sidebar', 'Settings Dialog (dialog-sidebar)'],
+  ['setup-checklist', 'Setup checklist (setup-checklist)'],
 ];
 export const PAGES = [
   ['sidebar-app', 'App Shell (sidebar-app)'],

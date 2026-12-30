@@ -95,6 +95,7 @@ Systems first — their craft applies across every component below.
 - [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
 - [Settings Dialog (dialog-sidebar)](#dialog-sidebar)
+- [Setup checklist (setup-checklist)](#setup-checklist)
 
 # Systems
 
@@ -1118,8 +1119,6 @@ Systems first — their craft applies across every component below.
 - `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
 - The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
 - The page frame is AuthScreenFrame, so the screen next to the login (sign up) shares the split and the brand half. `brandSide="left"` mirrors it: the view switch goes with the brand to the top left and the toolbar stays at the page's right edge.
-- The login and the sign up swap in place inside AuthScreenSwap. Each screen names the edge its form uses with `formEdge`: the login form leaves down and comes back up from the bottom, the sign up form drops in from the top and leaves up. The brand side keeps one identity across both screens, so it slides to its new side instead of jumping. Everything moves on the slow spring, the form leaves on the slow exit, and reduced motion turns the slide into a fade. The first screen shows without motion.
-- The page color runs under both sides: the brand side has no fill, border or shadow of its own. The glow belongs to the page and sits in the corner the brand side opens from, top right on the login and bottom left on the sign up, mirrored. On a swap it slides between the corners with the brand side.
 - The product carousel is a set of posters with one shape: a huge headline on the next brand color, so only the words and the color change between views. The headline takes the marketing display size from 1280 by 768px up and the headline-lg size under it, so a short screen never cuts it.
 - The wheel over the carousel turns one view per gesture: it adds up 40px of travel, then ignores the rest until 200ms of silence, so a trackpad swipe never skips views.
 
@@ -1202,3 +1201,12 @@ Systems first — their craft applies across every component below.
 - The section list renders SidebarMenu focusRing={false}: rows are the whole surface, so keyboard focus moves the highlight instead of drawing a ring around it.
 - Switches carry their required accessible label but the row already shows it, so the switch's own copy is visually hidden (sr-only) rather than doubled.
 - Every setting is a SettingRow: 13px label + 12px muted description left, control right, hairline border-b between rows; a per-row Select uses the borderless trigger variant so it sits quietly inside the row.
+
+<a id="setup-checklist"></a>
+## Setup checklist (setup-checklist)
+
+- The first things to set up in a new account, on its home screen: one row per step, opening where the step gets done. The header is a SectionHeader whose description counts the done steps ("2 of 5 done"), so the list reads as progress, not as a to-do pile.
+- The page owns "done": it reads its own data, passes `done` per step and stops rendering the block once every step is done. A finished checklist left on a home screen is noise.
+- Rows are inline Cards in one outlined CardGroup, the same row a dashboard queue uses, so both sit on one screen without a second visual language. Every row is clickable, done ones too: a done step is still the way back to that setting, and a row under the fluid hover that does not click would promise what it cannot keep.
+- State is worded on a Badge, never color alone: Done in green, Next in the accent, Pending in gray. Only the first pending step is Next, so the eye lands on one action and the order the steps were written in survives. A done row swaps its icon for the check slot of `useIcons`.
+- Copy is a `labels` prop with English defaults, so an app passes its own language without wrapping the block.
