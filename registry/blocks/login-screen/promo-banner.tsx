@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, type WheelEvent } from 'react';
 import { motion } from 'motion/react';
 
 import { CarouselDots } from '#components/ui/carousel-dots';
@@ -51,6 +51,14 @@ const SURFACES = [
 ] as const;
 
 const surfaceOf = (position: number) => SURFACES[position % SURFACES.length]!;
+
+/** How much wheel travel turns one view, in pixels. */
+const WHEEL_STEP_PX = 40;
+/** A silence this long ends a wheel gesture, so the long tail of a trackpad
+ *  swipe turns one view only. */
+const WHEEL_REST_MS = 200;
+/** The pixels of one line, for wheels that report lines. */
+const WHEEL_LINE_PX = 16;
 
 const semibold = { fontVariationSettings: fontWeights.semibold };
 const heavy = { fontVariationSettings: fontWeights.bold };
@@ -119,8 +127,9 @@ function Poster({
 /**
  * The product's own advert on the brand side of the login, played as a
  * carousel of posters. Each view is one huge headline on the next brand
- * color. The dots move it on their own and by click; the pointer or the
- * keyboard focus over it holds it, and reduced motion keeps it still.
+ * color. The dots move it on their own and by click, and the mouse wheel over
+ * it turns one view per gesture; the pointer or the keyboard focus over it
+ * holds it, and reduced motion stops it moving on its own.
  */
 export function LoginPromoBanner({ slides, className }: LoginPromo & { className?: string }) {
   const [index, setIndex] = useState(0);
@@ -128,12 +137,31 @@ export function LoginPromoBanner({ slides, className }: LoginPromo & { className
   const [focused, setFocused] = useState(false);
   const current = index < slides.length ? index : 0;
   const carousel = slides.length > 1;
+  const wheel = useRef({ travel: 0, last: 0, turned: false });
+
+  // Down turns to the next view and up to the one before, round both ends.
+  const onWheel = ({ deltaY, deltaMode, ctrlKey, timeStamp }: WheelEvent) => {
+    // With ctrl held the wheel zooms the page.
+    if (!carousel || ctrlKey || deltaY === 0) return;
+    const gesture = wheel.current;
+    if (timeStamp - gesture.last > WHEEL_REST_MS) {
+      gesture.travel = 0;
+      gesture.turned = false;
+    }
+    gesture.last = timeStamp;
+    if (gesture.turned) return;
+    gesture.travel += deltaMode === 1 ? deltaY * WHEEL_LINE_PX : deltaY;
+    if (Math.abs(gesture.travel) < WHEEL_STEP_PX) return;
+    gesture.turned = true;
+    setIndex((current + Math.sign(gesture.travel) + slides.length) % slides.length);
+  };
 
   return (
     <div
       role={carousel ? 'region' : undefined}
       aria-roledescription={carousel ? 'carrusel' : undefined}
       aria-label={carousel ? 'Vistas del producto' : undefined}
+      onWheel={onWheel}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}

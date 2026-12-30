@@ -2543,7 +2543,9 @@ function Example() {
       'The form half sizes to 100svh minus var(--app-status-bar-height, 0px), so the screen still fits exactly when an AppStatusBar sits under it and when nothing does.',
       '`pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.',
       'The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.',
+      'The page frame is AuthScreenFrame, so the screen next to the login (sign up) shares the split and the brand half. `brandSide="left"` mirrors it: the view switch goes with the brand to the top left and the toolbar stays at the page\'s right edge.',
       'The product carousel is a set of posters with one shape: a huge headline on the next brand color, so only the words and the color change between views. The headline takes the marketing display size from 1280 by 768px up and the headline-lg size under it, so a short screen never cuts it.',
+      'The wheel over the carousel turns one view per gesture: it adds up 40px of travel, then ignores the rest until 200ms of silence, so a trackpad swipe never skips views.',
     ],
     usage: `import { LoginScreen } from "#components/ui/login-screen/login-screen";
 
