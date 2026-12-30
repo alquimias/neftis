@@ -1117,6 +1117,7 @@ Systems first — their craft applies across every component below.
 - The form half sizes to 100svh minus var(--app-status-bar-height, 0px), so the screen still fits exactly when an AppStatusBar sits under it and when nothing does.
 - `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
 - The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
+- The product carousel is a set of posters with one shape: a huge headline on the next brand color, so only the words and the color change between views. The headline takes the marketing display size from 1280 by 768px up and the headline-lg size under it, so a short screen never cuts it.
 
 <a id="register"></a>
 ## Register (register)
