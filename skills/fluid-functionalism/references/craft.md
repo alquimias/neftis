@@ -1118,6 +1118,7 @@ Systems first — their craft applies across every component below.
 - `pending` and `authenticated` take over the form half entirely rather than disabling it in place: a session already in flight has nothing to type into.
 - The divider is a static rule, not a lit beam — the brand half already carries the motion, and a second moving element competes with it.
 - The page frame is AuthScreenFrame, so the screen next to the login (sign up) shares the split and the brand half. `brandSide="left"` mirrors it: the view switch goes with the brand to the top left and the toolbar stays at the page's right edge.
+- The login and the sign up swap in place inside AuthScreenSwap. Each screen names the edge its form uses with `formEdge`: the login form leaves down and comes back up from the bottom, the sign up form drops in from the top and leaves up. The brand side keeps one identity across both screens, so it slides to its new side instead of jumping. Everything moves on the slow spring, the form leaves on the slow exit, and reduced motion turns the slide into a fade. The first screen shows without motion.
 - The product carousel is a set of posters with one shape: a huge headline on the next brand color, so only the words and the color change between views. The headline takes the marketing display size from 1280 by 768px up and the headline-lg size under it, so a short screen never cuts it.
 - The wheel over the carousel turns one view per gesture: it adds up 40px of travel, then ignores the rest until 200ms of silence, so a trackpad swipe never skips views.
 
