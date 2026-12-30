@@ -2813,4 +2813,32 @@ function Example() {
       'Size follows the surrounding SizeProvider: compact steps the type and the row padding down together.',
     ],
   },
+  'setup-checklist': {
+    craft: [
+      'The first things to set up in a new account, on its home screen: one row per step, opening where the step gets done. The header is a SectionHeader whose description counts the done steps ("2 of 5 done"), so the list reads as progress, not as a to-do pile.',
+      'The page owns "done": it reads its own data, passes `done` per step and stops rendering the block once every step is done. A finished checklist left on a home screen is noise.',
+      'Rows are inline Cards in one outlined CardGroup, the same row a dashboard queue uses, so both sit on one screen without a second visual language. Every row is clickable, done ones too: a done step is still the way back to that setting, and a row under the fluid hover that does not click would promise what it cannot keep.',
+      'State is worded on a Badge, never color alone: Done in green, Next in the accent, Pending in gray. Only the first pending step is Next, so the eye lands on one action and the order the steps were written in survives. A done row swaps its icon for the check slot of `useIcons`.',
+      'Copy is a `labels` prop with English defaults, so an app passes its own language without wrapping the block.',
+    ],
+    usage: `import { Building2, Users } from "lucide-react";
+import { SetupChecklist } from "@/components/setup-checklist";
+
+function Example() {
+  return (
+    <SetupChecklist
+      title="Get started"
+      steps={[
+        { id: "company", title: "Add your company details", icon: Building2, done: true, href: "/company" },
+        { id: "team", title: "Invite your team", icon: Users, done: false, href: "/team" },
+      ]}
+    />
+  );
+}`,
+    props: [
+      'title (string), description? (replaces the progress count), steps, actions? (the header trailing slot), labels?, className?.',
+      'Each step: id, title, description?, icon?, done (boolean), href? or onSelect?.',
+      'labels: progress?(done, total), done?, next?, pending?.',
+    ],
+  },
 };

@@ -96,6 +96,7 @@ Systems first — their craft applies across every component below.
 - [PageBreadcrumbs](#page-breadcrumbs)
 - [Queued message stack (queued-stack)](#queued-stack)
 - [Settings Dialog (dialog-sidebar)](#dialog-sidebar)
+- [Setup checklist (setup-checklist)](#setup-checklist)
 
 # Systems
 
@@ -1214,3 +1215,12 @@ Systems first — their craft applies across every component below.
 - The section list renders SidebarMenu focusRing={false}: rows are the whole surface, so keyboard focus moves the highlight instead of drawing a ring around it.
 - Switches carry their required accessible label but the row already shows it, so the switch's own copy is visually hidden (sr-only) rather than doubled.
 - Every setting is a SettingRow: 13px label + 12px muted description left, control right, hairline border-b between rows; a per-row Select uses the borderless trigger variant so it sits quietly inside the row.
+
+<a id="setup-checklist"></a>
+## Setup checklist (setup-checklist)
+
+- The first things to set up in a new account, on its home screen: one row per step, opening where the step gets done. The header is a SectionHeader whose description counts the done steps ("2 of 5 done"), so the list reads as progress, not as a to-do pile.
+- The page owns "done": it reads its own data, passes `done` per step and stops rendering the block once every step is done. A finished checklist left on a home screen is noise.
+- Rows are inline Cards in one outlined CardGroup, the same row a dashboard queue uses, so both sit on one screen without a second visual language. Every row is clickable, done ones too: a done step is still the way back to that setting, and a row under the fluid hover that does not click would promise what it cannot keep.
+- State is worded on a Badge, never color alone: Done in green, Next in the accent, Pending in gray. Only the first pending step is Next, so the eye lands on one action and the order the steps were written in survives. A done row swaps its icon for the check slot of `useIcons`.
+- Copy is a `labels` prop with English defaults, so an app passes its own language without wrapping the block.
