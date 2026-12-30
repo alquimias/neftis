@@ -40,6 +40,9 @@ export type LoginScreenProps = {
    *  modo de autenticacion nativo. */
   formFooter?: ReactNode;
   footer?: ReactNode;
+  /** The edge the form comes in from and leaves through when the login
+   *  swaps with the screen next to it inside AuthScreenSwap. */
+  formEdge?: 'top' | 'bottom';
   style?: CSSProperties;
 };
 
@@ -64,6 +67,7 @@ export function LoginScreen({
   toolbar,
   formFooter,
   footer,
+  formEdge,
   style,
 }: LoginScreenProps) {
   const [email, setEmail] = useState('');
@@ -189,6 +193,7 @@ export function LoginScreen({
 
   return (
     <AuthScreenFrame
+      formEdge={formEdge}
       updates={updates}
       promo={promo}
       toolbar={toolbar}

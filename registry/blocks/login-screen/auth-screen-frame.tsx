@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { History, LayoutGrid } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 
 import { Tabs, TabsItem, TabsPanel } from '#components/ui/tabs';
 import { spring } from '#lib/springs';
@@ -26,6 +26,11 @@ export type AuthScreenFrameProps = {
   /** Which side the brand takes from `lg` up. Default right, as on the
    *  login; a screen next to it (sign up) can mirror it. */
   brandSide?: 'left' | 'right';
+  /** The edge the form comes in from and leaves through when this screen
+   *  swaps with its neighbour inside AuthScreenSwap. Given, the brand side
+   *  also slides to its place on the incoming screen. Omitted, nothing
+   *  moves on mount. */
+  formEdge?: 'top' | 'bottom';
   updates?: LoginChangelogUpdate[];
   /** The product's advert. Given, the brand side gets a Producto /
    *  Novedades switch and opens on the advert; omitted, it shows the
@@ -41,6 +46,7 @@ export type AuthScreenFrameProps = {
 export function AuthScreenFrame({
   children,
   brandSide = 'right',
+  formEdge,
   updates = [],
   promo,
   toolbar,
@@ -49,7 +55,15 @@ export function AuthScreenFrame({
 }: AuthScreenFrameProps) {
   const [asideIndex, setAsideIndex] = useState(0);
   const brandLeft = brandSide === 'left';
-  const viewSwitch = (
+  const isPresent = useIsPresent();
+  const reduceMotion = useReducedMotion();
+  const swaps = formEdge !== undefined;
+  // The form travels its own height, so it starts and ends off the screen.
+  // With reduced motion it fades in place instead.
+  const offScreen = reduceMotion
+    ? { opacity: 0 }
+    : { y: formEdge === 'top' ? '-100%' : '100%' };
+  const viewSwitchTabs = (
     <Tabs
       selectedIndex={asideIndex}
       onSelect={setAsideIndex}
@@ -63,10 +77,23 @@ export function AuthScreenFrame({
       ))}
     </Tabs>
   );
+  // On a swap the switch rides with the brand side to its new corner.
+  const viewSwitch = swaps ? (
+    <motion.div layoutId="auth-screen-view-switch" transition={spring.slow}>
+      {viewSwitchTabs}
+    </motion.div>
+  ) : (
+    viewSwitchTabs
+  );
 
   return (
     <div
-      className="flex h-[calc(100svh-var(--app-status-bar-height,0px))] max-h-[calc(100svh-var(--app-status-bar-height,0px))] w-full flex-col overflow-hidden bg-[#F3F3F5] dark:bg-background"
+      className={cn(
+        'flex h-[calc(100svh-var(--app-status-bar-height,0px))] max-h-[calc(100svh-var(--app-status-bar-height,0px))] w-full flex-col overflow-hidden bg-[#F3F3F5] dark:bg-background',
+        // The leaving screen lies over the incoming one until its form is
+        // gone, so it drops its page fill and lets clicks through.
+        !isPresent && 'pointer-events-none bg-transparent dark:bg-transparent',
+      )}
       style={{
         ...style,
         fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -93,13 +120,27 @@ export function AuthScreenFrame({
           </div>
         ) : null}
 
-        <div className="flex min-h-0 flex-1 justify-center overflow-y-auto p-4 md:p-8 lg:w-[44%] lg:shrink-0 lg:flex-none">
+        {/* The form is the largest thing that moves, so it takes the slow
+            spring in and the slow exit out. */}
+        <motion.div
+          className="flex min-h-0 flex-1 justify-center overflow-y-auto p-4 md:p-8 lg:w-[44%] lg:shrink-0 lg:flex-none"
+          initial={swaps ? offScreen : false}
+          animate={{ opacity: 1, y: 0 }}
+          exit={swaps ? { ...offScreen, transition: spring.slow.exit } : undefined}
+          transition={spring.slow}
+        >
           {/* Auto margins center it and, unlike items-center, leave the top
               reachable when the form is taller than the screen. */}
           <div className="my-auto w-full max-w-lg px-4 py-6 md:px-8">{children}</div>
-        </div>
+        </motion.div>
 
-        <div className="hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex lg:w-[56%]">
+        {/* On a swap the brand side keeps one identity across both screens,
+            so it slides from its old side to its new one. */}
+        <motion.div
+          layoutId={swaps ? 'auth-screen-brand' : undefined}
+          transition={spring.slow}
+          className="hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex lg:w-[56%]"
+        >
           <div
             className={cn(
               'relative flex h-full min-h-0 flex-1 flex-col overflow-hidden border border-border bg-gradient-to-br from-white via-brand-ghost to-[#F0F1FA] p-6 text-foreground shadow-xl md:p-8 lg:p-10 dark:border-transparent dark:bg-[#0C0D0F] dark:from-[#0C0D0F] dark:via-[#0C0D0F] dark:to-[#0C0D0F] dark:text-white dark:shadow-2xl',
@@ -152,10 +193,33 @@ export function AuthScreenFrame({
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {footer}
+    </div>
+  );
+}
+
+export type AuthScreenSwapProps = {
+  /** Names the screen on show, such as its route. A new key swaps it. */
+  screenKey: string;
+  /** The screen, built on AuthScreenFrame with formEdge set. */
+  children: ReactNode;
+};
+
+/** Swaps two AuthScreenFrame screens in place. The leaving screen stays on
+ *  top, out of the flow, while its form slides off through its formEdge;
+ *  the incoming form slides in through its own, and the brand side slides
+ *  across between the two. The first screen shows without motion. */
+export function AuthScreenSwap({ screenKey, children }: AuthScreenSwapProps) {
+  return (
+    <div className="relative w-full">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <div key={screenKey} className="w-full">
+          {children}
+        </div>
+      </AnimatePresence>
     </div>
   );
 }
