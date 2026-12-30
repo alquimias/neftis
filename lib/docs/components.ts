@@ -422,6 +422,12 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'medium',
   },
   {
+    slug: 'success-check',
+    name: 'SuccessCheck',
+    description: 'Confirmation mark: a success disc rises in, then its check draws itself.',
+    gridSize: 'small',
+  },
+  {
     slug: 'switch',
     name: 'Switch',
     description: 'Toggle switch with animated thumb and label.',

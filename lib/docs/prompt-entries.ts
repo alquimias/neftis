@@ -2211,6 +2211,26 @@ import { Users } from "lucide-react";
       'description?: string.',
     ],
   },
+  'success-check': {
+    craft: [
+      'Enters in two beats: the disc rises 50% of its own height from below on spring.slow (the whole mark is the surface, so it rides the largest tier and keeps its 0.12 bounce), then the check draws itself via pathLength on spring.moderate, delayed by spring.slow.duration so it starts once the disc has landed.',
+      'Opacity and a 4px blur clear on a tween of spring.slow.duration with easeOut, beside the spring rise because blur is a filter string a spring cannot drive, and the 4px matches the icon swaps.',
+      'Exits in place, no travel: the check is gone within spring.fast.exit while the disc blurs back to 4px and fades on spring.slow.exit (easeIn), so a dismissal reads as final rather than the entrance in reverse.',
+      'The rise is a percentage transform (y: "50%"), so it scales with `size` instead of a fixed px offset; the check is half the diameter with a 3/24 stroke, so it scales too.',
+      'The check is its own SVG path, not an icon-context glyph, because the draw-on needs a single stroked path to animate pathLength.',
+      'Color comes from the theme: the disc is bg-[var(--success)] and the check text-background, so the mark keeps contrast in light and dark. The disc follows useShape (square under the sharp shape).',
+      'The wrapper is role="status" with aria-live="polite" and holds its size while the disc is gone, so replaying the mark never shifts the layout; a visually hidden `label` ("Done" by default) is what a screen reader hears.',
+      'Replaying is a prop flip: set `show` to false and back once the exit has finished (exitFallbackMs(spring.slow)). Reduced motion keeps the fades and drops the rise.',
+    ],
+    usage: `import { SuccessCheck } from "#components/ui/success-check";
+
+<SuccessCheck show={saved} label="Guardado" />`,
+    props: [
+      'show?: boolean (default true). Mounts the mark with its entrance, unmounts it with its exit.',
+      'size?: number (default 40). Diameter in px; the check scales with it.',
+      'label?: string (default "Done"). What a screen reader hears.',
+    ],
+  },
   'page-header': {
     craft: [
       "PageHeaderActions wraps every action child to the same 36px-tall slot, so a Button next to an icon-button next to a Select line up regardless of each control's own height — a Fragment among the children is flattened first, so a component that renders a group of actions through one still gets each wrapped individually.",

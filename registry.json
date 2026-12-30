@@ -4182,6 +4182,38 @@
       ]
     },
     {
+      "name": "success-check",
+      "type": "registry:ui",
+      "title": "Success Check",
+      "description": "Confirmation mark for a finished action: a success disc rises in blurred and lands, then its check draws itself; exits in place with a blur and fade.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "springs",
+        "shape-context"
+      ],
+      "files": [
+        {
+          "path": "registry/default/success-check.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/success-check. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#success-check.",
+      "categories": [
+        "components"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "#22C55E"
+        },
+        "dark": {
+          "success": "#86EFAC"
+        }
+      }
+    },
+    {
       "name": "card-beam-shell",
       "type": "registry:ui",
       "title": "Card Beam Shell",

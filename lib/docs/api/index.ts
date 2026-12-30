@@ -56,6 +56,7 @@ import { apiReference as sizesApi } from '#lib/docs/api/sizes';
 import { apiReference as sliderApi } from '#lib/docs/api/slider';
 import { apiReference as spotlightTourApi } from '#lib/docs/api/spotlight-tour';
 import { apiReference as statCardApi } from '#lib/docs/api/stat-card';
+import { apiReference as successCheckApi } from '#lib/docs/api/success-check';
 import { apiReference as switchApi } from '#lib/docs/api/switch';
 import { apiReference as tableApi } from '#lib/docs/api/table';
 import { apiReference as tableOfContentsApi } from '#lib/docs/api/table-of-contents';
@@ -122,6 +123,7 @@ export const API_REFERENCE: Record<string, ApiTable[]> = {
   slider: sliderApi,
   'spotlight-tour': spotlightTourApi,
   'stat-card': statCardApi,
+  'success-check': successCheckApi,
   switch: switchApi,
   table: tableApi,
   'table-of-contents': tableOfContentsApi,

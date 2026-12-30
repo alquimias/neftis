@@ -109,6 +109,7 @@ const REFERENCE_TIERS = [
       { label: 'Dialog', slug: '/docs/dialog' },
       { label: 'Ask-user questions', slug: '/docs/ask-user-questions' },
       { label: 'Thinking steps', slug: '/docs/thinking-steps' },
+      { label: 'Success check', slug: '/docs/success-check' },
       { label: 'Reveal (landing)', slug: '/docs/reveal' },
       { label: 'Spotlight tour hole', slug: '/docs/spotlight-tour' },
     ],

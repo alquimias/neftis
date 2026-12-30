@@ -79,6 +79,7 @@ export const COMPONENTS = [
   ['slider', 'Slider'],
   ['spotlight-tour', 'SpotlightTour'],
   ['stat-card', 'StatCard'],
+  ['success-check', 'SuccessCheck'],
   ['switch', 'Switch'],
   ['table', 'Table'],
   ['table-of-contents', 'TableOfContents'],
