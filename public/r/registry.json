@@ -4511,6 +4511,11 @@
           "target": "components/login-screen/login-screen.tsx"
         },
         {
+          "path": "registry/blocks/login-screen/auth-screen-frame.tsx",
+          "type": "registry:component",
+          "target": "components/login-screen/auth-screen-frame.tsx"
+        },
+        {
           "path": "registry/blocks/login-screen/brand-intro.tsx",
           "type": "registry:component",
           "target": "components/login-screen/brand-intro.tsx"
