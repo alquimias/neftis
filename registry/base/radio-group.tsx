@@ -23,8 +23,8 @@ import { SizeProvider, useSize, type SizeVariant } from '#lib/size-context';
 import { FluidHoverHighlight } from '#components/ui/fluid-hover-highlight';
 
 // ---------------------------------------------------------------------------
-// RadioGroup is a vertical list of RadioItem rows sharing one fluid hover
-// scope. The group paints everything that spans rows: one selected background
+// RadioGroup is a list of RadioItem rows, stacked or side by side
+// (`orientation`), sharing one fluid hover scope. The group paints everything that spans rows: one selected background
 // that springs from the old row to the new one, the hover highlight, and one
 // focus ring that springs between rows. Each row is the focusable
 // role="radio" element. Selection takes one of three APIs: `value` +
@@ -52,6 +52,9 @@ interface RadioGroupContextValue {
 
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
+// Side by side, the rows split the group's width in equal parts.
+const RadioGroupOrientationContext = createContext<'vertical' | 'horizontal'>('vertical');
+
 function useRadioGroupContext() {
   const ctx = useContext(RadioGroupContext);
   if (!ctx) throw new Error('useRadioGroup must be used within a RadioGroup');
@@ -63,6 +66,9 @@ interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect
   selectedIndex?: number;
   value?: string;
   onValueChange?: (value: string) => void;
+  /** `horizontal` lays the rows side by side in equal widths. Default
+   *  `vertical`. */
+  orientation?: 'vertical' | 'horizontal';
   /** Pins the group's rows to one step of the size ladder (default 36px,
    *  compact 28px). Omitted, it follows the surrounding
    *  SizeProvider. */
@@ -70,14 +76,27 @@ interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect
 }
 
 const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ children, selectedIndex, value, onValueChange, size, className, ...props }, ref) => {
+  (
+    {
+      children,
+      selectedIndex,
+      value,
+      onValueChange,
+      orientation = 'vertical',
+      size,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const horizontal = orientation === 'horizontal';
     const containerRef = useRef<HTMLDivElement>(null);
     // Each child's `value`, in order, so a `value`-controlled group can find
     // the row index its selected background sits on.
     const childValues = Children.toArray(children)
       .filter(isValidElement)
       .map((child) => (child.props as { value?: string }).value);
-    const hover = useFluidHover(containerRef);
+    const hover = useFluidHover(containerRef, { axis: horizontal ? 'x' : 'y' });
     const { activeIndex, setActiveIndex, itemRects, handlers, registerItem } = hover;
 
     const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
@@ -176,7 +195,8 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
         role="radiogroup"
         // select-none keeps rapid clicks on rows from selecting the label text.
         className={cn(
-          "relative flex flex-col gap-0.5 w-72 max-w-full select-none",
+          "relative flex gap-0.5 max-w-full select-none",
+          horizontal ? "flex-row w-full" : "flex-col w-72",
           className
         )}
         {...props}
@@ -241,8 +261,14 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
     // The wrapper just doesn't forward changes when the consumer doesn't ask
     // to be notified.
     // A size prop pins every row in the group to one ladder step.
-    const withSize = (node: ReactNode) =>
-      size ? <SizeProvider size={size}>{node}</SizeProvider> : node;
+    const withSize = (node: ReactNode) => {
+      const oriented = (
+        <RadioGroupOrientationContext.Provider value={orientation}>
+          {node}
+        </RadioGroupOrientationContext.Provider>
+      );
+      return size ? <SizeProvider size={size}>{oriented}</SizeProvider> : oriented;
+    };
 
     if (value !== undefined) {
       return withSize(
@@ -301,6 +327,7 @@ const RadioItem = forwardRef<HTMLDivElement, RadioItemProps>(
 
     useRegisterFluidHoverItem(registerItem, index, internalRef);
 
+    const horizontal = useContext(RadioGroupOrientationContext) === 'horizontal';
     const isActive = activeIndex === index;
     const shape = useShape();
     const sizeClasses = useSize();
@@ -376,6 +403,7 @@ const RadioItem = forwardRef<HTMLDivElement, RadioItemProps>(
           // the label can't shrink the row), and a long label wraps and grows
           // the row instead of spilling into the next one.
           `relative z-10 flex ${compact ? 'min-h-7 py-2' : 'min-h-9 py-3'} items-center ${sizeClasses.gap} ${shape.item} ${sizeClasses.px} cursor-pointer outline-none`,
+          horizontal && 'flex-1 min-w-0',
           className,
         )}
         {...props}

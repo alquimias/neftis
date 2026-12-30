@@ -4,6 +4,12 @@ import type { ApiTable, PropDef } from '#lib/docs/api/types';
 
 export const groupProps: PropDef[] = [
   { name: 'selectedIndex', type: 'number', description: 'Index of the currently selected item.' },
+  {
+    name: 'orientation',
+    type: '"vertical" | "horizontal"',
+    default: '"vertical"',
+    description: 'Horizontal lays the items side by side in equal widths.',
+  },
   { name: 'children', type: 'ReactNode', description: 'RadioItem children.' },
 ];
 
