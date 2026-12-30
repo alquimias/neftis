@@ -105,6 +105,39 @@ export function AuthScreenFrame({
           brandLeft ? 'lg:flex-row-reverse' : 'lg:flex-row',
         )}
       >
+        {/* The page's glow sits in the corner the brand side opens from:
+            top right with the brand on the right, bottom left with it on the
+            left, turned half a turn so it mirrors. On a swap it slides
+            between the corners with the brand side. */}
+        <motion.div
+          aria-hidden
+          layoutId={swaps ? 'auth-screen-glow' : undefined}
+          transition={spring.slow}
+          className={cn(
+            'pointer-events-none absolute hidden size-[500px] lg:block',
+            brandLeft ? '-bottom-10 -left-10' : '-top-10 -right-10',
+          )}
+        >
+          <div
+            className={cn(
+              'absolute inset-0 rounded-full from-brand-soft/35 via-brand-peri/15 to-transparent opacity-70 blur-3xl dark:hidden',
+              brandLeft ? 'bg-gradient-to-tl' : 'bg-gradient-to-br',
+            )}
+          />
+          <div
+            className="absolute inset-0 hidden rounded-full opacity-30 blur-3xl dark:block"
+            style={{
+              backgroundImage: `linear-gradient(${brandLeft ? '315deg' : '135deg'}, rgba(255,255,255,0.4) 0%, rgba(147,149,211,0.2) 20%, transparent 60%)`,
+            }}
+          />
+          <div
+            className={cn(
+              'absolute size-80 rounded-full bg-brand-soft/15 blur-3xl dark:bg-white/[0.04]',
+              brandLeft ? 'bottom-10 left-10' : 'top-10 right-10',
+            )}
+          />
+        </motion.div>
+
         {/* The view switch belongs to the brand side and the toolbar to the
             page's right edge, so with the brand on the left they sit apart. */}
         {promo && brandLeft ? (
@@ -123,7 +156,7 @@ export function AuthScreenFrame({
         {/* The form is the largest thing that moves, so it takes the slow
             spring in and the slow exit out. */}
         <motion.div
-          className="flex min-h-0 flex-1 justify-center overflow-y-auto p-4 md:p-8 lg:w-[44%] lg:shrink-0 lg:flex-none"
+          className="relative flex min-h-0 flex-1 justify-center overflow-y-auto p-4 md:p-8 lg:w-[44%] lg:shrink-0 lg:flex-none"
           initial={swaps ? offScreen : false}
           animate={{ opacity: 1, y: 0 }}
           exit={swaps ? { ...offScreen, transition: spring.slow.exit } : undefined}
@@ -139,25 +172,11 @@ export function AuthScreenFrame({
         <motion.div
           layoutId={swaps ? 'auth-screen-brand' : undefined}
           transition={spring.slow}
-          className="hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex lg:w-[56%]"
+          className="relative hidden min-h-0 flex-1 flex-col overflow-hidden lg:flex lg:w-[56%]"
         >
-          <div
-            className={cn(
-              'relative flex h-full min-h-0 flex-1 flex-col overflow-hidden border border-border bg-gradient-to-br from-white via-brand-ghost to-[#F0F1FA] p-6 text-foreground shadow-xl md:p-8 lg:p-10 dark:border-transparent dark:bg-[#0C0D0F] dark:from-[#0C0D0F] dark:via-[#0C0D0F] dark:to-[#0C0D0F] dark:text-white dark:shadow-2xl',
-              // No line on the side that touches the form.
-              brandLeft ? 'lg:border-r-0' : 'lg:border-l-0',
-            )}
-          >
-            <div className="pointer-events-none absolute -top-10 -right-10 size-[500px] rounded-full bg-gradient-to-br from-brand-soft/35 via-brand-peri/15 to-transparent opacity-70 blur-3xl dark:hidden" />
-            <div
-              className="pointer-events-none absolute -top-10 -right-10 hidden size-[500px] rounded-full opacity-30 blur-3xl dark:block"
-              style={{
-                backgroundImage:
-                  'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(147,149,211,0.2) 20%, transparent 60%)',
-              }}
-            />
-            <div className="pointer-events-none absolute top-0 right-0 size-80 rounded-full bg-brand-soft/15 blur-3xl dark:bg-white/[0.04]" />
-
+          {/* No fill of its own: the page color runs under both sides, and
+              the glow behind them belongs to the page. */}
+          <div className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden p-6 text-foreground md:p-8 lg:p-10 dark:text-white">
             {promo ? (
               <div className="relative z-10 flex min-h-0 flex-1 flex-col pt-10">
                 {ASIDE_VIEWS.map((view, index) => (
