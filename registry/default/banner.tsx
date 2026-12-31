@@ -248,6 +248,9 @@ function BannerMotion({ fixed, reduceMotion, config, children }: BannerMotionPro
   // The gap a flex-column parent puts next to the banner, measured when the
   // banner mounts (before it paints), and taken back as the row closes.
   const gap = useMotionValue(0);
+  // The margin the page itself puts under the banner (a `space-y-*` parent,
+  // say). The row writes its margin inline, so it has to carry this one.
+  const own = useMotionValue(0);
   // The row clips only while it has to. Appearing inline, the banner's
   // slow-tier bounce takes it a touch past full size; the row lets that show
   // rather than cutting its edges. Leaving, the banner never outgrows the
@@ -255,7 +258,11 @@ function BannerMotion({ fixed, reduceMotion, config, children }: BannerMotionPro
   const overflow = useMotionValue(fixed ? 'hidden' : 'visible');
 
   const gridTemplateRows = useTransform(row, (v) => `${v}fr`);
-  const marginBottom = useTransform([row, gap], ([r, g]: number[]) => (r - 1) * g);
+  // '' leaves the margin to the page's styles.
+  const marginBottom = useTransform([row, gap, own], ([r, g, m]: number[]) => {
+    if (g) return (r - 1) * g;
+    return m && r !== 1 ? r * m : '';
+  });
   const y = useTransform(row, (v) => (slides ? `${(v - 1) * 100}%` : '0%'));
   // A banner that is mostly faded takes no clicks: one appearing can't catch
   // clicks meant for what's under it, and one leaving can't be hit twice.
@@ -270,15 +277,18 @@ function BannerMotion({ fixed, reduceMotion, config, children }: BannerMotionPro
   // then painted with no margin and the content below jumped by the gap.
   // Set here, it lands on the next frame, which runs before the first paint.
   useIsoLayoutEffect(() => {
-    const parent = rootRef.current?.parentElement;
-    if (!parent) return;
+    const root = rootRef.current;
+    const parent = root?.parentElement;
+    if (!root || !parent) return;
     const style = getComputedStyle(parent);
     const column =
       parent.children.length > 1 &&
       style.display.endsWith('flex') &&
       style.flexDirection.startsWith('column');
     gap.set(column ? parseFloat(style.rowGap) || 0 : 0);
-  }, [gap]);
+    // Read before the first frame, while no inline margin covers it.
+    own.set(column ? 0 : parseFloat(getComputedStyle(root).marginBottom) || 0);
+  }, [gap, own]);
 
   useEffect(() => {
     const { appear: enter, dismiss: leave } = configRef.current;
