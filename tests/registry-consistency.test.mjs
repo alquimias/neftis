@@ -465,6 +465,7 @@ describe("shipped theme utilities reach installers", () => {
       "popover-foreground", "primary", "primary-foreground", "secondary",
       "secondary-foreground", "muted", "muted-foreground", "accent",
       "accent-foreground", "destructive", "border", "input", "ring",
+      "chart-1", "chart-2", "chart-3", "chart-4", "chart-5",
     ].map((name) => `color-${name}`)
   );
   // Shipped files that name theme utilities without painting with them.

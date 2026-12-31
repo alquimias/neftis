@@ -5040,7 +5040,7 @@
       "name": "marketing-tokens",
       "type": "registry:item",
       "title": "Marketing tokens",
-      "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, so it repaints with the app.",
+      "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, which it ships too, so changing them repaints it.",
       "registryDependencies": [
         "https://neftis.okcomputer.com.co/r/tokens.json"
       ],
@@ -5056,6 +5056,12 @@
       ],
       "cssVars": {
         "theme": {
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-indigo": "var(--brand-indigo)",
+          "color-brand-peri": "var(--brand-peri)",
+          "color-brand-lavender": "var(--brand-lavender)",
+          "color-brand-ghost": "var(--brand-ghost)",
+          "color-brand-black": "var(--brand-black)",
           "color-marketing-bg": "var(--marketing-bg)",
           "color-marketing-surface": "var(--marketing-surface)",
           "color-marketing-sunk": "var(--marketing-sunk)",
@@ -5083,6 +5089,13 @@
           "shadow-marketing": "var(--marketing-shadow)"
         },
         "light": {
+          "brand-soft": "#9395D3",
+          "brand-peri": "#B3B7EE",
+          "brand-indigo": "#45478F",
+          "brand-lavender": "#A2A3BB",
+          "brand-ghost": "#FBF9FF",
+          "brand-black": "#0C0D0F",
+          "success": "#22C55E",
           "marketing-bg": "light-dark(var(--brand-ghost), var(--brand-black))",
           "marketing-surface": "light-dark(white, color-mix(in oklab, var(--brand-peri) 6%, var(--brand-black)))",
           "marketing-sunk": "light-dark( color-mix(in oklab, var(--brand-lavender) 10%, var(--brand-ghost)), color-mix(in oklab, var(--brand-peri) 9%, var(--brand-black)) )",
@@ -5171,6 +5184,7 @@
           "ls-marketing-mono-sm": "0.04em"
         },
         "dark": {
+          "success": "#86EFAC",
           "marketing-shadow": "0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6)"
         }
       },
