@@ -432,7 +432,7 @@ function DropdownPreview() {
 function InputCopyPreview() {
   return (
     <div className="w-full max-w-[420px] relative z-10">
-      <InputCopy value="npx shadcn@latest registry add @fluid" />
+      <InputCopy value="npx shadcn@latest registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json" />
     </div>
   );
 }
@@ -813,7 +813,7 @@ function ThinkingIndicatorPreview() {
 const askUserExampleQuestions: AskUserQuestion[] = [
   {
     id: 'role',
-    title: 'How do you plan to use Fluid Functionalism?',
+    title: 'How do you plan to use Neftis?',
     options: [
       { id: 'design', title: 'Designer', description: 'Prototyping flows and pages' },
       { id: 'eng', title: 'Engineer', description: 'Shipping production UI' },
@@ -845,7 +845,7 @@ const askUserExampleQuestions: AskUserQuestion[] = [
   },
   {
     id: 'drew',
-    title: 'What drew you to Fluid Functionalism?',
+    title: 'What drew you to Neftis?',
     options: [
       { id: 'motion', title: 'Motion', description: 'Springs that feel alive' },
       { id: 'craft', title: 'Craft', description: 'Pixel-level polish' },
@@ -890,7 +890,7 @@ const askUserExampleQuestions: AskUserQuestion[] = [
   },
   {
     id: 'recommend',
-    title: 'Would you recommend Fluid Functionalism to a teammate?',
+    title: 'Would you recommend Neftis to a teammate?',
     skippable: false,
     options: [
       { id: 'yes', title: 'Yes', description: 'Already have' },
@@ -1118,13 +1118,13 @@ function SidebarPreview() {
               <SidebarMenuItem>
                 <SidebarMenuButton>
                   <Image
-                    src="/micka.png"
+                    src="/neftis-avatar.png"
                     alt=""
                     width={20}
                     height={20}
                     className="size-5 shrink-0 rounded-full outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                   />
-                  <span className="min-w-0 truncate text-foreground">Micka Touillaud</span>
+                  <span className="min-w-0 truncate text-foreground">Ok Computer Labs</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

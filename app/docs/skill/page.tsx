@@ -16,7 +16,7 @@ const JOBS: Array<{ title: string; body: string }> = [
 export default function FluidSkillDoc() {
   return (
     <DocPage
-      title="/fluid-functionalism skill"
+      title="/neftis skill"
       slug="skill"
       installNote="One prompt for your coding agent: it installs the skill, then audits your project with it."
       installPrompt={SKILL_INSTALL_PROMPT}

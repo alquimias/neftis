@@ -8,10 +8,10 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/omit.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/use-touch-primary.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/omit.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/use-touch-primary.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -158,7 +158,7 @@
       }
     }
   },
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#scrollbars.",
   "categories": [
     "components"
   ],

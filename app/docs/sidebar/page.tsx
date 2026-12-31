@@ -343,7 +343,7 @@ function DemoFooterUser() {
                     -mr-0.5 onto the trailing action axis — same idiom as the
                     nesting rows' chevron box. */}
                 <Image
-                  src="/micka.png"
+                  src="/neftis-avatar.png"
                   alt=""
                   width={20}
                   height={20}
@@ -351,7 +351,7 @@ function DemoFooterUser() {
                   className="-ml-0.5 -mr-0.5 size-5 shrink-0 rounded-full outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                 />
                 <span className="min-w-0 truncate text-[13px] text-foreground">
-                  Micka Touillaud
+                  Ok Computer Labs
                 </span>
                 <span
                   data-guide

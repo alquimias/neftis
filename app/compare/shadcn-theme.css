@@ -1,6 +1,6 @@
 /* Canonical shadcn/ui "default" style with "neutral" base color.
    Scoped to .shadcn-theme — used ONLY on /compare to render the original
-   shadcn components in their canonical look, isolated from Fluid Functionalism
+   shadcn components in their canonical look, isolated from Neftis
    tokens. Do not import this file from anywhere else. */
 
 .shadcn-theme {

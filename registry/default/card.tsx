@@ -24,7 +24,7 @@ import { FluidHoverHighlight } from "#components/ui/fluid-hover-highlight";
 // ---------------------------------------------------------------------------
 // Card is shadcn/ui's compositional card — the same parts and `data-slot`
 // contract (Card, CardHeader, CardTitle, CardDescription, CardAction,
-// CardContent, CardFooter) — with the Fluid Functionalism layer on top:
+// CardContent, CardFooter) — with the Neftis layer on top:
 // design tokens, a weight-animated title, and a sibling CardGroup that owns
 // layout (stacked list, inline rows, or grid) plus the magnetic fluid hover
 // highlight that previews where a click will land.

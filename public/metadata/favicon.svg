@@ -5,5 +5,5 @@
       text { fill: #b3b3b3; }
     }
   </style>
-  <text x="16" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">FF</text>
+  <text x="16" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">N</text>
 </svg>

@@ -138,7 +138,7 @@ function FooterCallout({
       dismissible
       onDismiss={onDismiss}
       href="/docs/sidebar"
-      label="Sidebar is here — new in Fluid Functionalism"
+      label="Sidebar is here — new in Neftis"
       // The icon row drops the card's 60px floor and tightens its inset;
       // there's one line of text beside the icon, nothing to give room to.
       className={`${surface}${variant === 'inline' ? ' min-h-0 pl-2.5' : ''}`}
@@ -154,7 +154,7 @@ function FooterCallout({
       <CardHeader className={variant === 'banner' ? 'gap-0 pt-3' : 'gap-[2px] py-3'}>
         <CardTitle className="truncate">Sidebar is here</CardTitle>
         <CardDescription className="truncate text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)]">
-          New in Fluid Functionalism
+          New in Neftis
         </CardDescription>
       </CardHeader>
     </Card>
@@ -189,7 +189,7 @@ const CALLOUT_STACK: readonly {
     id: 'sidebar',
     icon: 'panel-left',
     title: 'Sidebar is here',
-    desc: 'New in Fluid Functionalism',
+    desc: 'New in Neftis',
   },
   { id: 'stars', icon: 'star', title: '500 stars', desc: 'Find the hidden mosaic' },
   { id: 'motion', icon: 'play', title: 'Motion guidelines', desc: 'Three spring tiers, one page' },
@@ -435,7 +435,7 @@ function popupConstLines(): string[] {
     `/* Sidebar-anchored menus: trigger width +10px, shifted -4px — items start`,
     `   at the trigger row's edge, icon slots land on the rows' leading axis,`,
     `   and the trailing check sits on the trigger chevron's axis.`,
-    `   Installable: npx shadcn add @fluid/sidebar-menu-grid */`,
+    `   Installable: npx shadcn add @neftis/sidebar-menu-grid */`,
     `const SIDEBAR_MENU_POPUP =`,
     `  "${SIDEBAR_MENU_POPUP}";`,
   ];
@@ -456,7 +456,7 @@ function userRowLines(horizontal: boolean, indent: string): string[] {
     `              action axis */}`,
     `          <img src="/avatar.png" alt="" width={20} height={20}`,
     `            className="-ml-0.5 -mr-0.5 size-5 shrink-0 rounded-full outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" />`,
-    `          <span className="min-w-0 truncate text-[13px] text-foreground">Micka Touillaud</span>`,
+    `          <span className="min-w-0 truncate text-[13px] text-foreground">Ok Computer Labs</span>`,
     `          <span className="ml-auto -mr-0.5 flex size-6 shrink-0 items-center justify-center">`,
     `            <ChevronsUpDownIcon size={16} strokeWidth={1.5} className="text-muted-foreground" />`,
     `          </span>`,
@@ -918,7 +918,7 @@ export function buildSidebarPlaygroundCode(o: PlayState): string {
       lines.push(
         `${calloutIndent}<Card size="compact" dismissible onDismiss={hide} href="/docs/sidebar"`,
       );
-      lines.push(`${calloutIndent}  label="Sidebar is here — new in Fluid Functionalism"`);
+      lines.push(`${calloutIndent}  label="Sidebar is here — new in Neftis"`);
       lines.push(
         `${calloutIndent}  className={\`rounded-xl overflow-hidden transition-[background-color,box-shadow] duration-80`,
       );
@@ -936,7 +936,7 @@ export function buildSidebarPlaygroundCode(o: PlayState): string {
       );
       lines.push(`${calloutIndent}    <CardTitle className="truncate">Sidebar is here</CardTitle>`);
       lines.push(
-        `${calloutIndent}    <CardDescription className="truncate text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)]">New in Fluid Functionalism</CardDescription>`,
+        `${calloutIndent}    <CardDescription className="truncate text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)]">New in Neftis</CardDescription>`,
       );
       lines.push(`${calloutIndent}  </CardHeader>`);
       lines.push(`${calloutIndent}</Card>`);
@@ -1431,10 +1431,10 @@ export function SidebarPlayground({ children }: PlaygroundProps) {
                 <div className={footerHorizontal ? 'flex items-center gap-1 pr-1.5' : 'contents'}>
                   {state.footerPrimary === 'dropdown' && (
                     <SidebarUserFooter
-                      name="Micka Touillaud"
+                      name="Ok Computer Labs"
                       avatar={
                         <Image
-                          src="/micka.png"
+                          src="/neftis-avatar.png"
                           alt=""
                           width={20}
                           height={20}

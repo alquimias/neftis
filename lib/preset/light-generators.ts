@@ -36,7 +36,7 @@ export const LIGHT_PRESET_GENERATORS: Record<string, PresetGenerator> = {
   s: {
     title: 'Sidebar (playground preset)',
     description:
-      'A sidebar generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+      'A sidebar generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
     files: (p) => generateSidebarPresetFiles(p as unknown as SidebarPreset),
     registryDeps: (p) => presetRegistryDeps(p as unknown as SidebarPreset),
     npmDeps: (p) => presetNpmDeps(p as unknown as SidebarPreset),

@@ -21,7 +21,7 @@ describe("the sweep's briefs", () => {
   it("each carry an install command for the live registry", () => {
     for (const b of briefs) {
       expect(b.install, b.id).not.toBeNull();
-      expect(b.install.url, b.id).toMatch(/^https:\/\/www\.fluidfunctionalism\.com\/r\//);
+      expect(b.install.url, b.id).toMatch(/^https:\/\/neftis\.okcomputer\.com\.co\/r\//);
       expect(b.install.command, b.id).toContain("--overwrite");
     }
   });
@@ -42,9 +42,9 @@ describe("the sweep's briefs", () => {
   });
 
   it("reads the install line out of a brief", () => {
-    expect(parseInstallCommand("Install:\nnpx shadcn@latest add https://www.fluidfunctionalism.com/r/badge.json --overwrite\nmore")).toEqual({
-      command: "npx shadcn@latest add https://www.fluidfunctionalism.com/r/badge.json --overwrite",
-      url: "https://www.fluidfunctionalism.com/r/badge.json",
+    expect(parseInstallCommand("Install:\nnpx shadcn@latest add https://neftis.okcomputer.com.co/r/badge.json --overwrite\nmore")).toEqual({
+      command: "npx shadcn@latest add https://neftis.okcomputer.com.co/r/badge.json --overwrite",
+      url: "https://neftis.okcomputer.com.co/r/badge.json",
     });
   });
 });

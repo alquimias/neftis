@@ -101,7 +101,7 @@ export const AUQ_DEFAULT_CODE = encodeAuqPreset({});
 export const AUQ_OPTION_QUESTIONS = [
   {
     id: 'role',
-    title: 'How do you plan to use Fluid Functionalism?',
+    title: 'How do you plan to use Neftis?',
     options: [
       {
         id: 'design',
@@ -131,7 +131,7 @@ export const AUQ_OPTION_QUESTIONS = [
   },
   {
     id: 'drew',
-    title: 'What drew you to Fluid Functionalism?',
+    title: 'What drew you to Neftis?',
     options: [
       {
         id: 'motion',
@@ -155,7 +155,7 @@ export const AUQ_OPTION_QUESTIONS = [
   },
   {
     id: 'recommend',
-    title: 'Would you recommend Fluid Functionalism to a teammate?',
+    title: 'Would you recommend Neftis to a teammate?',
     options: [
       {
         id: 'yes',

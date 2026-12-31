@@ -8,7 +8,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/shape-context.json"
+    "https://neftis.okcomputer.com.co/r/shape-context.json"
   ],
   "files": [
     {
@@ -17,7 +17,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
   "categories": [
     "components"
   ],

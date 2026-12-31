@@ -168,7 +168,7 @@ export const L2_ROWS = [
 ] as const;
 
 export const SECTION_LABELS = {
-  threads: ['fluid-functionalism', 'portfolio-site'],
+  threads: ['neftis', 'portfolio-site'],
   menu: ['Platform', 'Workspace'],
 } as const;
 

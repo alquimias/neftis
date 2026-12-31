@@ -125,7 +125,7 @@ function TagChips({ tags, wrap }: { tags: string[]; wrap: boolean }) {
   );
 }
 
-const INSTALL_URL = 'https://www.fluidfunctionalism.com/r';
+const INSTALL_URL = 'https://neftis.okcomputer.com.co/r';
 
 type Lines = DataTableLines;
 

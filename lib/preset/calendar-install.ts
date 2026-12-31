@@ -92,7 +92,7 @@ export function calendarPresetNpmDeps(_p: CalendarPreset): string[] {
 export const CALENDAR_PRESET_GENERATOR: PresetGenerator = {
   title: 'Calendar (playground preset)',
   description:
-    'A calendar generated from a fluidfunctionalism.com playground configuration: the exact variant you built, installable.',
+    'A calendar generated from a neftis.okcomputer.com.co playground configuration: the exact variant you built, installable.',
   files: (p) => generateCalendarPresetFiles(p as unknown as CalendarPreset),
   registryDeps: (p) => calendarPresetRegistryDeps(p as unknown as CalendarPreset),
   npmDeps: (p) => calendarPresetNpmDeps(p as unknown as CalendarPreset),

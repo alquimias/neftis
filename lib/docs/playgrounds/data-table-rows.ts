@@ -98,7 +98,7 @@ export function buildRows(): ComponentRow[] {
     // No em dash in the table (the house style): the catalog's older
     // descriptions still carry a few.
     summary: description.replace(/\s—\s/g, ': '),
-    website: `fluidfunctionalism.com/docs/${slug}`,
+    website: `neftis.okcomputer.com.co/docs/${slug}`,
     primitives: dual.has(slug) || flavoredSingle.has(slug) ? 'Radix + Base UI' : 'None',
     props: (API_REFERENCE[slug] ?? []).reduce((sum, table) => sum + table.props.length, 0),
     fluidHover: fluid.has(slug),
@@ -120,7 +120,7 @@ function partsOf(slug: string, name: string): ComponentRow[] | undefined {
     slug: `${slug}/${t.title}`,
     name: t.title,
     summary: `Part of ${name}.`,
-    website: `fluidfunctionalism.com/docs/${slug}`,
+    website: `neftis.okcomputer.com.co/docs/${slug}`,
     primitives,
     props: t.props.length,
     fluidHover,

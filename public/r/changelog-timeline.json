@@ -5,9 +5,9 @@
   "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/digit-pop-in.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/digit-pop-in.json"
   ],
   "files": [
     {
@@ -17,7 +17,7 @@
       "target": "components/auth/changelog-timeline.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#changelog-timeline.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#changelog-timeline.",
   "categories": [
     "blocks"
   ],

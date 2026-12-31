@@ -1,4 +1,4 @@
-const REPO = 'mickadesign/fluid-functionalism';
+const REPO = 'alquimias/neftis';
 
 /**
  * The repo's GitHub star count, or null when GitHub can't say. Server only:

@@ -23,7 +23,7 @@ import { run } from "../../evals/copy-prompts/util.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const REGISTRY_DIR = join(ROOT, "public/r");
-const LIVE = "https://www.fluidfunctionalism.com/r";
+const LIVE = "https://neftis.okcomputer.com.co/r";
 const BUILD_ENV = { NEXT_TELEMETRY_DISABLED: "1", NO_COLOR: "1", FORCE_COLOR: "0" };
 const ENV_PACKAGES = ["next", "react", "react-dom", "tailwindcss", "typescript"];
 

@@ -158,7 +158,7 @@ describe("committed build output (public/r)", () => {
     }
   }
 
-  it("every fluidfunctionalism.com dep URL points at a file that exists in public/r", () => {
+  it("every neftis.okcomputer.com.co dep URL points at a file that exists in public/r", () => {
     // This validates the artifact users actually install from: a dangling URL
     // here is a guaranteed `npx shadcn add` failure regardless of how it got in.
     for (const rel of outputFiles(outDir)) {
@@ -191,7 +191,7 @@ describe("committed build output (public/r)", () => {
   });
 
   it("every name in the served index resolves to a payload (/r/{name}.json)", () => {
-    // The @fluid namespace URL template, the shadcn MCP server and the public
+    // The @neftis namespace URL template, the shadcn MCP server and the public
     // registry's health check all fetch index names this way.
     const index = JSON.parse(readFileSync(join(outDir, "registry.json"), "utf-8"));
     for (const { name } of index.items) {
@@ -233,7 +233,7 @@ describe("shipped CSS variables reach installers", () => {
   //     (`[--btn-bg:...]` arbitrary properties, `"--icon-size": ...` style objects),
   //  3. the payload's own cssVars/css,
   //  4. the cssVars/css of any item reachable through its registryDependencies
-  //     chain (following the rewritten fluidfunctionalism.com URLs).
+  //     chain (following the rewritten neftis.okcomputer.com.co URLs).
   // Anything else is a variable that renders as `unset` in installer projects.
 
   // 1a. Tokens every shadcn/Tailwind v4 project defines in its own globals.css
@@ -337,7 +337,7 @@ describe("shipped imports reach installers", () => {
   // has don't count (a stock components/ui/button.tsx would satisfy the import
   // and quietly stand in for ours), except the stock shadcn items a payload
   // names on purpose: lib/utils.ts from the plain "utils" dep, and shadcn's
-  // unchanged Skeleton from "skeleton" (installed with @fluid/reveal).
+  // unchanged Skeleton from "skeleton" (installed with @neftis/reveal).
   //
   // The shadcn CLI (4.21: resolveFilePath, transformImport,
   // resolveModuleByProbablePath) resolves an import in three steps:

@@ -28,7 +28,7 @@ body:
     attributes:
       label: Install command
       description: The command you ran, or the Copy prompt you used.
-      placeholder: npx shadcn@latest add @fluid/base/dropdown --overwrite
+      placeholder: npx shadcn@latest add @neftis/base/dropdown --overwrite
     validations:
       required: true
   - type: textarea

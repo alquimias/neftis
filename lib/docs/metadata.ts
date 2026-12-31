@@ -16,7 +16,7 @@ export function docMetadata(slug?: string): Metadata {
   if (slug && !entry)
     throw new Error(`docMetadata: no doc page "${slug}" in lib/docs/components.ts`);
 
-  const title = `${entry?.name ?? 'Introduction'} · Fluid Functionalism`;
+  const title = `${entry?.name ?? 'Introduction'} · Neftis`;
   const description = entry ? plainDescription(entry.description) : INDEX_DESCRIPTION;
   const path = entry ? `/docs/${entry.slug}` : '/docs';
 

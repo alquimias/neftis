@@ -5,8 +5,8 @@
   "description": "A numbered argument in monospaced figures: the problems a reader recognizes, or the steps to get started. Separated by the rule above each item rather than by cards, so a row of 4 reads as one list.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

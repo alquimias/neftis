@@ -675,7 +675,7 @@ export function readStack(input = ".") {
   ];
 
   // Decisions are the one thing code cannot show; the skill keeps them, with
-  // consent, under a "Fluid Functionalism" heading in the project's agent notes.
+  // consent, under a "Neftis" heading in the project's agent notes.
   // In a monorepo those notes (and an earlier audit file) usually sit at the
   // repository root, above the app directory this reads.
   const above = ancestors(root);
@@ -685,10 +685,10 @@ export function readStack(input = ".") {
   for (const dir of noteDirs) {
     for (const name of ["AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md"]) {
       const text = readText(join(dir, name));
-      const m = text?.match(/^#+\s*Fluid Functionalism\b.*$/m);
+      const m = text?.match(/^#+\s*Neftis\b.*$/m);
       if (m) decisions.push(`${rel(join(dir, name))}:${lineOf(text, m.index)}`);
     }
-    for (const name of [".agents/fluid-functionalism.md", ".claude/fluid-functionalism.md"])
+    for (const name of [".agents/neftis.md", ".claude/neftis.md"])
       if (existsSync(join(dir, name))) legacy.push(rel(join(dir, name)));
   }
 
@@ -713,7 +713,7 @@ function report(s) {
   const rows = (label, items) => items.map((c, i) => `${(i ? "" : label).padEnd(10)}${mark(c.ok)} ${c.text}`);
   const names = (list) => (list.length ? list.join(", ") : "none");
   const lines = [
-    `Fluid Functionalism stack: ${s.root}`,
+    `Neftis stack: ${s.root}`,
     "Read fresh from the files cited. Nothing is cached or written.",
     "",
     `PROJECT   ${s.framework.name}; ${s.packageManager ?? "package manager unknown"}${s.typescript ? "; TypeScript" : ""}`,

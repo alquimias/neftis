@@ -4,7 +4,7 @@ An issue first, then a pull request that follows 5 rules.
 
 ## Start with an issue
 
-Open an issue before a pull request, so the direction is agreed before the work starts. There's a form for bugs and one for ideas. A security problem goes to a [private report](https://github.com/mickadesign/fluid-functionalism/security/advisories/new) instead (see [SECURITY.md](SECURITY.md)).
+Open an issue before a pull request, so the direction is agreed before the work starts. There's a form for bugs and one for ideas. A security problem goes to a [private report](https://github.com/alquimias/neftis/security/advisories/new) instead (see [SECURITY.md](SECURITY.md)).
 
 ## Set up
 

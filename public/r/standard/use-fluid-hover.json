@@ -5,7 +5,7 @@
   "description": "Standard hover: the same API as fluid hover, without the glide. The item under the pointer lights with a plain fill; nothing travels between items. Served as r/standard/use-fluid-hover.json.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -19,7 +19,7 @@
       "type": "registry:component"
     }
   ],
-  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
   "categories": [
     "hook"
   ],

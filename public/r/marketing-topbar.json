@@ -5,11 +5,11 @@
   "description": "The sticky 60px bar at the top of a landing page: the mark, up to 5 sections, a theme control and the 2 ways in. Below 900px the links collapse into a 44px menu button, through a media query rather than a resize listener.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json",
-    "https://www.fluidfunctionalism.com/r/marketing-cta.json",
-    "https://www.fluidfunctionalism.com/r/marketing-chip.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json",
+    "https://neftis.okcomputer.com.co/r/marketing-cta.json",
+    "https://neftis.okcomputer.com.co/r/marketing-chip.json"
   ],
   "files": [
     {

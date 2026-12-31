@@ -60,10 +60,10 @@ export function buildInstallPrompt({
   const lines: string[] = [];
   lines.push(
     system
-      ? `Add the ${name} system from Fluid Functionalism to my React app.`
+      ? `Add the ${name} system from Neftis to my React app.`
       : page
-        ? `Add the ${name} page from Fluid Functionalism to my React app.`
-        : `Add the ${name} component from Fluid Functionalism to my React app.`,
+        ? `Add the ${name} page from Neftis to my React app.`
+        : `Add the ${name} component from Neftis to my React app.`,
   );
   lines.push('');
   lines.push('Install (shadcn CLI, pulls the shared libs and npm dependencies on its own):');
@@ -144,7 +144,7 @@ export function buildPresetPrompt({
   const files = outline?.files ?? [];
 
   const lines: string[] = [];
-  lines.push(`Add the ${name} I configured on Fluid Functionalism to my React app.`);
+  lines.push(`Add the ${name} I configured on Neftis to my React app.`);
   lines.push('');
   lines.push(
     'Install (shadcn CLI, one block with the component, its shared libs, and npm dependencies):',
@@ -272,7 +272,7 @@ function headingLines(heading: StarterHeading): string[] {
 /** The settings in one sentence, word for word what the site's settings
  *  panel reads, so the prompt opens with what the visitor just read: "Start
  *  a new React app with a system theme, blue accents, Inter headings, sharp
- *  corners at default size, Fluid Functionalism icons and fluid hover, built
+ *  corners at default size, Neftis icons and fluid hover, built
  *  on Base UI." A Google font adds its weight after the headings. */
 export function starterSentence(
   settings: StarterSettings,
@@ -316,7 +316,7 @@ export function buildStarterPrompt(
   const lines: string[] = [];
   // A custom accent replaces the preset in words; the slug keeps the preset.
   lines.push(starterSentence(settings, heading, customAccent, hover));
-  lines.push('It runs Fluid Functionalism, every component installed and every system wired.');
+  lines.push('It runs Neftis, every component installed and every system wired.');
   lines.push('');
   lines.push('Run (shadcn CLI, Next.js template, asks nothing):');
   lines.push(starterCommand(settings, hover));
@@ -347,8 +347,8 @@ export function buildStarterPrompt(
   lines.push('- app/page.tsx: an app shell (sidebar and topbar) around a home screen to replace.');
   lines.push(
     settings.base === 'base'
-      ? '- components.json registers @fluid, so a later add is short: npx shadcn@latest add @fluid/base/<name> (drop base/ for components with one flavor).'
-      : '- components.json registers @fluid, so a later add is short: npx shadcn@latest add @fluid/<name>.',
+      ? '- components.json registers @neftis, so a later add is short: npx shadcn@latest add @neftis/base/<name> (drop base/ for components with one flavor).'
+      : '- components.json registers @neftis, so a later add is short: npx shadcn@latest add @neftis/<name>.',
   );
   lines.push('');
   lines.push(

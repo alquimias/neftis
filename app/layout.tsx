@@ -45,9 +45,9 @@ const geistSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.fluidfunctionalism.com'),
-  title: 'Fluid Functionalism',
-  description: 'Open Source UI components created by @micka_design',
+  metadataBase: new URL('https://neftis.okcomputer.com.co'),
+  title: 'Neftis',
+  description: 'Open Source UI components created by @okcomputerlabs',
   icons: {
     icon: [
       { url: '/metadata/favicon.svg', type: 'image/svg+xml' },
@@ -60,15 +60,15 @@ export const metadata: Metadata = {
   },
   manifest: '/metadata/site.webmanifest',
   openGraph: {
-    title: 'Fluid Functionalism',
-    description: 'Open Source UI components created by @micka_design',
+    title: 'Neftis',
+    description: 'Open Source UI components created by @okcomputerlabs',
     images: OG_IMAGES,
     videos: OG_VIDEOS,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fluid Functionalism',
-    description: 'Open Source UI components created by @micka_design',
+    title: 'Neftis',
+    description: 'Open Source UI components created by @okcomputerlabs',
     images: ['/metadata/og.png'],
   },
 };

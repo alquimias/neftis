@@ -352,7 +352,7 @@ const questions = [
   },
   {
     id: "drew",
-    title: "What drew you to Fluid Functionalism?",
+    title: "What drew you to Neftis?",
     layout: "stacked",
     allowOther: true,
     otherPlaceholder: "Something else? Tell us in a sentence…",
@@ -471,7 +471,7 @@ const questions = [
   },
   {
     id: "recommend",
-    title: "Would you recommend Fluid Functionalism to a teammate?",
+    title: "Would you recommend Neftis to a teammate?",
     layout: "stacked",
     skippable: false,
     options: [
@@ -565,7 +565,7 @@ const chipLeftCode = `const questions = [
   },
   {
     id: "recommend",
-    title: "Would you recommend Fluid Functionalism?",
+    title: "Would you recommend Neftis?",
     chipPosition: "left",
     skippable: false,
     options: [
@@ -846,7 +846,7 @@ const stackedQuestions: AskUserQuestion[] = [
   },
   {
     id: 'drew',
-    title: 'What drew you to Fluid Functionalism?',
+    title: 'What drew you to Neftis?',
     layout: 'stacked',
     allowOther: true,
     otherPlaceholder: 'Something else? Tell us in a sentence…',
@@ -965,7 +965,7 @@ const stackedQuestions: AskUserQuestion[] = [
   },
   {
     id: 'recommend',
-    title: 'Would you recommend Fluid Functionalism to a teammate?',
+    title: 'Would you recommend Neftis to a teammate?',
     layout: 'stacked',
     skippable: false,
     options: [
@@ -1055,7 +1055,7 @@ const chipLeftQuestions: AskUserQuestion[] = [
   },
   {
     id: 'recommend',
-    title: 'Would you recommend Fluid Functionalism?',
+    title: 'Would you recommend Neftis?',
     chipPosition: 'left',
     skippable: false,
     options: [

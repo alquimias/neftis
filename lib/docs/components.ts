@@ -147,7 +147,7 @@ export const componentEntries: ComponentEntry[] = [
     slug: 'card',
     name: 'Card',
     description:
-      "shadcn's compositional card, dressed in Fluid Functionalism — stacked, inline, and grid layouts, borderless dividers, and 2-D fluid hover.",
+      "shadcn's compositional card, dressed in Neftis — stacked, inline, and grid layouts, borderless dividers, and 2-D fluid hover.",
     gridSize: 'medium',
   },
   {

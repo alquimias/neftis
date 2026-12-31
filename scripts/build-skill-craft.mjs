@@ -1,4 +1,4 @@
-// Generates skills/fluid-functionalism/references/craft.md from the craft
+// Generates skills/neftis/references/craft.md from the craft
 // arrays in lib/docs/prompt-entries.ts. The skill is the one place the craft
 // ships: Copy-prompt briefs carry install, usage, and props, and point here.
 // Run after editing any craft entry:  node scripts/build-skill-craft.mjs
@@ -12,7 +12,7 @@ const outFlag = process.argv.indexOf('--out');
 const OUT =
   outFlag !== -1
     ? process.argv[outFlag + 1]
-    : fileURLToPath(new URL('../skills/fluid-functionalism/references/craft.md', import.meta.url));
+    : fileURLToPath(new URL('../skills/neftis/references/craft.md', import.meta.url));
 
 // Section order: the eight systems first (one adopted system lifts every
 // surface), then components alphabetically. Display names match the docs.
@@ -132,7 +132,7 @@ function craftOf(slug) {
 }
 
 const lines = [
-  '# Fluid Functionalism — per-component craft',
+  '# Neftis — per-component craft',
   '',
   '<!-- GENERATED from lib/docs/prompt-entries.ts by scripts/build-skill-craft.mjs.',
   '     Do not edit by hand: change the craft entry there and regenerate. -->',
@@ -142,7 +142,7 @@ const lines = [
   'before composing with, wrapping, extending, or imitating that component:',
   'these are constraints to compose around, not suggestions. The installed',
   'source (and its comments) remains the final word; the live demos are at',
-  '`https://www.fluidfunctionalism.com/docs/<slug>`.',
+  '`https://neftis.okcomputer.com.co/docs/<slug>`.',
   '',
   'Systems first — their craft applies across every component below.',
   '',

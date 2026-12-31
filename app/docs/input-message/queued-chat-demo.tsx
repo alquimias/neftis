@@ -226,7 +226,7 @@ export function QueuedChatDemo({
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch('/micka.png')
+      fetch('/neftis-avatar.png')
         .then((r) => r.blob())
         .then((b) => new File([b], 'photo.png', { type: b.type || 'image/png' })),
       fetch('/design-notes.pdf')

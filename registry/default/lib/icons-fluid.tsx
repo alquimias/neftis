@@ -12,7 +12,7 @@
 //
 // These 68 icons are the free core of Fluid Icons. The full set,
 // and a skill that draws new icons in the same style, are at
-// https://icons.fluidfunctionalism.com
+// https://icons.neftis.okcomputer.com.co
 //
 // Generated from the icon set's source. Edit there, not here.
 // ---------------------------------------------------------------------------

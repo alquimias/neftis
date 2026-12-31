@@ -48,7 +48,7 @@ function placeholderIdentity(signature: string): string {
           ),
       )
       .join('\n')
-      .replaceAll('Micka Touillaud', 'PERSON')
+      .replaceAll('Ok Computer Labs', 'PERSON')
       .replaceAll('Jane Doe', 'PERSON')
       // The callouts announce the site's own news; an install's are sample
       // announcements to replace.
@@ -58,7 +58,7 @@ function placeholderIdentity(signature: string): string {
         '"CALLOUT TITLE"',
       )
       .replace(
-        /"(New in Fluid Functionalism|Find the hidden mosaic|Three spring tiers, one page|Longer context, faster agents|Owner, editor, viewer|Follows your system)"/g,
+        /"(New in Neftis|Find the hidden mosaic|Three spring tiers, one page|Longer context, faster agents|Owner, editor, viewer|Follows your system)"/g,
         '"CALLOUT TEXT"',
       )
   );

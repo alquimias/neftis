@@ -245,7 +245,7 @@ function DemoPageInner() {
               className="text-site-display text-foreground leading-none"
               style={{ fontVariationSettings: fontWeights.bold }}
             >
-              Fluid Functionalism
+              Neftis
             </h1>
             <p className="text-site-body text-muted-foreground">
               Refined UI components with satisfying hover.

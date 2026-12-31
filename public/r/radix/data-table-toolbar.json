@@ -9,14 +9,14 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/radix/data-table.json",
-    "https://www.fluidfunctionalism.com/r/radix/button.json",
-    "https://www.fluidfunctionalism.com/r/radix/tabs.json",
-    "https://www.fluidfunctionalism.com/r/radix/tooltip.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/radix/data-table.json",
+    "https://neftis.okcomputer.com.co/r/radix/button.json",
+    "https://neftis.okcomputer.com.co/r/radix/tabs.json",
+    "https://neftis.okcomputer.com.co/r/radix/tooltip.json"
   ],
   "files": [
     {

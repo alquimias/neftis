@@ -1,6 +1,6 @@
 # Copy-prompt sweep
 
-A weekly check that each doc page's Copy prompt still gets a component working when someone pastes it into Claude Code, Cursor or Codex, with no Fluid Functionalism skill installed.
+A weekly check that each doc page's Copy prompt still gets a component working when someone pastes it into Claude Code, Cursor or Codex, with no Neftis skill installed.
 
 ## What one run does
 

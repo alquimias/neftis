@@ -163,7 +163,7 @@ function DialogPreview() {
 /**
  * Static-open dropdown markup — replicates shadcn's DropdownMenu open state
  * inline (no Portal) so it stays inside the .shadcn-theme scope and visibly
- * compares to the always-visible Fluid Functionalism dropdown.
+ * compares to the always-visible Neftis dropdown.
  */
 const dropdownLucideIcons: Record<string, LucideIcon> = {
   circle: Circle,

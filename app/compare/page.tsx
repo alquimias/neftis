@@ -17,7 +17,7 @@ import { Tooltip, TooltipGroup } from '#registry/radix/tooltip';
 import './shadcn-theme.css';
 
 // Mirrors the slide order on /demo. Components without a shadcn equivalent
-// (or without a Fluid Functionalism preview) are skipped at runtime.
+// (or without a Neftis preview) are skipped at runtime.
 const SLIDE_ORDER = [
   'dropdown',
   'checkbox-group',
@@ -150,7 +150,7 @@ function ComparePageInner() {
               className="text-site-display text-foreground leading-none"
               style={{ fontVariationSettings: fontWeights.bold }}
             >
-              Shadcn VS Fluid Functionalism
+              Shadcn VS Neftis
             </h1>
             <p className="text-site-body text-muted-foreground">
               Hover the difference, side by side

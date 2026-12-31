@@ -8,7 +8,7 @@ import registryManifest from '#registry.json';
 
 const depUrl = buildDepResolver(registryManifest.items);
 const closure = fluidHoverClosure(registryManifest.items);
-const SITE = 'https://www.fluidfunctionalism.com';
+const SITE = 'https://neftis.okcomputer.com.co';
 
 // A preset code is a deterministic, stateless encoding of a playground
 // configuration (see lib/preset/codec.ts) — the response is immutable.

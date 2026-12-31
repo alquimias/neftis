@@ -5,8 +5,8 @@
   "description": "A vertical record of dated entries joined by a hairline: a date, a title, an optional description and note, and a marker that can flag the entry in force today. It reports and takes no hover or motion; every value arrives formatted, so the page keeps the data.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {

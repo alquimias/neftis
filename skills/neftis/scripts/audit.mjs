@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measure a running page against Fluid Functionalism's invariants.
+// Measure a running page against Neftis's invariants.
 //
 // The stack audit reads source, and source cannot answer the questions most
 // FF advice turns on: whether a list's hover glides or blinks off between
@@ -454,7 +454,7 @@ async function measure(browser, url, width, { pointer, lists }) {
 }
 
 function report(url, results) {
-  const lines = [`Fluid Functionalism audit — ${url}`, ""];
+  const lines = [`Neftis audit — ${url}`, ""];
   for (const r of results) {
     lines.push(`── ${r.width}px ${"─".repeat(50)}`);
     if (r.hover) {

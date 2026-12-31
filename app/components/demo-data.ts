@@ -10,13 +10,13 @@ import type { IconName } from '#lib/icon-context';
  * own structure and styling.
  *
  * Where the two libraries name variants differently, entries carry both
- * (e.g. `variant` for Fluid Functionalism, `shadcnVariant` for shadcn/ui).
+ * (e.g. `variant` for Neftis, `shadcnVariant` for shadcn/ui).
  */
 
 export const ACCORDION_ITEMS = [
   {
     value: 'item-1',
-    title: 'What is Fluid Functionalism?',
+    title: 'What is Neftis?',
     content:
       'A design philosophy where every animation serves a functional purpose — motion is information, not decoration.',
   },
@@ -97,7 +97,7 @@ export const INPUT_FIELDS: readonly {
   {
     key: 'website',
     label: 'Website',
-    placeholder: 'fluidfunctionalism.com',
+    placeholder: 'neftis.okcomputer.com.co',
     icon: 'globe',
   },
 ];

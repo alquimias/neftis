@@ -84,7 +84,7 @@ export async function listBriefs(root = ROOT) {
         system: systems.has(slug),
         prompt,
         install: parseInstallCommand(prompt),
-        docsUrl: `https://www.fluidfunctionalism.com/docs/${slug}`,
+        docsUrl: `https://neftis.okcomputer.com.co/docs/${slug}`,
       });
     }
   }
@@ -110,7 +110,7 @@ export async function listBriefs(root = ROOT) {
         system: false,
         prompt,
         install: parseInstallCommand(prompt),
-        docsUrl: `https://www.fluidfunctionalism.com${def.docsPath}?preset=${code}`,
+        docsUrl: `https://neftis.okcomputer.com.co${def.docsPath}?preset=${code}`,
         // How the no-agent run shows the block the way the brief says to:
         // import its component and render it, or open the route it ships.
         render: presetRender(files),

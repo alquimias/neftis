@@ -24,7 +24,7 @@ export const iconLibraryLabels: Record<IconLibrary, string> = {
   phosphor: "Phosphor",
   hugeicons: "HugeIcons",
   untitledui: "Untitled UI",
-  fluid: "Fluid Functionalism",
+  fluid: "Neftis",
 };
 
 // ── Unified Map ─────────────────────────────────────────────

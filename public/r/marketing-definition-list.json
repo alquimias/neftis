@@ -5,8 +5,8 @@
   "description": "A short table of claims as a real definition list: one word, then the line it means, separated by rules. The densest way a landing page can make 3 promises.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

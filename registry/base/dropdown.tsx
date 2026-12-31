@@ -525,7 +525,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     // click activation. The row's handler goes on the primitive as onClick:
     // Enter/Space call that prop directly and dispatch no DOM click, so an
     // onClick on the render div would only hear the mouse. The render div
-    // carries the Fluid Functionalism visuals and the fluid-hover registration.
+    // carries the Neftis visuals and the fluid-hover registration.
     const renderMenuItem = useCallback(
       ({
         radio,

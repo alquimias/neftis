@@ -5,8 +5,8 @@
   "description": "The questions a reader needs answered before they sign up, on native details and summary: 56px targets, a 17px question, a plus that does not spin, and answers Ctrl+F can find while closed.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

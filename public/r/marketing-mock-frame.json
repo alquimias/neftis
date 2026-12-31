@@ -5,10 +5,10 @@
   "description": "The frame a landing page draws the product inside, with the bars, rows, tiles, columns and board that go in it. Set in the app's type scale, labeled as one image for assistive technology, and scrolling inside itself on a narrow screen so the page never overflows sideways.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {

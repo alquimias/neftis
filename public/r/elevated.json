@@ -4,10 +4,10 @@
   "title": "Elevated",
   "description": "Elevation primitive. Wraps the read-substrate / compute-level / apply-classes / re-provide-context pattern into one component. Pulls in the surface theme tokens, substrate context, and class lookup so a single install drops in the whole elevation system.",
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/surfaces.json",
+    "https://neftis.okcomputer.com.co/r/surfaces.json",
     "utils",
-    "https://www.fluidfunctionalism.com/r/surface-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-classes.json"
+    "https://neftis.okcomputer.com.co/r/surface-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-classes.json"
   ],
   "files": [
     {
@@ -16,7 +16,7 @@
       "type": "registry:lib"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#surfaces.",
   "categories": [
     "lib"
   ],

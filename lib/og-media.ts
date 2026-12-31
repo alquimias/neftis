@@ -8,7 +8,7 @@ export const OG_IMAGES = [{ url: '/metadata/og.png', width: 2400, height: 1260 }
 // prints video URLs as written, and crawlers need the full URL. MP4 first:
 // most unfurlers take the first og:video and only play H.264. The image
 // stays the poster for every platform that ignores og:video.
-const OG_VIDEO_BASE = 'https://www.fluidfunctionalism.com/metadata/og';
+const OG_VIDEO_BASE = 'https://neftis.okcomputer.com.co/metadata/og';
 
 export const OG_VIDEOS = (
   [

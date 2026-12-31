@@ -6,16 +6,16 @@ import { ChangelogView, type ReleaseView } from '#app/changelog/changelog-view';
 import { OG_IMAGES, OG_VIDEOS } from '#lib/og-media';
 
 const DESCRIPTION =
-  'Every change to Fluid Functionalism, month by month. A release lands on the first Friday.';
+  'Every change to Neftis, month by month. A release lands on the first Friday.';
 
 export const metadata: Metadata = {
-  title: 'Changelog · Fluid Functionalism',
+  title: 'Changelog · Neftis',
   description: DESCRIPTION,
   // Agents find the Markdown version from the page's <head>.
   alternates: { canonical: '/changelog', types: { 'text/markdown': '/changelog.md' } },
   // Replaced wholesale, not merged, over the root layout's: repeat the card.
   openGraph: {
-    title: 'Changelog · Fluid Functionalism',
+    title: 'Changelog · Neftis',
     description: DESCRIPTION,
     images: OG_IMAGES,
     videos: OG_VIDEOS,

@@ -139,7 +139,7 @@ describe("documented imports match where the registry installs each file", () =>
   const sources = [
     ...walk("app"),
     ...walk("lib/docs"),
-    ...walk("skills/fluid-functionalism"),
+    ...walk("skills/neftis"),
   ].filter((rel) => /\.(tsx?|md)$/.test(rel));
 
   it("every documented @/ import of a registry file uses its installed path", () => {

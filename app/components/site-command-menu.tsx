@@ -66,7 +66,7 @@ import { ACCENT_ORDER, ACCENT_PRESETS, accentCss } from '#lib/accent';
 // last pages visited listed first.
 // ---------------------------------------------------------------------------
 
-const GITHUB_URL = 'https://github.com/mickadesign/fluid-functionalism';
+const GITHUB_URL = 'https://github.com/alquimias/neftis';
 const RECENT_KEY = 'ff:command-menu-recent';
 const RECENT_MAX = 3;
 
@@ -465,7 +465,7 @@ export function SiteCommandMenu() {
         kind: 'action' as const,
         value: 'action:github',
         label: 'Open on GitHub',
-        description: 'mickadesign/fluid-functionalism',
+        description: 'alquimias/neftis',
         icon: icons.link,
         keywords: ['source', 'star', 'repository'],
         group: 'Actions',

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Upgrade check: compares every installed Fluid Functionalism file with the
+// Upgrade check: compares every installed Neftis file with the
 // item the registry ships today, in the project's flavor, and says which
 // ones differ. It writes nothing; the agent reads the differences, the
 // changelog, and the user's edits, then decides what to re-install.
@@ -20,8 +20,8 @@ import { basename, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readStack } from "./stack.mjs";
 
-export const REGISTRY = "https://www.fluidfunctionalism.com/r";
-export const CHANGELOG = "https://www.fluidfunctionalism.com/changelog.md";
+export const REGISTRY = "https://neftis.okcomputer.com.co/r";
+export const CHANGELOG = "https://neftis.okcomputer.com.co/changelog.md";
 
 const isRemote = (registry) => /^https?:\/\//.test(registry);
 
@@ -201,7 +201,7 @@ function report(check) {
   const reinstall = [...new Map(differs.map((r) => [r.url, r])).values()];
   const installedNames = new Set(check.results.map((r) => r.name));
   const lines = [
-    `Fluid Functionalism upgrade check: ${check.root}`,
+    `Neftis upgrade check: ${check.root}`,
     `Compared with ${check.registry}. Nothing is written.`,
     "",
     `FLAVOR    ${check.flavor.flavor}: ${check.flavor.reason}`,
@@ -262,7 +262,7 @@ if (process.argv[1] && isMain()) {
     else if (diffName) {
       // By name, or by path when two folders hold a file of that name.
       const matches = check.results.filter((x) => x.name === diffName || x.path === diffName);
-      if (!matches.length) throw new Error(`${diffName} is not an installed Fluid Functionalism file here.`);
+      if (!matches.length) throw new Error(`${diffName} is not an installed Neftis file here.`);
       console.log(
         matches
           .map((r) => (r.status === "differs" ? `${r.path} (-) against ${r.url} (+)\n\n${r.diff}` : `${r.path}: ${r.status}`))

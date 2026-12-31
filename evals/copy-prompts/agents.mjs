@@ -1,7 +1,7 @@
 // The coding agents the sweep drives, each in its headless mode, with the
 // brief as the whole prompt. Each runs in a throwaway copy of the project
 // with permission to edit files and run commands, since that is how people
-// use a pasted brief. None of them gets the Fluid Functionalism skill: this
+// use a pasted brief. None of them gets the Neftis skill: this
 // sweep measures the brief on its own.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";

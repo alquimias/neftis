@@ -5,10 +5,10 @@
   "description": "One plan in a row of them, in a fixed reading order: who it is for, what it costs, what is in it, how to start. The recommended plan is made of a brand edge, a brand wash and a chip at once, and the price can stay a placeholder until the number is real.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/marketing-chip.json",
-    "https://www.fluidfunctionalism.com/r/marketing-placeholder.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/marketing-chip.json",
+    "https://neftis.okcomputer.com.co/r/marketing-placeholder.json"
   ],
   "files": [
     {

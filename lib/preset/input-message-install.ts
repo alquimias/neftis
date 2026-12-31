@@ -385,7 +385,7 @@ function pageFile(p: InputMessagePreset): string {
   if (p.shape !== 'rounded') l.push(`import { ShapeProvider } from "#lib/shape-context";`);
   if (p.size === 'compact') l.push(`import { SizeProvider } from "#lib/size-context";`);
   l.push(``);
-  l.push(`// Generated from a fluidfunctionalism.com playground preset.`);
+  l.push(`// Generated from a neftis.okcomputer.com.co playground preset.`);
   l.push(`// The flex row hands the composer stage its height; the composer floats`);
   l.push(`// over the transcript inside it.`);
   l.push(``);
@@ -451,7 +451,7 @@ export function inputMessagePresetNpmDeps(_p: InputMessagePreset): string[] {
 export const INPUT_MESSAGE_PRESET_GENERATOR: PresetGenerator = {
   title: 'InputMessage (playground preset)',
   description:
-    'A chat composer generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+    'A chat composer generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
   files: (p) => generateInputMessagePresetFiles(p as unknown as InputMessagePreset),
   registryDeps: (p) => inputMessagePresetRegistryDeps(p as unknown as InputMessagePreset),
   npmDeps: (p) => inputMessagePresetNpmDeps(p as unknown as InputMessagePreset),

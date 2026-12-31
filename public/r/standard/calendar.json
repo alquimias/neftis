@@ -10,19 +10,19 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/omit.json",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/popup.json",
-    "https://www.fluidfunctionalism.com/r/use-keyboard-nav-gate.json",
-    "https://www.fluidfunctionalism.com/r/standard/use-fluid-hover.json",
-    "https://www.fluidfunctionalism.com/r/button.json",
-    "https://www.fluidfunctionalism.com/r/tooltip.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/omit.json",
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/popup.json",
+    "https://neftis.okcomputer.com.co/r/use-keyboard-nav-gate.json",
+    "https://neftis.okcomputer.com.co/r/standard/use-fluid-hover.json",
+    "https://neftis.okcomputer.com.co/r/button.json",
+    "https://neftis.okcomputer.com.co/r/tooltip.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {
@@ -31,7 +31,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#calendar.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#calendar.",
   "categories": [
     "components"
   ],

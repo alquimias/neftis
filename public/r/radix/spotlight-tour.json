@@ -10,10 +10,10 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/radix/button.json",
-    "https://www.fluidfunctionalism.com/r/carousel-dots.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/radix/button.json",
+    "https://neftis.okcomputer.com.co/r/carousel-dots.json"
   ],
   "files": [
     {

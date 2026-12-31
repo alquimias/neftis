@@ -9,21 +9,21 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/calendar.json",
+    "https://neftis.okcomputer.com.co/r/calendar.json",
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-classes.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/elevated.json",
-    "https://www.fluidfunctionalism.com/r/popup.json",
-    "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
-    "https://www.fluidfunctionalism.com/r/scroll-area.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-classes.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/elevated.json",
+    "https://neftis.okcomputer.com.co/r/popup.json",
+    "https://neftis.okcomputer.com.co/r/use-fluid-hover.json",
+    "https://neftis.okcomputer.com.co/r/scroll-area.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {
@@ -39,7 +39,7 @@
       "target": "components/ui/date-picker-core.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-picker.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#date-picker.",
   "categories": [
     "components"
   ],

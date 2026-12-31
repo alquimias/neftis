@@ -236,7 +236,7 @@ export default function CompareBasesPage() {
           className="text-6xl leading-[1.1] text-foreground"
           style={{ fontVariationSettings: fontWeights.bold }}
         >
-          Fluid Functionalism
+          Neftis
         </h1>
         <p
           // The 60px hero is a marketing stage outside the 5 styles on
@@ -621,7 +621,7 @@ export default function CompareBasesPage() {
         <AskUserQuestions
           questions={[
             {
-              title: 'How will you use Fluid Functionalism?',
+              title: 'How will you use Neftis?',
               options: [
                 { title: 'Design system' },
                 { title: 'Product UI' },

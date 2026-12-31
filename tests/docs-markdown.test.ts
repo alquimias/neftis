@@ -62,9 +62,9 @@ describe('page Markdown', () => {
     const entry = MARKDOWN_PAGES.find((p) => p.slug === slug)!;
     expect(md.startsWith(`# ${entry.name}\n`)).toBe(true);
     expect(md).toMatch(
-      /npx shadcn@latest add https:\/\/www\.fluidfunctionalism\.com\/r\/[a-z-]+\.json --overwrite/,
+      /npx shadcn@latest add https:\/\/neftis\.okcomputer\.com\.co\/r\/[a-z-]+\.json --overwrite/,
     );
-    expect(md).toContain(`https://www.fluidfunctionalism.com/docs/${slug}`);
+    expect(md).toContain(`https://neftis.okcomputer.com.co/docs/${slug}`);
     const usage = PROMPT_ENTRIES[slug]?.usage;
     if (usage) expect(md).toContain(usage.trim());
     for (const table of API_REFERENCE[slug] ?? []) {
@@ -102,7 +102,7 @@ describe('page Markdown', () => {
 
   it.each(pages)('%s: the craft link lands on an anchor in craft.md', (slug) => {
     const craft = readFileSync(
-      join(root, 'skills/fluid-functionalism/references/craft.md'),
+      join(root, 'skills/neftis/references/craft.md'),
       'utf8',
     );
     expect(docMarkdown(slug)).toContain(`craft.md#${slug}`);
@@ -110,7 +110,7 @@ describe('page Markdown', () => {
   });
 
   it('the skill page installs the skill', () => {
-    expect(docMarkdown('skill')).toContain('npx skills add mickadesign/fluid-functionalism');
+    expect(docMarkdown('skill')).toContain('npx skills add alquimias/neftis');
   });
 
   it('unknown slugs have no Markdown', () => {
@@ -122,7 +122,7 @@ describe('llms.txt', () => {
   const txt = llmsTxt();
 
   it('follows the llms.txt shape: H1, summary quote, sections of links', () => {
-    expect(txt.startsWith('# Fluid Functionalism\n\n> ')).toBe(true);
+    expect(txt.startsWith('# Neftis\n\n> ')).toBe(true);
     expect(txt).toContain('\n## Components\n');
     expect(txt).toContain('\n## Compounds\n');
     expect(txt).toContain('\n## Pages\n');
@@ -137,7 +137,7 @@ describe('llms.txt', () => {
   });
 
   it('points agents at the changelog, where updates and migrations live', () => {
-    expect(txt).toContain('https://www.fluidfunctionalism.com/changelog.md');
+    expect(txt).toContain('https://neftis.okcomputer.com.co/changelog.md');
   });
 
   it('follows the tone of voice: no em dashes', () => {
@@ -176,7 +176,7 @@ describe('llms.txt', () => {
 describe('metadata', () => {
   it('gives each page its own title, canonical and Markdown alternate', () => {
     const meta = docMetadata('button');
-    expect(meta.title).toBe('Button · Fluid Functionalism');
+    expect(meta.title).toBe('Button · Neftis');
     expect(meta.alternates?.canonical).toBe('/docs/button');
     expect(meta.alternates?.types).toEqual({ 'text/markdown': '/docs/button.md' });
   });

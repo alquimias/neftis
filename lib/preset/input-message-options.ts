@@ -89,10 +89,10 @@ export const INPUT_MESSAGE_PRESET_FIELDS: readonly PresetField[] = [
 // ── Demo content, shared by the playground preview and both generators ──────
 
 export const IM_SUGGESTIONS: string[] = [
-  'What is Fluid Functionalism about?',
-  'How does Micka tune the springs behind these animations?',
+  'What is Neftis about?',
+  'How does the team tune the springs behind these animations?',
   'Install the InputMessage component in my project',
-  'Draft a short thank-you note to Micka for the library',
+  'Draft a short thank-you note to the team for the library',
 ];
 
 export const IM_PLACEHOLDER_PROMPT = 'Why is every other input box so stiff?';

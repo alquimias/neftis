@@ -5,10 +5,10 @@
   "description": "The two pieces a module dashboard repeats under its stat cards: DashboardPanel, an outlined card with a title, a line of context and one action, and ShareList, parts of a whole ranked with their value and a bar for their share. Values arrive formatted; the block takes no data logic.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/standard/card.json",
-    "https://www.fluidfunctionalism.com/r/base/progress.json"
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/standard/card.json",
+    "https://neftis.okcomputer.com.co/r/base/progress.json"
   ],
   "files": [
     {

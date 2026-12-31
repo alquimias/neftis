@@ -8,14 +8,14 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/tooltip.json",
-    "https://www.fluidfunctionalism.com/r/file-thumbnail.json",
-    "https://www.fluidfunctionalism.com/r/standard/input-message.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/tooltip.json",
+    "https://neftis.okcomputer.com.co/r/file-thumbnail.json",
+    "https://neftis.okcomputer.com.co/r/standard/input-message.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {
@@ -25,7 +25,7 @@
       "target": "components/queued-stack.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#queued-stack.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#queued-stack.",
   "categories": [
     "blocks"
   ],

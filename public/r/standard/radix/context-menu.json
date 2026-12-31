@@ -6,8 +6,8 @@
   "dependencies": [],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/standard/radix/dropdown.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json"
+    "https://neftis.okcomputer.com.co/r/standard/radix/dropdown.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json"
   ],
   "files": [
     {
@@ -16,7 +16,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/context-menu.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/context-menu.",
   "categories": [
     "components"
   ],

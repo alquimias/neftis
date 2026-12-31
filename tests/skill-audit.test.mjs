@@ -1,11 +1,11 @@
-// The fluid-functionalism skill's audit script measures a running page against
+// The neftis skill's audit script measures a running page against
 // FF's invariants. Its token sets are hand-copied from the registry, so the
 // drift guards here fail when the registry moves and the audit does not — an
 // audit judging pages against last year's tokens would flag correct FF code.
 //
 // The end-to-end checks need a browser, which CI does not have. Run them
 // locally with the script's dependency installed:
-//   (cd skills/fluid-functionalism/scripts && npm install)
+//   (cd skills/neftis/scripts && npm install)
 //   FF_AUDIT_E2E=1 npx vitest run tests/skill-audit.test.mjs
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -20,7 +20,7 @@ import {
   isOnLadder,
   isOnToken,
   parseDurations,
-} from "../skills/fluid-functionalism/scripts/audit.mjs";
+} from "../skills/neftis/scripts/audit.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -73,7 +73,7 @@ describe("audit tokens match the registry", () => {
     for (const ms of routine) {
       expect(
         DURATION_TOKENS_MS,
-        `registry/ uses duration-${ms} routinely; add ${ms} to DURATION_TOKENS_MS in skills/fluid-functionalism/scripts/audit.mjs`,
+        `registry/ uses duration-${ms} routinely; add ${ms} to DURATION_TOKENS_MS in skills/neftis/scripts/audit.mjs`,
       ).toContain(ms);
     }
   });
@@ -94,7 +94,7 @@ const audit = (url) => {
   const out = join(mkdtempSync(join(tmpdir(), "ff-audit-")), "audit.json");
   execFileSync(
     "node",
-    [join(root, "skills/fluid-functionalism/scripts/audit.mjs"), url, "--widths", "1280", "--json", out],
+    [join(root, "skills/neftis/scripts/audit.mjs"), url, "--widths", "1280", "--json", out],
     { stdio: "pipe", timeout: 120_000 },
   );
   return JSON.parse(readFileSync(out, "utf8")).results[0];

@@ -182,7 +182,7 @@ export function cardPresetNpmDeps(_p: CardPreset): string[] {
 export const CARD_PRESET_GENERATOR: PresetGenerator = {
   title: 'Card (playground preset)',
   description:
-    'A card group generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+    'A card group generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
   files: (p) => generateCardPresetFiles(p as unknown as CardPreset),
   registryDeps: (p) => cardPresetRegistryDeps(p as unknown as CardPreset),
   npmDeps: (p) => cardPresetNpmDeps(p as unknown as CardPreset),

@@ -1,0 +1,9 @@
+{
+  "name": "neftis-audit",
+  "private": true,
+  "type": "module",
+  "description": "Measures a running page against Neftis's invariants. Point it at a route on your dev server.",
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

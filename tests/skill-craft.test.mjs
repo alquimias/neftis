@@ -14,11 +14,11 @@ import { SECTIONS } from "../scripts/build-skill-craft.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const entriesSrc = readFileSync(join(root, "lib/docs/prompt-entries.ts"), "utf8");
 const catalogSrc = readFileSync(
-  join(root, "skills/fluid-functionalism/references/components.md"),
+  join(root, "skills/neftis/references/components.md"),
   "utf8",
 );
 const craftSrc = readFileSync(
-  join(root, "skills/fluid-functionalism/references/craft.md"),
+  join(root, "skills/neftis/references/craft.md"),
   "utf8",
 );
 
@@ -103,12 +103,12 @@ describe("the skill's craft reference", () => {
     execFileSync("node", [join(root, "scripts/build-skill-craft.mjs"), "--out", out]);
     const fresh = readFileSync(out, "utf8");
     const committed = readFileSync(
-      join(root, "skills/fluid-functionalism/references/craft.md"),
+      join(root, "skills/neftis/references/craft.md"),
       "utf8",
     );
     expect(
       committed,
-      "skills/fluid-functionalism/references/craft.md is stale — run `node scripts/build-skill-craft.mjs` and commit it",
+      "skills/neftis/references/craft.md is stale — run `node scripts/build-skill-craft.mjs` and commit it",
     ).toBe(fresh);
   });
 });

@@ -90,7 +90,7 @@ const BLOCKS: [tag: 'h1' | 'h2' | 'h3' | 'p', text: string][] = [
   ['h3', 'Hover'],
   [
     'p',
-    '1 highlight glides from row to row under your pointer, like in every list of Fluid Functionalism.',
+    '1 highlight glides from row to row under your pointer, like in every list of Neftis.',
   ],
   ['h2', 'Long pages'],
   [
@@ -102,7 +102,7 @@ const BLOCKS: [tag: 'h1' | 'h2' | 'h3' | 'p', text: string][] = [
     'p',
     '<code>useHeadings</code> reads them off the page as you type. Rename this one and its bar follows on the same keystroke.',
   ],
-  ['h2', 'Fluid Functionalism'],
+  ['h2', 'Neftis'],
   [
     'p',
     'A library of components where every change moves in a way that explains it. This one installs with 1 command and brings its springs along.',

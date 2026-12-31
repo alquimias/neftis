@@ -206,7 +206,7 @@ function DocumentBody() {
     <div className="flex flex-col gap-5">
       <p className="text-[15px] leading-6 text-muted-foreground">
         The single source of truth for what we&rsquo;re building this quarter, why, and who owns
-        each bet. Edit freely — every block here is a Fluid Functionalism component.
+        each bet. Edit freely — every block here is a Neftis component.
       </p>
 
       {/* Callout */}

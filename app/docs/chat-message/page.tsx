@@ -97,11 +97,11 @@ export default function ChatMessageDoc() {
   const [sampleFiles, setSampleFiles] = useState<File[]>([]);
   useEffect(() => {
     let cancelled = false;
-    fetch('/micka.png')
+    fetch('/neftis-avatar.png')
       .then((res) => res.blob())
       .then((blob) => {
         if (cancelled) return;
-        setSampleFiles([new File([blob], 'micka.png', { type: blob.type || 'image/png' })]);
+        setSampleFiles([new File([blob], 'neftis-avatar.png', { type: blob.type || 'image/png' })]);
       })
       .catch(() => {});
     return () => {

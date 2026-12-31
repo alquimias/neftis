@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { UNLISTED_SLUGS } from '#lib/docs/components';
 
-const SITE_URL = 'https://www.fluidfunctionalism.com';
+const SITE_URL = 'https://neftis.okcomputer.com.co';
 
 // Internal/dev-only routes, plus noindex pages (see robots metadata in
 // app/concepts/layout.tsx and app/stars/layout.tsx), kept out of the sitemap.

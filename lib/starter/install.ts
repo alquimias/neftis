@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // The starter: one registry item that turns a fresh `shadcn create` project
-// into a Fluid Functionalism app with every component installed and the
+// into a Neftis app with every component installed and the
 // visitor's "Make them yours" settings applied. Pure functions only (they run
 // in the /r/starter and /r/setup route handlers): settings in, registry item
 // out. The routes resolve dependency names to flavored URLs.
@@ -18,7 +18,7 @@ import { DEFAULT_PRESET } from '#lib/preset/sidebar-options';
 import { starterSlug, type StarterSettings } from './settings';
 import { ACCENT_PRESETS, accentCss } from '#lib/accent';
 
-export const SITE = 'https://www.fluidfunctionalism.com';
+export const SITE = 'https://neftis.okcomputer.com.co';
 
 /** Registry items the starter leaves out. Each writes its own page route
  *  (`/sidebar`, `/login`, `/register`). The starter generates the app shell
@@ -71,7 +71,7 @@ export const SETTING_LABELS = {
   theme: { system: "System", light: "Light", dark: "Dark" },
   shape: { sharp: "Sharp", rounded: "Rounded", pill: "Pill" },
   size: { default: "Default", compact: "Compact" },
-  icons: { lucide: "Lucide", tabler: "Tabler", phosphor: "Phosphor", hugeicons: "HugeIcons", untitledui: "Untitled UI", fluid: "Fluid Functionalism" },
+  icons: { lucide: "Lucide", tabler: "Tabler", phosphor: "Phosphor", hugeicons: "HugeIcons", untitledui: "Untitled UI", fluid: "Neftis" },
   base: { radix: "Radix", base: "Base UI" },
   accent: Object.fromEntries(Object.entries(ACCENT_PRESETS).map(([k, v]) => [k, v.label])) as {
     [K in keyof typeof ACCENT_PRESETS]: string;
@@ -105,7 +105,7 @@ import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "#components/providers";
 
-// Inter with its optical-size axis: Fluid Functionalism animates a label's
+// Inter with its optical-size axis: Neftis animates a label's
 // weight together with opsz, so it gets bolder without getting wider. Without
 // the axis (or with a static Inter) weight changes shift the layout.
 const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-sans" });
@@ -113,7 +113,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "My app",
-  description: "Built with Fluid Functionalism.",
+  description: "Built with Neftis.",
 };
 
 export default function RootLayout({
@@ -296,7 +296,7 @@ export default function Page() {
                 Your app starts here
               </h1>
               <p className={cn(typeClass("body", size), "text-muted-foreground")}>
-                Every Fluid Functionalism component is in components/ui, set to
+                Every Neftis component is in components/ui, set to
                 the choices you made on the site. Edit app/page.tsx to start
                 building, and components/providers.tsx to change the defaults.
               </p>
@@ -528,13 +528,13 @@ export function buildStarterItem(
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: `starter-${slug}`,
     type: 'registry:base',
-    title: 'Fluid Functionalism starter',
-    description: `A Next.js app with every Fluid Functionalism component installed and these settings applied: ${describeSettings(s)}.`,
+    title: 'Neftis starter',
+    description: `A Next.js app with every Neftis component installed and these settings applied: ${describeSettings(s)}.`,
     docs: `Every component is in components/ui. Edit app/page.tsx to start, components/providers.tsx to change the defaults. Docs: ${SITE}/docs`,
     config: {
       style: s.base === 'base' ? 'base-nova' : 'radix-nova',
       iconLibrary: 'lucide',
-      registries: { '@fluid': `${SITE}/r/{name}.json` },
+      registries: { '@neftis': `${SITE}/r/{name}.json` },
     },
     dependencies: ['next-themes', 'motion'],
     registryDependencies: registryDepsFor(s, items, depUrl),
@@ -549,8 +549,8 @@ export function buildSetupItem(s: StarterSettings, items: readonly ManifestItem[
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name: `setup-${slug}`,
     type: 'registry:item',
-    title: 'Fluid Functionalism setup',
-    description: `Every Fluid Functionalism component, plus a FluidRoot wrapper with these settings: ${describeSettings(s)}.`,
+    title: 'Neftis setup',
+    description: `Every Neftis component, plus a FluidRoot wrapper with these settings: ${describeSettings(s)}.`,
     docs: `Wrap the root layout's children in <FluidRoot> from components/fluid-root.tsx, and load Inter with axes: ["opsz"]. Docs: ${SITE}/docs`,
     dependencies: ['motion'],
     registryDependencies: registryDepsFor(s, items, depUrl),

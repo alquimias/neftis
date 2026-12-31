@@ -42,10 +42,10 @@ const suggestionsCode = `import { useState } from "react";
 import { InputMessage } from "./components";
 
 const SUGGESTIONS = [
-  "What is Fluid Functionalism about?",
-  "How does Micka tune the springs behind these animations?",
+  "What is Neftis about?",
+  "How does the team tune the springs behind these animations?",
   "Install the InputMessage component in my project",
-  "Draft a short thank-you note to Micka for the library",
+  "Draft a short thank-you note to the team for the library",
 ];
 
 const [value, setValue] = useState("");
@@ -77,9 +77,9 @@ const [messages, setMessages] = useState<Msg[]>([]);
 // PDFs render their first page via pdfjs. Both show the × remove button.
 useEffect(() => {
   Promise.all([
-    fetch("/micka.png")
+    fetch("/neftis-avatar.png")
       .then((r) => r.blob())
-      .then((b) => new File([b], "micka.png", { type: "image/png" })),
+      .then((b) => new File([b], "neftis-avatar.png", { type: "image/png" })),
     fetch("/Receipt-2581-4039-8265.pdf")
       .then((r) => r.blob())
       .then((b) => new File([b], "Receipt-2581-4039-8265.pdf", { type: "application/pdf" })),
@@ -582,9 +582,9 @@ export default function InputMessageDoc() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch('/micka.png')
+      fetch('/neftis-avatar.png')
         .then((r) => r.blob())
-        .then((b) => new File([b], 'micka.png', { type: b.type || 'image/png' })),
+        .then((b) => new File([b], 'neftis-avatar.png', { type: b.type || 'image/png' })),
       fetch('/Receipt-2581-4039-8265.pdf')
         .then((r) => r.blob())
         .then(

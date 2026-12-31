@@ -5,9 +5,9 @@
   "description": "A labeled select as one form row: a FieldLabel over the trigger, the options as children, and the validation message the trigger draws under itself. Items are indexed for you, the way InputGroup indexes its fields.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/standard/radix/select.json",
-    "https://www.fluidfunctionalism.com/r/field.json"
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/standard/radix/select.json",
+    "https://neftis.okcomputer.com.co/r/field.json"
   ],
   "files": [
     {
@@ -17,7 +17,7 @@
       "target": "components/select-field.tsx"
     }
   ],
-  "docs": "Docs & live playground for the select it composes: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+  "docs": "Docs & live playground for the select it composes: https://neftis.okcomputer.com.co/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#select.",
   "categories": [
     "blocks"
   ],

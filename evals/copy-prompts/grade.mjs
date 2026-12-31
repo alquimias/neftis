@@ -298,10 +298,10 @@ export async function judge({ brief, shot, reference, referenceKind, model, cwd 
   const refLine =
     referenceKind === "control"
       ? `${name(reference)} is the same block rendered by a script in an identical fresh app. The two should look essentially the same; small differences in surrounding page content are fine.`
-      : `${name(reference)} is the ${brief.name} demo on fluidfunctionalism.com, the reference for what the component looks like. The test app uses stock shadcn theming (Geist font, its own colors and radius), so differences in font, color, corner radius, spacing, demo content, and surrounding page are EXPECTED and are not problems.`;
+      : `${name(reference)} is the ${brief.name} demo on neftis.okcomputer.com.co, the reference for what the component looks like. The test app uses stock shadcn theming (Geist font, its own colors and radius), so differences in font, color, corner radius, spacing, demo content, and surrounding page are EXPECTED and are not problems.`;
   const prompt = [
     `Read the two screenshots in this folder: ${name(shot)} and ${name(reference)}.`,
-    `${name(shot)} is the home page of a fresh Next.js app after an AI coding agent added the ${brief.name} from Fluid Functionalism by following a written brief.`,
+    `${name(shot)} is the home page of a fresh Next.js app after an AI coding agent added the ${brief.name} from Neftis by following a written brief.`,
     refLine,
     "Fail only when the agent's page is broken: the component is missing or is not recognizably the same component; it renders unstyled (raw browser defaults), with invisible or transparent surfaces, overlapping or collapsed layout, clipped or overflowing text, or icons missing; an error message shows; or the page is blank.",
     "A static screenshot shows popups closed: a trigger alone is fine for menus, selects, dialogs, tooltips and command menus.",

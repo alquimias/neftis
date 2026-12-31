@@ -242,7 +242,7 @@ export function commandMenuPresetNpmDeps(_p: CommandMenuPreset): string[] {
 export const COMMAND_MENU_PRESET_GENERATOR: PresetGenerator = {
   title: 'Command menu (playground preset)',
   description:
-    'A command menu generated from a fluidfunctionalism.com playground configuration: the exact variant you built, installable.',
+    'A command menu generated from a neftis.okcomputer.com.co playground configuration: the exact variant you built, installable.',
   files: (p) => generateCommandMenuPresetFiles(p as unknown as CommandMenuPreset),
   registryDeps: (p) => commandMenuPresetRegistryDeps(p as unknown as CommandMenuPreset),
   npmDeps: (p) => commandMenuPresetNpmDeps(p as unknown as CommandMenuPreset),
