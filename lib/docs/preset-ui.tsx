@@ -26,7 +26,7 @@ import { useHoverMode } from '#lib/docs/hover-mode';
 import type { PresetGlobals } from '#lib/preset/sidebar-options';
 import type { PresetComponentDef } from '#lib/preset/codec';
 
-const SITE = 'https://www.fluidfunctionalism.com';
+const SITE = 'https://neftis.okcomputer.com.co';
 
 /** The site-level knobs every preset encodes: the primitive flavor picks
  *  the payload namespace, shape/size pin the providers in the emitted page. */

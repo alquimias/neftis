@@ -5,11 +5,11 @@
   "description": "The top of a landing page: who it is for, the headline, the lead, the 2 ways in, and the product shot, laid out as the reveal preset's first child so they arrive one after another on load.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json",
-    "https://www.fluidfunctionalism.com/r/marketing-cta.json",
-    "https://www.fluidfunctionalism.com/r/marketing-section.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json",
+    "https://neftis.okcomputer.com.co/r/marketing-cta.json",
+    "https://neftis.okcomputer.com.co/r/marketing-section.json"
   ],
   "files": [
     {

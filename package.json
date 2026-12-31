@@ -100,7 +100,7 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.10"
   },
-  "description": "Neftis — registro de componentes Fluid Functionalism",
+  "description": "Neftis — registro de componentes Neftis",
   "sideEffects": [
     "**/*.css"
   ],

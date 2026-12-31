@@ -1,4 +1,4 @@
-# Fluid Functionalism — project stack audit
+# Neftis — project stack audit
 
 The stack read runs at the start of every session that installs, composes,
 or advises. The full audit (the stack read, measurements, and a shortlist)
@@ -59,12 +59,12 @@ that is how flavor mixing happens.
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `MotionConfig reducedMotion="user"` wraps the app            | grep the root layout                                                                                                                                                                                                                           | OS reduced-motion is ignored for transform/layout animations — an accessibility gap, one line to fix                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Inter loaded as a variable font **with the `opsz` axis**     | `next/font/google`: `Inter({ axes: ["opsz"] })`; `next/font/local`: the call declares `weight: "100 900"` (without a range the variable axis isn't addressable at all); plain CSS: `@font-face` with `font-weight: 100 900` on a variable file | Weight animations still run but labels widen on hover/selection — the "weight without reflow" promise silently breaks. A `localFont` with no weight range breaks harder: `fontVariationSettings` has nothing to move. If the font is static, note the ghost-span machinery is inert — and **cross-check what the code animates**: components animating `font-variation-settings` over static font files are a live site-wide no-op, worth flagging on its own. The fallback there is honest: remap the pattern to plain `font-weight` steps between the shipped weights — the ghost span still prevents reflow, the weight change just snaps instead of animating |
-| Interaction-state tokens (`bg-hover`, `bg-active`) available | entry CSS (installed by `@fluid/tokens`, arrives with components and `use-fluid-hover`)                                                                                                                                                        | Custom code can't use the shared hover/active fills; ad-hoc grays creep in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `--overwrite` situation                                      | stock shadcn files present in `components/ui/`? Are they actually stock, or customized (local edits, colocated stories/tests)?                                                                                                                 | Stock files: every `@fluid` install needs `--overwrite`, one explicit heads-up before the first install. Customized files: `--overwrite` would destroy local work — install to review (or diff the registry source against the local file) instead of a blind pass, and name the customized files in the reply                                                                                                                                                                                                                                                                                                                                                    |
+| Interaction-state tokens (`bg-hover`, `bg-active`) available | entry CSS (installed by `@neftis/tokens`, arrives with components and `use-fluid-hover`)                                                                                                                                                        | Custom code can't use the shared hover/active fills; ad-hoc grays creep in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `--overwrite` situation                                      | stock shadcn files present in `components/ui/`? Are they actually stock, or customized (local edits, colocated stories/tests)?                                                                                                                 | Stock files: every `@neftis` install needs `--overwrite`, one explicit heads-up before the first install. Customized files: `--overwrite` would destroy local work — install to review (or diff the registry source against the local file) instead of a blind pass, and name the customized files in the reply                                                                                                                                                                                                                                                                                                                                                    |
 
 ### 4. Inventory (context for suggestions, not warnings)
 
-- **Installed @fluid items**: presence of `lib/springs.ts`,
+- **Installed @neftis items**: presence of `lib/springs.ts`,
   `hooks/use-fluid-hover.ts`, `components/fluid-hover-highlight.tsx`,
   `lib/font-weight.ts`, `lib/icon-context.tsx`, and which `components/ui/*`
   files match registry items. The script lists them, and separates
@@ -193,7 +193,7 @@ never lead the conversation. (An infra blocker can still appear _inside_ an
 entry, as the reason its effort is L.)
 
 **Systems before components.** Work through the FF system pages
-(fluidfunctionalism.com/docs — Motion, Fluid Hover, Surfaces, Sizes,
+(neftis.okcomputer.com.co/docs — Motion, Fluid Hover, Surfaces, Sizes,
 Typography, Scrollbars) before individual components: one system adopted lifts every
 surface at once, and components installed afterwards land on rails that
 already exist. Candidates in that order:
@@ -397,13 +397,13 @@ only when the user makes it, and only with their OK:
   ```
 
 - **Project-wide** (fluid hover declined, a local alias of a system piece):
-  one line under a `## Fluid Functionalism` heading in the agent notes the
+  one line under a `## Neftis` heading in the agent notes the
   project already keeps (`AGENTS.md`, `CLAUDE.md`). `stack.mjs` finds that
   heading, in the app's directory or any directory above it up to the
   repository root, and prints it under `DECISIONS`.
 
   ```markdown
-  ## Fluid Functionalism
+  ## Neftis
 
   - Fluid hover: declined 2026-09-14, menus stay still on purpose.
   - hooks/use-proximity-hover.ts is this project's use-fluid-hover: extend
@@ -422,13 +422,13 @@ hold it to a higher bar than advice:
   from it: "GET /r/select-base.json → 404" is a fact; "the registry serves
   Radix only" is a conclusion the fact doesn't support. Before stating
   anything about what the registry serves, try the documented forms
-  (`@fluid/base/<name>`, `/r/base/<name>.json`; see components.md).
+  (`@neftis/base/<name>`, `/r/base/<name>.json`; see components.md).
 - A claim you couldn't verify is a question for the user, not a decision.
 
 ## Earlier audit files
 
-Earlier versions of this skill wrote `.agents/fluid-functionalism.md` (or
-`.claude/fluid-functionalism.md`). When `stack.mjs` reports one, read it for
+Earlier versions of this skill wrote `.agents/neftis.md` (or
+`.claude/neftis.md`). When `stack.mjs` reports one, read it for
 decisions only (answered questions, the done/declined list, local aliases of
 system pieces) and honor them. Ignore its versions, inventory, verdicts, and
 open advice: the script and a fresh measurement replace those. Don't update

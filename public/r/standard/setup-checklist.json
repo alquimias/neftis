@@ -5,10 +5,10 @@
   "description": "The first things to set up in a new account, as rows on its home screen: each opens where the step gets done and says Done, Next or Pending, under a header that counts how many are done.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/standard/card.json",
-    "https://www.fluidfunctionalism.com/r/badge.json",
-    "https://www.fluidfunctionalism.com/r/section-header.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json"
+    "https://neftis.okcomputer.com.co/r/standard/card.json",
+    "https://neftis.okcomputer.com.co/r/badge.json",
+    "https://neftis.okcomputer.com.co/r/section-header.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json"
   ],
   "files": [
     {
@@ -18,7 +18,7 @@
       "target": "components/setup-checklist.tsx"
     }
   ],
-  "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#setup-checklist.",
+  "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#setup-checklist.",
   "categories": [
     "blocks"
   ],

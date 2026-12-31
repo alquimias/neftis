@@ -9,32 +9,32 @@ import { inputCopyProps } from '#lib/docs/api/input-copy';
 
 const basicCode = `import { InputCopy } from "./components";
 
-<InputCopy value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json" />`;
+<InputCopy value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json" />`;
 
 const labelCode = `import { InputCopy } from "./components";
 
 <InputCopy
   label="Install command"
-  value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+  value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
 />`;
 
 const buttonVariantCode = `import { InputCopy } from "./components";
 
 <InputCopy
   variant="button"
-  value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+  value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
 />`;
 
 const alignLeftCode = `import { InputCopy } from "./components";
 
 <InputCopy
   align="left"
-  value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+  value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
 />
 <InputCopy
   variant="button"
   align="left"
-  value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+  value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
 />`;
 
 const disabledCode = `import { InputCopy } from "./components";
@@ -52,7 +52,7 @@ const [copyCount, setCopyCount] = useState(0);
 
 <InputCopy
   label="Share link"
-  value="https://fluidfunctionalism.com/r/input-copy"
+  value="https://neftis.okcomputer.com.co/r/input-copy"
   onCopy={() => setCopyCount((count) => count + 1)}
 />
 
@@ -70,7 +70,7 @@ export default function InputCopyDoc() {
       <DocSection title="Basic">
         <ComponentPreview code={basicCode}>
           <div className="w-72">
-            <InputCopy value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json" />
+            <InputCopy value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json" />
           </div>
         </ComponentPreview>
       </DocSection>
@@ -80,7 +80,7 @@ export default function InputCopyDoc() {
           <div className="w-72">
             <InputCopy
               label="Install command"
-              value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+              value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
             />
           </div>
         </ComponentPreview>
@@ -91,7 +91,7 @@ export default function InputCopyDoc() {
           <div className="w-72">
             <InputCopy
               variant="button"
-              value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+              value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
             />
           </div>
         </ComponentPreview>
@@ -102,12 +102,12 @@ export default function InputCopyDoc() {
           <div className="flex flex-col gap-4 w-72">
             <InputCopy
               align="left"
-              value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+              value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
             />
             <InputCopy
               variant="button"
               align="left"
-              value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"
+              value="npx shadcn@latest add https://neftis.okcomputer.com.co/r/input-copy.json"
             />
           </div>
         </ComponentPreview>
@@ -126,7 +126,7 @@ export default function InputCopyDoc() {
           <div className="w-72 flex flex-col gap-2">
             <InputCopy
               label="Share link"
-              value="https://fluidfunctionalism.com/r/input-copy"
+              value="https://neftis.okcomputer.com.co/r/input-copy"
               onCopy={() => setCopyCount((count) => count + 1)}
             />
             <p className="text-site-caption text-muted-foreground px-1">

@@ -37,15 +37,15 @@ function reinstallStep(install: EntryInstall, base: Base): string[] {
       ];
     }
     case 'skill':
-      return ['1. Update the agent skill:', 'npx skills add mickadesign/fluid-functionalism'];
+      return ['1. Update the agent skill:', 'npx skills add alquimias/neftis'];
     case 'all':
       return [
-        `1. Re-install every Fluid Functionalism component this project uses, with the shadcn CLI and --overwrite, from the same URLs they came from (${SITE}/r/<name>.json, or /r/base/<name>.json for the Base UI flavor).`,
+        `1. Re-install every Neftis component this project uses, with the shadcn CLI and --overwrite, from the same URLs they came from (${SITE}/r/<name>.json, or /r/base/<name>.json for the Base UI flavor).`,
         OVERWRITE_NOTE,
       ];
     case 'none':
       return [
-        `1. Re-install the Fluid Functionalism items the sentence above names, with the shadcn CLI and --overwrite, from the same URLs they came from (${SITE}/r/<name>.json, or /r/base/<name>.json for the Base UI flavor).`,
+        `1. Re-install the Neftis items the sentence above names, with the shadcn CLI and --overwrite, from the same URLs they came from (${SITE}/r/<name>.json, or /r/base/<name>.json for the Base UI flavor).`,
         OVERWRITE_NOTE,
       ];
   }
@@ -63,7 +63,7 @@ export function buildMigrationPrompt({
 }: BuildMigrationPromptOptions): string {
   const lines: string[] = [];
   lines.push(
-    `Migrate my React app to the ${monthLabel(month)} release of ${entry.name} from Fluid Functionalism. It has a breaking change.`,
+    `Migrate my React app to the ${monthLabel(month)} release of ${entry.name} from Neftis. It has a breaking change.`,
   );
   lines.push('');
   lines.push(`What changed: ${inlineToText(entry.text)}`);

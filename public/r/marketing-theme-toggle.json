@@ -5,8 +5,8 @@
   "description": "A 2-state theme button for a landing page's top bar, labeled with the theme it switches TO. It only paints: which theme is on and whether the choice outlives the tab arrive as props, so it works over any provider or none.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

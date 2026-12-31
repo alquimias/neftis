@@ -5,14 +5,14 @@
   "description": "Filler for a list, table or panel with nothing in it: a line icon picked by context (table, search, filter, permission, document, calendar), a title, a description, and one action (create, navigate, or a plain handler).",
   "dependencies": [],
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/base/button.json",
-    "https://www.fluidfunctionalism.com/r/base/create-button.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json",
+    "https://neftis.okcomputer.com.co/r/base/button.json",
+    "https://neftis.okcomputer.com.co/r/base/create-button.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json",
     "utils"
   ],
   "files": [
@@ -22,7 +22,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/empty-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#empty-state.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/empty-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#empty-state.",
   "categories": [
     "components"
   ],

@@ -67,7 +67,7 @@ const GUIDE = [
     id: 'springs',
     label: 'Springs, not durations',
     body: [
-      'Every motion in Fluid Functionalism runs on a spring, at 1 of 3 speeds from fast to slow.',
+      'Every motion in Neftis runs on a spring, at 1 of 3 speeds from fast to slow.',
       'The bigger the thing that moves, the slower its spring. You pick a tier, never a number of milliseconds.',
     ],
   },
@@ -123,7 +123,7 @@ const GUIDE = [
     id: 'skill',
     label: 'A skill for your agent',
     body: [
-      'The Fluid Functionalism skill teaches your coding agent the same rules.',
+      'The Neftis skill teaches your coding agent the same rules.',
       'What it builds next to these components moves like them.',
     ],
   },
@@ -140,7 +140,7 @@ const HANDBOOK = [
     id: 'requirements',
     level: 3,
     title: 'Requirements',
-    body: 'React 19, Tailwind CSS 4 and motion, like every Fluid Functionalism component.',
+    body: 'React 19, Tailwind CSS 4 and motion, like every Neftis component.',
   },
   {
     id: 'headings',

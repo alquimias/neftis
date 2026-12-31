@@ -331,7 +331,7 @@ export function OgStage({
             className="text-[72px] leading-none"
             style={{ fontVariationSettings: fontWeights.bold }}
           >
-            Fluid Functionalism
+            Neftis
           </h1>
           <p className="mt-4 text-[24px] leading-tight text-muted-foreground">
             Refined UI components with satisfying hover.

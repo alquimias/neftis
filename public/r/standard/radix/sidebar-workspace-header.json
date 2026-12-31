@@ -5,14 +5,14 @@
   "description": "Workspace brand row for a sidebar header: 20px tile on the rows' leading axis, name pinned to the 32px text axis, trigger cross-fading into the tile's slot while the collapsed rail peeks, and a trigger-width switcher menu on the shared sidebar grid.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/sidebar-menu-grid.json",
-    "https://www.fluidfunctionalism.com/r/standard/radix/sidebar.json",
-    "https://www.fluidfunctionalism.com/r/standard/radix/dropdown.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/sidebar-menu-grid.json",
+    "https://neftis.okcomputer.com.co/r/standard/radix/sidebar.json",
+    "https://neftis.okcomputer.com.co/r/standard/radix/dropdown.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {
@@ -22,7 +22,7 @@
       "target": "components/sidebar-app/workspace-header.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
   "categories": [
     "blocks"
   ],

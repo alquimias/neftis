@@ -141,14 +141,14 @@ describe('/changelog.md', () => {
 
   it("names what each entry installs, under the registry's own names", () => {
     const withInstall = releasesToMarkdown(releases, entryInstall);
-    const SITE = 'https://www.fluidfunctionalism.com';
+    const SITE = 'https://neftis.okcomputer.com.co';
     // A system page installs under another name; a flavored component lists
     // both URLs; the skill page installs the skill.
     expect(withInstall).toContain(`Install: \`${SITE}/r/use-fluid-hover.json\``);
     expect(withInstall).toContain(
       `\`${SITE}/r/combobox.json\`, or \`${SITE}/r/base/combobox.json\``,
     );
-    expect(withInstall).toContain('Install: `npx skills add mickadesign/fluid-functionalism`.');
+    expect(withInstall).toContain('Install: `npx skills add alquimias/neftis`.');
     // Every entry gets a line, and every Breaking entry its steps.
     const entries = releases.flatMap(releaseEntries);
     expect(withInstall.match(/^ {2}Install: /gm)?.length).toBe(entries.length);
@@ -168,10 +168,10 @@ describe('the Copy upgrade prompt', () => {
   const prompt = buildUpgradePrompt();
 
   it('leads with the skill, then the same job by hand from the changelog', () => {
-    expect(prompt.indexOf('npx skills add mickadesign/fluid-functionalism')).toBeLessThan(
+    expect(prompt.indexOf('npx skills add alquimias/neftis')).toBeLessThan(
       prompt.indexOf('Without the skill'),
     );
-    expect(prompt).toContain('https://www.fluidfunctionalism.com/changelog.md');
+    expect(prompt).toContain('https://neftis.okcomputer.com.co/changelog.md');
     expect(prompt).toContain('--overwrite');
   });
 
@@ -337,9 +337,9 @@ describe('Copy migration prompt', () => {
         base: 'radix',
       });
       expect(prompt).toContain(
-        `npx shadcn@latest add https://www.fluidfunctionalism.com${url} --overwrite`,
+        `npx shadcn@latest add https://neftis.okcomputer.com.co${url} --overwrite`,
       );
-      expect(prompt).not.toContain('every Fluid Functionalism component');
+      expect(prompt).not.toContain('every Neftis component');
     }
   });
 

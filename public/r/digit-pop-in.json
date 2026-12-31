@@ -8,7 +8,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json"
+    "https://neftis.okcomputer.com.co/r/springs.json"
   ],
   "files": [
     {
@@ -17,7 +17,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/digit-pop-in. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#digit-pop-in.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/digit-pop-in. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#digit-pop-in.",
   "categories": [
     "components"
   ],

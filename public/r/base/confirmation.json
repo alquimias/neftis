@@ -9,13 +9,13 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/base/banner.json",
-    "https://www.fluidfunctionalism.com/r/base/button.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/base/banner.json",
+    "https://neftis.okcomputer.com.co/r/base/button.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -24,7 +24,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+  "docs": "Docs & live demo: https://neftis.okcomputer.com.co/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#banner.",
   "categories": [
     "components"
   ],

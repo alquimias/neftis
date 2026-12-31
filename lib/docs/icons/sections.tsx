@@ -4,7 +4,7 @@
 // The Icons page's sections: the Fluid icons at work in real components,
 // tile by tile. One source for two pages: /docs/icons draws them with the
 // free icons (icons-fluid plus icons-fluid-docs), and
-// icons.fluidfunctionalism.com imports this file and draws them with the
+// icons.neftis.okcomputer.com.co imports this file and draws them with the
 // full set, adding its own sections in the slots IconsSections leaves.
 //
 // Tiles draw whatever the surrounding IconProvider holds and follow the
@@ -1221,7 +1221,7 @@ export function CtaTile({
 
 // The skill is always named the way you type it, so the page teaches the
 // command along with the name.
-export const SKILL = "/fluid-functionalism-icons";
+export const SKILL = "/neftis-icons";
 
 /** The command in the text's own font, in the app's accent, its slash fainter. `wrap`
  *  lets the name break at its hyphens: for a headline, where its one line
@@ -1239,7 +1239,7 @@ export function SkillName({ wrap = false }: { wrap?: boolean }) {
 }
 
 /** Where the film is served: the icon site. It plays from there on any page. */
-export const ICONS_SITE = "https://icons.fluidfunctionalism.com";
+export const ICONS_SITE = "https://icons.neftis.okcomputer.com.co";
 
 /** The video's three beats, by where each starts in the film (seconds).
  *  The second covers both picks: the metaphor (8s) and the draft (11s). */
@@ -1384,8 +1384,8 @@ function FilmSteps({ video }: { video: React.RefObject<HTMLVideoElement | null> 
   );
 }
 
-/** The fluid-functionalism-icons skill, prompt to icon: a rendered film
- *  served by icons.fluidfunctionalism.com, so no drawing reaches the browser. It plays
+/** The neftis-icons skill, prompt to icon: a rendered film
+ *  served by icons.neftis.okcomputer.com.co, so no drawing reaches the browser. It plays
  *  muted on a loop while in view, and holds its first frame for reduced
  *  motion. */
 function FilmVideo({ ref, origin }: { ref: React.RefObject<HTMLVideoElement | null>; origin: string }) {

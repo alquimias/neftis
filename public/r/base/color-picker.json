@@ -9,20 +9,20 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-classes.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json",
-    "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
-    "https://www.fluidfunctionalism.com/r/elevated.json",
-    "https://www.fluidfunctionalism.com/r/popup.json",
-    "https://www.fluidfunctionalism.com/r/base/slider.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/base/tooltip.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-classes.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json",
+    "https://neftis.okcomputer.com.co/r/use-fluid-hover.json",
+    "https://neftis.okcomputer.com.co/r/elevated.json",
+    "https://neftis.okcomputer.com.co/r/popup.json",
+    "https://neftis.okcomputer.com.co/r/base/slider.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/base/tooltip.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json"
   ],
   "files": [
     {
@@ -41,7 +41,7 @@
       "checker-b": "#2a2a2a"
     }
   },
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#color-picker.",
   "categories": [
     "components"
   ],

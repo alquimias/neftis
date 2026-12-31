@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Fluid Functionalism preview overrides used only on /compare. Each entry
+ * Neftis preview overrides used only on /compare. Each entry
  * here replaces the default `previewMap` entry from `bento-previews.tsx` so
  * the comparison reads more directly against the canonical shadcn version
  * (matched button heights, two badge variants, etc).

@@ -8,11 +8,11 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/omit.json",
-    "https://www.fluidfunctionalism.com/r/surface-context.json",
-    "https://www.fluidfunctionalism.com/r/surface-classes.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/omit.json",
+    "https://neftis.okcomputer.com.co/r/surface-context.json",
+    "https://neftis.okcomputer.com.co/r/surface-classes.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -22,7 +22,7 @@
       "target": "components/ui/mobile-drawer.tsx"
     }
   ],
-  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
   "categories": [
     "components"
   ],

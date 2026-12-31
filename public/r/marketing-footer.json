@@ -5,10 +5,10 @@
   "description": "The foot of a landing page: the mark and how to reach a person, the site in reflowing columns each named for assistive technology, and the legal row. Sits outside the reveal preset, so nothing moves as the reader reaches for a link.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json",
-    "https://www.fluidfunctionalism.com/r/marketing-chip.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json",
+    "https://neftis.okcomputer.com.co/r/marketing-chip.json"
   ],
   "files": [
     {

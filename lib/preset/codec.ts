@@ -133,7 +133,7 @@ export function decodePreset(code: string): DecodeResult {
   if (!fields) {
     return {
       ok: false,
-      error: `Unknown preset version "${version}" — update fluidfunctionalism.com links or re-copy the code.`,
+      error: `Unknown preset version "${version}" — update neftis.okcomputer.com.co links or re-copy the code.`,
     };
   }
   const bits = fromBase62(body);

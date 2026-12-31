@@ -8,9 +8,9 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/radix/dialog.json",
-    "https://www.fluidfunctionalism.com/r/radix/button.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json"
+    "https://neftis.okcomputer.com.co/r/radix/dialog.json",
+    "https://neftis.okcomputer.com.co/r/radix/button.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json"
   ],
   "files": [
     {

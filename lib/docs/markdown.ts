@@ -33,8 +33,8 @@ import {
 } from '#lib/docs/install-brief';
 import { DEFAULT_SLUG } from '#lib/starter/settings';
 
-const REPO = 'https://github.com/mickadesign/fluid-functionalism';
-const CRAFT = `${REPO}/blob/main/skills/fluid-functionalism/references/craft.md`;
+const REPO = 'https://github.com/alquimias/neftis';
+const CRAFT = `${REPO}/blob/main/skills/neftis/references/craft.md`;
 
 const SUMMARY =
   'Animated React components for shadcn/ui, in Radix and Base UI flavors, sharing one motion system: three spring speeds, a hover highlight that glides from item to item under the cursor, and labels that change weight without layout shift.';
@@ -79,7 +79,7 @@ export function docMarkdown(slug: string): string | null {
  *  every page with a one-line description (https://llmstxt.org). */
 export function llmsTxt(): string {
   const lines: string[] = [];
-  lines.push('# Fluid Functionalism', '', `> ${SUMMARY}`, '');
+  lines.push('# Neftis', '', `> ${SUMMARY}`, '');
   lines.push(
     'Every page below is Markdown with the install command, a usage example, and the full props reference. Add `.md` to any docs URL to get this version of it.',
     '',
@@ -96,9 +96,9 @@ export function llmsTxt(): string {
     'Or register the namespace once, then install by name:',
     '',
     '```bash',
-    'npx shadcn@latest registry add @fluid',
-    'npx shadcn@latest add @fluid/button --overwrite',
-    'npx shadcn@latest add @fluid/base/button --overwrite',
+    'npx shadcn@latest registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json',
+    'npx shadcn@latest add @neftis/button --overwrite',
+    'npx shadcn@latest add @neftis/base/button --overwrite',
     '```',
     '',
     'Or start a new Next.js app with every component installed and every system wired (Base UI flavor; use `radix.json` for Radix):',
@@ -118,7 +118,7 @@ export function llmsTxt(): string {
     `- Changelog: every change, month by month, with an install URL per entry and migration steps for breaking changes: ${SITE}/changelog.md`,
   );
   lines.push(
-    `- For a whole project, the agent skill carries the craft behind every component: \`npx skills add mickadesign/fluid-functionalism\` (${SITE}/docs/skill.md)`,
+    `- For a whole project, the agent skill carries the craft behind every component: \`npx skills add alquimias/neftis\` (${SITE}/docs/skill.md)`,
   );
   lines.push('');
 
@@ -168,7 +168,7 @@ function pageMarkdown(entry: DocEntry): string {
   const lines: string[] = [];
   lines.push(`# ${name}`, '', `> ${plainDescription(entry.description)}`, '');
   lines.push(
-    `${entry.kind === 'system' ? 'A system' : entry.kind === 'page' ? 'A page' : 'A component'} of Fluid Functionalism, a shadcn/ui registry of animated React components. Live demos and playground: ${SITE}/docs/${slug}. Every page: ${SITE}/llms.txt`,
+    `${entry.kind === 'system' ? 'A system' : entry.kind === 'page' ? 'A page' : 'A component'} of Neftis, a shadcn/ui registry of animated React components. Live demos and playground: ${SITE}/docs/${slug}. Every page: ${SITE}/llms.txt`,
     '',
   );
 
@@ -191,14 +191,14 @@ function pageMarkdown(entry: DocEntry): string {
 
   lines.push('## Design details', '');
   lines.push(
-    `The exact behaviors and values behind ${name} ship in the Fluid Functionalism skill: \`npx skills add mickadesign/fluid-functionalism\`. Read them without installing: ${CRAFT}#${slug}`,
+    `The exact behaviors and values behind ${name} ship in the Neftis skill: \`npx skills add alquimias/neftis\`. Read them without installing: ${CRAFT}#${slug}`,
   );
   return lines.join('\n') + '\n';
 }
 
 function skillMarkdown(entry: DocEntry): string {
   return [
-    '# Fluid Functionalism skill',
+    '# Neftis skill',
     '',
     `> ${plainDescription(entry.description)}`,
     '',
@@ -214,11 +214,11 @@ function skillMarkdown(entry: DocEntry): string {
     '',
     '## What it ships',
     '',
-    `- SKILL.md: when to use it and the workflow. ${REPO}/blob/main/skills/fluid-functionalism/SKILL.md`,
-    `- references/components.md: the component catalog with registry names. ${REPO}/blob/main/skills/fluid-functionalism/references/components.md`,
+    `- SKILL.md: when to use it and the workflow. ${REPO}/blob/main/skills/neftis/SKILL.md`,
+    `- references/components.md: the component catalog with registry names. ${REPO}/blob/main/skills/neftis/references/components.md`,
     `- references/craft.md: the interaction-design decisions built into each component and system. ${CRAFT}`,
-    `- references/custom-motion.md: writing custom UI that fits the system. ${REPO}/blob/main/skills/fluid-functionalism/references/custom-motion.md`,
-    `- references/stack-audit.md: the project stack read and audit. ${REPO}/blob/main/skills/fluid-functionalism/references/stack-audit.md`,
+    `- references/custom-motion.md: writing custom UI that fits the system. ${REPO}/blob/main/skills/neftis/references/custom-motion.md`,
+    `- references/stack-audit.md: the project stack read and audit. ${REPO}/blob/main/skills/neftis/references/stack-audit.md`,
     '',
   ].join('\n');
 }
@@ -247,7 +247,7 @@ function installSection(
     );
     if (flavorNote) lines.push(flavorNote, '');
     lines.push(
-      `With the \`@fluid\` namespace registered: \`npx shadcn@latest add @fluid/${registrySlug}\` (Radix) or \`@fluid/base/${registrySlug}\` (Base UI).`,
+      `With the \`@neftis\` namespace registered: \`npx shadcn@latest add @neftis/${registrySlug}\` (Radix) or \`@neftis/base/${registrySlug}\` (Base UI).`,
       '',
     );
   } else {
@@ -261,7 +261,7 @@ function installSection(
     );
     if (flavorNote) lines.push(flavorNote, '');
     lines.push(
-      `With the \`@fluid\` namespace registered: \`npx shadcn@latest add @fluid/${registrySlug}\`.`,
+      `With the \`@neftis\` namespace registered: \`npx shadcn@latest add @neftis/${registrySlug}\`.`,
       '',
     );
   }

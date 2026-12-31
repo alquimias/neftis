@@ -29,7 +29,7 @@ export default function Page() {
             className="text-site-display text-foreground leading-none"
             style={{ fontVariationSettings: fontWeights.bold }}
           >
-            Fluid Functionalism
+            Neftis
           </h1>
           {/* -my-2: the buttons overhang the title's line box instead of
               stretching the row. */}

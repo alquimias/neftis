@@ -10,7 +10,7 @@ import { STARTER_DEFAULTS } from '#lib/starter/settings';
 import { PROMPT_ENTRIES } from '#lib/docs/prompt-entries';
 import { CARD_DEFAULT_CODE, CARD_PRESET_DEF } from '#lib/preset/components';
 
-const skillInstall = 'npx skills add mickadesign/fluid-functionalism';
+const skillInstall = 'npx skills add alquimias/neftis';
 
 describe('Copy prompts', () => {
   const prompts = [
@@ -43,7 +43,7 @@ describe('Copy prompts', () => {
 
   // An agent that installed from a brief knows where to check for updates.
   it.each(prompts)('points the $kind prompt at the Markdown changelog', ({ value }) => {
-    expect(value).toContain('https://www.fluidfunctionalism.com/changelog.md');
+    expect(value).toContain('https://neftis.okcomputer.com.co/changelog.md');
   });
 });
 
@@ -61,7 +61,7 @@ describe('the starter Copy prompt', () => {
   it('leads with the one command, carrying every setting in its slug', () => {
     const command = starterCommand(settings);
     expect(command).toBe(
-      'npx shadcn@latest create -n my-app -t next https://www.fluidfunctionalism.com/r/starter/radix-pill-compact-phosphor-dark.json',
+      'npx shadcn@latest create -n my-app -t next https://neftis.okcomputer.com.co/r/starter/radix-pill-compact-phosphor-dark.json',
     );
     expect(prompt).toContain(command);
   });
@@ -78,14 +78,14 @@ describe('the starter Copy prompt', () => {
 
   it('offers the setup install for an app that already exists', () => {
     expect(prompt).toContain(
-      'https://www.fluidfunctionalism.com/r/setup/radix-pill-compact-phosphor-dark.json --overwrite',
+      'https://neftis.okcomputer.com.co/r/setup/radix-pill-compact-phosphor-dark.json --overwrite',
     );
     expect(prompt).toContain('<FluidRoot>');
   });
 
   it('points Base UI projects at the base/ names for later adds', () => {
-    expect(buildStarterPrompt({ ...settings, base: 'base' })).toContain('@fluid/base/<name>');
-    expect(prompt).not.toContain('@fluid/base/');
+    expect(buildStarterPrompt({ ...settings, base: 'base' })).toContain('@neftis/base/<name>');
+    expect(prompt).not.toContain('@neftis/base/');
   });
 
   it('follows the tone of voice: no em dashes', () => {

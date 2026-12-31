@@ -18,7 +18,7 @@ export function generateAuqPresetFiles(p: AskUserQuestionsPreset): PresetFile[] 
     `import { AskUserQuestions, type AskUserQuestion } from "#components/ui/ask-user-questions";`,
   );
   l.push(``);
-  l.push(`// Generated from a fluidfunctionalism.com playground preset —`);
+  l.push(`// Generated from a neftis.okcomputer.com.co playground preset —`);
   l.push(`// swap the questions for your own.`);
   l.push(...auqQuestionLines(p, '', `const questions: AskUserQuestion[] = [`));
   l.push(``);
@@ -48,7 +48,7 @@ export function auqPresetNpmDeps(_p: AskUserQuestionsPreset): string[] {
 export const AUQ_PRESET_GENERATOR: PresetGenerator = {
   title: 'AskUserQuestions (playground preset)',
   description:
-    'A question flow generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+    'A question flow generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
   files: (p) => generateAuqPresetFiles(p as unknown as AskUserQuestionsPreset),
   registryDeps: (p) => auqPresetRegistryDeps(p as unknown as AskUserQuestionsPreset),
   npmDeps: (p) => auqPresetNpmDeps(p as unknown as AskUserQuestionsPreset),

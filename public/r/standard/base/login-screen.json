@@ -5,20 +5,20 @@
   "description": "A full login page: the brand side with a staggered intro, a release timeline and an optional product carousel behind a Producto / Novedades switch, the form side with email, password and the states around signing in (pending, already signed in).",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/base/button.json",
-    "https://www.fluidfunctionalism.com/r/base/empty-state.json",
-    "https://www.fluidfunctionalism.com/r/standard/base/form-fields.json",
-    "https://www.fluidfunctionalism.com/r/page-transition-loader.json",
-    "https://www.fluidfunctionalism.com/r/digit-pop-in.json",
-    "https://www.fluidfunctionalism.com/r/use-animate-when-visible.json",
-    "https://www.fluidfunctionalism.com/r/standard/base/tabs.json",
-    "https://www.fluidfunctionalism.com/r/standard/carousel-dots.json",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/base/button.json",
+    "https://neftis.okcomputer.com.co/r/base/empty-state.json",
+    "https://neftis.okcomputer.com.co/r/standard/base/form-fields.json",
+    "https://neftis.okcomputer.com.co/r/page-transition-loader.json",
+    "https://neftis.okcomputer.com.co/r/digit-pop-in.json",
+    "https://neftis.okcomputer.com.co/r/use-animate-when-visible.json",
+    "https://neftis.okcomputer.com.co/r/standard/base/tabs.json",
+    "https://neftis.okcomputer.com.co/r/standard/carousel-dots.json",
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {
@@ -64,7 +64,7 @@
       "target": "components/login-screen/sparkle-icon.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login-screen. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#login-screen.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login-screen. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#login-screen.",
   "categories": [
     "blocks"
   ],

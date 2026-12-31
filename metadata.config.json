@@ -1,5 +1,5 @@
 {
-  "title": "Fluid Functionalism",
+  "title": "Neftis",
   "tagline": "Refined UI components with satisfying hover.",
   "colors": {
     "background": "#FAFAFA",
@@ -8,12 +8,12 @@
   },
   "logo": null,
   "faviconSrc": null,
-  "faviconLetter": "FF",
+  "faviconLetter": "N",
   "faviconTransparent": true,
   "faviconLetterSize": 50,
   "faviconDarkBg": "#000000",
   "faviconDarkAccent": "#b3b3b3",
   "outputDir": "public/metadata",
   "font": "Inter",
-  "url": "fluidfunctionalism.com"
+  "url": "neftis.okcomputer.com.co"
 }

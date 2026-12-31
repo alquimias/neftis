@@ -23,12 +23,12 @@ the site.
 | Wordmark: tracked caps between two rules, top of the file     | this file                                                                            | test: present, first thing in the file |
 | Tagline and intro                                             | `app/page.tsx` tagline; the docs Introduction for the principles                     | routine                                |
 | Starter command and its settings words                        | `lib/starter/settings.ts`, `app/r/starter/[slug]/route.ts`                           | routine                                |
-| Install: `registry add @fluid`, `@fluid/<name>`, the URL form | shadcn CLI; the registry is listed in shadcn's directory                             | routine                                |
+| Install: `registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json`, `@neftis/<name>`, the URL form | shadcn CLI; the registry is listed in shadcn's directory                             | routine                                |
 | Flavor rule: the `base/` prefix                               | `lib/dual-flavor-slugs.mjs`                                                          | test: names resolve to `public/r`      |
 | `--overwrite` note                                            | `lib/docs/install-prompt.ts`                                                         | routine                                |
 | Inter with its `opsz` axis                                    | `registry/default/lib/font-weight.ts`, `app/globals.css`                             | routine                                |
 | Copy prompt paragraph                                         | `lib/docs/install-prompt.ts`                                                         | routine                                |
-| Agent skill paragraph                                         | `skills/fluid-functionalism/SKILL.md`                                                | routine                                |
+| Agent skill paragraph                                         | `skills/neftis/SKILL.md`                                                | routine                                |
 | Components table                                              | `componentNavList` in `lib/docs/components.ts`                                       | test: every slug linked in this table  |
 | Compounds table                                               | `compoundList` in `lib/docs/components.ts`                                           | test: every slug linked in this table  |
 | Pages table                                                   | `pageList` in `lib/docs/components.ts`                                               | test: every slug linked in this table  |

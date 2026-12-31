@@ -8,7 +8,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -18,7 +18,7 @@
       "target": "components/ui/separator.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#separator.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#separator.",
   "categories": [
     "components"
   ],

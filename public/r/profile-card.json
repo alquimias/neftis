@@ -5,11 +5,11 @@
   "description": "The identity card of one person: a tinted banner, the avatar over its edge, the name, a row of figures, actions and a closing block.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {

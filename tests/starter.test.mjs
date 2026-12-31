@@ -110,7 +110,7 @@ describe("starter item", () => {
       const item = buildStarterItem({ ...STARTER_DEFAULTS, base }, manifest.items, depUrl);
       const other = base === "base" ? "/r/radix/" : "/r/base/";
       expect(item.registryDependencies.filter((u) => u.includes(other))).toEqual([]);
-      expect(item.registryDependencies).toContain(`https://www.fluidfunctionalism.com/r/${base}/select.json`);
+      expect(item.registryDependencies).toContain(`https://neftis.okcomputer.com.co/r/${base}/select.json`);
       expect(item.config.style).toBe(base === "base" ? "base-nova" : "radix-nova");
     }
   });

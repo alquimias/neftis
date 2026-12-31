@@ -211,7 +211,7 @@ export default [
       ],
     },
   },
-  // Block shadcn-reserved Tailwind tokens in Fluid Functionalism code.
+  // Block shadcn-reserved Tailwind tokens in Neftis code.
   // The canonical shadcn install (components/shadcn/**) and the /compare page
   // are explicitly exempt because they need these utilities by design.
   {

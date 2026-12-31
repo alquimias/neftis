@@ -91,9 +91,9 @@ function buildImPlaygroundCode(o: {
     l.push(`// PDFs render their first page via pdfjs. Both show the × remove button.`);
     l.push(`useEffect(() => {`);
     l.push(`  Promise.all([`);
-    l.push(`    fetch("/micka.png")`);
+    l.push(`    fetch("/neftis-avatar.png")`);
     l.push(`      .then((r) => r.blob())`);
-    l.push(`      .then((b) => new File([b], "micka.png", { type: "image/png" })),`);
+    l.push(`      .then((b) => new File([b], "neftis-avatar.png", { type: "image/png" })),`);
     l.push(`    fetch("/Receipt-2581-4039-8265.pdf")`);
     l.push(`      .then((r) => r.blob())`);
     l.push(
@@ -247,9 +247,9 @@ export function InputMessagePlayground({ children }: PlaygroundProps) {
     (async () => {
       if (!sampleFilesRef.current) {
         sampleFilesRef.current = await Promise.all([
-          fetch('/micka.png')
+          fetch('/neftis-avatar.png')
             .then((r) => r.blob())
-            .then((b) => new File([b], 'micka.png', { type: b.type || 'image/png' })),
+            .then((b) => new File([b], 'neftis-avatar.png', { type: b.type || 'image/png' })),
           fetch('/Receipt-2581-4039-8265.pdf')
             .then((r) => r.blob())
             .then(

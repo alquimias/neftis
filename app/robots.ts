@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = 'https://www.fluidfunctionalism.com';
+const SITE_URL = 'https://neftis.okcomputer.com.co';
 
 // Training and bulk-scraping crawlers. Well-behaved bots honor this; abusive
 // ones won't, so Vercel Firewall is the real enforcement.

@@ -884,7 +884,7 @@ interface DataTableProps<TData> {
   /** Shows a page of skeleton rows while the data loads (rows the size of
    *  real ones, so nothing shifts when it lands). Set it back to false with
    *  the data in place: each skeleton fades out as its cell fades in. Uses
-   *  @fluid/reveal's skeleton timing: data under 160ms never shows one. */
+   *  @neftis/reveal's skeleton timing: data under 160ms never shows one. */
   loading?: boolean;
   /** How many skeleton rows to show. @default the page size */
   loadingRows?: number;

@@ -15,8 +15,8 @@ import type { EntryInstall } from '#lib/changelog/install';
 // every link absolute so the text stands on its own.
 // ---------------------------------------------------------------------------
 
-const SITE = 'https://www.fluidfunctionalism.com';
-const REPO = 'https://github.com/mickadesign/fluid-functionalism';
+const SITE = 'https://neftis.okcomputer.com.co';
+const REPO = 'https://github.com/alquimias/neftis';
 
 function inline(parts: Inline[]): string {
   return parts.map((p) => (p.type === 'code' ? `\`${p.value}\`` : p.value)).join('');
@@ -37,9 +37,9 @@ function installLine(install: EntryInstall): string {
         ? `Install: \`${SITE}/r/${install.name}.json\`, or \`${SITE}/r/base/${install.name}.json\` for the Base UI flavor.`
         : `Install: \`${SITE}/r/${install.name}.json\` (one source for both flavors).`;
     case 'skill':
-      return 'Install: `npx skills add mickadesign/fluid-functionalism`.';
+      return 'Install: `npx skills add alquimias/neftis`.';
     case 'all':
-      return 'Install: re-install every Fluid Functionalism item the project uses.';
+      return 'Install: re-install every Neftis item the project uses.';
     case 'none':
       return 'Install: no single item; the sentence names what it touches.';
   }
@@ -49,7 +49,7 @@ function installLine(install: EntryInstall): string {
 const MIGRATE_STEP: Record<EntryInstall['kind'], string> = {
   item: "  1. Re-install it with `--overwrite`, in the project's flavor (the install line above).",
   skill: '  1. Update the skill (the install line above).',
-  all: '  1. Re-install every Fluid Functionalism item the project uses, with `--overwrite`, in its flavor.',
+  all: '  1. Re-install every Neftis item the project uses, with `--overwrite`, in its flavor.',
   none: "  1. Re-install the items the sentence names, with `--overwrite`, in the project's flavor.",
 };
 
@@ -97,16 +97,16 @@ export function releasesToMarkdown(
   install: (entry: ChangeEntry) => EntryInstall = () => ({ kind: 'none' }),
 ): string {
   const out: string[] = [
-    '# Fluid Functionalism changelog',
+    '# Neftis changelog',
     '',
-    'Every change to Fluid Functionalism, a shadcn/ui registry of animated React components, month by month. A release lands on the first Friday of the next month.',
+    'Every change to Neftis, a shadcn/ui registry of animated React components, month by month. A release lands on the first Friday of the next month.',
     '',
     `- Page: ${SITE}/changelog`,
     '- New: a component or system that just landed.',
     '- Breaking: an API change that needs a migration. Each one carries a diff of the call site, before and after.',
     '- Updated: a change to something already here.',
     `- Install or update a component: \`npx shadcn@latest add ${SITE}/r/<name>.json --overwrite\`, or \`${SITE}/r/base/<name>.json\` for the Base UI flavor. Each entry names its own install line. Diff a file before overwriting it: \`--overwrite\` replaces local edits.`,
-    "- Upgrade a whole project: the Fluid Functionalism agent skill (`npx skills add mickadesign/fluid-functionalism`) reads the project's flavor, compares every installed item with the registry, and applies this changelog. Ask it to update Fluid Functionalism.",
+    "- Upgrade a whole project: the Neftis agent skill (`npx skills add alquimias/neftis`) reads the project's flavor, compares every installed item with the registry, and applies this changelog. Ask it to update Neftis.",
   ];
 
   for (const release of releases) {

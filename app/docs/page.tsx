@@ -88,7 +88,7 @@ export default function DocsIndex() {
             <>
               Make them yours with the right panel, then copy the install prompt. MIT licensed, on{" "}
               <a
-                href="https://github.com/mickadesign/fluid-functionalism"
+                href="https://github.com/alquimias/neftis"
                 className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-[text-decoration-color] duration-80"
               >
                 GitHub
@@ -118,8 +118,8 @@ export default function DocsIndex() {
           <StarterPromptButton />
         </div>
         <p className="mt-4 text-site-body text-muted-foreground">Or add the registry, then any component:</p>
-        <InputCopy value="npx shadcn@latest registry add @fluid" align="left" className="w-fit" />
-        <InputCopy value="npx shadcn@latest add @fluid/button" align="left" className="w-fit" />
+        <InputCopy value="npx shadcn@latest registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json" align="left" className="w-fit" />
+        <InputCopy value="npx shadcn@latest add @neftis/button" align="left" className="w-fit" />
       </div>
     </div>
   );

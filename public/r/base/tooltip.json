@@ -9,13 +9,13 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/omit.json",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/type-scale.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json",
-    "https://www.fluidfunctionalism.com/r/key-cap.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/omit.json",
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/type-scale.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json",
+    "https://neftis.okcomputer.com.co/r/key-cap.json"
   ],
   "files": [
     {
@@ -25,7 +25,7 @@
       "target": "components/ui/tooltip.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#tooltip.",
   "categories": [
     "components"
   ],

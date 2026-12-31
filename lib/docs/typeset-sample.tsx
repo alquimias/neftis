@@ -30,7 +30,7 @@ import { ACCENT_VAR } from '#lib/accent';
  *  bold, italic, strikethrough, inline code, a link, nested bullets, numbers,
  *  and to-dos, a quote, a table, a code block, and a rule. */
 export const MARKDOWN_SAMPLE = [
-  '<h1>Getting started with Fluid Functionalism</h1>',
+  '<h1>Getting started with Neftis</h1>',
   '<p><strong>Flavors</strong> Radix and Base UI · <strong>Stack</strong> React and Tailwind v4 · <strong>License</strong> MIT</p>',
   '<h2>Setup</h2>',
   '<ul data-type="taskList">',
@@ -61,7 +61,7 @@ export const MARKDOWN_SAMPLE = [
   '</tbody></table>',
   '<h2>Install</h2>',
   '<p>Each piece installs with the shadcn CLI. We planned to <s>ship one big bundle</s> ship one item per component, so you only add what you use:</p>',
-  '<pre><code class="language-bash"># One component\nnpx shadcn@latest add https://www.fluidfunctionalism.com/r/dropdown.json\n\n# The skill for your coding agent\nnpx skills add mickadesign/fluid-functionalism</code></pre>',
+  '<pre><code class="language-bash"># One component\nnpx shadcn@latest add https://neftis.okcomputer.com.co/r/dropdown.json\n\n# The skill for your coding agent\nnpx skills add alquimias/neftis</code></pre>',
   '<h3>Next steps</h3>',
   '<ol>',
   '<li><p>Read the craft notes for each component</p></li>',

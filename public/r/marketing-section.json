@@ -5,8 +5,8 @@
   "description": "The frame a landing section is built on plus the type that opens one: the full-width band and its rules, the 1200px measure, an eyebrow, a heading at 4 marketing sizes, a lead and a footnote.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

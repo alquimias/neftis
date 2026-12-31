@@ -23,7 +23,7 @@ import {
 import { buildRows, type ComponentRow } from "#lib/docs/playgrounds/data-table-rows";
 import { NEW_ITEM_DIALOG_SOURCE, UNDO_TOAST_SOURCE, VIEW_TABS_SOURCE } from "./data-table-sources.generated";
 
-const SITE = 'https://www.fluidfunctionalism.com';
+const SITE = 'https://neftis.okcomputer.com.co';
 
 const PRIMITIVE_COLOR: Record<string, string> = {
   'Radix + Base UI': 'blue',
@@ -881,7 +881,7 @@ export function dataTablePresetNpmDeps(p: DataTablePreset): string[] {
 export const DATA_TABLE_PRESET_GENERATOR: PresetGenerator = {
   title: 'DataTable (playground preset)',
   description:
-    'A data table generated from a fluidfunctionalism.com playground configuration: the exact variant you built, installable.',
+    'A data table generated from a neftis.okcomputer.com.co playground configuration: the exact variant you built, installable.',
   files: (p) => generateDataTablePresetFiles(p as unknown as DataTablePreset),
   registryDeps: (p) => dataTablePresetRegistryDeps(p as unknown as DataTablePreset),
   npmDeps: (p) => dataTablePresetNpmDeps(p as unknown as DataTablePreset),

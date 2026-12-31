@@ -308,7 +308,7 @@ export function dropdownPresetNpmDeps(_p: DropdownPreset): string[] {
 export const DROPDOWN_PRESET_GENERATOR: PresetGenerator = {
   title: 'Dropdown (playground preset)',
   description:
-    'A dropdown generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+    'A dropdown generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
   files: (p) => generateDropdownPresetFiles(p as unknown as DropdownPreset),
   registryDeps: (p) => dropdownPresetRegistryDeps(p as unknown as DropdownPreset),
   npmDeps: (p) => dropdownPresetNpmDeps(p as unknown as DropdownPreset),

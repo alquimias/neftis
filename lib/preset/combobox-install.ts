@@ -147,7 +147,7 @@ export function comboboxPresetNpmDeps(_p: ComboboxPreset): string[] {
 export const COMBOBOX_PRESET_GENERATOR: PresetGenerator = {
   title: 'Combobox (playground preset)',
   description:
-    'A combobox generated from a fluidfunctionalism.com playground configuration — the exact variant you built, installable.',
+    'A combobox generated from a neftis.okcomputer.com.co playground configuration — the exact variant you built, installable.',
   files: (p) => generateComboboxPresetFiles(p as unknown as ComboboxPreset),
   registryDeps: (p) => comboboxPresetRegistryDeps(p as unknown as ComboboxPreset),
   npmDeps: (p) => comboboxPresetNpmDeps(p as unknown as ComboboxPreset),

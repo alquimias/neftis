@@ -5,9 +5,9 @@
   "description": "A From/To date range for a list toolbar: one DatePicker in range mode, both ends inclusive and reported together in a single change event, with a Clear button that appears once the range is set. State and URL persistence stay with the caller.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/base/button.json",
-    "https://www.fluidfunctionalism.com/r/field.json",
-    "https://www.fluidfunctionalism.com/r/base/date-picker.json"
+    "https://neftis.okcomputer.com.co/r/base/button.json",
+    "https://neftis.okcomputer.com.co/r/field.json",
+    "https://neftis.okcomputer.com.co/r/base/date-picker.json"
   ],
   "files": [
     {
@@ -17,7 +17,7 @@
       "target": "components/date-range-filter.tsx"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-range-filter.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#date-range-filter.",
   "categories": [
     "blocks"
   ],

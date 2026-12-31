@@ -22,7 +22,7 @@ import { Tooltip } from '#registry/radix/tooltip';
 import { ScrollArea } from '#components/ui/scroll-area';
 import { SettingsSentence } from '#app/components/settings-sentence';
 
-const REPO = 'mickadesign/fluid-functionalism';
+const REPO = 'alquimias/neftis';
 
 function formatStars(n: number): string {
   if (n >= 1000) {
@@ -128,7 +128,7 @@ function AuthorAvatar({ className }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- a 16px avatar, served as is
     <img
-      src="/micka.png"
+      src="/neftis-avatar.png"
       alt=""
       width={size}
       height={size}
@@ -152,11 +152,11 @@ export function Credit({ className }: { className?: string }) {
         variant="ghost"
         size="sm"
         leadingIcon={AuthorAvatar}
-        aria-label="@micka_design on X"
+        aria-label="@okcomputerlabs on GitHub"
         className={shapeCtx.button}
-        onClick={() => window.open('https://x.com/micka_design', '_blank', 'noopener,noreferrer')}
+        onClick={() => window.open('https://github.com/okcomputerlabs', '_blank', 'noopener,noreferrer')}
       >
-        @micka_design
+        @okcomputerlabs
       </Button>
     </div>
   );

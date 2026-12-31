@@ -5,10 +5,10 @@
   "description": "The last block on the page: the ask on an 18px brand band, with the dark ink in both themes and the pair of calls to action that reads on a brand fill.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json",
-    "https://www.fluidfunctionalism.com/r/marketing-cta.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json",
+    "https://neftis.okcomputer.com.co/r/marketing-cta.json"
   ],
   "files": [
     {

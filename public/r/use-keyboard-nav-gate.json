@@ -4,7 +4,7 @@
   "title": "useKeyboardNavGate",
   "description": "Gates a popup's keyboard focus ring on keyboard use: seeded at open from the focused element's :focus-visible state, then earned by navigation keys inside the popup.",
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/popup.json"
+    "https://neftis.okcomputer.com.co/r/popup.json"
   ],
   "files": [
     {
@@ -13,7 +13,7 @@
       "type": "registry:hook"
     }
   ],
-  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
   "categories": [
     "hook"
   ],

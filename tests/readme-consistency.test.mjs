@@ -6,7 +6,7 @@
  *
  *  - every docs entry in lib/docs/components.ts is linked from the README,
  *  - every registry name the README's tables advertise exists in public/r,
- *    so `npx shadcn@latest add @fluid/<name>` cannot 404 for a reader,
+ *    so `npx shadcn@latest add @neftis/<name>` cannot 404 for a reader,
  *  - the copy follows README-guidelines.md: no em dashes, no roster counts.
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -21,7 +21,7 @@ describe("README", () => {
     const { componentList, pageList, systemList } = await import("../lib/docs/components.ts");
     for (const entry of [...componentList, ...pageList, ...systemList]) {
       expect(
-        readme.includes(`https://www.fluidfunctionalism.com/docs/${entry.slug})`),
+        readme.includes(`https://neftis.okcomputer.com.co/docs/${entry.slug})`),
         `README.md has no link to /docs/${entry.slug} (${entry.name})`
       ).toBe(true);
     }
@@ -34,17 +34,17 @@ describe("README", () => {
     const pages = readme.split("## Pages")[1].split("## Systems")[0];
     for (const entry of componentNavList) {
       expect(components, `${entry.slug} left the Components table`).toContain(
-        `https://www.fluidfunctionalism.com/docs/${entry.slug})`
+        `https://neftis.okcomputer.com.co/docs/${entry.slug})`
       );
     }
     for (const entry of compoundList) {
       expect(compounds, `${entry.slug} is not in the Compounds table`).toContain(
-        `https://www.fluidfunctionalism.com/docs/${entry.slug})`
+        `https://neftis.okcomputer.com.co/docs/${entry.slug})`
       );
     }
     for (const entry of pageList) {
       expect(pages, `${entry.slug} is not in the Pages table`).toContain(
-        `https://www.fluidfunctionalism.com/docs/${entry.slug})`
+        `https://neftis.okcomputer.com.co/docs/${entry.slug})`
       );
     }
   });
@@ -72,7 +72,7 @@ describe("README", () => {
     // "clean up": a code block, first thing in the file, padded with blank rows.
     expect(readme.startsWith("```text\n")).toBe(true);
     const block = readme.split("```")[1] ?? "";
-    expect(block).toContain("\nF L U I D   F U N C T I O N A L I S M\n");
+    expect(block).toContain("\n              N E F T I S              \n");
   });
 
   it("carries no roster counts (README-guidelines.md rule 3)", () => {

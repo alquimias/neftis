@@ -34,7 +34,7 @@ export const FLUID_HOVER_SLUGS: Set<string> = new Set(FLUID_HOVER_LIST);
 export function installUrl(slug: string, base: Base, hover: HoverMode = 'fluid'): string {
   const standard = hover === 'standard' && FLUID_HOVER_SLUGS.has(slug) ? 'standard/' : '';
   if (base === 'base' && (DUAL_FLAVOR_SLUGS.has(slug) || FLAVORED_SINGLE_SOURCE_SLUGS.has(slug))) {
-    return `https://www.fluidfunctionalism.com/r/${standard}base/${slug}.json`;
+    return `https://neftis.okcomputer.com.co/r/${standard}base/${slug}.json`;
   }
-  return `https://www.fluidfunctionalism.com/r/${standard}${slug}.json`;
+  return `https://neftis.okcomputer.com.co/r/${standard}${slug}.json`;
 }

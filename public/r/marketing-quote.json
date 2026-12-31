@@ -5,9 +5,9 @@
   "description": "A testimonial as a figure, with the sentence set bigger than anything on the page but the headlines and the attribution as the smallest thing under it. Marks itself as pending while the author has not authorized it.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/marketing-placeholder.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/marketing-placeholder.json"
   ],
   "files": [
     {

@@ -1,4 +1,4 @@
-// The skill's upgrade check compares each installed Fluid Functionalism file
+// The skill's upgrade check compares each installed Neftis file
 // with what the registry ships in the project's flavor. These tests run it
 // against a small registry on disk, so they hold the rules without the
 // network: each file is compared in the flavor its imports show, a file
@@ -10,10 +10,10 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkUpgrade, diffLines, formatDiff, normalize } from "../skills/fluid-functionalism/scripts/upgrade.mjs";
+import { checkUpgrade, diffLines, formatDiff, normalize } from "../skills/neftis/scripts/upgrade.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const script = join(root, "skills/fluid-functionalism/scripts/upgrade.mjs");
+const script = join(root, "skills/neftis/scripts/upgrade.mjs");
 
 const created = [];
 afterAll(() => {
@@ -54,7 +54,7 @@ const registry = () =>
     "select.json": { name: "select", files: [{ path: "registry/radix/select.tsx", content: SELECT_RADIX }] },
     "base/select.json": {
       name: "select",
-      registryDependencies: ["https://www.fluidfunctionalism.com/r/springs.json", "utils"],
+      registryDependencies: ["https://neftis.okcomputer.com.co/r/springs.json", "utils"],
       files: [{ path: "registry/base/select.tsx", target: "components/ui/select.tsx", content: SELECT_BASE }],
     },
     "dialog.json": { name: "dialog", files: [{ path: "registry/radix/dialog.tsx", content: DIALOG_RADIX }] },

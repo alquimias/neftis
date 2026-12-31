@@ -6,8 +6,8 @@
   "dependencies": [],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/standard/card.json",
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/standard/card.json",
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {
@@ -16,7 +16,7 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card-beam-shell.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card-beam-shell.",
   "categories": [
     "components"
   ],

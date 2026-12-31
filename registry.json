@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "fluid-functionalism",
-  "homepage": "https://github.com/mickadesign/fluid-functionalism",
+  "name": "neftis",
+  "homepage": "https://github.com/alquimias/neftis",
   "items": [
     {
       "name": "surfaces",
@@ -73,7 +73,7 @@
           "shadow-8": "inset 0 1px 0 0 var(--dm-hi-peak), inset 0 0 0 1px var(--dm-ring-high), 0 0 0 1px rgba(0,0,0,0.22), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop), 0 24px 24px -12px var(--dm-drop), 0 48px 48px -24px var(--dm-drop), 0 96px 96px -48px var(--dm-drop)"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#surfaces.",
       "categories": [
         "theme"
       ]
@@ -135,7 +135,7 @@
         }
       },
       "files": [],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#surfaces.",
       "categories": [
         "theme"
       ]
@@ -187,7 +187,7 @@
           "lh-micro-compact": "12px"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/typography.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/typography.",
       "categories": [
         "theme"
       ]
@@ -532,7 +532,7 @@
           }
         }
       },
-      "docs": "Docs & builder: https://www.fluidfunctionalism.com/docs/typography.",
+      "docs": "Docs & builder: https://neftis.okcomputer.com.co/docs/typography.",
       "categories": [
         "theme"
       ]
@@ -552,7 +552,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -568,7 +568,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#motion.",
       "categories": [
         "lib"
       ]
@@ -584,7 +584,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -600,7 +600,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -619,7 +619,7 @@
       "registryDependencies": [
         "surfaces"
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -641,7 +641,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#surfaces.",
       "categories": [
         "lib"
       ]
@@ -660,7 +660,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#motion.",
       "categories": [
         "lib"
       ]
@@ -676,7 +676,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -692,7 +692,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ],
@@ -705,7 +705,7 @@
       "name": "shape-context",
       "type": "registry:lib",
       "title": "Shape Context",
-      "description": "React context provider for runtime shape variant switching (rounded, pill or sharp). Controls border-radius across all Fluid Functionalism components.",
+      "description": "React context provider for runtime shape variant switching (rounded, pill or sharp). Controls border-radius across all Neftis components.",
       "files": [
         {
           "path": "registry/default/lib/shape-context.tsx",
@@ -717,7 +717,7 @@
           "transition": "border-radius 180ms ease-in-out, background-color 180ms ease-in-out, color 180ms ease-in-out, border-color 180ms ease-in-out, fill 180ms ease-in-out, stroke 180ms ease-in-out !important"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sizes.",
       "categories": [
         "lib"
       ]
@@ -726,7 +726,7 @@
       "name": "size-context",
       "type": "registry:lib",
       "title": "Size Context",
-      "description": "React context provider for the two-step size ladder (36px default, 28px compact). Controls control heights, text, icon, and padding scale across all Fluid Functionalism components, and ships the six-role type scale (size + leading per role) with its class map.",
+      "description": "React context provider for the two-step size ladder (36px default, 28px compact). Controls control heights, text, icon, and padding scale across all Neftis components, and ships the six-role type scale (size + leading per role) with its class map.",
       "files": [
         {
           "path": "registry/default/lib/size-context.tsx",
@@ -737,7 +737,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sizes.",
       "categories": [
         "lib"
       ],
@@ -759,7 +759,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -781,7 +781,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Docs: https://neftis.okcomputer.com.co/docs (Icons). Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -803,7 +803,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Docs: https://neftis.okcomputer.com.co/docs (Icons). Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -827,7 +827,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Docs: https://neftis.okcomputer.com.co/docs (Icons). Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -850,7 +850,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Docs: https://neftis.okcomputer.com.co/docs (Icons). Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -870,7 +870,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Docs: https://neftis.okcomputer.com.co/docs (Icons). Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -894,7 +894,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -922,7 +922,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -946,7 +946,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -962,7 +962,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -981,7 +981,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -1002,7 +1002,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -1035,7 +1035,7 @@
           "target": "components/ui/accordion.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#accordion.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#accordion.",
       "categories": [
         "components"
       ]
@@ -1068,7 +1068,7 @@
           "target": "components/ui/accordion.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#accordion.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#accordion.",
       "categories": [
         "components"
       ]
@@ -1102,7 +1102,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#ask-user-questions.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#ask-user-questions.",
       "categories": [
         "components"
       ]
@@ -1128,7 +1128,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/badge. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#badge.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/badge. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#badge.",
       "categories": [
         "components"
       ]
@@ -1169,7 +1169,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#banner.",
       "categories": [
         "components"
       ]
@@ -1220,7 +1220,7 @@
           }
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#button.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#button.",
       "categories": [
         "components"
       ]
@@ -1271,7 +1271,7 @@
           }
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#button.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#button.",
       "categories": [
         "components"
       ]
@@ -1325,7 +1325,7 @@
           "target": "components/ui/dropdown-sub.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#dropdown.",
       "categories": [
         "components"
       ]
@@ -1379,7 +1379,7 @@
           "target": "components/ui/dropdown-sub.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#dropdown.",
       "categories": [
         "components"
       ]
@@ -1406,7 +1406,7 @@
           "target": "components/ui/checkbox.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#checkbox.",
       "categories": [
         "components"
       ]
@@ -1434,7 +1434,7 @@
           "target": "components/ui/checkbox.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#checkbox.",
       "categories": [
         "components"
       ]
@@ -1465,7 +1465,7 @@
           "target": "components/ui/checkbox-group.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox-group.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#checkbox-group.",
       "categories": [
         "components"
       ]
@@ -1497,7 +1497,7 @@
           "target": "components/ui/checkbox-group.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox-group.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#checkbox-group.",
       "categories": [
         "components"
       ]
@@ -1527,7 +1527,7 @@
           "target": "components/ui/radio-group.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#radio-group.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#radio-group.",
       "categories": [
         "components"
       ]
@@ -1557,7 +1557,7 @@
           "target": "components/ui/radio-group.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#radio-group.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#radio-group.",
       "categories": [
         "components"
       ]
@@ -1590,7 +1590,7 @@
           "target": "components/ui/dialog.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#dialog.",
       "categories": [
         "components"
       ]
@@ -1624,7 +1624,7 @@
           "target": "components/ui/dialog.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#dialog.",
       "categories": [
         "components"
       ]
@@ -1651,7 +1651,7 @@
           "target": "components/ui/mobile-drawer.tsx"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "components"
       ]
@@ -1679,7 +1679,7 @@
           "target": "components/ui/mobile-drawer.tsx"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "components"
       ]
@@ -1709,7 +1709,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-copy.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#input-copy.",
       "categories": [
         "components"
       ]
@@ -1739,7 +1739,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/field. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#field.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/field. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#field.",
       "categories": [
         "components"
       ]
@@ -1767,7 +1767,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#input.",
       "categories": [
         "components"
       ]
@@ -1797,7 +1797,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#breadcrumb.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#breadcrumb.",
       "categories": [
         "components"
       ]
@@ -1822,7 +1822,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/textarea. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#textarea.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/textarea. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#textarea.",
       "categories": [
         "components"
       ]
@@ -1852,7 +1852,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-group.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#input-group.",
       "categories": [
         "components"
       ]
@@ -1890,7 +1890,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#input-message.",
       "categories": [
         "components"
       ]
@@ -1913,7 +1913,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "components"
       ]
@@ -1944,7 +1944,7 @@
           "target": "components/queued-stack.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#queued-stack.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#queued-stack.",
       "categories": [
         "blocks"
       ]
@@ -1972,7 +1972,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#chat-message.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#chat-message.",
       "categories": [
         "components"
       ]
@@ -1999,7 +1999,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+      "docs": "Docs & live demo: https://neftis.okcomputer.com.co/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#input-message.",
       "categories": [
         "components"
       ]
@@ -2031,7 +2031,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#code-block.",
       "categories": [
         "components"
       ]
@@ -2061,7 +2061,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+      "docs": "Docs & live demo: https://neftis.okcomputer.com.co/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#banner.",
       "categories": [
         "components"
       ]
@@ -2102,7 +2102,7 @@
           "display": "none"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#tabs.",
       "categories": [
         "components"
       ]
@@ -2143,7 +2143,7 @@
           "display": "none"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#tabs.",
       "categories": [
         "components"
       ]
@@ -2172,7 +2172,7 @@
           "target": "components/ui/switch.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#switch.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#switch.",
       "categories": [
         "components"
       ]
@@ -2202,7 +2202,7 @@
           "target": "components/ui/switch.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#switch.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#switch.",
       "categories": [
         "components"
       ]
@@ -2228,7 +2228,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#carousel-dots.",
       "categories": [
         "components"
       ]
@@ -2257,7 +2257,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#table.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#table.",
       "categories": [
         "components"
       ]
@@ -2279,7 +2279,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/context-menu.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/context-menu.",
       "categories": [
         "components"
       ]
@@ -2327,7 +2327,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/data-table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#data-table.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/data-table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#data-table.",
       "categories": [
         "components"
       ]
@@ -2336,7 +2336,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "shadcn's compositional card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) with the Fluid Functionalism layer: transparent substrate, weight-animated title, media/logo/feature/image slots, and a CardGroup that owns stacked, inline, and grid layouts plus 2-D fluid-hover highlighting.",
+      "description": "shadcn's compositional card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) with the Neftis layer: transparent substrate, weight-animated title, media/logo/feature/image slots, and a CardGroup that owns stacked, inline, and grid layouts plus 2-D fluid-hover highlighting.",
       "dependencies": [
         "motion"
       ],
@@ -2357,7 +2357,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card.",
       "categories": [
         "components"
       ]
@@ -2406,7 +2406,7 @@
           "target": "components/ui/sidebar-menu.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
       "categories": [
         "components"
       ]
@@ -2456,7 +2456,7 @@
           "target": "components/ui/sidebar-menu.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
       "categories": [
         "components"
       ]
@@ -2472,7 +2472,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
       "categories": [
         "lib"
       ]
@@ -2500,7 +2500,7 @@
           "target": "components/sidebar-app/workspace-header.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
       "categories": [
         "blocks"
       ]
@@ -2526,7 +2526,7 @@
           "target": "components/sidebar-app/user-footer.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar.",
       "categories": [
         "blocks"
       ]
@@ -2604,7 +2604,7 @@
           "target": "app/sidebar/page.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar-app.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sidebar-app.",
       "categories": [
         "blocks"
       ]
@@ -2641,7 +2641,7 @@
           "target": "app/login/page.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#login.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#login.",
       "categories": [
         "blocks"
       ]
@@ -2677,7 +2677,7 @@
           "target": "app/register/page.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/register. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#register.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/register. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#register.",
       "categories": [
         "blocks"
       ]
@@ -2707,7 +2707,7 @@
           "target": "components/dialog-sidebar/settings-dialog.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#dialog-sidebar.",
       "categories": [
         "blocks"
       ]
@@ -2739,7 +2739,7 @@
           "target": "components/ui/slider.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#slider.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#slider.",
       "categories": [
         "components"
       ]
@@ -2771,7 +2771,7 @@
           "target": "components/ui/slider.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#slider.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#slider.",
       "categories": [
         "components"
       ]
@@ -2814,7 +2814,7 @@
           "animation": "shimmer 1.5s ease-in-out infinite"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-indicator.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#thinking-indicator.",
       "categories": [
         "components"
       ]
@@ -2990,7 +2990,7 @@
           }
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/reveal. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#reveal.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/reveal. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#reveal.",
       "categories": [
         "theme"
       ]
@@ -3154,7 +3154,7 @@
           }
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#scrollbars.",
       "categories": [
         "components"
       ]
@@ -3317,7 +3317,7 @@
           }
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#scrollbars.",
       "categories": [
         "components"
       ]
@@ -3356,7 +3356,7 @@
           "target": "components/ui/select.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#select.",
       "categories": [
         "components"
       ]
@@ -3395,7 +3395,7 @@
           "target": "components/ui/select.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#select.",
       "categories": [
         "components"
       ]
@@ -3436,7 +3436,7 @@
           "target": "components/ui/combobox.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#combobox.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#combobox.",
       "categories": [
         "components"
       ]
@@ -3476,7 +3476,7 @@
           "target": "components/ui/combobox.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#combobox.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#combobox.",
       "categories": [
         "components"
       ]
@@ -3514,7 +3514,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/command-menu. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#command-menu.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/command-menu. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#command-menu.",
       "categories": [
         "components"
       ]
@@ -3551,7 +3551,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#calendar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#calendar.",
       "categories": [
         "components"
       ]
@@ -3595,7 +3595,7 @@
           "target": "components/ui/date-picker-core.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-picker.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#date-picker.",
       "categories": [
         "components"
       ]
@@ -3639,7 +3639,7 @@
           "target": "components/ui/date-picker-core.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-picker.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#date-picker.",
       "categories": [
         "components"
       ]
@@ -3669,7 +3669,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#tooltip.",
       "categories": [
         "components"
       ]
@@ -3698,7 +3698,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/toolbar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#toolbar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/toolbar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#toolbar.",
       "categories": [
         "components"
       ]
@@ -3729,7 +3729,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#tooltip.",
       "categories": [
         "components"
       ]
@@ -3780,7 +3780,7 @@
           "animation": "shimmer 1.5s ease-in-out infinite"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-steps.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#thinking-steps.",
       "categories": [
         "components"
       ]
@@ -3832,7 +3832,7 @@
           "animation": "shimmer 1.5s ease-in-out infinite"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-steps.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#thinking-steps.",
       "categories": [
         "components"
       ]
@@ -3879,7 +3879,7 @@
           "checker-b": "#2a2a2a"
         }
       },
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#color-picker.",
       "categories": [
         "components"
       ]
@@ -3907,7 +3907,7 @@
           "target": "components/ui/progress.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/progress. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#progress.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/progress. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#progress.",
       "categories": [
         "components"
       ]
@@ -3936,7 +3936,7 @@
           "target": "components/ui/progress.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/progress. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#progress.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/progress. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#progress.",
       "categories": [
         "components"
       ]
@@ -3960,7 +3960,7 @@
           "target": "components/ui/separator.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#separator.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#separator.",
       "categories": [
         "components"
       ]
@@ -3984,7 +3984,7 @@
           "target": "components/ui/separator.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#separator.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/separator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#separator.",
       "categories": [
         "components"
       ]
@@ -4012,7 +4012,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/empty-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#empty-state.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/empty-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#empty-state.",
       "categories": [
         "components"
       ]
@@ -4033,7 +4033,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/error-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#error-state.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/error-state. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#error-state.",
       "categories": [
         "components"
       ]
@@ -4055,7 +4055,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/create-button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#create-button.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/create-button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#create-button.",
       "categories": [
         "components"
       ]
@@ -4082,7 +4082,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/stat-card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#stat-card.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/stat-card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#stat-card.",
       "categories": [
         "components"
       ]
@@ -4106,7 +4106,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-header. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-header.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/page-header. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#page-header.",
       "categories": [
         "components"
       ]
@@ -4131,7 +4131,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/section-header. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#section-header.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/section-header. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#section-header.",
       "categories": [
         "components"
       ]
@@ -4154,7 +4154,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/digit-pop-in. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#digit-pop-in.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/digit-pop-in. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#digit-pop-in.",
       "categories": [
         "components"
       ]
@@ -4176,7 +4176,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/reel-counter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#reel-counter.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/reel-counter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#reel-counter.",
       "categories": [
         "components"
       ]
@@ -4200,7 +4200,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/success-check. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#success-check.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/success-check. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#success-check.",
       "categories": [
         "components"
       ],
@@ -4230,7 +4230,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card-beam-shell.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card-beam-shell.",
       "categories": [
         "components"
       ]
@@ -4255,7 +4255,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-transition-loader. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-transition-loader.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/page-transition-loader. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#page-transition-loader.",
       "categories": [
         "components"
       ]
@@ -4277,7 +4277,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/chart. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#chart.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/chart. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#chart.",
       "categories": [
         "components"
       ]
@@ -4368,7 +4368,7 @@
           "type": "registry:hook"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "hook"
       ]
@@ -4384,7 +4384,7 @@
           "type": "registry:lib"
         }
       ],
-      "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
       "categories": [
         "lib"
       ]
@@ -4408,7 +4408,7 @@
           "target": "components/form-shell.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-shell.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/form-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#form-shell.",
       "categories": [
         "blocks"
       ]
@@ -4437,7 +4437,7 @@
           "target": "components/form-fields.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/form-fields. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#form-fields.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/form-fields. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#form-fields.",
       "categories": [
         "blocks"
       ]
@@ -4479,7 +4479,7 @@
           "target": "components/app-status-bar.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/app-status-bar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#app-status-bar.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/app-status-bar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#app-status-bar.",
       "categories": [
         "blocks"
       ],
@@ -4509,7 +4509,7 @@
           "target": "components/page-breadcrumbs.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/page-breadcrumbs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#page-breadcrumbs.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/page-breadcrumbs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#page-breadcrumbs.",
       "categories": [
         "blocks"
       ]
@@ -4573,7 +4573,7 @@
           "target": "components/login-screen/sparkle-icon.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login-screen. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#login-screen.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login-screen. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#login-screen.",
       "categories": [
         "blocks"
       ]
@@ -4596,7 +4596,7 @@
           "target": "components/select-field.tsx"
         }
       ],
-      "docs": "Docs & live playground for the select it composes: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+      "docs": "Docs & live playground for the select it composes: https://neftis.okcomputer.com.co/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#select.",
       "categories": [
         "blocks"
       ]
@@ -4618,7 +4618,7 @@
           "target": "components/entity-form-dialog-shell.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#entity-form-dialog-shell.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/entity-form-dialog-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#entity-form-dialog-shell.",
       "categories": [
         "blocks"
       ]
@@ -4728,7 +4728,7 @@
           "target": "components/date-range-filter.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-range-filter.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/date-range-filter. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#date-range-filter.",
       "categories": [
         "blocks"
       ]
@@ -4760,7 +4760,7 @@
           "target": "components/list-detail.tsx"
         }
       ],
-      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#list-detail.",
+      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#list-detail.",
       "categories": [
         "blocks"
       ]
@@ -4782,7 +4782,7 @@
           "target": "components/detail-rows.tsx"
         }
       ],
-      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#detail-rows.",
+      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#detail-rows.",
       "categories": [
         "blocks"
       ]
@@ -4806,7 +4806,7 @@
           "target": "components/setup-checklist.tsx"
         }
       ],
-      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#setup-checklist.",
+      "docs": "Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#setup-checklist.",
       "categories": [
         "blocks"
       ]
@@ -5008,7 +5008,7 @@
           "target": "components/auth/brand-intro.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#brand-intro.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#brand-intro.",
       "categories": [
         "blocks"
       ]
@@ -5031,7 +5031,7 @@
           "target": "components/auth/changelog-timeline.tsx"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#changelog-timeline.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/login. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#changelog-timeline.",
       "categories": [
         "blocks"
       ]
@@ -5696,7 +5696,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/table-of-contents. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#table-of-contents.",
+      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/table-of-contents. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#table-of-contents.",
       "categories": [
         "components"
       ]

@@ -738,7 +738,7 @@ function pageFile(p: SidebarPreset): string {
   if (p.shape !== 'rounded') l.push(`import { ShapeProvider } from "#lib/shape-context";`);
   if (p.size === 'compact') l.push(`import { SizeProvider } from "#lib/size-context";`);
   l.push(``);
-  l.push(`// Generated from a fluidfunctionalism.com playground preset.`);
+  l.push(`// Generated from a neftis.okcomputer.com.co playground preset.`);
   l.push(`// State persists to the "sidebar_state" cookie — read it in a server`);
   l.push(`// layout for a flicker-free default:`);
   l.push(`//   const defaultOpen = (await cookies()).get("sidebar_state")?.value !== "false";`);

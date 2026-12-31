@@ -8,8 +8,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/springs.json",
-    "https://www.fluidfunctionalism.com/r/shape-context.json"
+    "https://neftis.okcomputer.com.co/r/springs.json",
+    "https://neftis.okcomputer.com.co/r/shape-context.json"
   ],
   "files": [
     {
@@ -26,7 +26,7 @@
       "success": "#86EFAC"
     }
   },
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/success-check. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#success-check.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/success-check. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#success-check.",
   "categories": [
     "components"
   ],

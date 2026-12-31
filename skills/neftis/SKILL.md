@@ -1,23 +1,23 @@
 ---
-name: fluid-functionalism
+name: neftis
 description: >-
-  Build React UIs with Fluid Functionalism — a shadcn/ui registry (@fluid) of
+  Build React UIs with Neftis — a shadcn/ui registry (@neftis) of
   animated components with a shared motion system: three spring speeds, a
   hover highlight that glides from item to item under the cursor, labels that
   change weight without layout shift. Use whenever the user mentions Fluid
-  Functionalism, @fluid, or fluidfunctionalism.com, asks for UI with
+  Functionalism, @neftis, or neftis.okcomputer.com.co, asks for UI with
   satisfying/fluid/polished motion in a React, Next.js, shadcn, Radix, or Base
   UI project, builds any interface (settings dialogs, sidebars, command menus,
-  chat UIs, forms, lists, tables) in a project with @fluid components
+  chat UIs, forms, lists, tables) in a project with @neftis components
   installed, asks to review/audit existing UI motion against the system, or
-  asks to update installed @fluid components or what changed in a release.
+  asks to update installed @neftis components or what changed in a release.
   Also use before hand-writing animation code (hover highlights, icon swaps,
   weight changes, enter/exit transitions, page reveals, skeleton loading)
   there, so custom code follows the system instead of inventing timings.
   Bundled scripts read the stack fresh each run and write nothing.
 ---
 
-# Fluid Functionalism
+# Neftis
 
 A [shadcn/ui](https://ui.shadcn.com) registry of components where every
 transition makes a state change legible: springs instead of durations, one
@@ -25,7 +25,7 @@ hover highlight per list that glides from item to item under the cursor, and
 labels that get heavier without moving their neighbours. Components that touch
 a primitive ship in two flavors — Radix and Base UI — with the same API.
 
-Docs and live demos: <https://www.fluidfunctionalism.com> — every component
+Docs and live demos: <https://neftis.okcomputer.com.co> — every component
 page has a playground and a **Copy prompt** button whose text is a
 self-contained brief (install command, usage snippet, props, docs URL).
 
@@ -132,7 +132,7 @@ on their own, and only declined ones need a decision to stay settled.
 
 ## When asked to update
 
-When the user asks to update or upgrade Fluid Functionalism, or what changed
+When the user asks to update or upgrade Neftis, or what changed
 since they installed it:
 
 1. **Read the stack** (above). An update never moves a file to the other
@@ -150,9 +150,9 @@ since they installed it:
    counts; `--diff <name>` (or a path) prints one, local on the `-` side,
    registry on the `+`. A `REWRITES` line means the CLI rewrites more than
    that (JavaScript output, a Tailwind prefix): compare those by hand. It
-   writes nothing and needs network access to fluidfunctionalism.com.
+   writes nothing and needs network access to neftis.okcomputer.com.co.
 
-3. **Read the changelog:** <https://www.fluidfunctionalism.com/changelog.md>,
+3. **Read the changelog:** <https://neftis.okcomputer.com.co/changelog.md>,
    newest month first. Every entry names its install URL; every Breaking
    entry carries migration steps and a before/after diff.
 4. **Sort each difference.** A change the changelog explains is the registry
@@ -179,7 +179,7 @@ The stack read tells you which of these are already done. Skip those.
 1. **Add the registry** (or install per-URL, next section):
 
    ```bash
-   npx shadcn@latest registry add @fluid
+   npx shadcn@latest registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json
    ```
 
 2. **Pick the flavor once, per project.** The bare name installs the Radix
@@ -215,12 +215,12 @@ The stack read tells you which of these are already done. Skip those.
 ## Installing components
 
 ```bash
-npx shadcn@latest add @fluid/button            # Radix flavor
-npx shadcn@latest add @fluid/base/button       # Base UI flavor
+npx shadcn@latest add @neftis/button            # Radix flavor
+npx shadcn@latest add @neftis/base/button       # Base UI flavor
 # URL form (no registry entry needed) - the flavor lives in the path, so a
 # base project needs the /base/ segment here too:
-npx shadcn@latest add https://www.fluidfunctionalism.com/r/button.json       # Radix
-npx shadcn@latest add https://www.fluidfunctionalism.com/r/base/button.json  # Base UI
+npx shadcn@latest add https://neftis.okcomputer.com.co/r/button.json       # Radix
+npx shadcn@latest add https://neftis.okcomputer.com.co/r/base/button.json  # Base UI
 ```
 
 Dependencies, shared libs (`springs`, `font-weight`, contexts), and hooks
@@ -234,7 +234,7 @@ colocated stories/tests (diff each target to find out), `--overwrite` destroys
 that work — review or diff instead of a blind pass.
 
 ```bash
-npx shadcn@latest add @fluid/dialog --overwrite
+npx shadcn@latest add @neftis/dialog --overwrite
 ```
 
 Prefer a **page** when the ask is a whole screen. `sidebar-app` (the app
@@ -253,7 +253,7 @@ what to install; guessing names wastes an install round-trip.
 Combobox, and CommandMenu playgrounds encode a configuration into a short
 code. If the user gives you a preset code or a doc URL with `?preset=`,
 install it directly as a composed block:
-`npx shadcn@latest add https://www.fluidfunctionalism.com/r/preset/<code>.json`.
+`npx shadcn@latest add https://neftis.okcomputer.com.co/r/preset/<code>.json`.
 
 ## Composing with the system
 
@@ -268,7 +268,7 @@ system:
   that moves, the slower the spring. Never hand-write a `duration` — import
   the token, and use its paired `.exit` tween for dismissals so exits read
   crisp instead of replaying the entrance backwards.
-- **Page reveals are 1 class.** Install `@fluid/reveal`, then put 1 class
+- **Page reveals are 1 class.** Install `@neftis/reveal`, then put 1 class
   on the page's container: `reveal-landing` for a page read once,
   `reveal-product` for the app, `-subtle` for less. Slow data in the app
   shows shadcn's Skeleton (in the loading fill, `bg-hover`) in a
@@ -279,7 +279,7 @@ system:
   [references/custom-motion.md](references/custom-motion.md#page-reveals-fluidreveal).
 - **One hover highlight per list.** Any custom list, menu, strip, or grid with
   hover uses `useFluidHover` + `<FluidHoverHighlight />` (install
-  `@fluid/use-fluid-hover`) — never a per-row `:hover` background next to
+  `@neftis/use-fluid-hover`) — never a per-row `:hover` background next to
   components whose highlight glides.
 - **Weight without reflow.** Text that gets heavier on state
   (selected/active/open) uses the ghost-span pattern with `fontWeights`
@@ -296,7 +296,7 @@ system:
   tailwind-merge reads it as a color and drops it. A text field takes
   `useSize().field`, which adds 16px on touch screens so iOS Safari doesn't
   zoom the page into it on focus. Rendered markdown goes in
-  `.typeset` (install `@fluid/typography`), not hand-styled elements.
+  `.typeset` (install `@neftis/typography`), not hand-styled elements.
 - **Icon swaps crossfade in one cell.** Two glyphs mounted in the same grid
   cell, fading with a touch of blur and scale — the slot never resizes.
 - **Nested corners are concentric.** When a rounded surface sits close inside
@@ -392,7 +392,7 @@ written down. In order of reach:
 - If an install fails on a name, check the catalog in
   [references/components.md](references/components.md) — the registry name is
   not always the component's display name (e.g. Fluid Hover → `use-fluid-hover`, Motion → `springs`).
-- The base flavor lives at the `base/<name>` **path** — `@fluid/base/select`,
+- The base flavor lives at the `base/<name>` **path** — `@neftis/base/select`,
   URL `/r/base/select.json`. Names like `<name>-base` are internal build
   names; `/r/<name>-base.json` 404s **by design** (the build moves those
   files into `base/`). A 404 there is not evidence the registry lacks base

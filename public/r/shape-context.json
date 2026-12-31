@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shape-context",
   "title": "Shape Context",
-  "description": "React context provider for runtime shape variant switching (rounded, pill or sharp). Controls border-radius across all Fluid Functionalism components.",
+  "description": "React context provider for runtime shape variant switching (rounded, pill or sharp). Controls border-radius across all Neftis components.",
   "files": [
     {
       "path": "registry/default/lib/shape-context.tsx",
@@ -15,7 +15,7 @@
       "transition": "border-radius 180ms ease-in-out, background-color 180ms ease-in-out, color 180ms ease-in-out, border-color 180ms ease-in-out, fill 180ms ease-in-out, stroke 180ms ease-in-out !important"
     }
   },
-  "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+  "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#sizes.",
   "categories": [
     "lib"
   ],

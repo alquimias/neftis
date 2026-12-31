@@ -5,7 +5,7 @@
 
 
 ───────────────────────────────────────
-F L U I D   F U N C T I O N A L I S M
+              N E F T I S              
 ───────────────────────────────────────
 
 
@@ -14,20 +14,20 @@ F L U I D   F U N C T I O N A L I S M
 
 ```
 
-# Fluid Functionalism
+# Neftis
 
 Refined UI components with satisfying hover.
 
 A [shadcn/ui](https://ui.shadcn.com) registry of components, compounds assembled from parts, the systems they share, and blocks that compose them. Every transition exists to make a state change legible: springs instead of durations, one hover highlight that glides from item to item under your cursor, and labels that get heavier without shifting the layout. Components that touch a primitive ship in two flavors, [Radix](https://www.radix-ui.com) and [Base UI](https://base-ui.com), with the same API on both.
 
-[Docs and demos](https://www.fluidfunctionalism.com) · [Browse components](https://www.fluidfunctionalism.com/docs) · [Compare with shadcn/ui](https://www.fluidfunctionalism.com/compare)
+[Docs and demos](https://neftis.okcomputer.com.co) · [Browse components](https://neftis.okcomputer.com.co/docs) · [Compare with shadcn/ui](https://neftis.okcomputer.com.co/compare)
 
 ## Install
 
 A new app can start with every component installed and wired, from one command:
 
 ```bash
-npx shadcn@latest create -n my-app -t next https://www.fluidfunctionalism.com/r/starter/default.json
+npx shadcn@latest create -n my-app -t next https://neftis.okcomputer.com.co/r/starter/default.json
 ```
 
 Replace `default` with the settings you want, joined by dashes: `radix`, `sharp`, `pill`, `compact`, `lucide`/`tabler`/`phosphor`/`hugeicons`/`fluid`, `light`/`dark`. The home page builds this command from your Make them yours settings.
@@ -35,19 +35,19 @@ Replace `default` with the settings you want, joined by dashes: `radix`, `sharp`
 In an existing project, add the registry once:
 
 ```bash
-npx shadcn@latest registry add @fluid
+npx shadcn@latest registry add @neftis=https://neftis.okcomputer.com.co/r/{name}.json
 ```
 
 Then install any component, system, or block by its registry name:
 
 ```bash
-npx shadcn@latest add @fluid/button
+npx shadcn@latest add @neftis/button
 ```
 
 Or install straight from the URL, without adding the registry:
 
 ```bash
-npx shadcn@latest add https://www.fluidfunctionalism.com/r/button.json
+npx shadcn@latest add https://neftis.okcomputer.com.co/r/button.json
 ```
 
 Dependencies, shared libs, and hooks resolve on their own.
@@ -57,17 +57,17 @@ Dependencies, shared libs, and hooks resolve on their own.
 Every component that touches a primitive has both a Radix and a Base UI flavor. The bare name installs Radix. Put `base/` in front of it for Base UI:
 
 ```bash
-npx shadcn@latest add @fluid/base/button
+npx shadcn@latest add @neftis/base/button
 ```
 
-The URL form is `https://www.fluidfunctionalism.com/r/base/button.json`. Dependencies follow the flavor you pick, so a Base UI dialog pulls in the Base UI button. Components built on top of a flavored one (AskUserQuestions, Banner, Breadcrumb, Calendar, CodeBlock, ColorPicker, CommandMenu, Confirmation, ContextMenu, DataTable, InputCopy, InputMessage, and the blocks) accept `base/` too. Everything else has one source and installs from the bare name in either kind of project. The tables below list the names.
+The URL form is `https://neftis.okcomputer.com.co/r/base/button.json`. Dependencies follow the flavor you pick, so a Base UI dialog pulls in the Base UI button. Components built on top of a flavored one (AskUserQuestions, Banner, Breadcrumb, Calendar, CodeBlock, ColorPicker, CommandMenu, Confirmation, ContextMenu, DataTable, InputCopy, InputMessage, and the blocks) accept `base/` too. Everything else has one source and installs from the bare name in either kind of project. The tables below list the names.
 
 ### Overwrite the stock files
 
 A stock shadcn project already has `button.tsx`, `dialog.tsx`, `tooltip.tsx`, and friends. This library installs under the same names, so pass `--overwrite` to replace them:
 
 ```bash
-npx shadcn@latest add @fluid/dialog --overwrite
+npx shadcn@latest add @neftis/dialog --overwrite
 ```
 
 Without the flag the CLI asks per existing file, and a non-interactive shell (a coding agent, a CI job) exits at the first question.
@@ -93,100 +93,100 @@ With `next/font/google`, ask for the axis: `Inter({ subsets: ["latin"], axes: ["
 
 Every doc page and playground has a **Copy prompt** button. The prompt is a self-contained brief: the install command, a usage snippet, the props, the built-in behaviors to compose around, and the docs URL. Paste it into your agent and it wires the component in without fetching anything.
 
-An agent that reads the docs on its own gets Markdown. [llms.txt](https://www.fluidfunctionalism.com/llms.txt) lists every page, and any docs URL with `.md` added (or fetched with `Accept: text/markdown`) returns the install commands for both flavors, a usage snippet, and the full props tables. [llms-full.txt](https://www.fluidfunctionalism.com/llms-full.txt) is every page in one file.
+An agent that reads the docs on its own gets Markdown. [llms.txt](https://neftis.okcomputer.com.co/llms.txt) lists every page, and any docs URL with `.md` added (or fetched with `Accept: text/markdown`) returns the install commands for both flavors, a usage snippet, and the full props tables. [llms-full.txt](https://neftis.okcomputer.com.co/llms-full.txt) is every page in one file.
 
-For a whole project rather than one component, install the [/fluid-functionalism skill](https://www.fluidfunctionalism.com/docs/skill):
+For a whole project rather than one component, install the [/neftis skill](https://neftis.okcomputer.com.co/docs/skill):
 
 ```bash
-npx skills add mickadesign/fluid-functionalism
+npx skills add alquimias/neftis
 ```
 
-The source lives in [skills/fluid-functionalism](skills/fluid-functionalism). It reads the stack fresh on every run with a bundled script, so it installs the right flavor and leaves no audit file in your project. Alongside it sit the component catalog, the interaction-design decisions built into each component, and the rules for writing custom motion next to them.
+The source lives in [skills/neftis](skills/neftis). It reads the stack fresh on every run with a bundled script, so it installs the right flavor and leaves no audit file in your project. Alongside it sit the component catalog, the interaction-design decisions built into each component, and the rules for writing custom motion next to them.
 
 ## Components
 
-Install with `npx shadcn@latest add @fluid/<name>`. A second name means the component has a Base UI flavor.
+Install with `npx shadcn@latest add @neftis/<name>`. A second name means the component has a Base UI flavor.
 
 | Component                                                                                    | Registry name                                                | What it does                                                                                                                                         |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [AskUserQuestions](https://www.fluidfunctionalism.com/docs/ask-user-questions)               | `ask-user-questions` · `base/ask-user-questions`             | Stepped question flow with single/multi-select, an inline "other" input, skip, and multi-question navigation                                         |
-| [Badge](https://www.fluidfunctionalism.com/docs/badge)                                       | `badge`                                                      | Compact label with solid, dot, and ghost variants, the Tailwind color palette, and 2 sizes                                                           |
-| [Button](https://www.fluidfunctionalism.com/docs/button)                                     | `button` · `base/button`                                     | Variants, sizes, loading state, icon slots, and a weight shift on hover                                                                              |
-| [Calendar](https://www.fluidfunctionalism.com/docs/calendar)                                 | `calendar` · `base/calendar`                                 | Month grid for a day or a range with one fluid hover across 2 months, a range band that follows the pointer, booked days, and ISO week numbers       |
-| [CardBeamShell](https://www.fluidfunctionalism.com/docs/card-beam-shell)                     | `card-beam-shell`                                            | Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one system                                               |
-| [CarouselDots](https://www.fluidfunctionalism.com/docs/carousel-dots)                        | `carousel-dots`                                              | Carousel dots, static or on autoplay, with fluid-hover click areas and a current pill that fills over each slide                                     |
-| [ChatMessage](https://www.fluidfunctionalism.com/docs/chat-message)                          | `chat-message`                                               | Chat transcript bubble with baked-in motion, user/assistant alignment, and file attachments                                                          |
-| [Checkbox](https://www.fluidfunctionalism.com/docs/checkbox)                                 | `checkbox` · `base/checkbox`                                 | A single checkbox: a hairline square that darkens on hover and a check that draws itself                                                             |
-| [CodeBlock](https://www.fluidfunctionalism.com/docs/code-block)                              | `code-block` · `base/code-block`                             | Code or command output with a language header, a copy button whose check draws itself, line numbers, and a height cap                                |
-| [ConfirmDialog](https://www.fluidfunctionalism.com/docs/confirm-dialog)                      | `confirm-dialog` · `base/confirm-dialog`                     | Destructive confirmation in the shape every one of them needs: a tinted icon circle, a title, a description, Cancel and the destructive action       |
-| [CreateButton](https://www.fluidfunctionalism.com/docs/create-button)                        | `create-button` · `base/create-button`                       | Button pinned to the shape every "new X" entry point shares: primary variant, a leading plus, optionally a link                                      |
-| [Date range filter](https://www.fluidfunctionalism.com/docs/date-range-filter)               | `date-range-filter` · `base/date-range-filter`               | From/To range for a list toolbar: one DatePicker in range mode, both ends inclusive and reported together, with a Clear button once the range is set |
-| [DatePicker](https://www.fluidfunctionalism.com/docs/date-picker)                            | `date-picker` · `base/date-picker`                           | Outline or ghost trigger for a date, a range, or a date and a time, with range presets and time slot lists that show each duration                   |
-| [DigitPopIn](https://www.fluidfunctionalism.com/docs/digit-pop-in)                           | `digit-pop-in`                                               | Pops a numeric string in character by character, staggered left to right with an extra step past the decimal separator                               |
-| [EmptyState](https://www.fluidfunctionalism.com/docs/empty-state)                            | `empty-state` · `base/empty-state`                           | Filler for a list, table or panel with nothing in it: a line icon picked by context, a title, a description, and 1 action                            |
-| [Entity form dialog shell](https://www.fluidfunctionalism.com/docs/entity-form-dialog-shell) | `entity-form-dialog-shell` · `base/entity-form-dialog-shell` | Dialog shell for a small create/edit form: an icon badge, your fields as children, and a submit button that swaps its label while saving             |
-| [ErrorState](https://www.fluidfunctionalism.com/docs/error-state)                            | `error-state`                                                | Banner preset for a failed load: inline, error status, the alert glyph, in EmptyState's line-icon language                                           |
-| [Input](https://www.fluidfunctionalism.com/docs/input)                                       | `input`                                                      | Single-line text field in the Select trigger's hairline, with a neutral focus border                                                                 |
-| [InputCopy](https://www.fluidfunctionalism.com/docs/input-copy)                              | `input-copy` · `base/input-copy`                             | Read-only input with copy-to-clipboard and animated feedback                                                                                         |
-| [InputMessage](https://www.fluidfunctionalism.com/docs/input-message)                        | `input-message` · `base/input-message`                       | Chat-style composer with auto-resizing textarea, file drop, action slots, and a built-in send button                                                 |
-| [PageHeader](https://www.fluidfunctionalism.com/docs/page-header)                            | `page-header`                                                | Page title block: a title, an optional description, and a trailing row of actions pinned to the same 36px height                                     |
-| [PageTransitionLoader](https://www.fluidfunctionalism.com/docs/page-transition-loader)       | `page-transition-loader`                                     | Centered ThinkingIndicator for a route-level loading state, plus AuthLoadingState for a full-page screen with a title and description                |
-| [Progress](https://www.fluidfunctionalism.com/docs/progress)                                 | `progress` · `base/progress`                                 | Filled track that springs to a new value, with an indeterminate sweep                                                                                |
-| [ReelCounter](https://www.fluidfunctionalism.com/docs/reel-counter)                          | `reel-counter`                                               | Slot-machine digit reveal: each numeral column spins through a strip of 0-9 before landing, blurring while it moves                                  |
-| [SectionHeader](https://www.fluidfunctionalism.com/docs/section-header)                      | `section-header`                                             | Section title row, plain or with a colored accent dot and a mount-triggered reveal                                                                   |
-| [Separator](https://www.fluidfunctionalism.com/docs/separator)                               | `separator` · `base/separator`                               | A single hairline divider, horizontal or vertical, decorative or semantic                                                                            |
-| [Slider](https://www.fluidfunctionalism.com/docs/slider)                                     | `slider` · `base/slider`                                     | Spring-snapped thumb, step dots, range mode, and a click-to-edit value                                                                               |
-| [StatCard](https://www.fluidfunctionalism.com/docs/stat-card)                                | `stat-card`                                                  | KPI tile: a label, a big value that reels when it is numeric, an optional icon, a trend and a description, on the CardBeamShell surface              |
-| [SuccessCheck](https://www.fluidfunctionalism.com/docs/success-check)                        | `success-check`                                              | Confirmation mark: a success disc rises in blurred, lands, and then its check draws itself                                                           |
-| [Switch](https://www.fluidfunctionalism.com/docs/switch)                                     | `switch` · `base/switch`                                     | Toggle with animated thumb and label                                                                                                                 |
-| [TableOfContents](https://www.fluidfunctionalism.com/docs/table-of-contents)                 | `table-of-contents` · `base/table-of-contents`               | A rail of bars in the page margin, one per heading, that opens into links on hover, with the current section following the scroll                    |
-| [Textarea](https://www.fluidfunctionalism.com/docs/textarea)                                 | `textarea`                                                   | Multi-line text field with the Input's hairline that grows with its content                                                                          |
-| [ThinkingIndicator](https://www.fluidfunctionalism.com/docs/thinking-indicator)              | `thinking-indicator`                                         | Animated status indicator with morphing SVG and cycling text                                                                                         |
-| [Toolbar](https://www.fluidfunctionalism.com/docs/toolbar)                                   | `toolbar`                                                    | Row or column of controls with one tab stop, arrow-key focus, one fluid hover fill, shared tooltips, and single or multiple toggle groups            |
+| [AskUserQuestions](https://neftis.okcomputer.com.co/docs/ask-user-questions)               | `ask-user-questions` · `base/ask-user-questions`             | Stepped question flow with single/multi-select, an inline "other" input, skip, and multi-question navigation                                         |
+| [Badge](https://neftis.okcomputer.com.co/docs/badge)                                       | `badge`                                                      | Compact label with solid, dot, and ghost variants, the Tailwind color palette, and 2 sizes                                                           |
+| [Button](https://neftis.okcomputer.com.co/docs/button)                                     | `button` · `base/button`                                     | Variants, sizes, loading state, icon slots, and a weight shift on hover                                                                              |
+| [Calendar](https://neftis.okcomputer.com.co/docs/calendar)                                 | `calendar` · `base/calendar`                                 | Month grid for a day or a range with one fluid hover across 2 months, a range band that follows the pointer, booked days, and ISO week numbers       |
+| [CardBeamShell](https://neftis.okcomputer.com.co/docs/card-beam-shell)                     | `card-beam-shell`                                            | Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one system                                               |
+| [CarouselDots](https://neftis.okcomputer.com.co/docs/carousel-dots)                        | `carousel-dots`                                              | Carousel dots, static or on autoplay, with fluid-hover click areas and a current pill that fills over each slide                                     |
+| [ChatMessage](https://neftis.okcomputer.com.co/docs/chat-message)                          | `chat-message`                                               | Chat transcript bubble with baked-in motion, user/assistant alignment, and file attachments                                                          |
+| [Checkbox](https://neftis.okcomputer.com.co/docs/checkbox)                                 | `checkbox` · `base/checkbox`                                 | A single checkbox: a hairline square that darkens on hover and a check that draws itself                                                             |
+| [CodeBlock](https://neftis.okcomputer.com.co/docs/code-block)                              | `code-block` · `base/code-block`                             | Code or command output with a language header, a copy button whose check draws itself, line numbers, and a height cap                                |
+| [ConfirmDialog](https://neftis.okcomputer.com.co/docs/confirm-dialog)                      | `confirm-dialog` · `base/confirm-dialog`                     | Destructive confirmation in the shape every one of them needs: a tinted icon circle, a title, a description, Cancel and the destructive action       |
+| [CreateButton](https://neftis.okcomputer.com.co/docs/create-button)                        | `create-button` · `base/create-button`                       | Button pinned to the shape every "new X" entry point shares: primary variant, a leading plus, optionally a link                                      |
+| [Date range filter](https://neftis.okcomputer.com.co/docs/date-range-filter)               | `date-range-filter` · `base/date-range-filter`               | From/To range for a list toolbar: one DatePicker in range mode, both ends inclusive and reported together, with a Clear button once the range is set |
+| [DatePicker](https://neftis.okcomputer.com.co/docs/date-picker)                            | `date-picker` · `base/date-picker`                           | Outline or ghost trigger for a date, a range, or a date and a time, with range presets and time slot lists that show each duration                   |
+| [DigitPopIn](https://neftis.okcomputer.com.co/docs/digit-pop-in)                           | `digit-pop-in`                                               | Pops a numeric string in character by character, staggered left to right with an extra step past the decimal separator                               |
+| [EmptyState](https://neftis.okcomputer.com.co/docs/empty-state)                            | `empty-state` · `base/empty-state`                           | Filler for a list, table or panel with nothing in it: a line icon picked by context, a title, a description, and 1 action                            |
+| [Entity form dialog shell](https://neftis.okcomputer.com.co/docs/entity-form-dialog-shell) | `entity-form-dialog-shell` · `base/entity-form-dialog-shell` | Dialog shell for a small create/edit form: an icon badge, your fields as children, and a submit button that swaps its label while saving             |
+| [ErrorState](https://neftis.okcomputer.com.co/docs/error-state)                            | `error-state`                                                | Banner preset for a failed load: inline, error status, the alert glyph, in EmptyState's line-icon language                                           |
+| [Input](https://neftis.okcomputer.com.co/docs/input)                                       | `input`                                                      | Single-line text field in the Select trigger's hairline, with a neutral focus border                                                                 |
+| [InputCopy](https://neftis.okcomputer.com.co/docs/input-copy)                              | `input-copy` · `base/input-copy`                             | Read-only input with copy-to-clipboard and animated feedback                                                                                         |
+| [InputMessage](https://neftis.okcomputer.com.co/docs/input-message)                        | `input-message` · `base/input-message`                       | Chat-style composer with auto-resizing textarea, file drop, action slots, and a built-in send button                                                 |
+| [PageHeader](https://neftis.okcomputer.com.co/docs/page-header)                            | `page-header`                                                | Page title block: a title, an optional description, and a trailing row of actions pinned to the same 36px height                                     |
+| [PageTransitionLoader](https://neftis.okcomputer.com.co/docs/page-transition-loader)       | `page-transition-loader`                                     | Centered ThinkingIndicator for a route-level loading state, plus AuthLoadingState for a full-page screen with a title and description                |
+| [Progress](https://neftis.okcomputer.com.co/docs/progress)                                 | `progress` · `base/progress`                                 | Filled track that springs to a new value, with an indeterminate sweep                                                                                |
+| [ReelCounter](https://neftis.okcomputer.com.co/docs/reel-counter)                          | `reel-counter`                                               | Slot-machine digit reveal: each numeral column spins through a strip of 0-9 before landing, blurring while it moves                                  |
+| [SectionHeader](https://neftis.okcomputer.com.co/docs/section-header)                      | `section-header`                                             | Section title row, plain or with a colored accent dot and a mount-triggered reveal                                                                   |
+| [Separator](https://neftis.okcomputer.com.co/docs/separator)                               | `separator` · `base/separator`                               | A single hairline divider, horizontal or vertical, decorative or semantic                                                                            |
+| [Slider](https://neftis.okcomputer.com.co/docs/slider)                                     | `slider` · `base/slider`                                     | Spring-snapped thumb, step dots, range mode, and a click-to-edit value                                                                               |
+| [StatCard](https://neftis.okcomputer.com.co/docs/stat-card)                                | `stat-card`                                                  | KPI tile: a label, a big value that reels when it is numeric, an optional icon, a trend and a description, on the CardBeamShell surface              |
+| [SuccessCheck](https://neftis.okcomputer.com.co/docs/success-check)                        | `success-check`                                              | Confirmation mark: a success disc rises in blurred, lands, and then its check draws itself                                                           |
+| [Switch](https://neftis.okcomputer.com.co/docs/switch)                                     | `switch` · `base/switch`                                     | Toggle with animated thumb and label                                                                                                                 |
+| [TableOfContents](https://neftis.okcomputer.com.co/docs/table-of-contents)                 | `table-of-contents` · `base/table-of-contents`               | A rail of bars in the page margin, one per heading, that opens into links on hover, with the current section following the scroll                    |
+| [Textarea](https://neftis.okcomputer.com.co/docs/textarea)                                 | `textarea`                                                   | Multi-line text field with the Input's hairline that grows with its content                                                                          |
+| [ThinkingIndicator](https://neftis.okcomputer.com.co/docs/thinking-indicator)              | `thinking-indicator`                                         | Animated status indicator with morphing SVG and cycling text                                                                                         |
+| [Toolbar](https://neftis.okcomputer.com.co/docs/toolbar)                                   | `toolbar`                                                    | Row or column of controls with one tab stop, arrow-key focus, one fluid hover fill, shared tooltips, and single or multiple toggle groups            |
 
 ## Compounds
 
-Components assembled from parts. The parent holds the state, and each part reads it. Install with `npx shadcn@latest add @fluid/<name>`, the same way as a component above.
+Components assembled from parts. The parent holds the state, and each part reads it. Install with `npx shadcn@latest add @neftis/<name>`, the same way as a component above.
 
 | Component                                                                             | Registry name                                            | What it does                                                                                                                                           |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Accordion](https://www.fluidfunctionalism.com/docs/accordion)                        | `accordion` · `base/accordion`                           | Collapsible sections with animated expand/collapse and fluid hover in grouped mode                                                                     |
-| [Avatar](https://www.fluidfunctionalism.com/docs/avatar)                              | `avatar`                                                 | A photo or initials for a person, on the shape radius and the caption type step                                                                        |
-| [Banner](https://www.fluidfunctionalism.com/docs/banner)                              | `banner` · `base/banner`                                 | Status message in 5 statuses and 2 contrasts with a status icon, up to 3 actions, a dismiss that collapses its height, and a fixed full-bleed variant  |
-| [Breadcrumb](https://www.fluidfunctionalism.com/docs/breadcrumb)                      | `breadcrumb` · `base/breadcrumb`                         | Trail of links to the current page with one fluid hover across every crumb, icons, a Dropdown on a step, and a collapsed middle                        |
-| [Card](https://www.fluidfunctionalism.com/docs/card)                                  | `card`                                                   | shadcn's compositional card with stacked, inline, and grid layouts, borderless dividers, media/logo/feature slots, and 2-D fluid hover                 |
-| [Chart](https://www.fluidfunctionalism.com/docs/chart)                                | `chart`                                                  | Theme-aware color layer over Recharts: a config maps each data key to a label, an icon and a light/dark color pair, exposed as scoped CSS variables    |
-| [CheckboxGroup](https://www.fluidfunctionalism.com/docs/checkbox-group)               | `checkbox-group` · `base/checkbox-group`                 | Checkbox group with merged backgrounds for contiguous selections                                                                                       |
-| [ColorPicker](https://www.fluidfunctionalism.com/docs/color-picker)                   | `color-picker` · `base/color-picker`                     | HEX, RGB, HSL, and OKLCH formats with alpha, swatches, and eyedropper, inline or in a popover                                                          |
-| [Combobox](https://www.fluidfunctionalism.com/docs/combobox)                          | `combobox` · `base/combobox`                             | Type-to-filter field with keyboard highlight, fluid hover, chips for multiple selection, and a create-from-query row                                   |
-| [CommandMenu](https://www.fluidfunctionalism.com/docs/command-menu)                   | `command-menu` · `base/command-menu`                     | Type to filter a list of actions, arrow through them, press Enter: groups, shortcut caps, suggestions, and a dialog shell on ⌘K                        |
-| [ContextMenu](https://www.fluidfunctionalism.com/docs/context-menu)                   | `context-menu` · `base/context-menu`                     | The Dropdown opened where you right-click: the same items, submenus, and keys, with a filter for which elements open it                                |
-| [DataTable](https://www.fluidfunctionalism.com/docs/data-table)                       | `data-table` · `base/data-table`                         | A table that works like a spreadsheet: sort, filter, select and edit rows in place, all from the keyboard                                              |
-| [Dialog](https://www.fluidfunctionalism.com/docs/dialog)                              | `dialog` · `base/dialog`                                 | Modal with spring enter/exit and overlay in 3 widths, the largest a canvas for a sidebar                                                               |
-| [Dropdown](https://www.fluidfunctionalism.com/docs/dropdown)                          | `dropdown` · `base/dropdown`                             | Menu-style dropdown with fluid hover, animated selection, submenus that hold their row across the safe area, and an optional search field in the popup |
-| [Field](https://www.fluidfunctionalism.com/docs/field)                                | `field`                                                  | Label, control, help text, and error composed into one accessible field, with fieldsets, horizontal layouts, and choice cards                          |
-| [Form fields](https://www.fluidfunctionalism.com/docs/form-fields)                    | `form-fields` · `base/form-fields`                       | react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs in the Field shape                        |
-| [Form shell](https://www.fluidfunctionalism.com/docs/form-shell)                      | `form-shell`                                             | The card a long form sits in, with FormSection splitting it into labeled groups by an accent rule instead of a full-width divider                      |
-| [InputGroup](https://www.fluidfunctionalism.com/docs/input-group)                     | `input-group`                                            | Input fields with fluid hover, animated labels, and validation                                                                                         |
-| [RadioGroup](https://www.fluidfunctionalism.com/docs/radio-group)                     | `radio-group` · `base/radio-group`                       | Radio buttons with fluid hover and animated selection                                                                                                  |
-| [Select](https://www.fluidfunctionalism.com/docs/select)                              | `select` · `base/select`                                 | Animated select with bordered/borderless variants, typeahead, and optional icons                                                                       |
-| [Sidebar](https://www.fluidfunctionalism.com/docs/sidebar)                            | `sidebar` · `base/sidebar`                               | Composable app sidebar: drag its edge to resize, collapse it away or press `[` or `]`, and a drawer on mobile                                          |
-| [SpotlightTour](https://www.fluidfunctionalism.com/docs/spotlight-tour)               | `spotlight-tour` · `base/spotlight-tour`                 | Step-by-step tour: a scrim with a hole cut around one live element at a time, a border beam ring, and a card on whichever side overflows least         |
-| [Table](https://www.fluidfunctionalism.com/docs/table)                                | `table`                                                  | Data table with fluid hover on rows and semantic markup                                                                                                |
-| [TableRowActionsMenu](https://www.fluidfunctionalism.com/docs/table-row-actions-menu) | `table-row-actions-menu` · `base/table-row-actions-menu` | The "..." button a table row opens for its own actions: items for a flat, data-driven list, or TableRowMenuItem children for a submenu                 |
-| [Tabs](https://www.fluidfunctionalism.com/docs/tabs)                                  | `tabs` · `base/tabs`                                     | Tab navigation with an animated pill indicator                                                                                                         |
-| [ThinkingSteps](https://www.fluidfunctionalism.com/docs/thinking-steps)               | `thinking-steps` · `base/thinking-steps`                 | Chain-of-thought display with sequential animation and collapsible steps                                                                               |
-| [Tooltip](https://www.fluidfunctionalism.com/docs/tooltip)                            | `tooltip` · `base/tooltip`                               | Spring-based floating tooltip with configurable placement                                                                                              |
+| [Accordion](https://neftis.okcomputer.com.co/docs/accordion)                        | `accordion` · `base/accordion`                           | Collapsible sections with animated expand/collapse and fluid hover in grouped mode                                                                     |
+| [Avatar](https://neftis.okcomputer.com.co/docs/avatar)                              | `avatar`                                                 | A photo or initials for a person, on the shape radius and the caption type step                                                                        |
+| [Banner](https://neftis.okcomputer.com.co/docs/banner)                              | `banner` · `base/banner`                                 | Status message in 5 statuses and 2 contrasts with a status icon, up to 3 actions, a dismiss that collapses its height, and a fixed full-bleed variant  |
+| [Breadcrumb](https://neftis.okcomputer.com.co/docs/breadcrumb)                      | `breadcrumb` · `base/breadcrumb`                         | Trail of links to the current page with one fluid hover across every crumb, icons, a Dropdown on a step, and a collapsed middle                        |
+| [Card](https://neftis.okcomputer.com.co/docs/card)                                  | `card`                                                   | shadcn's compositional card with stacked, inline, and grid layouts, borderless dividers, media/logo/feature slots, and 2-D fluid hover                 |
+| [Chart](https://neftis.okcomputer.com.co/docs/chart)                                | `chart`                                                  | Theme-aware color layer over Recharts: a config maps each data key to a label, an icon and a light/dark color pair, exposed as scoped CSS variables    |
+| [CheckboxGroup](https://neftis.okcomputer.com.co/docs/checkbox-group)               | `checkbox-group` · `base/checkbox-group`                 | Checkbox group with merged backgrounds for contiguous selections                                                                                       |
+| [ColorPicker](https://neftis.okcomputer.com.co/docs/color-picker)                   | `color-picker` · `base/color-picker`                     | HEX, RGB, HSL, and OKLCH formats with alpha, swatches, and eyedropper, inline or in a popover                                                          |
+| [Combobox](https://neftis.okcomputer.com.co/docs/combobox)                          | `combobox` · `base/combobox`                             | Type-to-filter field with keyboard highlight, fluid hover, chips for multiple selection, and a create-from-query row                                   |
+| [CommandMenu](https://neftis.okcomputer.com.co/docs/command-menu)                   | `command-menu` · `base/command-menu`                     | Type to filter a list of actions, arrow through them, press Enter: groups, shortcut caps, suggestions, and a dialog shell on ⌘K                        |
+| [ContextMenu](https://neftis.okcomputer.com.co/docs/context-menu)                   | `context-menu` · `base/context-menu`                     | The Dropdown opened where you right-click: the same items, submenus, and keys, with a filter for which elements open it                                |
+| [DataTable](https://neftis.okcomputer.com.co/docs/data-table)                       | `data-table` · `base/data-table`                         | A table that works like a spreadsheet: sort, filter, select and edit rows in place, all from the keyboard                                              |
+| [Dialog](https://neftis.okcomputer.com.co/docs/dialog)                              | `dialog` · `base/dialog`                                 | Modal with spring enter/exit and overlay in 3 widths, the largest a canvas for a sidebar                                                               |
+| [Dropdown](https://neftis.okcomputer.com.co/docs/dropdown)                          | `dropdown` · `base/dropdown`                             | Menu-style dropdown with fluid hover, animated selection, submenus that hold their row across the safe area, and an optional search field in the popup |
+| [Field](https://neftis.okcomputer.com.co/docs/field)                                | `field`                                                  | Label, control, help text, and error composed into one accessible field, with fieldsets, horizontal layouts, and choice cards                          |
+| [Form fields](https://neftis.okcomputer.com.co/docs/form-fields)                    | `form-fields` · `base/form-fields`                       | react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs in the Field shape                        |
+| [Form shell](https://neftis.okcomputer.com.co/docs/form-shell)                      | `form-shell`                                             | The card a long form sits in, with FormSection splitting it into labeled groups by an accent rule instead of a full-width divider                      |
+| [InputGroup](https://neftis.okcomputer.com.co/docs/input-group)                     | `input-group`                                            | Input fields with fluid hover, animated labels, and validation                                                                                         |
+| [RadioGroup](https://neftis.okcomputer.com.co/docs/radio-group)                     | `radio-group` · `base/radio-group`                       | Radio buttons with fluid hover and animated selection                                                                                                  |
+| [Select](https://neftis.okcomputer.com.co/docs/select)                              | `select` · `base/select`                                 | Animated select with bordered/borderless variants, typeahead, and optional icons                                                                       |
+| [Sidebar](https://neftis.okcomputer.com.co/docs/sidebar)                            | `sidebar` · `base/sidebar`                               | Composable app sidebar: drag its edge to resize, collapse it away or press `[` or `]`, and a drawer on mobile                                          |
+| [SpotlightTour](https://neftis.okcomputer.com.co/docs/spotlight-tour)               | `spotlight-tour` · `base/spotlight-tour`                 | Step-by-step tour: a scrim with a hole cut around one live element at a time, a border beam ring, and a card on whichever side overflows least         |
+| [Table](https://neftis.okcomputer.com.co/docs/table)                                | `table`                                                  | Data table with fluid hover on rows and semantic markup                                                                                                |
+| [TableRowActionsMenu](https://neftis.okcomputer.com.co/docs/table-row-actions-menu) | `table-row-actions-menu` · `base/table-row-actions-menu` | The "..." button a table row opens for its own actions: items for a flat, data-driven list, or TableRowMenuItem children for a submenu                 |
+| [Tabs](https://neftis.okcomputer.com.co/docs/tabs)                                  | `tabs` · `base/tabs`                                     | Tab navigation with an animated pill indicator                                                                                                         |
+| [ThinkingSteps](https://neftis.okcomputer.com.co/docs/thinking-steps)               | `thinking-steps` · `base/thinking-steps`                 | Chain-of-thought display with sequential animation and collapsible steps                                                                               |
+| [Tooltip](https://neftis.okcomputer.com.co/docs/tooltip)                            | `tooltip` · `base/tooltip`                               | Spring-based floating tooltip with configurable placement                                                                                              |
 
 ## Pages
 
-Compositions that fill the screen. Install with `npx shadcn@latest add @fluid/<name>`, the same way as a component above.
+Compositions that fill the screen. Install with `npx shadcn@latest add @neftis/<name>`, the same way as a component above.
 
 | Page                                                             | Registry name                      | What it is                                                                                                               |
 | ---------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [App Shell](https://www.fluidfunctionalism.com/docs/sidebar-app) | `sidebar-app` · `base/sidebar-app` | A complete app shell: workspace header, search field, collapsible sections with badges, user footer, and an inset topbar |
-| [Login](https://www.fluidfunctionalism.com/docs/login)           | `login` · `base/login`             | A sign-in screen: email, password, remember me, and a link to create an account                                          |
-| [Register](https://www.fluidfunctionalism.com/docs/register)     | `register` · `base/register`       | An account screen: name, email, password, and a link back to sign in                                                     |
+| [App Shell](https://neftis.okcomputer.com.co/docs/sidebar-app) | `sidebar-app` · `base/sidebar-app` | A complete app shell: workspace header, search field, collapsible sections with badges, user footer, and an inset topbar |
+| [Login](https://neftis.okcomputer.com.co/docs/login)           | `login` · `base/login`             | A sign-in screen: email, password, remember me, and a link to create an account                                          |
+| [Register](https://neftis.okcomputer.com.co/docs/register)     | `register` · `base/register`       | An account screen: name, email, password, and a link back to sign in                                                     |
 
 ## Systems
 
@@ -194,14 +194,14 @@ The systems every component shares. Each installs as code, the same way.
 
 | System                                                             | Registry name                      | What it does                                                                                                                   |
 | ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [Fluid Hover](https://www.fluidfunctionalism.com/docs/fluid-hover) | `use-fluid-hover`                  | One hook and one highlight per list. The highlight glides from item to item under your cursor instead of blinking between them |
-| [Icons](https://www.fluidfunctionalism.com/docs/icons)             | `icons-fluid`                      | The 68 icons every slot the components look up, with corners that follow the Radius setting                                    |
-| [Motion](https://www.fluidfunctionalism.com/docs/motion)           | `springs`                          | 3 spring speeds, fast, moderate, and slow, each with an exit one tier quicker than its entrance                                |
-| [Reveal](https://www.fluidfunctionalism.com/docs/reveal)           | `reveal`                           | 1 class reveals a whole page, on load and on scroll                                                                            |
-| [Scrollbars](https://www.fluidfunctionalism.com/docs/scrollbars)   | `scroll-area` · `base/scroll-area` | A scrollbar that stays out of the way but never disappears, with native scroll on touch                                        |
-| [Sizes](https://www.fluidfunctionalism.com/docs/sizes)             | `size-context`                     | 2 sizes, a 36px default and a 28px compact, shared by buttons, inputs, selects, tabs, and rows                                 |
-| [Surfaces](https://www.fluidfunctionalism.com/docs/surfaces)       | `elevated`                         | 8 elevation levels so popovers, dropdowns, and dialogs stay visible at any depth, in light and dark                            |
-| [Typography](https://www.fluidfunctionalism.com/docs/typography)   | `type-scale` · `typography`        | 6 type roles, each a size and a leading at both sizes, plus a prose sheet for rendered markdown with a builder to tune it      |
+| [Fluid Hover](https://neftis.okcomputer.com.co/docs/fluid-hover) | `use-fluid-hover`                  | One hook and one highlight per list. The highlight glides from item to item under your cursor instead of blinking between them |
+| [Icons](https://neftis.okcomputer.com.co/docs/icons)             | `icons-fluid`                      | The 68 icons every slot the components look up, with corners that follow the Radius setting                                    |
+| [Motion](https://neftis.okcomputer.com.co/docs/motion)           | `springs`                          | 3 spring speeds, fast, moderate, and slow, each with an exit one tier quicker than its entrance                                |
+| [Reveal](https://neftis.okcomputer.com.co/docs/reveal)           | `reveal`                           | 1 class reveals a whole page, on load and on scroll                                                                            |
+| [Scrollbars](https://neftis.okcomputer.com.co/docs/scrollbars)   | `scroll-area` · `base/scroll-area` | A scrollbar that stays out of the way but never disappears, with native scroll on touch                                        |
+| [Sizes](https://neftis.okcomputer.com.co/docs/sizes)             | `size-context`                     | 2 sizes, a 36px default and a 28px compact, shared by buttons, inputs, selects, tabs, and rows                                 |
+| [Surfaces](https://neftis.okcomputer.com.co/docs/surfaces)       | `elevated`                         | 8 elevation levels so popovers, dropdowns, and dialogs stay visible at any depth, in light and dark                            |
+| [Typography](https://neftis.okcomputer.com.co/docs/typography)   | `type-scale` · `typography`        | 6 type roles, each a size and a leading at both sizes, plus a prose sheet for rendered markdown with a builder to tune it      |
 
 ## Blocks
 
@@ -209,15 +209,15 @@ Compositions that install as one item each, with every component they use.
 
 | Block                                                                         | Registry name                            | What it is                                                                                                     |
 | ----------------------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [Settings Dialog](https://www.fluidfunctionalism.com/docs/dialog)             | `dialog-sidebar` · `base/dialog-sidebar` | The xl Dialog as a canvas, a Sidebar of sections down its left edge, and a scrolling panel of controls         |
-| [Queued message stack](https://www.fluidfunctionalism.com/docs/input-message) | `queued-stack` · `base/queued-stack`     | Sonner-style stack of queued composer messages: fan out on hover, drag to reorder, morph into the sent message |
+| [Settings Dialog](https://neftis.okcomputer.com.co/docs/dialog)             | `dialog-sidebar` · `base/dialog-sidebar` | The xl Dialog as a canvas, a Sidebar of sections down its left edge, and a scrolling panel of controls         |
+| [Queued message stack](https://neftis.okcomputer.com.co/docs/input-message) | `queued-stack` · `base/queued-stack`     | Sonner-style stack of queued composer messages: fan out on hover, drag to reorder, morph into the sent message |
 
 ### Marketing
 
 A landing page's own layer, single source. An app ladder tops out at a 36px control and a 28px display, which is right for a screen someone uses every day and wrong for one they see once: `marketing-tokens` adds an 84px headline, a 48px call to action and 14px cards, and derives every color from the brand seeds so a landing repaints with the app. The mockups are drawn in the product's own components, not screenshotted.
 
 ```bash
-npx shadcn@latest add @fluid/marketing-tokens @fluid/marketing-hero
+npx shadcn@latest add @neftis/marketing-tokens @neftis/marketing-hero
 ```
 
 | Block                     | Registry name               | What it is                                                                                                                            |
@@ -245,7 +245,7 @@ npx shadcn@latest add @fluid/marketing-tokens @fluid/marketing-hero
 The Sidebar, Card, InputMessage, AskUserQuestions, Dropdown, Combobox, and CommandMenu playgrounds encode the configuration you build in the rail into a short code. Nothing is stored: the code is the configuration itself. Install it as one block that composes the component with the options you picked:
 
 ```bash
-npx shadcn@latest add https://www.fluidfunctionalism.com/r/preset/<code>.json
+npx shadcn@latest add https://neftis.okcomputer.com.co/r/preset/<code>.json
 ```
 
 Add `?preset=<code>` to the doc page URL to reopen the playground as you left it, or to share it.
@@ -263,9 +263,9 @@ import { CaretRight, MagnifyingGlass } from '@phosphor-icons/react';
 </IconProvider>;
 ```
 
-Or install a whole set (`@fluid/icons-tabler`, `@fluid/icons-phosphor`, `@fluid/icons-hugeicons`, `@fluid/icons-untitledui`, `@fluid/icons-fluid`) and pass its map to `IconProvider`. Fluid's corners follow the Radius setting.
+Or install a whole set (`@neftis/icons-tabler`, `@neftis/icons-phosphor`, `@neftis/icons-hugeicons`, `@neftis/icons-untitledui`, `@neftis/icons-fluid`) and pass its map to `IconProvider`. Fluid's corners follow the Radius setting.
 
-The full Fluid set, and a skill that draws new icons in the same style, are at [icons.fluidfunctionalism.com](https://icons.fluidfunctionalism.com/?utm_source=github&utm_medium=readme).
+The full Fluid set, and a skill that draws new icons in the same style, are at [icons.neftis.okcomputer.com.co](https://icons.neftis.okcomputer.com.co/?utm_source=github&utm_medium=readme).
 
 ## What makes these different
 

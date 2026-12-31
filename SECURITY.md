@@ -1,18 +1,18 @@
 # Security
 
-How to report a vulnerability in Fluid Functionalism without making it public.
+How to report a vulnerability in Neftis without making it public.
 
 ## Report it privately
 
-Use GitHub's private reporting: [report a vulnerability](https://github.com/mickadesign/fluid-functionalism/security/advisories/new). Only the maintainer sees the report, and the conversation stays in that advisory. Don't open a public issue for a security problem.
+Use GitHub's private reporting: [report a vulnerability](https://github.com/alquimias/neftis/security/advisories/new). Only the maintainer sees the report, and the conversation stays in that advisory. Don't open a public issue for a security problem.
 
 Include the component or page, the install command or URL, and the steps that show the problem. A small repo or a screen recording helps.
 
 ## What's covered
 
-- The code the registry installs into your app: everything under `registry/`, served as `https://www.fluidfunctionalism.com/r/*.json`.
+- The code the registry installs into your app: everything under `registry/`, served as `https://neftis.okcomputer.com.co/r/*.json`.
 - The routes that build install payloads on request: `/r/preset`, `/r/setup` and `/r/starter`.
-- The docs site at [fluidfunctionalism.com](https://www.fluidfunctionalism.com).
+- The docs site at [neftis.okcomputer.com.co](https://neftis.okcomputer.com.co).
 
 A vulnerability in a package the registry installs (Radix, Base UI, Motion, Lucide and the others in `registry.json`) belongs to that project first. Report it there, then here if a component needs a fix or a higher version floor.
 

@@ -48,7 +48,7 @@ export type ReleaseView = Omit<Release, 'groups'> & {
   groups: Array<{ kind: ChangeKind; entries: EntryView[] }>;
 };
 
-const REPO = 'https://github.com/mickadesign/fluid-functionalism';
+const REPO = 'https://github.com/alquimias/neftis';
 
 /** One pause for the whole page: previews play as they scroll into view
  *  until the visitor pauses any of them, which pauses them all; Play on any

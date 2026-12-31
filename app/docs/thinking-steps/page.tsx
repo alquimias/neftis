@@ -88,7 +88,7 @@ const getStatus = (i: number): StepStatus => {
   <ThinkingStepsHeader />
   <ThinkingStepsContent>
     <ThinkingStep icon="search"
-      label="Searching for micka.design"
+      label="Searching for okcomputer.com.co"
       status={getStatus(0)} isLast={visibleSteps <= 1}>
       {visibleSteps > 1 && (
         <ThinkingStepSources>
@@ -199,7 +199,7 @@ const fullCode = `// Kitchen sink: sources, details, descriptions, images, custo
       </ThinkingStepSources>
     </ThinkingStep>
     <ThinkingStep icon="image" label="Found profile photo"
-      description="micka.design profile from x.com"
+      description="okcomputer.com.co profile from github.com"
       status={getStatus(1)} isLast={visibleSteps <= 2}>
       <ThinkingStepImage src="/og.png" caption="Profile card" />
     </ThinkingStep>
@@ -321,7 +321,7 @@ function StreamingDemo({ playing, onFinished, onResetRef }: DemoProps) {
       <ThinkingStepsContent>
         <ThinkingStep
           icon="search"
-          label="Searching for micka.design"
+          label="Searching for okcomputer.com.co"
           status={getStatus(0)}
           isLast={visibleSteps <= 1}
         >
@@ -541,7 +541,7 @@ function FullDemo({ playing, onFinished, onResetRef }: DemoProps) {
         <ThinkingStep
           icon="image"
           label="Found profile photo"
-          description="micka.design profile from x.com"
+          description="okcomputer.com.co profile from github.com"
           status={getStatus(1)}
           isLast={visibleSteps <= 2}
         >

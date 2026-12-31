@@ -11,7 +11,7 @@ import { fluidDocsIcons } from "#lib/docs/icons/icons-fluid-docs";
 import { Backdrop, ICONS_SITE, IconsSections, SectionHeading, SkillFilm, SkillRules, StrokeWeight, useAccentArt, withPageStroke } from "#lib/docs/icons/sections";
 
 // The icon site, tagged so its analytics count the visits that come from here.
-const ICONS_LINK = `${ICONS_SITE}/?utm_source=fluidfunctionalism&utm_medium=docs`;
+const ICONS_LINK = `${ICONS_SITE}/?utm_source=neftis&utm_medium=docs`;
 
 // The page draws Fluid whatever the site's icon setting: it's the set's page.
 // Icons follow the stroke the weights tile's sliders set, in that section only.

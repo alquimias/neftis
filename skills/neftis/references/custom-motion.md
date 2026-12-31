@@ -1,12 +1,12 @@
-# Fluid Functionalism — writing custom UI that fits the system
+# Neftis — writing custom UI that fits the system
 
 Installed components already follow these rules. Read this before writing any
 custom animation, hover treatment, or state-change styling in a project that
-uses @fluid components — the point is that your bespoke list moves at the same
+uses @neftis components — the point is that your bespoke list moves at the same
 magnitudes as the installed dropdown next to it. Live, interactive versions:
-<https://www.fluidfunctionalism.com/docs/motion>,
-<https://www.fluidfunctionalism.com/docs/fluid-hover>, and
-<https://www.fluidfunctionalism.com/docs/reveal>.
+<https://neftis.okcomputer.com.co/docs/motion>,
+<https://neftis.okcomputer.com.co/docs/fluid-hover>, and
+<https://neftis.okcomputer.com.co/docs/reveal>.
 
 ## Spring tokens (`@/lib/springs`)
 
@@ -83,8 +83,8 @@ One highlight per list: `useFluidHover` lights the item under the cursor, and
 a single `bg-hover` overlay springs to its rect on `spring.fast`, gliding
 between touching rows instead of blinking. Empty space (padding, a gap, the end
 of a grid row) puts it out; pass `nearest: true` to keep the nearest row lit
-there instead. Install `@fluid/use-fluid-hover`; it ships the hook
-and the `FluidHoverHighlight` component, and pulls in `@fluid/tokens` for the
+there instead. Install `@neftis/use-fluid-hover`; it ships the hook
+and the `FluidHoverHighlight` component, and pulls in `@neftis/tokens` for the
 `bg-hover` fill. The component lands in
 `components/`, not `components/ui/`, so import it from
 `@/components/fluid-hover-highlight`.
@@ -224,10 +224,10 @@ reader hears "Copied" from a visually hidden span in an
 ## State backgrounds and elevation
 
 - Hover and selection fills use the shared tokens `bg-hover` and `bg-active`
-  (installed with any component and with `@fluid/use-fluid-hover`) — not ad-hoc grays — so they read correctly
+  (installed with any component and with `@neftis/use-fluid-hover`) — not ad-hoc grays — so they read correctly
   on every surface level in light and dark.
 - A custom popover or panel that floats above the page wraps itself in
-  `Elevated` (`@fluid/elevated`): it reads the current substrate level and
+  `Elevated` (`@neftis/elevated`): it reads the current substrate level and
   applies the right `bg-surface-N` / `shadow-surface-N`, so nested popups
   stay visible at any depth.
 - Sizes come from `size-context`: a 36px default and a 28px compact, shared
@@ -287,13 +287,13 @@ useLayoutEffect(() => {
   state) with a timer a beat after the animation's length: background tabs
   stall animation frames.
 
-## Page reveals (`@fluid/reveal`)
+## Page reveals (`@neftis/reveal`)
 
 Appear and scroll animation for whole pages: 2 presets for the page, each
 with a `-subtle` step, and 2 helpers for slow data (`reveal-swap`,
-`reveal-items`). Install `@fluid/reveal` and put 1 class on the page's
+`reveal-items`). Install `@neftis/reveal` and put 1 class on the page's
 container, the way you add shadcn's `scroll-fade`.
-Live version: <https://www.fluidfunctionalism.com/docs/reveal>.
+Live version: <https://neftis.okcomputer.com.co/docs/reveal>.
 
 ### Pick by context
 
@@ -364,7 +364,7 @@ feel like it was already there.
 
 ### Loading data in the app
 
-Slow data waits on shadcn's Skeleton (installed with `@fluid/reveal`), in
+Slow data waits on shadcn's Skeleton (installed with `@neftis/reveal`), in
 the library's loading fill: pass `bg-hover`, the hover tint (4% of the
 foreground) that every loading state uses (Sidebar's menu skeleton,
 DataTable's rows), lighter than the Skeleton's own `bg-accent`.

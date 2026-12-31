@@ -5,9 +5,9 @@
   "description": "The 48px call to action a landing page is built around, in 5 weights (brand, outline, foreground, and the pair that sits on a brand band) and 3 heights. Renders as a routed link, a plain anchor or a button, depending on the destination.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/ui-link.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/ui-link.json"
   ],
   "files": [
     {

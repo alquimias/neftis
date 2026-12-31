@@ -48,7 +48,7 @@ import { DUAL_FLAVOR_SLUGS } from '../lib/dual-flavor-slugs.mjs';
 import { fluidHoverClosure, standardHoverUrl } from '../lib/registry-urls.mjs';
 
 const REGISTRY_DIR = new URL('../public/r', import.meta.url).pathname;
-export const BASE_URL = 'https://www.fluidfunctionalism.com/r';
+export const BASE_URL = 'https://neftis.okcomputer.com.co/r';
 
 // Single source of truth lives in lib/dual-flavor-slugs.mjs.
 const DUAL_FLAVOR_ITEMS = new Set(DUAL_FLAVOR_SLUGS);
@@ -57,7 +57,7 @@ const DUAL_FLAVOR_ITEMS = new Set(DUAL_FLAVOR_SLUGS);
 // a `registryDependencies` entry needs URL rewriting. Every entry must exist as
 // an item in registry.json (enforced by tests/registry-consistency.test.mjs).
 export const CUSTOM_ITEMS = new Set([
-  // libs / hooks (primitive-agnostic, single source under @fluid)
+  // libs / hooks (primitive-agnostic, single source under @neftis)
   'font-weight',
   'shape-context',
   'size-context',
@@ -116,7 +116,7 @@ export const CUSTOM_ITEMS = new Set([
   'marketing-footer',
   'marketing-definition-list',
   'marketing-mock-frame',
-  // primitive-agnostic UI components (single source under @fluid)
+  // primitive-agnostic UI components (single source under @neftis)
   'badge',
   'banner',
   'breadcrumb',

@@ -4,7 +4,7 @@
   "title": "Marketing tokens",
   "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, so it repaints with the app.",
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/tokens.json"
+    "https://neftis.okcomputer.com.co/r/tokens.json"
   ],
   "files": [
     {

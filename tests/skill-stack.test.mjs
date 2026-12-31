@@ -1,4 +1,4 @@
-// The fluid-functionalism skill reads a project's stack fresh on every run
+// The neftis skill reads a project's stack fresh on every run
 // instead of caching verdicts in a file in the user's repo. That only holds
 // up if the read is as good as the cache was: the same project must always
 // get the same flavor verdict, the quality checks must cite where they looked,
@@ -21,10 +21,10 @@ import {
   parseMajor,
   readStack,
   registryNames,
-} from "../skills/fluid-functionalism/scripts/stack.mjs";
+} from "../skills/neftis/scripts/stack.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const script = join(root, "skills/fluid-functionalism/scripts/stack.mjs");
+const script = join(root, "skills/neftis/scripts/stack.mjs");
 
 const created = [];
 afterAll(() => {
@@ -189,7 +189,7 @@ describe("readStack on a project", () => {
       "src/lib/fonts.test.ts": `import { Inter } from "next/font/google";\nInter({ subsets: ["latin"] });`,
       "src/lib/springs.ts": `export const spring = {};`,
       "src/lib/utils.ts": `export const cn = () => "";`,
-      "AGENTS.md": `# Agents\n\n## Fluid Functionalism\n- fluid hover: declined, stillness is deliberate\n`,
+      "AGENTS.md": `# Agents\n\n## Neftis\n- fluid hover: declined, stillness is deliberate\n`,
     });
 
   it("reads a wired project with every check passing and its sources cited", () => {
@@ -246,7 +246,7 @@ describe("readStack on a project", () => {
         "src/main.tsx": `import "@fontsource-variable/inter";\nimport App from "./App";`,
         "src/App.tsx": `export default function App() { return null; }`,
         "src/demo/motion.tsx": `import { MotionConfig } from "motion/react";\nexport const D = () => <MotionConfig reducedMotion="user" />;`,
-        ".agents/fluid-functionalism.md": "# old audit\n",
+        ".agents/neftis.md": "# old audit\n",
       }),
     );
     expect(s.framework.name).toBe("Vite");
@@ -260,12 +260,12 @@ describe("readStack on a project", () => {
     expect(s.wiring[0]).toMatchObject({ ok: null });
     expect(s.wiring[0].text).toContain("src/demo/motion.tsx");
     expect(s.wiring[1]).toMatchObject({ ok: false });
-    expect(s.legacy).toEqual([".agents/fluid-functionalism.md"]);
+    expect(s.legacy).toEqual([".agents/neftis.md"]);
   });
 
   it("runs through a symlinked skill folder, the way global installs link it", () => {
-    const link = join(project({}), "fluid-functionalism");
-    symlinkSync(join(root, "skills/fluid-functionalism"), link, "dir");
+    const link = join(project({}), "neftis");
+    symlinkSync(join(root, "skills/neftis"), link, "dir");
     const out = execFileSync(process.execPath, [join(link, "scripts/stack.mjs"), ready()], { encoding: "utf8" });
     expect(out).toContain("FLAVOR    base");
   });
@@ -299,14 +299,14 @@ describe("readStack on a project", () => {
   it("finds decisions and an earlier audit file at the repository root", () => {
     const dir = project({
       ".git/HEAD": "ref: refs/heads/main\n",
-      "AGENTS.md": `# Agents\n\n## Fluid Functionalism\n- Fluid hover: declined\n`,
-      ".agents/fluid-functionalism.md": "# old audit\n",
+      "AGENTS.md": `# Agents\n\n## Neftis\n- Fluid hover: declined\n`,
+      ".agents/neftis.md": "# old audit\n",
       "apps/web/package.json": { dependencies: { react: "^19.1.0" } },
-      "apps/web/CLAUDE.md": `## Fluid Functionalism\n- 150ms on the sheet is deliberate\n`,
+      "apps/web/CLAUDE.md": `## Neftis\n- 150ms on the sheet is deliberate\n`,
     });
     const s = readStack(join(dir, "apps/web"));
     expect(s.decisions).toEqual(["CLAUDE.md:1", "../../AGENTS.md:3"]);
-    expect(s.legacy).toEqual(["../../.agents/fluid-functionalism.md"]);
+    expect(s.legacy).toEqual(["../../.agents/neftis.md"]);
   });
 
   it("follows tsconfig extends to the paths a shared config declares", () => {

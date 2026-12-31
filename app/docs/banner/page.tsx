@@ -48,7 +48,7 @@ const actionsCode = `import {
 
 {/* Title only: they trail the title, primary at the edge */}
 <Banner status="info">
-  <BannerTitle>Enjoying Fluid Functionalism?</BannerTitle>
+  <BannerTitle>Enjoying Neftis?</BannerTitle>
   <BannerActions>
     <BannerAction variant="primary">Star on GitHub</BannerAction>
     <BannerAction>Share</BannerAction>
@@ -137,7 +137,7 @@ function ActionsDemo() {
   return (
     <div className="flex w-full max-w-[520px] flex-col gap-3">
       <Banner status="info">
-        <BannerTitle>Enjoying Fluid Functionalism?</BannerTitle>
+        <BannerTitle>Enjoying Neftis?</BannerTitle>
         <BannerActions>
           <BannerAction variant="primary">Star on GitHub</BannerAction>
           <BannerAction>Share</BannerAction>

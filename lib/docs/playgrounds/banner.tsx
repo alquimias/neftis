@@ -34,7 +34,7 @@ export const BANNER_COPY: Record<
   { title: string; description: string; primary: string; secondary: string; ghost: string }
 > = {
   default: {
-    title: 'Banner is new in Fluid Functionalism',
+    title: 'Banner is new in Neftis',
     description: '5 statuses, 2 contrasts and a dismiss that collapses its height.',
     primary: 'Read the docs',
     secondary: 'Changelog',
@@ -48,7 +48,7 @@ export const BANNER_COPY: Record<
     ghost: 'Later',
   },
   success: {
-    title: 'Fluid Functionalism is installed',
+    title: 'Neftis is installed',
     description: 'Button, Card and Dialog were added to components/ui.',
     primary: 'Open the docs',
     secondary: 'Add more',
@@ -64,7 +64,7 @@ export const BANNER_COPY: Record<
   },
   error: {
     title: "Couldn't reach the registry",
-    description: "shadcn couldn't fetch button.json from fluidfunctionalism.com.",
+    description: "shadcn couldn't fetch button.json from neftis.okcomputer.com.co.",
     primary: 'Retry',
     secondary: 'Status page',
     ghost: 'Report issue',

@@ -5,9 +5,9 @@
   "description": "The framed landing layout: a centered column ruled on both sides, a sticky section index that follows the reader, ruled sections, a two-tone statement, category index rows and a copy-plus-product split.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json",
-    "https://www.fluidfunctionalism.com/r/table-of-contents.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+    "https://neftis.okcomputer.com.co/r/table-of-contents.json"
   ],
   "files": [
     {

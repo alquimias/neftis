@@ -5,8 +5,8 @@
   "description": "The 2 cards a landing page repeats: the small one that names a capability and lifts to a brand edge on hover, and the anchor card that names a module and then shows it on a sunk footer. Plus the grid that reflows them on content width rather than on breakpoints.",
   "registryDependencies": [
     "utils",
-    "https://www.fluidfunctionalism.com/r/font-weight.json",
-    "https://www.fluidfunctionalism.com/r/marketing-tokens.json"
+    "https://neftis.okcomputer.com.co/r/font-weight.json",
+    "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
   ],
   "files": [
     {

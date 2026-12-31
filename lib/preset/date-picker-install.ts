@@ -132,7 +132,7 @@ export function datePickerPresetNpmDeps(_p: DatePickerPreset): string[] {
 export const DATE_PICKER_PRESET_GENERATOR: PresetGenerator = {
   title: 'Date Picker (playground preset)',
   description:
-    'A date picker generated from a fluidfunctionalism.com playground configuration: the exact variant you built, installable.',
+    'A date picker generated from a neftis.okcomputer.com.co playground configuration: the exact variant you built, installable.',
   files: (p) => generateDatePickerPresetFiles(p as unknown as DatePickerPreset),
   registryDeps: (p) => datePickerPresetRegistryDeps(p as unknown as DatePickerPreset),
   npmDeps: (p) => datePickerPresetNpmDeps(p as unknown as DatePickerPreset),

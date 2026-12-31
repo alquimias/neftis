@@ -104,7 +104,7 @@ export function TabsExample() {
 // Copy field: the action swaps in place, the field never reflows
 // ---------------------------------------------------------------------------
 
-const COMMAND = 'npx skills add mickadesign/fluid-functionalism';
+const COMMAND = 'npx skills add alquimias/neftis';
 
 /** The generic read-only field: the command, truncated, with the
  *  copy action inside on the right, like shadcn's copy input. */

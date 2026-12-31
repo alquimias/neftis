@@ -7,9 +7,9 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://www.fluidfunctionalism.com/r/shape-context.json",
-    "https://www.fluidfunctionalism.com/r/size-context.json",
-    "https://www.fluidfunctionalism.com/r/icon-context.json"
+    "https://neftis.okcomputer.com.co/r/shape-context.json",
+    "https://neftis.okcomputer.com.co/r/size-context.json",
+    "https://neftis.okcomputer.com.co/r/icon-context.json"
   ],
   "files": [
     {
@@ -18,7 +18,7 @@
       "type": "registry:lib"
     }
   ],
-  "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+  "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
   "categories": [
     "lib"
   ],

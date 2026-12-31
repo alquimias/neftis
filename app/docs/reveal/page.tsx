@@ -2,8 +2,8 @@
 
 // The Reveal page is the source the rest follows. When its content, values,
 // or classes change, update in the same change:
-//  - skills/fluid-functionalism/references/custom-motion.md, "Page reveals"
-//  - skills/fluid-functionalism/SKILL.md, the "Page reveals are 1 class" rule
+//  - skills/neftis/references/custom-motion.md, "Page reveals"
+//  - skills/neftis/SKILL.md, the "Page reveals are 1 class" rule
 //  - lib/docs/prompt-entries.ts `reveal` (then `node scripts/build-skill-craft.mjs`)
 //  - lib/docs/api/reveal.ts (reference tables; values derive from the presets)
 //  - motion-guidelines.md, "Page reveals"

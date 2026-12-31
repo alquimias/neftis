@@ -71,7 +71,7 @@ describe('copy fallbacks on iOS', () => {
     else delete (navigator as { clipboard?: unknown }).clipboard;
   });
 
-  const value = 'npx shadcn@latest add @fluid/input-copy';
+  const value = 'npx shadcn@latest add @neftis/input-copy';
   it.each([
     ['InputCopy', () => render(<InputCopy value={value} />)],
     ['CopyPromptButton', () => render(<CopyPromptButton prompt={value} />)],
