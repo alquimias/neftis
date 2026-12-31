@@ -163,6 +163,43 @@ describe('Banner gap', () => {
   });
 });
 
+describe('Banner margin from the page', () => {
+  // What a `space-y-*` parent does: a stylesheet margin on the banner's row.
+  function Spaced({ open = true }: { open?: boolean }) {
+    return (
+      <>
+        <style>{'.spaced > * { margin-bottom: 24px; }'}</style>
+        <div className="spaced" data-testid="spaced">
+          <Banner open={open}>
+            <BannerTitle>Saved</BannerTitle>
+          </Banner>
+          <p>Below</p>
+        </div>
+      </>
+    );
+  }
+
+  const row = (root: HTMLElement) => root.firstElementChild as HTMLElement;
+  const frame = () => act(() => new Promise<void>((r) => requestAnimationFrame(() => r())));
+
+  it('keeps it while the banner is open', async () => {
+    const { getByTestId } = render(<Spaced />);
+    await frame();
+    expect(getComputedStyle(row(getByTestId('spaced'))).marginBottom).toBe('24px');
+  });
+
+  it('closes it along with the row', async () => {
+    const { getByTestId, rerender } = render(<Spaced />);
+    const el = row(getByTestId('spaced'));
+    rerender(<Spaced open={false} />);
+    await waitFor(() => {
+      const margin = parseFloat(el.style.marginBottom);
+      expect(margin).toBeGreaterThanOrEqual(0);
+      expect(margin).toBeLessThan(24);
+    });
+  });
+});
+
 describe('Banner re-open', () => {
   it('keeps its scale continuous when re-opened mid-dismiss', async () => {
     function Flip() {
