@@ -153,12 +153,6 @@ export const componentEntries: ComponentEntry[] = [
     gridSize: 'medium',
   },
   {
-    slug: 'card-beam-shell',
-    name: 'CardBeamShell',
-    description: "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards.",
-    gridSize: 'small',
-  },
-  {
     slug: 'carousel-dots',
     name: 'CarouselDots',
     description:

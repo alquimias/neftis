@@ -17,7 +17,8 @@ import { cn } from "#lib/utils";
 import { fontWeights } from "#lib/font-weight";
 import { useShape } from "#lib/shape-context";
 import { SizeProvider, useSize, typeClass, type SizeVariant } from "#lib/size-context";
-import { useIcons, type IconComponent } from "#lib/icon-context";
+import { useIcons, type IconComponent, type IconComponentProps } from "#lib/icon-context";
+import { Button } from "#components/ui/button";
 import { useFluidHover, useRegisterFluidHoverItem } from "#hooks/use-fluid-hover";
 import { FluidHoverHighlight } from "#components/ui/fluid-hover-highlight";
 
@@ -492,17 +493,18 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
 
           {/* Dismiss control sits above the stretched overlay. */}
           {dismissible && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-compact"
               onClick={onDismiss}
               aria-label="Dismiss"
               className={cn(
-                'absolute right-2 top-2 z-30 flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer outline-none transition-colors duration-80 focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
+                'absolute right-2 top-2 z-30',
                 // Over media the control needs its own ground, or the icon
                 // reads against whatever the image happens to be. Elsewhere
-                // the usual hover fill is enough. The chip takes the button
-                // radius either way.
-                hasImage ? 'bg-card/70 backdrop-blur-sm hover:bg-card' : 'hover:bg-hover',
+                // the button's own hover fill is enough.
+                hasImage && 'bg-card/70 backdrop-blur-sm hover:bg-card',
                 // Revealed on hover / focus. focus-visible covers the keyboard
                 // path, since the control is the only way to dismiss.
                 // pointer-events gates alongside opacity: an invisible
@@ -511,11 +513,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
                 // pointer-events never blocks tabbing.
                 dismissOnHover &&
                   'pointer-events-none opacity-0 transition-opacity duration-80 group-hover/card:pointer-events-auto group-hover/card:opacity-100 group-focus-within/card:pointer-events-auto group-focus-within/card:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100',
-                shape.button,
               )}
             >
-              <XIcon size={compact ? 13 : 15} strokeWidth={1.5} />
-            </button>
+              <XIcon />
+            </Button>
           )}
         </div>
       </CardContext.Provider>
@@ -923,17 +924,21 @@ function CardFeature({ icon: Icon, title, description }: CardFeatureProps) {
 }
 
 // ── CardButton ───────────────────────────────────────────
-// Self-contained action button for the footer (keeps Card free of a Button
-// dependency, so it installs standalone). Renders an anchor when `href` is set.
+// The footer's action: a compact Button that stays clickable above the
+// card's stretched link. Renders an anchor when `href` is set.
 
 type CardButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link';
 
-const CARD_BUTTON_VARIANTS: Record<CardButtonVariant, string> = {
-  primary: 'bg-foreground text-background hover:bg-foreground/90 active:bg-foreground/80',
-  secondary: 'bg-accent text-foreground hover:bg-accent/80 active:bg-accent',
-  ghost: 'text-muted-foreground hover:text-foreground hover:bg-hover active:bg-active',
-  link: 'text-foreground underline-offset-4 hover:underline !px-0 !h-auto',
-};
+// Button has no link look, so this one is its ghost with the fill hidden and
+// the box gone: text that underlines.
+const LINK_CLASS =
+  'h-auto px-0 text-foreground underline-offset-4 hover:underline [&>span:first-child]:hidden';
+
+function ExternalArrow({ className, ...props }: IconComponentProps) {
+  const icons = useIcons();
+  const ArrowRight = icons['arrow-right'];
+  return <ArrowRight className={cn('-rotate-45', className)} {...props} />;
+}
 
 interface CardButtonProps {
   children: React.ReactNode;
@@ -941,6 +946,8 @@ interface CardButtonProps {
   href?: string;
   variant?: CardButtonVariant;
   icon?: IconComponent;
+  /** Icon side. An external action keeps its icon at the start, since the
+   *  arrow takes the end. @default "start" */
   iconPosition?: 'start' | 'end';
   /** Opens the href in a new tab and appends an outward arrow glyph. */
   external?: boolean;
@@ -952,77 +959,39 @@ function CardButton({
   onClick,
   href,
   variant = 'ghost',
-  icon: Icon,
-  iconPosition,
+  icon,
+  iconPosition = 'start',
   external = false,
   disabled = false,
 }: CardButtonProps) {
-  const shape = useShape();
-  const icons = useIcons();
-  const ArrowRight = icons['arrow-right'];
-  const sizeClasses = useSize();
-  const compact = sizeClasses.variant === 'compact';
-  const position = iconPosition ?? (external ? 'end' : 'start');
-
-  const glyph = Icon ? (
-    <Icon
-      size={compact ? 12 : 14}
-      strokeWidth={1.5}
-      className="shrink-0 transition-[stroke-width] duration-80 group-hover/action:stroke-[2]"
-    />
-  ) : null;
-  const externalGlyph = external ? (
-    <ArrowRight
-      size={13}
-      strokeWidth={1.5}
-      className="shrink-0 -rotate-45 transition-[stroke-width] duration-80 group-hover/action:stroke-[2]"
-    />
-  ) : null;
-
-  const inner = (
-    <>
-      {position === 'start' && glyph}
-      <span className="[text-box:trim-both_cap_alphabetic]">{children}</span>
-      {position === 'end' && glyph}
-      {externalGlyph}
-    </>
-  );
-
-  const classes = cn(
-    'group/action relative z-30 inline-flex items-center justify-center gap-1.5 h-7 px-2.5 cursor-pointer outline-none',
-    typeClass('caption', compact ? 'compact' : 'default'),
-    'transition-colors duration-80',
-    'focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
-    'disabled:opacity-50 disabled:pointer-events-none',
-    shape.button,
-    CARD_BUTTON_VARIANTS[variant],
-  );
+  const atEnd = iconPosition === 'end' && !external;
+  const look = {
+    variant: variant === 'link' ? ('ghost' as const) : variant,
+    size: 'compact' as const,
+    leadingIcon: atEnd ? undefined : icon,
+    trailingIcon: external ? ExternalArrow : atEnd ? icon : undefined,
+    className: cn('z-30', variant === 'link' && LINK_CLASS),
+  };
 
   if (href) {
     return (
-      <a
-        href={href}
-        onClick={onClick}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        className={classes}
-        style={{ fontVariationSettings: fontWeights.normal }}
-      >
-        {inner}
-      </a>
+      <Button {...look} asChild>
+        <a
+          href={href}
+          onClick={onClick}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+        >
+          {children}
+        </a>
+      </Button>
     );
   }
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className={classes}
-      style={{ fontVariationSettings: fontWeights.normal }}
-    >
-      {inner}
-    </button>
+    <Button {...look} type="button" onClick={onClick} disabled={disabled}>
+      {children}
+    </Button>
   );
 }
 

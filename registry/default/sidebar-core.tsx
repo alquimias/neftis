@@ -31,6 +31,7 @@ import { useIcons } from '#lib/icon-context';
 import { useSurface, SurfaceProvider } from '#lib/surface-context';
 import { surfaceClasses } from '#lib/surface-classes';
 import { Button, type ButtonProps } from '#components/ui/button';
+import { Input, type InputProps } from '#components/ui/input';
 import { Tooltip, TooltipGroup, TooltipShortcut } from '#components/ui/tooltip';
 
 // SSR-safe layout effect (client components still server-render in Next).
@@ -1234,27 +1235,23 @@ SidebarInset.displayName = 'SidebarInset';
 
 // ─── SidebarInput ────────────────────────────────────────────────────────────
 
-export type SidebarInputProps = React.InputHTMLAttributes<HTMLInputElement>;
+export type SidebarInputProps = InputProps;
 
+/** Input, quieter for the sidebar's surface: its hairline only shows on hover
+ *  and focus, and it stands as tall as a menu row. */
 const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(
-  ({ className, ...props }, ref) => {
-    const shape = useShape();
-    const size = useSize();
+  ({ className, size, ...props }, ref) => {
+    const compact = useSize(size).variant === 'compact';
     return (
-      <input
+      <Input
         ref={ref}
+        size={size}
         data-sidebar="input"
         className={cn(
-          // Mirrors the InputGroup field ladder: transparent at rest,
-          // muted fill + border ring on hover, card fill when focused.
-          'w-full bg-transparent px-3 text-foreground placeholder:text-muted-foreground outline-none',
-          'ring-1 ring-transparent transition-[background-color,box-shadow] duration-80',
-          'hover:bg-muted/50 hover:ring-border',
-          'focus:bg-card focus:ring-border',
-          'focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
-          size.variant === 'compact' ? 'h-7' : 'h-8',
-          size.field,
-          shape.input,
+          'border-transparent hover:border-border hover:bg-muted/50',
+          'focus:border-border focus:bg-card focus:hover:bg-card',
+          'focus-visible:border-[color:var(--focus-ring,#6B97FF)]',
+          compact ? 'h-7' : 'h-8',
           className,
         )}
         {...props}

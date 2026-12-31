@@ -682,6 +682,22 @@
       ]
     },
     {
+      "name": "iso-date",
+      "type": "registry:lib",
+      "title": "ISO date",
+      "description": "Turns a YYYY-MM-DD string into a local Date and back, with no timezone shift.",
+      "files": [
+        {
+          "path": "registry/default/lib/iso-date.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
       "name": "key-cap",
       "type": "registry:lib",
       "title": "Key Cap",
@@ -1935,7 +1951,8 @@
         "https://neftis.okcomputer.com.co/r/tooltip.json",
         "https://neftis.okcomputer.com.co/r/file-thumbnail.json",
         "https://neftis.okcomputer.com.co/r/input-message.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/button.json"
       ],
       "files": [
         {
@@ -1991,7 +2008,8 @@
         "https://neftis.okcomputer.com.co/r/springs.json",
         "https://neftis.okcomputer.com.co/r/icon-context.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
-        "https://neftis.okcomputer.com.co/r/tokens.json"
+        "https://neftis.okcomputer.com.co/r/tokens.json",
+        "https://neftis.okcomputer.com.co/r/button.json"
       ],
       "files": [
         {
@@ -2319,7 +2337,8 @@
         "https://neftis.okcomputer.com.co/r/elevated.json",
         "https://neftis.okcomputer.com.co/r/badge.json",
         "https://neftis.okcomputer.com.co/r/context-menu.json",
-        "https://neftis.okcomputer.com.co/r/use-fluid-hover.json"
+        "https://neftis.okcomputer.com.co/r/use-fluid-hover.json",
+        "https://neftis.okcomputer.com.co/r/iso-date.json"
       ],
       "files": [
         {
@@ -2349,7 +2368,8 @@
         "https://neftis.okcomputer.com.co/r/use-fluid-hover.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/button.json"
       ],
       "files": [
         {
@@ -2387,7 +2407,8 @@
         "https://neftis.okcomputer.com.co/r/scroll-area.json",
         "https://neftis.okcomputer.com.co/r/button.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/input.json"
       ],
       "files": [
         {
@@ -2437,7 +2458,8 @@
         "https://neftis.okcomputer.com.co/r/base/scroll-area.json",
         "https://neftis.okcomputer.com.co/r/base/button.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/input.json"
       ],
       "files": [
         {
@@ -2698,7 +2720,8 @@
         "https://neftis.okcomputer.com.co/r/switch.json",
         "https://neftis.okcomputer.com.co/r/select.json",
         "https://neftis.okcomputer.com.co/r/input-group.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/detail-rows.json"
       ],
       "files": [
         {
@@ -3861,7 +3884,8 @@
         "https://neftis.okcomputer.com.co/r/size-context.json",
         "https://neftis.okcomputer.com.co/r/tooltip.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/button.json"
       ],
       "files": [
         {
@@ -3999,12 +4023,12 @@
         "https://neftis.okcomputer.com.co/r/button.json",
         "https://neftis.okcomputer.com.co/r/create-button.json",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
-        "https://neftis.okcomputer.com.co/r/shape-context.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
         "https://neftis.okcomputer.com.co/r/type-scale.json",
         "https://neftis.okcomputer.com.co/r/ui-link.json",
-        "utils"
+        "utils",
+        "https://neftis.okcomputer.com.co/r/card.json"
       ],
       "files": [
         {
@@ -4064,14 +4088,13 @@
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on the CardBeamShell surface.",
+      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on a bordered Card.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
         "https://neftis.okcomputer.com.co/r/card.json",
-        "https://neftis.okcomputer.com.co/r/card-beam-shell.json",
         "https://neftis.okcomputer.com.co/r/reel-counter.json",
         "https://neftis.okcomputer.com.co/r/tokens.json",
         "https://neftis.okcomputer.com.co/r/type-scale.json"
@@ -4212,28 +4235,6 @@
           "success": "#86EFAC"
         }
       }
-    },
-    {
-      "name": "card-beam-shell",
-      "type": "registry:ui",
-      "title": "Card Beam Shell",
-      "description": "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one visual system.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "https://neftis.okcomputer.com.co/r/card.json",
-        "https://neftis.okcomputer.com.co/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/card-beam-shell.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card-beam-shell.",
-      "categories": [
-        "components"
-      ]
     },
     {
       "name": "page-transition-loader",
@@ -4397,9 +4398,10 @@
       "registryDependencies": [
         "utils",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
-        "https://neftis.okcomputer.com.co/r/shape-context.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
-        "https://neftis.okcomputer.com.co/r/tokens.json"
+        "https://neftis.okcomputer.com.co/r/tokens.json",
+        "https://neftis.okcomputer.com.co/r/card.json",
+        "skeleton"
       ],
       "files": [
         {
@@ -4428,7 +4430,8 @@
         "https://neftis.okcomputer.com.co/r/input-group.json",
         "https://neftis.okcomputer.com.co/r/checkbox.json",
         "https://neftis.okcomputer.com.co/r/field.json",
-        "https://neftis.okcomputer.com.co/r/date-picker.json"
+        "https://neftis.okcomputer.com.co/r/date-picker.json",
+        "https://neftis.okcomputer.com.co/r/iso-date.json"
       ],
       "files": [
         {
@@ -4529,12 +4532,12 @@
         "https://neftis.okcomputer.com.co/r/empty-state.json",
         "https://neftis.okcomputer.com.co/r/form-fields.json",
         "https://neftis.okcomputer.com.co/r/page-transition-loader.json",
-        "https://neftis.okcomputer.com.co/r/digit-pop-in.json",
-        "https://neftis.okcomputer.com.co/r/use-animate-when-visible.json",
         "https://neftis.okcomputer.com.co/r/tabs.json",
         "https://neftis.okcomputer.com.co/r/carousel-dots.json",
         "https://neftis.okcomputer.com.co/r/springs.json",
-        "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
+        "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+        "https://neftis.okcomputer.com.co/r/brand-intro.json",
+        "https://neftis.okcomputer.com.co/r/changelog-timeline.json"
       ],
       "files": [
         {
@@ -4546,21 +4549,6 @@
           "path": "registry/blocks/login-screen/auth-screen-frame.tsx",
           "type": "registry:component",
           "target": "components/login-screen/auth-screen-frame.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/brand-intro.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/brand-intro.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/changelog-timeline.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/changelog-timeline.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/divider.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/divider.tsx"
         },
         {
           "path": "registry/blocks/login-screen/promo-banner.tsx",
@@ -4719,7 +4707,8 @@
         "utils",
         "https://neftis.okcomputer.com.co/r/button.json",
         "https://neftis.okcomputer.com.co/r/field.json",
-        "https://neftis.okcomputer.com.co/r/date-picker.json"
+        "https://neftis.okcomputer.com.co/r/date-picker.json",
+        "https://neftis.okcomputer.com.co/r/iso-date.json"
       ],
       "files": [
         {
@@ -4822,7 +4811,8 @@
         "https://neftis.okcomputer.com.co/r/shape-context.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
         "https://neftis.okcomputer.com.co/r/type-scale.json",
-        "https://neftis.okcomputer.com.co/r/tokens.json"
+        "https://neftis.okcomputer.com.co/r/tokens.json",
+        "https://neftis.okcomputer.com.co/r/card.json"
       ],
       "files": [
         {
@@ -4845,7 +4835,8 @@
         "https://neftis.okcomputer.com.co/r/font-weight.json",
         "https://neftis.okcomputer.com.co/r/shape-context.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
-        "https://neftis.okcomputer.com.co/r/type-scale.json"
+        "https://neftis.okcomputer.com.co/r/type-scale.json",
+        "https://neftis.okcomputer.com.co/r/field.json"
       ],
       "files": [
         {
@@ -4999,7 +4990,9 @@
       "registryDependencies": [
         "utils",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
-        "https://neftis.okcomputer.com.co/r/size-context.json"
+        "https://neftis.okcomputer.com.co/r/size-context.json",
+        "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+        "https://neftis.okcomputer.com.co/r/reveal.json"
       ],
       "files": [
         {
@@ -5017,12 +5010,15 @@
       "name": "changelog-timeline",
       "type": "registry:block",
       "title": "Changelog timeline",
-      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
+      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that arrive as the feed scrolls into view. Pass it as `panel` on LoginPage or RegisterPage.",
       "registryDependencies": [
         "utils",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
         "https://neftis.okcomputer.com.co/r/size-context.json",
-        "https://neftis.okcomputer.com.co/r/digit-pop-in.json"
+        "https://neftis.okcomputer.com.co/r/digit-pop-in.json",
+        "https://neftis.okcomputer.com.co/r/use-animate-when-visible.json",
+        "https://neftis.okcomputer.com.co/r/reveal.json",
+        "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
       ],
       "files": [
         {
@@ -5576,7 +5572,8 @@
       "registryDependencies": [
         "utils",
         "https://neftis.okcomputer.com.co/r/font-weight.json",
-        "https://neftis.okcomputer.com.co/r/marketing-tokens.json"
+        "https://neftis.okcomputer.com.co/r/marketing-tokens.json",
+        "https://neftis.okcomputer.com.co/r/marketing-cta.json"
       ],
       "files": [
         {

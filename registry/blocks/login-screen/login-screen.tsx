@@ -10,11 +10,26 @@ import { Checkbox } from '#registry/blocks/form-fields';
 
 import { InputField, InputGroup } from '#registry/blocks/form-fields';
 
-import { LoginBrandIntro, type LoginBrand } from './brand-intro';
+import { BrandIntro } from '#components/auth/brand-intro';
+import type { ChangelogUpdate } from '#components/auth/changelog-timeline';
 
 import { AuthScreenFrame } from './auth-screen-frame';
-import type { LoginChangelogUpdate } from './changelog-timeline';
 import type { LoginPromo } from './promo-banner';
+
+export type LoginBrand = {
+  logoSrc?: string;
+  logoAlt?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+};
+
+const DEFAULT_BRAND = {
+  eyebrow: 'SG-SST',
+  title: 'BYTE',
+  description:
+    'Centraliza la gestión de Seguridad y Salud en el Trabajo: trabajadores, peligros, accidentes, capacitaciones, EPP e informes con trazabilidad y cumplimiento normativo.',
+};
 
 export type LoginScreenAuthenticated = {
   title: string;
@@ -30,7 +45,7 @@ export type LoginScreenProps = {
   onSubmit: (values: { email: string; password: string }) => void | Promise<void>;
   pending?: { title: string; description: string } | null;
   authenticated?: LoginScreenAuthenticated | null;
-  updates?: LoginChangelogUpdate[];
+  updates?: ChangelogUpdate[];
   /** The product's advert. Given, the brand side gets a Producto /
    *  Novedades switch next to the toolbar and opens on the advert;
    *  omitted, it shows the release timeline alone. */
@@ -130,7 +145,14 @@ export function LoginScreen({
 
     return (
       <div className="mx-auto w-full max-w-lg">
-        <LoginBrandIntro {...brand} />
+        <BrandIntro
+          tone="brand"
+          as="h1"
+          eyebrow={brand?.eyebrow ?? DEFAULT_BRAND.eyebrow}
+          title={brand?.title ?? DEFAULT_BRAND.title}
+          description={brand?.description ?? DEFAULT_BRAND.description}
+          className="mb-8 w-full max-w-xl"
+        />
 
         <form onSubmit={(event) => void handleSubmit(event)} className="login-form space-y-4">
           <InputGroup className="w-full gap-4">

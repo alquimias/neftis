@@ -37,7 +37,6 @@ export const COMPONENTS = [
   ['button', 'Button'],
   ['calendar', 'Calendar'],
   ['card', 'Card'],
-  ['card-beam-shell', 'CardBeamShell'],
   ['carousel-dots', 'CarouselDots'],
   ['chart', 'Chart'],
   ['chat-message', 'ChatMessage'],

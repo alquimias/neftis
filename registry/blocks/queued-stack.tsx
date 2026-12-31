@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fontWeights } from '#lib/font-weight';
+import { Button } from '#components/ui/button';
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react';
 import { FileThumbnail } from '#components/ui/file-thumbnail';
 import { Tooltip, TooltipGroup } from '#components/ui/tooltip';
@@ -207,19 +208,21 @@ export function QueuedStack({
               // back. The collapse button takes the gutter slot the arrow + count
               // occupied while collapsed.
               <Tooltip content="Collapse" side="left">
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => {
                     e.stopPropagation();
                     setTapExpanded(false);
                   }}
                   aria-label="Collapse queued messages"
-                  className={`absolute bottom-0 left-0 flex items-center justify-center text-muted-foreground outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)] ${shape.button}`}
+                  className="absolute bottom-0 left-0"
                   style={{ height: cardH, width: 40 }}
                 >
-                  <ChevronDownIcon size={18} strokeWidth={2} />
-                </button>
+                  <ChevronDownIcon />
+                </Button>
               </Tooltip>
             ) : (
               <Tooltip
@@ -365,32 +368,36 @@ export function QueuedStack({
                       {/* Edit and Remove share one gliding tooltip. */}
                       <TooltipGroup>
                         <Tooltip content="Edit" side="top">
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-compact"
                             onPointerDown={(e) => e.stopPropagation()}
                             onClick={(e) => {
                               e.stopPropagation();
                               onEdit(item);
                             }}
                             aria-label={`Edit queued message: ${item.text}`}
-                            className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center ${shape.button} text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]`}
+                            className="size-8 shrink-0"
                           >
-                            <PencilIcon size={14} strokeWidth={2} />
-                          </button>
+                            <PencilIcon />
+                          </Button>
                         </Tooltip>
                         <Tooltip content="Remove" side="top">
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-compact"
                             onPointerDown={(e) => e.stopPropagation()}
                             onClick={(e) => {
                               e.stopPropagation();
                               onRemove(item);
                             }}
                             aria-label={`Remove queued message: ${item.text}`}
-                            className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center ${shape.button} text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]`}
+                            className="size-8 shrink-0"
                           >
-                            <XIcon size={14} strokeWidth={2.5} />
-                          </button>
+                            <XIcon />
+                          </Button>
                         </Tooltip>
                       </TooltipGroup>
                     </div>

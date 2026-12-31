@@ -34,7 +34,7 @@ export default function FormShellDoc() {
     >
       <DocSection title="Basic">
         <ComponentPreview code={basicCode}>
-          <FormShell className="w-full max-w-md">
+          <FormShell containerClassName="max-w-md">
             <FormSection title="Profile">
               <Field>
                 <FieldLabel htmlFor="form-shell-name">Name</FieldLabel>

@@ -682,6 +682,22 @@
       ]
     },
     {
+      "name": "iso-date",
+      "type": "registry:lib",
+      "title": "ISO date",
+      "description": "Turns a YYYY-MM-DD string into a local Date and back, with no timezone shift.",
+      "files": [
+        {
+          "path": "registry/default/lib/iso-date.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
       "name": "key-cap",
       "type": "registry:lib",
       "title": "Key Cap",
@@ -1935,7 +1951,8 @@
         "tooltip",
         "file-thumbnail",
         "input-message",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -1991,7 +2008,8 @@
         "springs",
         "icon-context",
         "size-context",
-        "tokens"
+        "tokens",
+        "button"
       ],
       "files": [
         {
@@ -2319,7 +2337,8 @@
         "elevated",
         "badge",
         "context-menu",
-        "use-fluid-hover"
+        "use-fluid-hover",
+        "iso-date"
       ],
       "files": [
         {
@@ -2349,7 +2368,8 @@
         "use-fluid-hover",
         "size-context",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -2387,7 +2407,8 @@
         "scroll-area",
         "button",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "input"
       ],
       "files": [
         {
@@ -2437,7 +2458,8 @@
         "scroll-area",
         "button",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "input"
       ],
       "files": [
         {
@@ -2698,7 +2720,8 @@
         "switch",
         "select",
         "input-group",
-        "type-scale"
+        "type-scale",
+        "detail-rows"
       ],
       "files": [
         {
@@ -3861,7 +3884,8 @@
         "size-context",
         "tooltip",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -3999,12 +4023,12 @@
         "button",
         "create-button",
         "font-weight",
-        "shape-context",
         "size-context",
         "tokens",
         "type-scale",
         "ui-link",
-        "utils"
+        "utils",
+        "card"
       ],
       "files": [
         {
@@ -4064,14 +4088,13 @@
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on the CardBeamShell surface.",
+      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on a bordered Card.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
         "font-weight",
         "size-context",
         "card",
-        "card-beam-shell",
         "reel-counter",
         "tokens",
         "type-scale"
@@ -4212,28 +4235,6 @@
           "success": "#86EFAC"
         }
       }
-    },
-    {
-      "name": "card-beam-shell",
-      "type": "registry:ui",
-      "title": "Card Beam Shell",
-      "description": "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one visual system.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "card",
-        "tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/default/card-beam-shell.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card-beam-shell.",
-      "categories": [
-        "components"
-      ]
     },
     {
       "name": "page-transition-loader",
@@ -4397,9 +4398,10 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "shape-context",
         "size-context",
-        "tokens"
+        "tokens",
+        "card",
+        "skeleton"
       ],
       "files": [
         {
@@ -4428,7 +4430,8 @@
         "input-group",
         "checkbox",
         "field",
-        "date-picker"
+        "date-picker",
+        "iso-date"
       ],
       "files": [
         {
@@ -4529,12 +4532,12 @@
         "empty-state",
         "form-fields",
         "page-transition-loader",
-        "digit-pop-in",
-        "use-animate-when-visible",
         "tabs",
         "carousel-dots",
         "springs",
-        "marketing-tokens"
+        "marketing-tokens",
+        "brand-intro",
+        "changelog-timeline"
       ],
       "files": [
         {
@@ -4546,21 +4549,6 @@
           "path": "registry/blocks/login-screen/auth-screen-frame.tsx",
           "type": "registry:component",
           "target": "components/login-screen/auth-screen-frame.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/brand-intro.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/brand-intro.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/changelog-timeline.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/changelog-timeline.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/divider.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/divider.tsx"
         },
         {
           "path": "registry/blocks/login-screen/promo-banner.tsx",
@@ -4719,7 +4707,8 @@
         "utils",
         "button",
         "field",
-        "date-picker"
+        "date-picker",
+        "iso-date"
       ],
       "files": [
         {
@@ -4822,7 +4811,8 @@
         "shape-context",
         "size-context",
         "type-scale",
-        "tokens"
+        "tokens",
+        "card"
       ],
       "files": [
         {
@@ -4845,7 +4835,8 @@
         "font-weight",
         "shape-context",
         "size-context",
-        "type-scale"
+        "type-scale",
+        "field"
       ],
       "files": [
         {
@@ -4999,7 +4990,9 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "size-context"
+        "size-context",
+        "marketing-tokens",
+        "reveal"
       ],
       "files": [
         {
@@ -5017,12 +5010,15 @@
       "name": "changelog-timeline",
       "type": "registry:block",
       "title": "Changelog timeline",
-      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
+      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that arrive as the feed scrolls into view. Pass it as `panel` on LoginPage or RegisterPage.",
       "registryDependencies": [
         "utils",
         "font-weight",
         "size-context",
-        "digit-pop-in"
+        "digit-pop-in",
+        "use-animate-when-visible",
+        "reveal",
+        "marketing-tokens"
       ],
       "files": [
         {
@@ -5576,7 +5572,8 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "marketing-tokens"
+        "marketing-tokens",
+        "marketing-cta"
       ],
       "files": [
         {

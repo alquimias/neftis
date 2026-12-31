@@ -31,6 +31,7 @@ import { useIcons } from '#lib/icon-context';
 import { useFluidHover, useRegisterFluidHoverItem } from '#hooks/use-fluid-hover';
 import { Elevated } from '#lib/elevated';
 import { PopupShield, popupMotionClass } from '#lib/popup';
+import { Button } from '#registry/radix/button';
 import { Slider } from '#registry/radix/slider';
 import { Tooltip, TooltipGroup } from '#registry/radix/tooltip';
 import { FluidHoverHighlight } from '#components/ui/fluid-hover-highlight';
@@ -1671,19 +1672,16 @@ function EyeDropperButton({ onPick }: { onPick: (hex: string) => void }) {
   };
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size={sizeClasses.variant === 'compact' ? 'icon-compact' : 'icon'}
       onClick={handleClick}
       aria-label="Pick color from screen"
-      className={cn(
-        'flex items-center justify-center text-muted-foreground bg-transparent hover:bg-hover hover:text-foreground active:bg-active transition-colors duration-80 outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)] cursor-pointer',
-        sizeClasses.control,
-        sizeClasses.px,
-        shape.input,
-      )}
+      className={shape.input}
     >
-      <PipetteIcon size={sizeClasses.icon} strokeWidth={1.5} />
-    </button>
+      <PipetteIcon />
+    </Button>
   );
 }
 

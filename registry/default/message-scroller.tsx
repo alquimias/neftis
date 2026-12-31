@@ -24,6 +24,7 @@ import { cn } from "#lib/utils";
 import { spring } from "#lib/springs";
 import { useIcons } from "#lib/icon-context";
 import { useSize } from "#lib/size-context";
+import { Button } from "#components/ui/button";
 
 // SSR-safe layout effect (client components still server-render in Next).
 const useIsoLayoutEffect =
@@ -437,24 +438,23 @@ function MessageScrollerButton({
           }}
           transition={spring.moderate}
         >
-          <button
+          <Button
             type="button"
+            variant="tertiary"
+            size={compact ? "icon-compact" : "icon"}
             aria-label={label}
             onClick={(event) => {
               onClick?.(event);
               if (!event.defaultPrevented) scrollToEnd();
             }}
             className={cn(
-              "pointer-events-auto grid cursor-pointer place-items-center rounded-full border border-border bg-background text-muted-foreground shadow-sm outline-none",
-              "transition-[color,background-color,scale] duration-80 hover:bg-hover hover:text-foreground active:scale-[0.96]",
-              "focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]",
-              compact ? "size-7" : "size-9",
+              "pointer-events-auto rounded-full bg-background text-muted-foreground shadow-sm hover:text-foreground",
               className
             )}
             {...props}
           >
-            <ArrowDown size={compact ? 14 : 16} strokeWidth={1.5} />
-          </button>
+            <ArrowDown />
+          </Button>
         </motion.div>
       )}
     </AnimatePresence>

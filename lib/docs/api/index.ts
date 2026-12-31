@@ -11,7 +11,6 @@ import { apiReference as breadcrumbApi } from '#lib/docs/api/breadcrumb';
 import { apiReference as buttonApi } from '#lib/docs/api/button';
 import { apiReference as calendarApi } from '#lib/docs/api/calendar';
 import { apiReference as cardApi } from '#lib/docs/api/card';
-import { apiReference as cardBeamShellApi } from '#lib/docs/api/card-beam-shell';
 import { apiReference as carouselDotsApi } from '#lib/docs/api/carousel-dots';
 import { apiReference as chartApi } from '#lib/docs/api/chart';
 import { apiReference as chatMessageApi } from '#lib/docs/api/chat-message';
@@ -78,7 +77,6 @@ export const API_REFERENCE: Record<string, ApiTable[]> = {
   button: buttonApi,
   calendar: calendarApi,
   card: cardApi,
-  'card-beam-shell': cardBeamShellApi,
   'carousel-dots': carouselDotsApi,
   chart: chartApi,
   'chat-message': chatMessageApi,

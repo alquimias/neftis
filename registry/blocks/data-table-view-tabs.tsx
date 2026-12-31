@@ -2,21 +2,15 @@
 
 // Saved views as tabs you can rename, delete and reorder, for a DataTable's
 // toolbar. Built from the library's Tabs.
-import { useContext, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  AnimatePresence,
-  PresenceContext,
-  animate,
-  motion,
-  usePresence,
-  useReducedMotion,
-} from 'motion/react';
+import { animate, motion } from 'motion/react';
 import { spring } from '#lib/springs';
 import { useShape } from '#lib/shape-context';
 import { useIcons } from '#lib/icon-context';
 import { fieldTouchClass, typeClass, useSize } from '#lib/size-context';
 import { cn } from '#lib/utils';
+import { Button } from '#components/ui/button';
 import { Tabs, TabsItem } from '#components/ui/tabs';
 import { Tooltip } from '#components/ui/tooltip';
 
@@ -381,105 +375,37 @@ export function ViewTabs({
               fieldTouchClass,
             )}
           />
-          <Tooltip content={labels?.deleteView ?? 'Delete view'}>
-            <motion.button
-              type="button"
-              data-view-delete=""
-              aria-label={labels?.deleteView ?? 'Delete view'}
-              onClick={() => {
-                const at = naming.at;
-                endNaming();
-                onDelete(at);
-              }}
-              // Fades in as the tab turns editable.
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={spring.fast}
-              className={cn(
-                'mr-0.5 grid size-6 shrink-0 cursor-pointer place-items-center text-muted-foreground outline-none hover:bg-hover hover:text-destructive',
-                shape.item,
-              )}
-            >
-              <icons.x size={14} strokeWidth={1.5} />
-            </motion.button>
-          </Tooltip>
+          {/* Fades in as the tab turns editable. */}
+          <motion.span
+            className="mr-0.5 flex shrink-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={spring.fast}
+          >
+            <Tooltip content={labels?.deleteView ?? 'Delete view'}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-compact"
+                data-view-delete=""
+                aria-label={labels?.deleteView ?? 'Delete view'}
+                onClick={() => {
+                  const at = naming.at;
+                  endNaming();
+                  onDelete(at);
+                }}
+                className={cn('size-6 hover:text-destructive', shape.item)}
+              >
+                <icons.x />
+              </Button>
+            </Tooltip>
+          </motion.span>
         </span>
       )}
     </div>
   );
 }
 
-/** The views' tab row as it comes and goes (the first saved view, the
- *  last deleted): its height springs from 0 and back, measured, never
- *  "auto", with the column's gap folded in, so the table glides. The same
- *  reveal DataTableFilterChips gives its row. */
-export function RowReveal({ show, children }: { show: boolean; children: ReactNode }) {
-  return (
-    <AnimatePresence initial={false}>
-      {show && <RowRevealPart key="row">{children}</RowRevealPart>}
-    </AnimatePresence>
-  );
-}
-
-function RowRevealPart({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isPresent, safeToRemove] = usePresence();
-  const initial = useContext(PresenceContext)?.initial;
-  const reduceMotion = useReducedMotion();
-  // What the effect below reads as of the render it runs for: it runs as
-  // the row enters and as it leaves, not when one of these changes.
-  const latest = useRef({ initial, reduceMotion, safeToRemove });
-  useLayoutEffect(() => {
-    latest.current = { initial, reduceMotion, safeToRemove };
-  });
-  useLayoutEffect(() => {
-    const { initial, reduceMotion, safeToRemove } = latest.current;
-    const el = ref.current;
-    if (!el) return;
-    if (isPresent && initial === false) return;
-    const gap = Number.parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
-    const height = el.offsetHeight;
-    if (reduceMotion) {
-      const fade = animate(el, { opacity: isPresent ? [0, 1] : 0 }, { duration: 0.12 });
-      if (!isPresent) fade.then(() => safeToRemove?.());
-      return () => fade.stop();
-    }
-    // clip, not hidden: hidden makes the row a scroll container, and a
-    // field focused inside it as it grows (a new chip's input, a view's
-    // name) scrolled the row to show it, shifting its content, which then
-    // jumped back when the clip came off.
-    el.style.overflow = 'clip';
-    // The start, set before this frame paints: animate() only applies its
-    // first keyframe on the next one, which showed the row whole for a frame.
-    if (isPresent) {
-      el.style.height = '0px';
-      el.style.marginTop = `${-gap}px`;
-      el.style.opacity = '0';
-    }
-    const run = isPresent
-      ? animate(
-          el,
-          { height: [0, height], marginTop: [-gap, 0], opacity: [0, 1] },
-          { ...spring.moderate },
-        )
-      : animate(
-          el,
-          { height: [height, 0], marginTop: [0, -gap], opacity: [1, 0] },
-          { ...spring.moderate, ...spring.moderate.exit },
-        );
-    const clear = () => {
-      el.style.height = '';
-      el.style.marginTop = '';
-      el.style.overflow = '';
-      el.style.opacity = '';
-    };
-    run.then(() => (isPresent ? clear() : safeToRemove?.()));
-    // Stopped early (a re-run, Strict Mode's double effect): back to its
-    // natural size, so the next run measures the real height.
-    return () => {
-      run.stop();
-      if (isPresent) clear();
-    };
-  }, [isPresent]);
-  return <div ref={ref}>{children}</div>;
-}
+/** The views' tab row as it comes and goes (the first saved view, the last
+ *  deleted): the reveal DataTableFilterChips gives its row. */
+export { RowReveal } from '#components/ui/data-table';

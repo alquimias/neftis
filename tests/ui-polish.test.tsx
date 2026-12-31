@@ -418,6 +418,7 @@ describe('InputMessage file remove', () => {
     hoverNone = true;
     const remove = await attach();
     expect(remove.className).toContain('opacity-100');
-    expect(remove.className).not.toContain('pointer-events-none');
+    // By whole class: Button's own `disabled:pointer-events-none` is fine.
+    expect(remove.classList).not.toContain('pointer-events-none');
   });
 });

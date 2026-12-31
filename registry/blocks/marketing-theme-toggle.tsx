@@ -1,5 +1,5 @@
 import { useIcons } from '#lib/icon-context';
-import { cn } from '#lib/utils';
+import { MarketingIconButton } from '#registry/blocks/marketing-cta';
 
 // ---------------------------------------------------------------------------
 // The theme control for a landing page's top bar.
@@ -59,22 +59,13 @@ export function MarketingThemeToggle({
   const Icon = isDark ? icons.sun : icons.moon;
 
   return (
-    <button
-      type="button"
+    <MarketingIconButton
       onClick={() => onThemeChange(isDark ? 'light' : 'dark')}
       aria-label={sentence}
       title={sentence}
-      className={cn(
-        // shrink-0: the bar is a tight row, and this button is the one that
-        // would otherwise give up its width first.
-        'grid aspect-square h-[var(--marketing-h-control)] shrink-0 cursor-pointer place-items-center',
-        'rounded-marketing-control border border-marketing-line-strong text-marketing-muted',
-        'transition-colors duration-80 hover:bg-marketing-sunk hover:text-marketing-ink',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',
-        className,
-      )}
+      className={className}
     >
       <Icon size={16} strokeWidth={1.75} />
-    </button>
+    </MarketingIconButton>
   );
 }
