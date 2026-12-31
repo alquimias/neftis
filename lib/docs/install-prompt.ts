@@ -1,4 +1,4 @@
-import { componentEntries, pageList, systemList } from '#lib/docs/components';
+import { blockList, componentEntries, pageList, systemList } from '#lib/docs/components';
 import { installUrl, DUAL_FLAVOR_SLUGS, FLUID_HOVER_SLUGS, type Base } from '#lib/install-url';
 import { PROMPT_ENTRIES, type PromptEntry } from '#lib/docs/prompt-entries';
 import { decodePreset, type PresetComponentDef } from '#lib/preset/components';
@@ -51,7 +51,8 @@ export function buildInstallPrompt({
   const registrySlug = installSlug ?? slug;
   const system = systemList.find((c) => c.slug === slug);
   const page = pageList.find((c) => c.slug === slug);
-  const entry = system ?? page ?? componentEntries.find((c) => c.slug === slug);
+  const block = blockList.find((c) => c.slug === slug);
+  const entry = system ?? page ?? block ?? componentEntries.find((c) => c.slug === slug);
   const name = entry?.name ?? slug;
   const description = plainDescription(entry?.description ?? '');
   const details: PromptEntry | undefined = PROMPT_ENTRIES[slug];
@@ -63,7 +64,9 @@ export function buildInstallPrompt({
       ? `Add the ${name} system from Neftis to my React app.`
       : page
         ? `Add the ${name} page from Neftis to my React app.`
-        : `Add the ${name} component from Neftis to my React app.`,
+        : block
+          ? `Add the ${name} block from Neftis to my React app.`
+          : `Add the ${name} component from Neftis to my React app.`,
   );
   lines.push('');
   lines.push('Install (shadcn CLI, pulls the shared libs and npm dependencies on its own):');

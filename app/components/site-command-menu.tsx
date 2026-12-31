@@ -33,6 +33,7 @@ import {
 import {
   componentNavList,
   compoundList,
+  blockList,
   docOrder,
   pageList,
   systemNavList,
@@ -248,7 +249,7 @@ export function SiteCommandMenu() {
     [remember, router],
   );
 
-  const currentComponent = [...componentNavList, ...compoundList, ...pageList].find(
+  const currentComponent = [...componentNavList, ...compoundList, ...pageList, ...blockList].find(
     (c) => `/docs/${c.slug}` === pathname,
   );
   const pageIndex = PAGE_ORDER.indexOf(pathname);
@@ -308,6 +309,16 @@ export function SiteCommandMenu() {
         keywords: [p.slug, 'page', ...p.description.split(/\W+/)],
         group: 'Pages',
         onSelect: () => go(`/docs/${p.slug}`),
+      })),
+      ...blockList.map((b) => ({
+        kind: 'page' as const,
+        value: `/docs/${b.slug}`,
+        label: b.name,
+        action: `Open ${b.name}`,
+        description: mark(b.slug),
+        keywords: [b.slug, 'block', ...b.description.split(/\W+/)],
+        group: 'Blocks',
+        onSelect: () => go(`/docs/${b.slug}`),
       })),
     ];
     const settings: SiteItem[] = [

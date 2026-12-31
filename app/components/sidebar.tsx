@@ -17,6 +17,7 @@ import {
   useSidebar,
 } from '#components/flavored/sidebar';
 import {
+  blockList,
   componentNavList,
   compoundList,
   pageList,
@@ -135,7 +136,8 @@ export function SiteNav({ query = '', empty }: { query?: string; empty?: ReactNo
   const components = keep(componentNavList);
   const compounds = keep(compoundList);
   const pages = keep(pageList);
-  if (top.length + system.length + components.length + compounds.length + pages.length === 0)
+  const blocks = keep(blockList);
+  if (top.length + system.length + components.length + compounds.length + pages.length + blocks.length === 0)
     return <>{empty}</>;
 
   return (
@@ -173,6 +175,7 @@ export function SiteNav({ query = '', empty }: { query?: string; empty?: ReactNo
         ariaLabel="Compound navigation"
       />
       <NavGroup label="Pages" entries={pages} pathname={pathname} ariaLabel="Page navigation" />
+      <NavGroup label="Blocks" entries={blocks} pathname={pathname} ariaLabel="Block navigation" />
     </>
   );
 }

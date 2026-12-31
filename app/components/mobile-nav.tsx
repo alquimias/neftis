@@ -21,7 +21,7 @@ import { useShape } from '#lib/shape-context';
 import { useIcons } from '#lib/icon-context';
 import { DropdownEmpty, DropdownSearch } from '#components/ui/dropdown-search';
 import { MobileSettings, SiteNav } from '#app/components/sidebar';
-import { componentList, systemNavList } from '#lib/docs/components';
+import { blockList, componentList, systemNavList } from '#lib/docs/components';
 
 // ---------------------------------------------------------------------------
 // The site's navigation below the rail's breakpoint: a bar floating over the
@@ -42,7 +42,7 @@ const TOP_LEVEL: Record<string, string> = {
 function pageName(pathname: string): string {
   if (TOP_LEVEL[pathname]) return TOP_LEVEL[pathname];
   const slug = pathname.startsWith('/docs/') ? pathname.slice('/docs/'.length) : null;
-  const entry = slug && [...systemNavList, ...componentList].find((e) => e.slug === slug);
+  const entry = slug && [...systemNavList, ...componentList, ...blockList].find((e) => e.slug === slug);
   return entry ? entry.name : 'Menu';
 }
 

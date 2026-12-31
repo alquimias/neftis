@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { MARKDOWN_PAGES } from '#lib/docs/markdown';
-import { UNLISTED_SLUGS } from '#lib/docs/components';
+import { blockList, UNLISTED_SLUGS } from '#lib/docs/components';
 import { plainDescription } from '#lib/docs/install-brief';
 import { OG_IMAGES, OG_VIDEOS } from '#lib/og-media';
 
@@ -32,5 +32,22 @@ export function docMetadata(slug?: string): Metadata {
     twitter: { card: 'summary_large_image', title, description, images: ['/metadata/og.png'] },
     // Shared by link before its launch: kept out of search results.
     ...(slug && UNLISTED_SLUGS.has(slug) ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+/** The same for a block page (app/docs/[block]), which has no Markdown
+ *  version to offer as an alternate. */
+export function blockMetadata(slug: string): Metadata {
+  const entry = blockList.find((block) => block.slug === slug);
+  if (!entry) return {};
+  const title = `${entry.name} · Neftis`;
+  const description = entry.description;
+  const path = `/docs/${entry.slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images: OG_IMAGES, videos: OG_VIDEOS },
+    twitter: { card: 'summary_large_image', title, description, images: ['/metadata/og.png'] },
   };
 }

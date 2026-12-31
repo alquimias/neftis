@@ -1,3 +1,5 @@
+import { blockList } from './blocks';
+
 export interface ComponentEntry {
   slug: string;
   name: string;
@@ -596,13 +598,16 @@ export const pageList: ComponentEntry[] = [
   },
 ].sort((a, b) => a.name.localeCompare(b.name));
 
+export { blockList };
+
 /** Combined prev/next navigation order for doc pages.
  *  Used by DocPage's arrow nav. Keep in sync with the sidebar order in
  *  `app/components/sidebar.tsx` (Introduction → Changelog → systemNavList →
- *  componentNavList → compoundList → pageList). */
+ *  componentNavList → compoundList → pageList → blockList). */
 export const docOrder: Array<{ slug: string; name: string }> = [
   ...systemNavList.map((s) => ({ slug: s.slug, name: s.name })),
   ...componentNavList.map((c) => ({ slug: c.slug, name: c.name })),
   ...compoundList.map((c) => ({ slug: c.slug, name: c.name })),
   ...pageList.map((p) => ({ slug: p.slug, name: p.name })),
+  ...blockList.map((b) => ({ slug: b.slug, name: b.name })),
 ];
