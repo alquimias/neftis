@@ -1470,6 +1470,9 @@ function DatePickerCore(
         compact ? 'gap-1' : 'gap-1.5',
         'cursor-text whitespace-nowrap',
         'data-[typing]:ring-1 data-[typing]:ring-[color:var(--focus-ring,#6B97FF)]',
+        // The invisible copies inherit this, so on touch they are as wide as
+        // the 16px input they size.
+        sizeClasses.field,
         field && !hasTime && !hasTimeRange && 'flex-1',
         hasValue || typed ? 'text-foreground' : 'text-muted-foreground',
         open && 'text-foreground',
