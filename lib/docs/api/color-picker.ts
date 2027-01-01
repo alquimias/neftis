@@ -49,6 +49,19 @@ export const colorPickerProps: PropDef[] = [
     description:
       'Force-hide the eyedropper button (it is automatically hidden in unsupported browsers).',
   },
+  {
+    name: 'hideAlpha',
+    type: 'boolean',
+    default: 'false',
+    description:
+      'Drops the alpha rail and field, for a color that is always opaque. An alpha typed in the hex field is ignored.',
+  },
+  {
+    name: 'labels',
+    type: 'ColorPickerLabels',
+    description:
+      'Names the controls in another language, in tooltips and for screen readers. Any label left out stays in English.',
+  },
 ];
 
 export const popoverProps: PropDef[] = [
