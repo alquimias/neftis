@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { DateTimeField } from '#registry/blocks/form-fields';
+import { DateField, DateTimeField } from '#registry/blocks/form-fields';
 
 afterEach(cleanup);
 
@@ -34,6 +34,7 @@ function Harness({ initial, onChange }: { initial: string; onChange: (v: string)
     <DateTimeField
       label="Event"
       locale="en-US"
+      labels={{ time: 'Time' }}
       name="event"
       value={value}
       onChange={(next) => {
@@ -83,5 +84,38 @@ describe('DateTimeField', () => {
     expect(onChange).toHaveBeenLastCalledWith('');
     expect(dateInput().value).toBe('');
     expect(timeInput().value).toBe('');
+  });
+});
+
+describe('the language of the date fields', () => {
+  it('is Spanish by default', () => {
+    render(<DateTimeField label="Evento" value="" onChange={() => {}} />);
+    const date = screen.getByRole('combobox', { name: 'Evento' }) as HTMLInputElement;
+    expect(date.placeholder).toBe('Selecciona la fecha');
+    expect(screen.getByRole('combobox', { name: 'Hora' })).toBeTruthy();
+  });
+
+  it('reads and writes the date as Spanish does', () => {
+    const onChange = vi.fn();
+    render(<DateField id="f" label="Fecha" value="2025-10-08" onChange={onChange} />);
+    const date = screen.getByRole('combobox') as HTMLInputElement;
+    expect(date.value).toContain('oct');
+    expect(screen.getByRole('button', { name: 'Quitar la fecha' })).toBeTruthy();
+    type(date, '11/4/2025');
+    expect(onChange).toHaveBeenLastCalledWith('2025-04-11');
+  });
+
+  it('opens the calendar in Spanish, or in the language of the field', async () => {
+    const { unmount } = render(
+      <DateField id="f" label="Fecha" value="2025-10-08" onChange={() => {}} />,
+    );
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(await screen.findByText(/octubre/i)).toBeTruthy();
+    unmount();
+    render(
+      <DateField id="f" label="Date" locale="en-US" value="2025-10-08" onChange={() => {}} />,
+    );
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(await screen.findByText(/^october/i)).toBeTruthy();
   });
 });

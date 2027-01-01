@@ -88,6 +88,12 @@ export const datePickerCalendarProps: PropDef[] = [
     type: 'string',
     description: "BCP 47 locale for dates and times. Defaults to the browser's.",
   },
+  {
+    name: 'labels',
+    type: 'DatePickerLabels',
+    description:
+      'Names the time fields and the clear button in another language: `time`, `start`, `end`, `startTime`, `endTime`, `clear`. Default English.',
+  },
 ];
 
 /** How the trigger looks and behaves. */
