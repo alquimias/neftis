@@ -1087,6 +1087,9 @@ interface DatePickerBaseProps {
   hourCycle?: 12 | 24;
   /** BCP 47 locale for labels and times. Default: the browser's. */
   locale?: string;
+  /** Names the time fields and the clear button in another language.
+   *  Default English. */
+  labels?: DatePickerLabels;
   className?: string;
   /** The date trigger's id, for a `<label htmlFor>`. */
   id?: string;
@@ -1100,6 +1103,27 @@ interface DatePickerBaseProps {
    */
   name?: string;
 }
+
+/** The words of the time fields and the clear button. */
+interface DatePickerLabels {
+  time?: string;
+  /** Placeholders of the two time fields of a range. */
+  start?: string;
+  end?: string;
+  /** Names of those fields, for screen readers. */
+  startTime?: string;
+  endTime?: string;
+  clear?: string;
+}
+
+const LABELS: Required<DatePickerLabels> = {
+  time: 'Time',
+  start: 'Start',
+  end: 'End',
+  startTime: 'Start time',
+  endTime: 'End time',
+  clear: 'Clear',
+};
 
 interface DatePickerSingleProps extends DatePickerBaseProps {
   mode?: 'single';
@@ -1163,11 +1187,13 @@ function DatePickerCore(
     step = 15,
     hourCycle: hourCycleProp,
     locale,
+    labels: labelsProp,
     className,
     id,
     'aria-label': ariaLabel,
     name,
   } = props;
+  const labels = { ...LABELS, ...labelsProp };
   const presets = mode === 'range' ? (props as DatePickerRangeProps).presets : undefined;
   const numberOfMonths = numberOfMonthsProp ?? (mode === 'range' ? 2 : 1);
 
@@ -1712,8 +1738,8 @@ function DatePickerCore(
       slots={daySlots}
       hourCycle={hourCycle}
       locale={locale}
-      placeholder="Time"
-      label="Time"
+      placeholder={labels.time}
+      label={labels.time}
       disabled={disabled}
       scope={scope}
       index={1}
@@ -1737,8 +1763,8 @@ function DatePickerCore(
         slots={daySlots}
         hourCycle={hourCycle}
         locale={locale}
-        placeholder="Start"
-        label="Start time"
+        placeholder={labels.start}
+        label={labels.startTime}
         disabled={disabled}
         scope={scope}
         index={1}
@@ -1757,8 +1783,8 @@ function DatePickerCore(
         slots={endSlots}
         hourCycle={hourCycle}
         locale={locale}
-        placeholder="End"
-        label="End time"
+        placeholder={labels.end}
+        label={labels.endTime}
         disabled={disabled}
         scope={scope}
         index={2}
@@ -1845,7 +1871,7 @@ function DatePickerCore(
             ref={clearRef}
             key="clear"
             type="button"
-            aria-label="Clear"
+            aria-label={labels.clear}
             data-slot="date-picker-clear"
             className={cn(
               'relative z-[1] ml-auto inline-flex h-full shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none hover:text-foreground',
@@ -1879,4 +1905,10 @@ function DatePickerCore(
 DatePickerCore.displayName = 'DatePickerCore';
 
 export { DatePickerCore };
-export type { DatePickerProps, DatePickerSingleProps, DatePickerRangeProps, DateRange };
+export type {
+  DatePickerLabels,
+  DatePickerProps,
+  DatePickerSingleProps,
+  DatePickerRangeProps,
+  DateRange,
+};

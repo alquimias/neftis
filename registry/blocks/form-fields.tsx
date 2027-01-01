@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { es } from '@daypicker/react/locale/es';
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
 import { InputField as RegistryInputField, InputGroup as RegistryInputGroup } from '#components/ui/input-group';
 import { Checkbox as RegistryCheckbox } from '#components/ui/checkbox';
@@ -186,9 +187,29 @@ function formatIsoDate(date: Date | undefined): string {
   return `${year}-${month}-${day}`;
 }
 
+/** Spanish words and dates, the default of the two date fields. Each one is a
+ *  prop, so a field in another language passes its own. */
+const DATE_DEFAULTS = {
+  placeholder: 'Selecciona la fecha',
+  locale: 'es-CO',
+  labels: { time: 'Hora', clear: 'Quitar la fecha' },
+} satisfies Partial<DatePickerSingleProps>;
+
+/** The calendar takes its language apart from the field. A field with its own
+ *  locale passes the matching one in `calendarProps`. */
+const calendarLanguage = (locale: string | undefined) =>
+  !locale || locale.startsWith('es') ? { locale: es } : {};
+
 type DateFieldProps = Pick<
   DatePickerSingleProps,
-  'variant' | 'placeholder' | 'disabled' | 'clearable' | 'calendarProps' | 'typeable'
+  | 'variant'
+  | 'placeholder'
+  | 'disabled'
+  | 'clearable'
+  | 'calendarProps'
+  | 'typeable'
+  | 'locale'
+  | 'labels'
 > & {
   label: ReactNode;
   /** `yyyy-mm-dd`, the same shape a native `type="date"` field reports;
@@ -228,6 +249,7 @@ function DateField({
   // opening the calendar every time, so this block defaults DatePicker's own
   // `typeable` to on. Pass `typeable={false}` to go back to pick-only.
   typeable = true,
+  calendarProps,
   ...pickerProps
 }: DateFieldProps) {
   return (
@@ -236,7 +258,9 @@ function DateField({
         {label}
       </FieldLabel>
       <DatePicker
+        {...DATE_DEFAULTS}
         {...pickerProps}
+        calendarProps={{ ...calendarLanguage(pickerProps.locale), ...calendarProps }}
         id={id}
         name={name}
         mode="single"
@@ -287,7 +311,7 @@ function joinDateTime({ date, time }: { date: string; time: string | null }): st
 }
 
 type DateTimeFieldProps = Omit<DateFieldProps, 'value'> &
-  Pick<DatePickerSingleProps, 'step' | 'hourCycle' | 'locale'> & {
+  Pick<DatePickerSingleProps, 'step' | 'hourCycle'> & {
     /** `yyyy-mm-ddThh:mm` in local time, the shape a native
      *  `type="datetime-local"` field reports; empty string until both the date
      *  and the time are set. */
@@ -309,6 +333,7 @@ function DateTimeField({
   id,
   className,
   typeable = true,
+  calendarProps,
   ...pickerProps
 }: DateTimeFieldProps) {
   const [parts, setParts] = useState(() => splitDateTime(value));
@@ -336,7 +361,9 @@ function DateTimeField({
         {label}
       </FieldLabel>
       <DatePicker
+        {...DATE_DEFAULTS}
         {...pickerProps}
+        calendarProps={{ ...calendarLanguage(pickerProps.locale), ...calendarProps }}
         id={id}
         mode="single"
         typeable={typeable}
