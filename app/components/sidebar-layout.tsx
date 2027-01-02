@@ -19,8 +19,15 @@ import { RightRailProvider } from '#lib/right-rail';
 import { ReleaseMarksProvider, type ReleaseMarks } from '#lib/changelog/marks';
 import { showShortcutToast } from '#lib/docs/settings-toast';
 import { docOrder } from '#lib/docs/components';
+import { SHOWCASE_VIEWS } from '#lib/docs/sections';
 
 const pageOrder = ['/', '/docs', '/changelog', ...docOrder.map((entry) => `/docs/${entry.slug}`)];
+
+/** The section Showcases step among themselves, back to the home one. */
+const showcaseOrder = SHOWCASE_VIEWS.map((view) => view.href);
+
+const orderFor = (pathname: string) =>
+  pathname.startsWith('/showcase/') ? showcaseOrder : pageOrder;
 
 /** Toasts the sidebar's "[" toggle the way the settings shortcuts toast
  *  theirs: a bare "[" press arms a short window, and the provider's own
@@ -129,9 +136,11 @@ export function SidebarLayout({
 
   // Arrow key navigation between pages — ref-based so held keys keep advancing
   // (closures over `pathname` would re-bind per nav and lose key-repeat events).
-  const expectedIndexRef = useRef(pageOrder.indexOf(pathname));
+  const orderRef = useRef(orderFor(pathname));
+  const expectedIndexRef = useRef(orderFor(pathname).indexOf(pathname));
   useEffect(() => {
-    expectedIndexRef.current = pageOrder.indexOf(pathname);
+    orderRef.current = orderFor(pathname);
+    expectedIndexRef.current = orderRef.current.indexOf(pathname);
   }, [pathname]);
 
   useEffect(() => {
@@ -169,11 +178,11 @@ export function SidebarLayout({
       if (currentIndex === -1) return;
 
       const nextIndex = e.key === 'ArrowLeft' ? currentIndex - 1 : currentIndex + 1;
-      if (nextIndex < 0 || nextIndex >= pageOrder.length) return;
+      if (nextIndex < 0 || nextIndex >= orderRef.current.length) return;
 
       e.preventDefault();
       expectedIndexRef.current = nextIndex;
-      router.push(pageOrder[nextIndex]);
+      router.push(orderRef.current[nextIndex]);
     }
 
     window.addEventListener('keydown', handleKeyDown);

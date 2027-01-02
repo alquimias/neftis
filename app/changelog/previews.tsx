@@ -51,7 +51,7 @@ export const SHOWCASE_PREVIEW_SLUGS = new Set([
   'tooltip',
 ]);
 
-const ShowcasePreview = dynamic(
+export const ShowcasePreview = dynamic(
   () =>
     import('#app/components/bento-previews').then(({ previewMap }) => {
       function ShowcasePreview({ slug }: { slug: string }) {

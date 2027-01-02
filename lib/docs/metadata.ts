@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { MARKDOWN_PAGES } from '#lib/docs/markdown';
 import { blockList, UNLISTED_SLUGS } from '#lib/docs/components';
+import { SECTIONS, sectionHref } from '#lib/docs/sections';
 import { plainDescription } from '#lib/docs/install-brief';
 import { OG_IMAGES, OG_VIDEOS } from '#lib/og-media';
 
@@ -43,6 +44,22 @@ export function blockMetadata(slug: string): Metadata {
   const title = `${entry.name} · Neftis`;
   const description = entry.description;
   const path = `/docs/${entry.slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images: OG_IMAGES, videos: OG_VIDEOS },
+    twitter: { card: 'summary_large_image', title, description, images: ['/metadata/og.png'] },
+  };
+}
+
+/** The same for a section's Showcase (app/showcase/[section]). */
+export function sectionMetadata(slug: string): Metadata {
+  const section = SECTIONS.find((s) => s.slug === slug);
+  if (!section) return {};
+  const title = `${section.name} · Neftis`;
+  const { description } = section;
+  const path = sectionHref(slug);
   return {
     title,
     description,

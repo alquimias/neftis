@@ -38,6 +38,7 @@ import {
   pageList,
   systemNavList,
 } from '#lib/docs/components';
+import { SECTIONS, sectionHref } from '#lib/docs/sections';
 import { useReleaseMarks } from '#lib/changelog/marks';
 import {
   useIcons,
@@ -108,6 +109,12 @@ const TABS = [
 
 const PAGES: { href: string; label: string; icon: IconName; keywords: string[] }[] = [
   { href: '/', label: 'Showcase', icon: 'home', keywords: ['home', 'bento', 'gallery'] },
+  ...SECTIONS.map((section) => ({
+    href: sectionHref(section.slug),
+    label: `Showcase: ${section.name}`,
+    icon: 'square-library' as const,
+    keywords: ['showcase', 'gallery', section.slug],
+  })),
   {
     href: '/docs',
     label: 'Introduction',

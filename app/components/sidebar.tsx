@@ -16,14 +16,9 @@ import {
   SidebarMenuBadge,
   useSidebar,
 } from '#components/flavored/sidebar';
-import {
-  blockList,
-  componentNavList,
-  compoundList,
-  pageList,
-  systemNavList,
-  systemSoonList,
-} from '#lib/docs/components';
+import { systemSoonList } from '#lib/docs/components';
+import { SECTIONS, sectionHref } from '#lib/docs/sections';
+import { useShape } from '#lib/shape-context';
 import { KIND_DOT } from '#lib/changelog/kind-style';
 import { useReleaseMarks } from '#lib/changelog/marks';
 import { GitHubStarButton, SettingsContent } from '#app/components/right-panel';
@@ -53,14 +48,18 @@ function NavGroup({
   entries,
   pathname,
   ariaLabel,
+  href: groupHref,
 }: {
   label?: string;
+  /** The group's own Showcase, which its label opens. */
+  href?: string;
   entries: NavEntry[];
   pathname: string;
   ariaLabel: string;
 }) {
   // Landed since the latest release and listed ahead of the next.
   const { isRecent } = useReleaseMarks();
+  const shape = useShape();
   // A search that left the group no row drops the group, label and all.
   if (entries.length === 0) return null;
   return (
@@ -70,7 +69,22 @@ function NavGroup({
       {label && (
         // Foreground, not the component's muted default: on the site the
         // group names are wayfinding, and the counts beside them stay muted.
-        <SidebarGroupLabel className="text-foreground">
+        <SidebarGroupLabel
+          className={cn(
+            'text-foreground',
+            groupHref && [
+              'transition-colors duration-80 hover:bg-hover',
+              'focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
+              shape.item,
+            ],
+            pathname === groupHref && 'bg-active',
+          )}
+          render={
+            groupHref ? (
+              <Link href={groupHref} aria-current={pathname === groupHref ? 'page' : undefined} />
+            ) : undefined
+          }
+        >
           {label}
           {/* Styled like the "⌘K" badge in the Search row, so the counts line
               up in the same right-hand column. */}
@@ -117,10 +131,16 @@ const TOP_PAGES: { href: string; name: string; isNew?: boolean }[] = [
   { href: '/changelog', name: 'Changelog', isNew: true },
 ];
 
-const SYSTEM_ENTRIES: NavEntry[] = [
-  ...systemNavList,
-  ...systemSoonList.map((e) => ({ ...e, soon: true })),
-].sort((a, b) => a.name.localeCompare(b.name));
+/** Every section's rows. System also lists what is announced, not built. */
+const GROUPS = SECTIONS.map((section) => ({
+  ...section,
+  entries:
+    section.slug === 'system'
+      ? [...section.entries, ...systemSoonList.map((e) => ({ ...e, soon: true }))].sort((a, b) =>
+          a.name.localeCompare(b.name),
+        )
+      : section.entries,
+}));
 
 /** Every page, grouped: the rail's menu, and the floating bar's popover.
  *  `query` (the popover's search field) keeps the rows whose name holds what
@@ -132,13 +152,8 @@ export function SiteNav({ query = '', empty }: { query?: string; empty?: ReactNo
   const keep = <T extends { name: string }>(entries: T[]) =>
     typed ? entries.filter((e) => e.name.toLowerCase().includes(typed)) : entries;
   const top = keep(TOP_PAGES);
-  const system = keep(SYSTEM_ENTRIES);
-  const components = keep(componentNavList);
-  const compounds = keep(compoundList);
-  const pages = keep(pageList);
-  const blocks = keep(blockList);
-  if (top.length + system.length + components.length + compounds.length + pages.length + blocks.length === 0)
-    return <>{empty}</>;
+  const groups = GROUPS.map((group) => ({ ...group, entries: keep<NavEntry>(group.entries) }));
+  if (top.length === 0 && groups.every((group) => group.entries.length === 0)) return <>{empty}</>;
 
   return (
     <>
@@ -161,21 +176,16 @@ export function SiteNav({ query = '', empty }: { query?: string; empty?: ReactNo
         </SidebarGroup>
       )}
 
-      <NavGroup label="System" entries={system} pathname={pathname} ariaLabel="System navigation" />
-      <NavGroup
-        label="Components"
-        entries={components}
-        pathname={pathname}
-        ariaLabel="Component navigation"
-      />
-      <NavGroup
-        label="Compounds"
-        entries={compounds}
-        pathname={pathname}
-        ariaLabel="Compound navigation"
-      />
-      <NavGroup label="Pages" entries={pages} pathname={pathname} ariaLabel="Page navigation" />
-      <NavGroup label="Blocks" entries={blocks} pathname={pathname} ariaLabel="Block navigation" />
+      {groups.map((group) => (
+        <NavGroup
+          key={group.slug}
+          label={group.name}
+          href={sectionHref(group.slug)}
+          entries={group.entries}
+          pathname={pathname}
+          ariaLabel={`${group.name} navigation`}
+        />
+      ))}
     </>
   );
 }

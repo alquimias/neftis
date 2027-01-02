@@ -17,7 +17,7 @@ export default function Demo() {
         { id: '2', title: 'Audit', start: day(2), end: day(4), color: 'amber' },
         { id: '3', title: 'Committee', start: day(5), color: 'green' },
       ]}
-      className="h-[560px] w-full"
+      className="w-full"
     />
   );
 }

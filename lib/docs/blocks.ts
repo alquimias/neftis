@@ -1,21 +1,25 @@
 import type { ComponentEntry } from './components';
 
-/** Registry blocks with a doc page at /docs/<slug>, served by app/docs/[block]. */
+/** Registry blocks with a doc page at /docs/<slug>, served by app/docs/[block].
+ *
+ *  A block that is only a part of another piece stays out: it says nothing on
+ *  its own, and the piece that holds it already shows it. It still installs
+ *  by name. Out for that reason: the 4 sidebar parts (App Shell and Sidebar
+ *  show them), changelog-timeline (Login), queued-stack (InputMessage) and
+ *  marketing-theme-toggle (Marketing topbar). */
 export const blockList: ComponentEntry[] = [
   {
     slug: 'app-status-bar',
     name: 'App status bar',
-    description: 'The strip at the foot of an app shell: workspace, route, user, environment, health and version.',
+    description:
+      'The strip at the foot of an app shell: workspace, route, user, environment, health and version.',
+    gridSize: 'medium',
   },
   {
     slug: 'brand-intro',
     name: 'Brand intro',
-    description: 'A mark, eyebrow, display title and description for the quiet panel of an auth screen.',
-  },
-  {
-    slug: 'changelog-timeline',
-    name: 'Changelog timeline',
-    description: 'A dated release feed for the quiet panel of an auth screen.',
+    description:
+      'A mark, eyebrow, display title and description for the quiet panel of an auth screen.',
   },
   {
     slug: 'dashboard-panel',
@@ -26,6 +30,7 @@ export const blockList: ComponentEntry[] = [
     slug: 'data-table-toolbar',
     name: 'Data table toolbar',
     description: 'Saved views, filters, columns and search over a DataTable.',
+    gridSize: 'medium',
   },
   {
     slug: 'detail-rows',
@@ -41,6 +46,7 @@ export const blockList: ComponentEntry[] = [
     slug: 'event-calendar',
     name: 'Event calendar',
     description: 'Events by month, week, day or as an agenda.',
+    gridSize: 'large',
   },
   {
     slug: 'list-detail',
@@ -51,11 +57,13 @@ export const blockList: ComponentEntry[] = [
     slug: 'login-screen',
     name: 'Login screen',
     description: 'A full sign-in page with a brand side and a release timeline.',
+    gridSize: 'large',
   },
   {
     slug: 'marketing-card',
     name: 'Marketing card',
     description: 'Capability and anchor cards for a landing page, with their grid.',
+    gridSize: 'medium',
   },
   {
     slug: 'marketing-chip',
@@ -66,6 +74,7 @@ export const blockList: ComponentEntry[] = [
     slug: 'marketing-closing',
     name: 'Marketing closing',
     description: 'The closing ask of a landing page, on a brand band.',
+    gridSize: 'medium',
   },
   {
     slug: 'marketing-cta',
@@ -86,16 +95,19 @@ export const blockList: ComponentEntry[] = [
     slug: 'marketing-footer',
     name: 'Marketing footer',
     description: 'The foot of a landing page: brand, columns and legal row.',
+    gridSize: 'medium',
   },
   {
     slug: 'marketing-frame',
     name: 'Marketing frame',
     description: 'A ruled landing layout with a section index that follows the reader.',
+    gridSize: 'large',
   },
   {
     slug: 'marketing-hero',
     name: 'Marketing hero',
     description: 'The top of a landing page: eyebrow, headline, lead and actions.',
+    gridSize: 'large',
   },
   {
     slug: 'marketing-mock-frame',
@@ -106,6 +118,7 @@ export const blockList: ComponentEntry[] = [
     slug: 'marketing-numbered-list',
     name: 'Marketing numbered list',
     description: 'A numbered argument in monospaced figures.',
+    gridSize: 'medium',
   },
   {
     slug: 'marketing-placeholder',
@@ -128,14 +141,10 @@ export const blockList: ComponentEntry[] = [
     description: 'The band a landing section is built on, and the type that opens it.',
   },
   {
-    slug: 'marketing-theme-toggle',
-    name: 'Marketing theme toggle',
-    description: 'A 2-state theme button for a landing page top bar.',
-  },
-  {
     slug: 'marketing-topbar',
     name: 'Marketing topbar',
     description: 'The sticky bar at the top of a landing page.',
+    gridSize: 'medium',
   },
   {
     slug: 'notification-bell',
@@ -146,6 +155,7 @@ export const blockList: ComponentEntry[] = [
     slug: 'org-chart',
     name: 'Org chart',
     description: 'An org chart on a pan-and-zoom canvas.',
+    gridSize: 'large',
   },
   {
     slug: 'org-tree',
@@ -168,11 +178,6 @@ export const blockList: ComponentEntry[] = [
     description: 'The identity card of one person.',
   },
   {
-    slug: 'queued-stack',
-    name: 'Queued message stack',
-    description: 'A stack of queued composer messages that fans out on hover.',
-  },
-  {
     slug: 'select-field',
     name: 'Select field',
     description: 'A labeled select as one form row.',
@@ -186,26 +191,6 @@ export const blockList: ComponentEntry[] = [
     slug: 'setup-checklist',
     name: 'Setup checklist',
     description: 'The first things to set up in a new account.',
-  },
-  {
-    slug: 'sidebar-inset-topbar',
-    name: 'Sidebar inset topbar',
-    description: 'The topbar of the main region beside a sidebar.',
-  },
-  {
-    slug: 'sidebar-search-field',
-    name: 'Sidebar search field',
-    description: 'The search field of a sidebar header.',
-  },
-  {
-    slug: 'sidebar-user-footer',
-    name: 'Sidebar user footer',
-    description: 'The identity row and user menu of a sidebar footer.',
-  },
-  {
-    slug: 'sidebar-workspace-header',
-    name: 'Sidebar workspace header',
-    description: 'The workspace brand row and switcher of a sidebar header.',
   },
   {
     slug: 'timeline',
