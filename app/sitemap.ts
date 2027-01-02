@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { UNLISTED_SLUGS } from '#lib/docs/components';
+import { blockList, UNLISTED_SLUGS } from '#lib/docs/components';
+import { SECTIONS, sectionHref } from '#lib/docs/sections';
 
 const SITE_URL = 'https://neftis.okcomputer.com.co';
 
@@ -22,7 +23,8 @@ function collectRoutes(dir: string, base = ''): string[] {
   const routes: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    if (entry.name.startsWith('_') || entry.name.startsWith('(')) continue;
+    if (entry.name.startsWith('_') || entry.name.startsWith('(') || entry.name.startsWith('['))
+      continue;
     const route = `${base}/${entry.name}`;
     const childDir = join(dir, entry.name);
     if (readdirSync(childDir).includes('page.tsx')) routes.push(route);
@@ -35,7 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const appDir = join(process.cwd(), 'app');
   const lastModified = new Date();
 
-  const routes = ['/', ...collectRoutes(appDir)].filter(
+  const routes = [
+    '/',
+    ...collectRoutes(appDir),
+    ...SECTIONS.map((section) => sectionHref(section.slug)),
+    ...blockList.map((block) => `/docs/${block.slug}`),
+  ].filter(
     (route) => !EXCLUDE.some((prefix) => route === prefix || route.startsWith(`${prefix}/`)),
   );
 

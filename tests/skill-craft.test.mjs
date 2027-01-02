@@ -24,7 +24,8 @@ const craftSrc = readFileSync(
 
 // The skill page documents the skill itself, not a registry item, so it
 // has no craft to ship.
-const NOT_REGISTRY = new Set(["skill"]);
+// [block] is the route of the block pages, not a component with craft of its own.
+const NOT_REGISTRY = new Set(["skill", "[block]"]);
 
 const docSlugs = readdirSync(join(root, "app/docs")).filter(
   (name) => statSync(join(root, "app/docs", name)).isDirectory() && !NOT_REGISTRY.has(name),

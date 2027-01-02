@@ -5,6 +5,7 @@ import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
 import { useShape } from '#lib/shape-context';
 import { typeClass, useSize } from '#lib/size-context';
+import { FieldDescription, FieldLabel, FieldTitle } from '#components/ui/field';
 
 // ---------------------------------------------------------------------------
 // The layout of an account or profile screen: one narrow column, centred. A
@@ -109,28 +110,24 @@ function SettingsSection({ title, children }: SettingsSectionProps) {
   );
 }
 
+const LABEL_STYLE = { fontVariationSettings: fontWeights.semibold };
+
 /** One row: the label, then the control column. */
 function SettingsField({ label, htmlFor, description, children }: SettingsFieldProps) {
-  const sizeClasses = useSize();
-  const Label = htmlFor ? 'label' : 'span';
   return (
     <div
       data-slot="settings-field"
       className="flex min-w-0 flex-col gap-2 @lg/settings:flex-row @lg/settings:items-center @lg/settings:justify-between @lg/settings:gap-6"
     >
       <div className="flex min-w-0 flex-col">
-        <Label
-          htmlFor={htmlFor}
-          className={cn('text-foreground', sizeClasses.type.body)}
-          style={{ fontVariationSettings: fontWeights.semibold }}
-        >
-          {label}
-        </Label>
-        {description ? (
-          <span className={cn('text-muted-foreground', sizeClasses.type.caption)}>
-            {description}
-          </span>
-        ) : null}
+        {htmlFor ? (
+          <FieldLabel htmlFor={htmlFor} className="text-foreground" style={LABEL_STYLE}>
+            {label}
+          </FieldLabel>
+        ) : (
+          <FieldTitle style={LABEL_STYLE}>{label}</FieldTitle>
+        )}
+        {description ? <FieldDescription>{description}</FieldDescription> : null}
       </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2 @lg/settings:w-64 @lg/settings:shrink-0 @lg/settings:justify-end">
         {children}

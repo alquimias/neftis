@@ -7,7 +7,7 @@
     "utils",
     "https://neftis.okcomputer.com.co/r/size-context.json",
     "https://neftis.okcomputer.com.co/r/type-scale.json",
-    "https://neftis.okcomputer.com.co/r/standard/card.json",
+    "https://neftis.okcomputer.com.co/r/standard/radix/card.json",
     "https://neftis.okcomputer.com.co/r/radix/progress.json"
   ],
   "files": [

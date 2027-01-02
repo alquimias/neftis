@@ -59,6 +59,7 @@ import {
 } from 'motion/react';
 import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
+import { formatIsoDate } from '#lib/iso-date';
 import { useShape } from '#lib/shape-context';
 import { spring } from '#lib/springs';
 import { useIcons, type IconComponent } from '#lib/icon-context';
@@ -6066,11 +6067,6 @@ function toDate(value: unknown): Date | undefined {
   return y && m && d ? new Date(y, m - 1, d) : undefined;
 }
 
-function toIsoDay(date: Date) {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
 // Controls that carry their own field (Combobox, DatePicker) sit in the
 // row's full height, reaching into the cell's padding just far enough that
 // their text (or first chip) starts where the column's text does. The reach
@@ -6648,7 +6644,7 @@ function EditorBody<TData>({
             commit(
               day
                 ? typeof value === 'string'
-                  ? toIsoDay(day) + (dayOf(value) ? value.slice(10) : '')
+                  ? formatIsoDate(day) + (dayOf(value) ? value.slice(10) : '')
                   : day
                 : null,
             );
@@ -7734,7 +7730,7 @@ function DataTableTitle({
 /** A day as "YYYY-MM-DD", from a Date (its local day) or a string that
  *  starts with one. */
 function dayOf(value: unknown): string | undefined {
-  if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : toIsoDay(value);
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? undefined : formatIsoDate(value);
   if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
   return undefined;
 }
@@ -8055,16 +8051,31 @@ const ITEM_POPUP_WAIT = 150;
  *  rather than "auto", with the parent's gap folded in so the table below
  *  glides instead of jumping. What is in it enters on its own (RevealItem),
  *  and blurs out as the row closes. On the page's first render it is
- *  simply there. */
-function RowReveal({ show, children }: { show: boolean; children: ReactNode }) {
+ *  simply there.
+ *
+ *  Contents that don't time themselves (a row of view tabs) take `clip`,
+ *  the default: the row fades them and cuts them at its edge as it opens. */
+function RowReveal({
+  show,
+  clip = true,
+  children,
+}: {
+  show: boolean;
+  clip?: boolean;
+  children: ReactNode;
+}) {
   return (
     <AnimatePresence initial={false}>
-      {show && <RowRevealPart key="row">{children}</RowRevealPart>}
+      {show && (
+        <RowRevealPart key="row" clip={clip}>
+          {children}
+        </RowRevealPart>
+      )}
     </AnimatePresence>
   );
 }
 
-function RowRevealPart({ children }: { children: ReactNode }) {
+function RowRevealPart({ clip, children }: { clip: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [isPresent, safeToRemove] = usePresence();
   const initial = useContext(PresenceContext)?.initial;
@@ -8094,21 +8105,33 @@ function RowRevealPart({ children }: { children: ReactNode }) {
       if (!isPresent) fade.then(() => safeToRemove?.());
       return () => fade.stop();
     }
-    // Never clipped: the items time themselves to the room (they come in
-    // once it is there, and are gone before it closes).
+    // Items that time themselves to the room are never clipped (they come in
+    // once it is there, and are gone before it closes). For the rest, clip and
+    // not hidden: hidden makes the row a scroll container, and a field focused
+    // inside it as it grows scrolled the row, shifting its content.
+    if (clip) el.style.overflow = 'clip';
     // The start, set before this frame paints: animate() only applies its
     // first keyframe on the next one, which showed the row whole for a frame.
     if (isPresent) {
       el.style.height = '0px';
       el.style.marginTop = `${-gap}px`;
+      if (clip) el.style.opacity = '0';
     }
     const run = isPresent
-      ? animate(el, { height: [0, height], marginTop: [-gap, 0] }, { ...spring.moderate })
+      ? animate(
+          el,
+          { height: [0, height], marginTop: [-gap, 0], ...(clip && { opacity: [0, 1] }) },
+          { ...spring.moderate },
+        )
       : // The room closes once the items have gone (their 60ms, below).
         animate(
           el,
-          { height: [height, 0], marginTop: [0, -gap] },
-          { ...spring.moderate, ...spring.moderate.exit, delay: spring.fast.exit.duration },
+          { height: [height, 0], marginTop: [0, -gap], ...(clip && { opacity: [1, 0] }) },
+          {
+            ...spring.moderate,
+            ...spring.moderate.exit,
+            delay: clip ? 0 : spring.fast.exit.duration,
+          },
         );
     // Leaving, the items go together, no stagger, and first: on the fast
     // tier's exit, so they are gone before the table reaches them.
@@ -8272,7 +8295,7 @@ function DataTableFilterChips<TData>({
   });
 
   return (
-    <RowReveal show={active.length > 0 && !hidden}>
+    <RowReveal show={active.length > 0 && !hidden} clip={false}>
       <div
         ref={rowRef}
         data-slot="data-table-filter-chips"
@@ -8571,8 +8594,8 @@ function FilterChip({
             onChange({
               kind: 'date',
               op: 'between',
-              from: next?.from ? toIsoDay(next.from) : undefined,
-              to: next?.to ? toIsoDay(next.to) : undefined,
+              from: next?.from ? formatIsoDate(next.from) : undefined,
+              to: next?.to ? formatIsoDate(next.to) : undefined,
             })
           }
           // The chip's inner row, like its other parts: 2px inside its
@@ -8590,7 +8613,7 @@ function FilterChip({
           fitLabel
           typeable
           onValueChange={(next) => {
-            const day = next instanceof Date ? toIsoDay(next) : undefined;
+            const day = next instanceof Date ? formatIsoDate(next) : undefined;
             onChange(
               dateOp === 'before'
                 ? { kind: 'date', op: 'before', to: day }
@@ -9593,6 +9616,7 @@ export {
   DataTableSearch,
   DataTableFilters,
   DataTableFilterChips,
+  RowReveal,
   DataTableViewOptions,
   DataTableRowActions,
   DataTablePagination,

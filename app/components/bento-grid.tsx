@@ -1,10 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ComponentEntry } from '#lib/docs/components';
 import { previewMap } from '#app/components/bento-previews';
-import { useReleaseMarks } from '#lib/changelog/marks';
-import { BentoCard, BentoTileContext } from '#app/components/bento-card';
+import { TileGrid, type Tile } from '#app/components/tile-grid';
 import { cn } from '#lib/utils';
 
 /**
@@ -57,8 +55,10 @@ const displayOrder: { slug: string; side?: 'right' }[] = [
   { slug: 'date-picker' },
 ];
 
-/** Stage padding overrides, by slug (the default is px-6 py-16). */
-const STAGE_PADDING: Record<string, string> = {
+/** Stage padding overrides, by slug (the default is px-6 py-16). Tall previews
+ *  spend less of the row on it: a whole app shell, the command menu's panel,
+ *  and the two medium tiles that show a list (a 4-row table, 4 inline cards). */
+export const STAGE_PADDING: Record<string, string> = {
   sidebar: 'px-4 py-8',
   table: 'px-6 py-6',
   'data-table': 'px-6 py-6',
@@ -68,81 +68,6 @@ const STAGE_PADDING: Record<string, string> = {
   // The page scrolls inside the tile, edge to edge, under its own fades.
   'table-of-contents': 'px-0 py-0',
 };
-
-/**
- * Column count driven from React state (not just CSS breakpoints) so the
- * cards can FLIP-animate between grid layouts. A pure media-query change
- * reflows the grid outside React's commit, which means Motion never
- * sees the "before" positions and the re-slot snaps. By applying the column
- * template in the render that follows the matchMedia flip, the layout change
- * happens inside the commit and each card animates from its old slot.
- *
- * `null` = pre-hydration: the SSR markup keeps the plain responsive classes
- * (identical computed layout), so there is no first-paint flash on any
- * viewport and no animation on mount.
- */
-function useGridCols(): 1 | 2 | 3 | null {
-  const [cols, setCols] = useState<1 | 2 | 3 | null>(null);
-
-  useEffect(() => {
-    const md = window.matchMedia('(min-width: 768px)');
-    const xl = window.matchMedia('(min-width: 1280px)');
-    // A window resize listener (reading mq.matches) rather than MediaQueryList
-    // "change" events: same signal in real browsers, but it also fires under
-    // synthetic resize dispatch, which emulated/test environments rely on.
-    // setCols with an unchanged value skips the re-render, so per-frame resize
-    // events inside a breakpoint band cost nothing.
-    const update = () => setCols(xl.matches ? 3 : md.matches ? 2 : 1);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
-  return cols;
-}
-
-/**
- * How many tiles render their live preview from the start (bands 1 and 2,
- * the first screen at xl). The rest mount as they come within
- * LAZY_MARGIN of the viewport: a live preview brings its hover hooks,
- * observers and loops, and a visitor who never scrolls shouldn't pay for
- * thirty of them. Mounted once, a tile stays mounted.
- */
-const EAGER_TILES = 5;
-const LAZY_MARGIN = '1200px 0px';
-
-function TileStage({ eager, children }: { eager: boolean; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(eager);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (mounted || !el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) setMounted(true);
-      },
-      { rootMargin: LAZY_MARGIN },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [mounted]);
-
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        'reveal-scroll flex size-full min-h-0 items-center justify-center',
-        // Below md the rows size to their previews: an empty stage holds
-        // roughly a preview's height so tiles don't all crowd into the
-        // margin at once and mount together.
-        !mounted && 'max-md:min-h-[200px]',
-      )}
-    >
-      {mounted ? children : null}
-    </div>
-  );
-}
 
 interface BentoGridProps {
   components: ComponentEntry[];
@@ -156,65 +81,34 @@ const sizeClasses: Record<string, string> = {
   small: 'col-span-1',
 };
 
+/** The home page's Showcase: a hand-placed selection. Each section's own view
+ *  (section-showcase.tsx) shows every entry instead. */
 export function BentoGrid({ components }: BentoGridProps) {
   const componentMap = new Map(components.map((c) => [c.slug, c]));
   const ordered = displayOrder.flatMap(({ slug, side }) => {
     const entry = componentMap.get(slug);
     return entry ? [{ entry, side }] : [];
   });
-  const cols = useGridCols();
-  const { isNew } = useReleaseMarks();
   // An odd number of smalls leaves a half row at md: the last one fills it.
   const smalls = ordered.filter(({ entry }) => (entry.gridSize ?? 'small') === 'small');
   const wideAtMd = smalls.length % 2 === 1 ? smalls[smalls.length - 1]?.entry.slug : undefined;
 
-  return (
-    <div
-      className={cn(
-        'grid gap-3 bento-grid',
-        cols === null && 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3',
-      )}
-      style={cols !== null ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined}
-    >
-      {ordered.map(({ entry: c, side }, order) => {
-        const Preview = previewMap[c.slug];
-        if (!Preview) return null;
-        // The wrapper is the grid item and the reveal-scroll section. The
-        // card inside keeps its framer layout transform, which a CSS
-        // animation on the same element would override.
-        return (
-          <div
-            key={c.slug}
-            className={cn(
-              'reveal-scroll flex',
-              sizeClasses[c.gridSize ?? 'small'],
-              side === 'right' && 'xl:col-start-2',
-              c.slug === wideAtMd && 'md:col-span-2 xl:col-span-1',
-            )}
-          >
-            <BentoCard
-              slug={c.slug}
-              name={c.name}
-              isNew={isNew(c.slug)}
-              className="min-w-0 flex-1"
-              // Tall previews spend less of the row on stage padding: a whole
-              // app shell, the command menu's panel, and the two medium tiles
-              // that show a list (a 4-row table, 4 inline cards).
-              previewClassName={STAGE_PADDING[c.slug]}
-              animateLayout
-            >
-              <BentoTileContext.Provider value={true}>
-                {/* The component follows its card in (a nested
-                    reveal-scroll runs half a range behind). It fills the
-                    stage and re-centers, so previews lay out as before. */}
-                <TileStage eager={order < EAGER_TILES}>
-                  <Preview />
-                </TileStage>
-              </BentoTileContext.Provider>
-            </BentoCard>
-          </div>
-        );
-      })}
-    </div>
-  );
+  const tiles: Tile[] = ordered.flatMap(({ entry, side }) => {
+    const Preview = previewMap[entry.slug];
+    if (!Preview) return [];
+    return [
+      {
+        entry,
+        Preview,
+        className: cn(
+          sizeClasses[entry.gridSize ?? 'small'],
+          side === 'right' && 'xl:col-start-2',
+          entry.slug === wideAtMd && 'md:col-span-2 xl:col-span-1',
+        ),
+        stageClassName: STAGE_PADDING[entry.slug],
+      },
+    ];
+  });
+
+  return <TileGrid tiles={tiles} />;
 }

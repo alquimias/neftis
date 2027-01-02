@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { componentList } from '#lib/docs/components';
+import { SectionLinks } from '#app/components/section-links';
 import { BentoGrid } from '#app/components/bento-grid';
 import { Button } from '#registry/radix/button';
 import { fontWeights } from '#registry/default/lib/font-weight';
@@ -72,6 +73,7 @@ export default function Page() {
         </div>
       </div>
       <div className="w-full max-w-[1200px] mx-auto px-6 pb-16">
+        <SectionLinks className="mb-4" />
         <BentoGrid components={componentList} />
       </div>
     </div>

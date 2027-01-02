@@ -21,7 +21,7 @@ const ITEM = {
   type: 'registry:item',
   title: 'Marketing tokens',
   description:
-    'The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, so it repaints with the app.',
+    'The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, which it ships too, so changing them repaints it.',
   registryDependencies: ['tokens'],
   // The roles as class strings too. The text-marketing-<role> utilities
   // below are correct in a class attribute but not inside cn(), where stock
@@ -94,16 +94,35 @@ function declarations(src) {
 
 const src = section();
 
+// The layer above only derives: the brand seeds it reads live at the top of
+// globals.css, as do the color-brand-* keys the login screen paints with. No
+// stock theme has either, so without them an installer gets no color at all.
+const all = readFileSync(CSS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const brand = (vars) =>
+  Object.fromEntries(Object.entries(vars).filter(([name]) => /^(color-)?brand-/.test(name)));
+const seeds = brand(declarations(body(all, ':root {')));
+const seedKeys = brand(declarations(body(all, '@theme inline {')));
+if (!seeds['brand-soft'] || !seedKeys['color-brand-soft'])
+  throw new Error(`${CSS}: no brand seeds in the first :root and @theme blocks`);
+
+// State green, which a stock theme lacks too (--destructive it has). The same
+// pair success-check ships.
+const success = declarations(body(all, ':root,\n.light,\n.dark {'))['seed-success'];
+const [, successLight, successDark] = success?.match(/^light-dark\((#\w+), (#\w+)\)$/) ?? [];
+if (!successLight) throw new Error(`${CSS}: --seed-success is not a light-dark() pair`);
+
 const light = {
+  ...seeds,
+  success: successLight,
   ...declarations(body(src, ':root,\n.light,\n.dark {')),
   ...declarations(body(src, ':root {')),
 };
-const theme = declarations(body(src, '@theme inline {'));
+const theme = { ...seedKeys, ...declarations(body(src, '@theme inline {')) };
 
 // The one token that cannot ride light-dark(): a shadow list is comma
 // separated, so it switches per theme instead. Both recipes ship in `light`;
 // `dark` only re-points the name.
-const dark = { 'marketing-shadow': light['marketing-shadow-dark'] };
+const dark = { success: successDark, 'marketing-shadow': light['marketing-shadow-dark'] };
 
 const css = {};
 for (const [, name, rules] of src.matchAll(/@utility ([\w-]+) \{([\s\S]*?)\n\}/g)) {

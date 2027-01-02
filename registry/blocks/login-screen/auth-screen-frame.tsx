@@ -8,8 +8,10 @@ import { Tabs, TabsItem, TabsPanel } from '#components/ui/tabs';
 import { spring } from '#lib/springs';
 import { cn } from '#lib/utils';
 
-import { LoginChangelogTimeline, type LoginChangelogUpdate } from './changelog-timeline';
+import { ChangelogTimeline, type ChangelogUpdate } from '#components/auth/changelog-timeline';
+
 import { LoginPromoBanner, type LoginPromo } from './promo-banner';
+import { SparkleIcon } from './sparkle-icon';
 
 /** The two views of the brand side, in tab order. The switch shows only
  *  the icons; the labels are the tabs' accessible names and tooltips. */
@@ -31,7 +33,7 @@ export type AuthScreenFrameProps = {
    *  also slides to its place on the incoming screen. Omitted, nothing
    *  moves on mount. */
   formEdge?: 'top' | 'bottom';
-  updates?: LoginChangelogUpdate[];
+  updates?: ChangelogUpdate[];
   /** The product's advert. Given, the brand side gets a Producto /
    *  Novedades switch and opens on the advert; omitted, it shows the
    *  release timeline alone. */
@@ -84,6 +86,20 @@ export function AuthScreenFrame({
     </motion.div>
   ) : (
     viewSwitchTabs
+  );
+
+  const changelog = (
+    <ChangelogTimeline
+      tone="brand"
+      updates={updates}
+      subheading={
+        <>
+          <SparkleIcon />
+          Funcionalidades y mejoras
+        </>
+      }
+      className="h-full"
+    />
   );
 
   return (
@@ -200,7 +216,7 @@ export function AuthScreenFrame({
                       {view.id === 'promo' ? (
                         <LoginPromoBanner {...promo} />
                       ) : (
-                        <LoginChangelogTimeline updates={updates} className="h-full min-h-0" />
+                        changelog
                       )}
                     </motion.div>
                   </TabsPanel>
@@ -208,7 +224,7 @@ export function AuthScreenFrame({
               </div>
             ) : (
               <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-                <LoginChangelogTimeline updates={updates} className="h-full min-h-0" />
+                {changelog}
               </div>
             )}
           </div>

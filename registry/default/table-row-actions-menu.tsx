@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
-import { EllipsisVertical, Loader2 } from 'lucide-react';
+import { EllipsisVertical } from 'lucide-react';
 import { Button } from '#components/ui/button';
 import {
   DropdownContent,
@@ -104,13 +104,10 @@ export function TableRowActionsMenu({
               variant="ghost"
               size="icon"
               aria-label={label}
-              disabled={disabled || loading}
+              loading={loading}
+              disabled={disabled}
             >
-              {loading ? (
-                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <EllipsisVertical className="size-4" aria-hidden="true" />
-              )}
+              <EllipsisVertical aria-hidden="true" />
             </Button>
           }
         />

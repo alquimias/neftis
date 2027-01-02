@@ -33,10 +33,12 @@ import {
 import {
   componentNavList,
   compoundList,
+  blockList,
   docOrder,
   pageList,
   systemNavList,
 } from '#lib/docs/components';
+import { SECTIONS, sectionHref } from '#lib/docs/sections';
 import { useReleaseMarks } from '#lib/changelog/marks';
 import {
   useIcons,
@@ -107,6 +109,12 @@ const TABS = [
 
 const PAGES: { href: string; label: string; icon: IconName; keywords: string[] }[] = [
   { href: '/', label: 'Showcase', icon: 'home', keywords: ['home', 'bento', 'gallery'] },
+  ...SECTIONS.map((section) => ({
+    href: sectionHref(section.slug),
+    label: `Showcase: ${section.name}`,
+    icon: 'square-library' as const,
+    keywords: ['showcase', 'gallery', section.slug],
+  })),
   {
     href: '/docs',
     label: 'Introduction',
@@ -248,7 +256,7 @@ export function SiteCommandMenu() {
     [remember, router],
   );
 
-  const currentComponent = [...componentNavList, ...compoundList, ...pageList].find(
+  const currentComponent = [...componentNavList, ...compoundList, ...pageList, ...blockList].find(
     (c) => `/docs/${c.slug}` === pathname,
   );
   const pageIndex = PAGE_ORDER.indexOf(pathname);
@@ -308,6 +316,16 @@ export function SiteCommandMenu() {
         keywords: [p.slug, 'page', ...p.description.split(/\W+/)],
         group: 'Pages',
         onSelect: () => go(`/docs/${p.slug}`),
+      })),
+      ...blockList.map((b) => ({
+        kind: 'page' as const,
+        value: `/docs/${b.slug}`,
+        label: b.name,
+        action: `Open ${b.name}`,
+        description: mark(b.slug),
+        keywords: [b.slug, 'block', ...b.description.split(/\W+/)],
+        group: 'Blocks',
+        onSelect: () => go(`/docs/${b.slug}`),
       })),
     ];
     const settings: SiteItem[] = [

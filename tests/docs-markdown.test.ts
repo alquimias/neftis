@@ -16,7 +16,10 @@ import robots from '#app/robots';
 
 const root = new URL('..', import.meta.url).pathname;
 const docsDir = join(root, 'app/docs');
-const pageSlugs = readdirSync(docsDir).filter((d) => existsSync(join(docsDir, d, 'page.tsx')));
+// [block] serves the registry blocks, which have no Markdown version yet.
+const pageSlugs = readdirSync(docsDir).filter(
+  (d) => d !== '[block]' && existsSync(join(docsDir, d, 'page.tsx')),
+);
 
 describe('every doc page has a Markdown version', () => {
   it('MARKDOWN_PAGES lists exactly the doc folders', () => {

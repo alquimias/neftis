@@ -22,7 +22,6 @@ export const ADDED: Record<string, string> = {
   badge: '2026-03-09',
   button: '2026-02-16',
   card: '2026-07-20',
-  'card-beam-shell': '2026-11-18',
   'carousel-dots': '2026-09-25',
   chart: '2026-11-18',
   'chat-message': '2026-05-28',

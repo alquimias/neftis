@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { MarketingCta } from '#registry/blocks/marketing-cta';
+import { MarketingCta, MarketingIconButton } from '#registry/blocks/marketing-cta';
 import { MarketingSquare } from '#registry/blocks/marketing-chip';
 import { UiLink } from '#registry/default/lib/ui-link';
 import { fontWeights } from '#lib/font-weight';
@@ -142,20 +142,14 @@ export function MarketingTopbar({
             </MarketingCta>
           ) : null}
           <span className="hidden min-[900px]:contents">{themeToggle}</span>
-          <button
-            type="button"
+          <MarketingIconButton
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label={menuLabel}
-            className={cn(
-              'grid size-11 cursor-pointer place-items-center min-[900px]:hidden',
-              'rounded-marketing-control border border-marketing-line-strong text-marketing-ink',
-              'text-[length:var(--fs-marketing-subtitle)] transition-colors duration-80 hover:bg-marketing-sunk',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',
-            )}
+            className="size-11 text-[length:var(--fs-marketing-subtitle)] text-marketing-ink min-[900px]:hidden"
           >
             <span aria-hidden>{menuOpen ? '✕' : '≡'}</span>
-          </button>
+          </MarketingIconButton>
         </div>
       </div>
 

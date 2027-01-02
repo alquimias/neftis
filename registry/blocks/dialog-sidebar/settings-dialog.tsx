@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '#components/ui/dialog';
 import {
   SidebarProvider,
@@ -18,8 +18,8 @@ import { Button } from '#components/ui/button';
 import { Switch } from '#components/ui/switch';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '#components/ui/select';
 import { InputGroup, InputField } from '#components/ui/input-group';
+import { SettingList, SettingRow } from '#components/detail-rows';
 import { useIcons, type IconName } from '#lib/icon-context';
-import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
 
 // ---------------------------------------------------------------------------
@@ -188,39 +188,6 @@ export function SettingsDialog({
 // already shows it, so the switch's copy is visually hidden.
 const SWITCH_LABEL_HIDDEN = '[&>span:last-child]:sr-only';
 
-function SettingRow({
-  label,
-  description,
-  children,
-  className,
-}: {
-  label: string;
-  description?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        'flex items-center justify-between gap-6 border-b border-border/60 py-4 last:border-b-0',
-        className,
-      )}
-    >
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] text-foreground">
-          {label}
-        </span>
-        {description && (
-          <span className="text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)] text-muted-foreground">
-            {description}
-          </span>
-        )}
-      </div>
-      <div className="shrink-0">{children}</div>
-    </div>
-  );
-}
-
 function SectionPanel({ id }: { id: string }) {
   switch (id) {
     case 'notifications':
@@ -251,7 +218,7 @@ function GeneralPanel() {
           placeholder="Acme Inc"
         />
       </InputGroup>
-      <div className="flex flex-col">
+      <SettingList>
         <SettingRow label="Language" description="Used for the interface and emails.">
           <Select value={language} onValueChange={setLanguage}>
             <SelectTrigger placeholder="Language" />
@@ -293,7 +260,7 @@ function GeneralPanel() {
             </SelectContent>
           </Select>
         </SettingRow>
-      </div>
+      </SettingList>
     </>
   );
 }
@@ -303,7 +270,7 @@ function NotificationsPanel() {
   const [mentions, setMentions] = useState(true);
   const [updates, setUpdates] = useState(false);
   return (
-    <div className="flex flex-col">
+    <SettingList>
       <SettingRow label="Daily digest" description="One email each morning with what changed.">
         <Switch
           className={SWITCH_LABEL_HIDDEN}
@@ -328,7 +295,7 @@ function NotificationsPanel() {
           onToggle={() => setUpdates((v) => !v)}
         />
       </SettingRow>
-    </div>
+    </SettingList>
   );
 }
 
@@ -337,7 +304,7 @@ function AppearancePanel() {
   const [theme, setTheme] = useState('system');
   const [density, setDensity] = useState('default');
   return (
-    <div className="flex flex-col">
+    <SettingList>
       <SettingRow label="Theme" description="Follows the system unless you pick one.">
         <Select value={theme} onValueChange={setTheme}>
           <SelectTrigger placeholder="Theme" />
@@ -367,7 +334,7 @@ function AppearancePanel() {
           </SelectContent>
         </Select>
       </SettingRow>
-    </div>
+    </SettingList>
   );
 }
 
@@ -375,7 +342,7 @@ function SecurityPanel() {
   const [twoFactor, setTwoFactor] = useState(true);
   const [alerts, setAlerts] = useState(true);
   return (
-    <div className="flex flex-col">
+    <SettingList>
       <SettingRow
         label="Two-factor authentication"
         description="A code from your authenticator app at sign-in."
@@ -400,7 +367,7 @@ function SecurityPanel() {
           Sign out everywhere
         </Button>
       </SettingRow>
-    </div>
+    </SettingList>
   );
 }
 
@@ -415,7 +382,7 @@ function MembersPanel() {
     Object.fromEntries(MEMBERS.map((m) => [m.email, m.role])),
   );
   return (
-    <div className="flex flex-col">
+    <SettingList>
       {MEMBERS.map((m) => (
         <SettingRow key={m.email} label={m.name} description={m.email}>
           <Select
@@ -442,6 +409,6 @@ function MembersPanel() {
           Invite people
         </Button>
       </div>
-    </div>
+    </SettingList>
   );
 }

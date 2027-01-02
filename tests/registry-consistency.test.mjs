@@ -134,7 +134,8 @@ describe("docs pages", () => {
       expect(componentEntries.some((e) => e.slug === page.slug), `${page.slug} is both a page and a component`).toBe(false);
     }
     const pages = readdirSync(join(ROOT, "app/docs"), { withFileTypes: true })
-      .filter((e) => e.isDirectory() && existsSync(join(ROOT, "app/docs", e.name, "page.tsx")))
+      // [block] serves every blockList page, checked on its own below.
+      .filter((e) => e.isDirectory() && e.name !== "[block]" && existsSync(join(ROOT, "app/docs", e.name, "page.tsx")))
       .map((e) => e.name);
     // The skill page sits in the sidebar's System group but is not a
     // registry item, so it stays out of systemList (which feeds the README
@@ -144,6 +145,18 @@ describe("docs pages", () => {
     expect(systemNavList.some((e) => e.slug === "skill")).toBe(true);
     for (const page of pages.filter((slug) => slug !== "skill")) {
       expect(listed.has(page), `app/docs/${page} is not in componentEntries, pageList, or systemList`).toBe(true);
+    }
+  });
+});
+
+describe("block docs pages", () => {
+  it("every block has a registry item and a demo, and no folder shadows it", async () => {
+    const { blockList } = await import("../lib/docs/components.ts");
+    const names = new Set(registry.items.map((item) => item.name));
+    for (const { slug } of blockList) {
+      expect(names.has(slug), `${slug} is not in registry.json`).toBe(true);
+      expect(existsSync(join(ROOT, "lib/docs/blocks/demos", `${slug}.tsx`)), `${slug} has no demo`).toBe(true);
+      expect(existsSync(join(ROOT, "app/docs", slug)), `app/docs/${slug} shadows the block page`).toBe(false);
     }
   });
 });
@@ -452,6 +465,7 @@ describe("shipped theme utilities reach installers", () => {
       "popover-foreground", "primary", "primary-foreground", "secondary",
       "secondary-foreground", "muted", "muted-foreground", "accent",
       "accent-foreground", "destructive", "border", "input", "ring",
+      "chart-1", "chart-2", "chart-3", "chart-4", "chart-5",
     ].map((name) => `color-${name}`)
   );
   // Shipped files that name theme utilities without painting with them.

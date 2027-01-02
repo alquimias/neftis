@@ -682,6 +682,22 @@
       ]
     },
     {
+      "name": "iso-date",
+      "type": "registry:lib",
+      "title": "ISO date",
+      "description": "Turns a YYYY-MM-DD string into a local Date and back, with no timezone shift.",
+      "files": [
+        {
+          "path": "registry/default/lib/iso-date.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Part of Neftis — https://neftis.okcomputer.com.co",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
       "name": "key-cap",
       "type": "registry:lib",
       "title": "Key Cap",
@@ -1935,7 +1951,8 @@
         "tooltip",
         "file-thumbnail",
         "input-message",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -1991,7 +2008,8 @@
         "springs",
         "icon-context",
         "size-context",
-        "tokens"
+        "tokens",
+        "button"
       ],
       "files": [
         {
@@ -2319,7 +2337,8 @@
         "elevated",
         "badge",
         "context-menu",
-        "use-fluid-hover"
+        "use-fluid-hover",
+        "iso-date"
       ],
       "files": [
         {
@@ -2349,7 +2368,8 @@
         "use-fluid-hover",
         "size-context",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -2387,7 +2407,8 @@
         "scroll-area",
         "button",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "input"
       ],
       "files": [
         {
@@ -2437,7 +2458,8 @@
         "scroll-area",
         "button",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "input"
       ],
       "files": [
         {
@@ -2698,7 +2720,8 @@
         "switch",
         "select",
         "input-group",
-        "type-scale"
+        "type-scale",
+        "detail-rows"
       ],
       "files": [
         {
@@ -3861,7 +3884,8 @@
         "size-context",
         "tooltip",
         "tokens",
-        "type-scale"
+        "type-scale",
+        "button"
       ],
       "files": [
         {
@@ -3999,12 +4023,12 @@
         "button",
         "create-button",
         "font-weight",
-        "shape-context",
         "size-context",
         "tokens",
         "type-scale",
         "ui-link",
-        "utils"
+        "utils",
+        "card"
       ],
       "files": [
         {
@@ -4064,14 +4088,13 @@
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on the CardBeamShell surface.",
+      "description": "KPI tile: label, a big value (ReelCounter-animated when numeric), an optional icon, trend and description, on a bordered Card.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
         "font-weight",
         "size-context",
         "card",
-        "card-beam-shell",
         "reel-counter",
         "tokens",
         "type-scale"
@@ -4212,28 +4235,6 @@
           "success": "#86EFAC"
         }
       }
-    },
-    {
-      "name": "card-beam-shell",
-      "type": "registry:ui",
-      "title": "Card Beam Shell",
-      "description": "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards, so they read as one visual system.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "card",
-        "tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/default/card-beam-shell.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "docs": "Docs & live playground: https://neftis.okcomputer.com.co/docs/card-beam-shell. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/alquimias/neftis/blob/main/skills/neftis/references/craft.md#card-beam-shell.",
-      "categories": [
-        "components"
-      ]
     },
     {
       "name": "page-transition-loader",
@@ -4397,9 +4398,10 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "shape-context",
         "size-context",
-        "tokens"
+        "tokens",
+        "card",
+        "skeleton"
       ],
       "files": [
         {
@@ -4429,7 +4431,8 @@
         "input-group",
         "checkbox",
         "field",
-        "date-picker"
+        "date-picker",
+        "iso-date"
       ],
       "files": [
         {
@@ -4530,12 +4533,12 @@
         "empty-state",
         "form-fields",
         "page-transition-loader",
-        "digit-pop-in",
-        "use-animate-when-visible",
         "tabs",
         "carousel-dots",
         "springs",
-        "marketing-tokens"
+        "marketing-tokens",
+        "brand-intro",
+        "changelog-timeline"
       ],
       "files": [
         {
@@ -4547,21 +4550,6 @@
           "path": "registry/blocks/login-screen/auth-screen-frame.tsx",
           "type": "registry:component",
           "target": "components/login-screen/auth-screen-frame.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/brand-intro.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/brand-intro.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/changelog-timeline.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/changelog-timeline.tsx"
-        },
-        {
-          "path": "registry/blocks/login-screen/divider.tsx",
-          "type": "registry:component",
-          "target": "components/login-screen/divider.tsx"
         },
         {
           "path": "registry/blocks/login-screen/promo-banner.tsx",
@@ -4720,7 +4708,8 @@
         "utils",
         "button",
         "field",
-        "date-picker"
+        "date-picker",
+        "iso-date"
       ],
       "files": [
         {
@@ -4823,7 +4812,8 @@
         "shape-context",
         "size-context",
         "type-scale",
-        "tokens"
+        "tokens",
+        "card"
       ],
       "files": [
         {
@@ -4846,7 +4836,8 @@
         "font-weight",
         "shape-context",
         "size-context",
-        "type-scale"
+        "type-scale",
+        "field"
       ],
       "files": [
         {
@@ -5000,7 +4991,9 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "size-context"
+        "size-context",
+        "marketing-tokens",
+        "reveal"
       ],
       "files": [
         {
@@ -5018,12 +5011,15 @@
       "name": "changelog-timeline",
       "type": "registry:block",
       "title": "Changelog timeline",
-      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that reveal on scroll. Pass it as `panel` on LoginPage or RegisterPage.",
+      "description": "A vertical changelog feed for an auth screen's quiet panel: a dashed rail, each entry's date, a version that pops in digit by digit, and a title/summary that arrive as the feed scrolls into view. Pass it as `panel` on LoginPage or RegisterPage.",
       "registryDependencies": [
         "utils",
         "font-weight",
         "size-context",
-        "digit-pop-in"
+        "digit-pop-in",
+        "use-animate-when-visible",
+        "reveal",
+        "marketing-tokens"
       ],
       "files": [
         {
@@ -5041,7 +5037,7 @@
       "name": "marketing-tokens",
       "type": "registry:item",
       "title": "Marketing tokens",
-      "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, so it repaints with the app.",
+      "description": "The theme a landing page reads: surfaces, 3 text steps, 2 line weights, the brand as fill and as ink, red and green for state, a 16-role type scale from an 84px headline down to a 10px placeholder label, and the measure, shape and control heights a marketing page needs. Every color derives from the brand seeds, which it ships too, so changing them repaints it.",
       "registryDependencies": [
         "tokens"
       ],
@@ -5057,6 +5053,12 @@
       ],
       "cssVars": {
         "theme": {
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-indigo": "var(--brand-indigo)",
+          "color-brand-peri": "var(--brand-peri)",
+          "color-brand-lavender": "var(--brand-lavender)",
+          "color-brand-ghost": "var(--brand-ghost)",
+          "color-brand-black": "var(--brand-black)",
           "color-marketing-bg": "var(--marketing-bg)",
           "color-marketing-surface": "var(--marketing-surface)",
           "color-marketing-sunk": "var(--marketing-sunk)",
@@ -5084,6 +5086,13 @@
           "shadow-marketing": "var(--marketing-shadow)"
         },
         "light": {
+          "brand-soft": "#9395D3",
+          "brand-peri": "#B3B7EE",
+          "brand-indigo": "#45478F",
+          "brand-lavender": "#A2A3BB",
+          "brand-ghost": "#FBF9FF",
+          "brand-black": "#0C0D0F",
+          "success": "#22C55E",
           "marketing-bg": "light-dark(var(--brand-ghost), var(--brand-black))",
           "marketing-surface": "light-dark(white, color-mix(in oklab, var(--brand-peri) 6%, var(--brand-black)))",
           "marketing-sunk": "light-dark( color-mix(in oklab, var(--brand-lavender) 10%, var(--brand-ghost)), color-mix(in oklab, var(--brand-peri) 9%, var(--brand-black)) )",
@@ -5172,6 +5181,7 @@
           "ls-marketing-mono-sm": "0.04em"
         },
         "dark": {
+          "success": "#86EFAC",
           "marketing-shadow": "0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6)"
         }
       },
@@ -5563,7 +5573,8 @@
       "registryDependencies": [
         "utils",
         "font-weight",
-        "marketing-tokens"
+        "marketing-tokens",
+        "marketing-cta"
       ],
       "files": [
         {

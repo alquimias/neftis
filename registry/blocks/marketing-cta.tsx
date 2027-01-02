@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { UiLink } from '#registry/default/lib/ui-link';
 import { fontWeights } from '#lib/font-weight';
 import { marketingType } from '#registry/default/lib/marketing-type';
@@ -150,4 +150,34 @@ export interface MarketingCtaRowProps {
  *  stacks them full height instead of cramming both onto one line. */
 export function MarketingCtaRow({ children, className }: MarketingCtaRowProps) {
   return <div className={cn('flex flex-wrap gap-3', className)}>{children}</div>;
+}
+
+export interface MarketingIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Names the action: the button shows only a glyph. */
+  'aria-label': string;
+}
+
+/** The square, outlined button the top bar uses for a control that is only a
+ *  glyph. It stands at the top bar's control height; `size-11` makes it a
+ *  touch target. */
+export function MarketingIconButton({
+  type = 'button',
+  className,
+  ...props
+}: MarketingIconButtonProps) {
+  return (
+    <button
+      type={type}
+      className={cn(
+        // shrink-0: the bar is a tight row, and this button is the one that
+        // would otherwise give up its width first.
+        'grid size-[var(--marketing-h-control)] shrink-0 cursor-pointer place-items-center',
+        'rounded-marketing-control border border-marketing-line-strong text-marketing-muted',
+        'transition-colors duration-80 hover:bg-marketing-sunk hover:text-marketing-ink',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marketing-brand',
+        className,
+      )}
+      {...props}
+    />
+  );
 }

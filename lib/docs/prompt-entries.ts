@@ -684,6 +684,7 @@ export function Stay() {
       "An inline card with a CardImage reflows its text + actions into a centred column beside the image (footer drops below the text in natural order); CardImage keeps a fixed 2px corner radius in every state rather than inheriting a frame's larger clip \u2014 a 16:9 banner stacked, a 160px square inline.",
       'CardImage and CardMedia logos paint a 1px inset image outline over their outermost pixels (pure black at 10% in light mode, pure white at 10% in dark), so pale image edges keep their shape without a border changing the box size.',
       'The whole-card link or button draws its focus ring inset: it covers the card, which clips, so a ring outside it never showed.',
+      'CardButton and the dismiss are the library Button at its compact size, so they press, focus and thicken their icons like every other button. `link` is the ghost with its fill hidden and its box removed.',
     ],
     usage: `"use client";
 
@@ -2190,7 +2191,7 @@ export function Settings() {
     craft: [
       "The label clamps to 2 lines (line-clamp-2) so a long metric name doesn't break the grid's row height, while the value stays `truncate` on one line since real formatted values are always short.",
       'The value only gets the ReelCounter spin when it contains a digit and `animateValue` is on — a label like "No data" never spins.',
-      'Built on CardBeamShell for the border/hover, so a row of StatCards and a row of alert cards read as one surface system.',
+      'Built on Card at `size="compact"`, with a border that tints to the accent at 40% on hover: a color change alone, never a lift or a shadow, so a grid of tiles does not ripple as the pointer crosses it.',
       'The value is `tabular-nums` on the display step in bold, so a grid of StatCards keeps its digits on one vertical rhythm even while the counter is still spinning.',
     ],
     usage: `import { StatCard } from "#components/ui/stat-card";
@@ -2300,22 +2301,6 @@ import { Button } from "#components/ui/button";
       'animate?: boolean (default true).',
       'spins?: number (default 2). Full 0-9 turns before landing.',
     ],
-  },
-  'card-beam-shell': {
-    craft: [
-      'Owns only the shell (border, radius, hover tint) on top of Card\'s "compact" size — content is entirely the caller\'s, so StatCard and an alert card both sit on the same surface without redrawing it.',
-      'The hover is a border color change alone (`transition-colors duration-300` to the accent at 40%), never a lift or a shadow, so a grid of these does not ripple as the pointer crosses it.',
-      '`group` and `overflow-hidden` live on the shell, so content can hang a `group-hover` beam or gradient off it and have it clipped to the radius without each card re-establishing the group.',
-      'Built on Card at `size="compact"`, so its padding comes from the size ladder and a dashboard tile matches the compact rows around it.',
-    ],
-    usage: `import { CardBeamShell } from "#components/ui/card-beam-shell";
-import { CardHeader, CardTitle, CardContent } from "#components/ui/card";
-
-<CardBeamShell>
-  <CardHeader><CardTitle>Revenue</CardTitle></CardHeader>
-  <CardContent>$48,200</CardContent>
-</CardBeamShell>`,
-    props: ['children: ReactNode.', 'className?: string.'],
   },
   'page-transition-loader': {
     craft: [
@@ -2447,7 +2432,7 @@ function StartButton() {
     craft: [
       'FormSection groups fields with a left accent rule instead of a full-width divider, so long multi-section forms read as grouped without a line cutting across the eye between sections.',
       'The accent rule is `--fluid-accent` mixed to 25% against transparent, not a flat low-opacity border color, so it holds its hue instead of washing out to gray.',
-      'card defaults to true: the form gets the border, padding and shape radius without the caller repeating them. Pass card={false} to lay out fields yourself and keep only the width/min-width reset.',
+      'card defaults to true: the form sits in a Card with a border and 24px of padding, without the caller repeating them. `className` styles the form; `containerClassName` sizes the box around it. Pass card={false} to lay out fields yourself and keep only the width/min-width reset.',
       'FormShellSkeleton and TableShellSkeleton render the exact same card (same border, padding, radius) with pulsing rows, so a loading form or a loading table never changes the card size when the real content mounts.',
     ],
     usage: `import { FormShell, FormSection } from "#components/ui/form-shell";
@@ -2587,7 +2572,7 @@ function Example() {
       'showPassword?: boolean (default true). Drops the password field for a magic-link flow.',
       'pending?: { title, description } | null. Replaces the form while a sign-in is in flight.',
       'authenticated?: LoginScreenAuthenticated | null. Replaces the form once a session already exists.',
-      'updates?: LoginChangelogUpdate[]. Entries for the changelog timeline on the brand half.',
+      'updates?: ChangelogUpdate[]. Entries for the changelog timeline on the brand half.',
       'toolbar / formFooter / footer: ReactNode. Slots above the form, under it, and under the page.',
     ],
   },

@@ -119,7 +119,8 @@ export const buttonProps: PropDef[] = [
   {
     name: 'iconPosition',
     type: '"start" | "end"',
-    description: 'Icon side. Defaults to end for external actions, else start.',
+    default: '"start"',
+    description: 'Icon side. An external action keeps its icon at the start, since the arrow takes the end.',
   },
   {
     name: 'external',

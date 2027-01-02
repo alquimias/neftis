@@ -248,8 +248,10 @@ function FilePreviewTile({ file, onRemove, size, isTouch }: FilePreviewTileProps
     >
       <FileThumbnail file={file} size={size} radius={radius} />
       <Tooltip content="Remove" side="top">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon-compact"
           onClick={(e) => {
             e.stopPropagation();
             onRemove();
@@ -260,7 +262,7 @@ function FilePreviewTile({ file, onRemove, size, isTouch }: FilePreviewTileProps
           // over arbitrary image/PDF content, so it sits at a fixed contrast
           // instead of flipping with the surrounding surface.
           className={cn(
-            'absolute top-1 right-1 w-5 h-5 rounded-full bg-neutral-900 text-white transition-opacity duration-80 flex items-center justify-center cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
+            'absolute top-1 right-1 size-5 rounded-full bg-neutral-900 text-white transition-opacity hover:text-white [&_svg]:size-3',
             // The 20px badge takes taps across a 32px square (a pseudo-element
             // that stays inside the tile's corner).
             'before:absolute before:-inset-1.5',
@@ -272,8 +274,8 @@ function FilePreviewTile({ file, onRemove, size, isTouch }: FilePreviewTileProps
               : 'pointer-events-none opacity-0 group-hover/tile:pointer-events-auto group-hover/tile:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100',
           )}
         >
-          <XIcon size={12} strokeWidth={2.5} />
-        </button>
+          <XIcon />
+        </Button>
       </Tooltip>
     </motion.div>
   );
@@ -364,8 +366,10 @@ function QueuedRow({
         {label}
       </span>
       <Tooltip content="Remove" side="top">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon-compact"
           // Stop the pointer-down from starting a Reorder drag, and the click
           // from bubbling to the row's double-click/edit handler.
           onPointerDown={(e) => e.stopPropagation()}
@@ -375,8 +379,7 @@ function QueuedRow({
           }}
           aria-label={`Remove queued message: ${label}`}
           className={cn(
-            'relative shrink-0 flex h-5 w-5 items-center justify-center rounded-full',
-            'text-muted-foreground hover:text-foreground hover:bg-hover',
+            'size-5 shrink-0 rounded-full transition-opacity [&_svg]:size-[13px]',
             // A 32px target that stays inside the row's padding.
             'before:absolute before:-inset-1.5',
             // Hover devices reveal × on row-hover; touch has no hover, so keep
@@ -384,12 +387,10 @@ function QueuedRow({
             isTouch
               ? 'opacity-100'
               : 'opacity-0 group-hover/qrow:opacity-100 focus-visible:opacity-100',
-            'transition-opacity duration-80 cursor-pointer outline-none',
-            'focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
           )}
         >
-          <XIcon size={13} strokeWidth={2.5} />
-        </button>
+          <XIcon />
+        </Button>
       </Tooltip>
     </Reorder.Item>
   );

@@ -1,8 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { CardAction, CardContent, CardHeader, CardTitle } from '#components/ui/card';
-import { CardBeamShell } from '#components/ui/card-beam-shell';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '#components/ui/card';
 import { ReelCounter } from '#components/ui/reel-counter';
 import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
@@ -42,7 +41,13 @@ function StatCard({
   const animated = animateValue && hasDigits(value);
 
   return (
-    <CardBeamShell className={className}>
+    <Card
+      size="compact"
+      className={cn(
+        'border border-border bg-card transition-colors duration-300 hover:border-[color:var(--fluid-accent,#6B97FF)]/40',
+        className,
+      )}
+    >
       <CardHeader className="pb-2">
         <CardTitle className="text-muted-foreground">
           <span className="line-clamp-2">{label}</span>
@@ -56,12 +61,13 @@ function StatCard({
         ) : null}
       </CardHeader>
       <CardContent className="space-y-1">
-        <p
+        {/* A div: the counter's columns are divs, which a p cannot hold. */}
+        <div
           className={cn('truncate text-foreground tabular-nums', typeClass('display'))}
           style={{ fontVariationSettings: fontWeights.bold }}
         >
           {animated ? <ReelCounter text={String(value)} /> : value}
-        </p>
+        </div>
         {description ? (
           <p className={cn('text-muted-foreground', typeClass('body'))}>{description}</p>
         ) : null}
@@ -74,7 +80,7 @@ function StatCard({
           </div>
         ) : null}
       </CardContent>
-    </CardBeamShell>
+    </Card>
   );
 }
 

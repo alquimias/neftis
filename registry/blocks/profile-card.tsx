@@ -5,6 +5,7 @@ import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
 import { useShape } from '#lib/shape-context';
 import { typeClass, useSize } from '#lib/size-context';
+import { Card } from '#components/ui/card';
 
 // ---------------------------------------------------------------------------
 // The identity card of one person: a banner tinted from the theme tokens, the
@@ -44,13 +45,10 @@ function ProfileCard({
   const shape = useShape();
   const sizeClasses = useSize();
   return (
-    <aside
+    <Card
+      role="complementary"
       data-slot="profile-card"
-      className={cn(
-        'flex w-full min-w-0 flex-col gap-4 border border-border bg-card p-3',
-        shape.container,
-        className,
-      )}
+      className={cn('z-auto w-full gap-4 border border-border bg-card p-3', className)}
     >
       <div>
         <div aria-hidden className={cn('h-28', shape.bg)} style={{ background: BANNER_BACKGROUND }} />
@@ -90,7 +88,7 @@ function ProfileCard({
           {children}
         </div>
       ) : null}
-    </aside>
+    </Card>
   );
 }
 

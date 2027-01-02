@@ -1,14 +1,15 @@
+import { blockList } from './blocks';
+
 export interface ComponentEntry {
   slug: string;
   name: string;
   description: string;
+  /** The entry's tile in the Showcase views: 2 by 2 cells, 2 by 1, or 1
+   *  (the default). */
   gridSize?: 'large' | 'medium' | 'small';
 }
 
-export interface SystemEntry {
-  slug: string;
-  name: string;
-  description: string;
+export interface SystemEntry extends ComponentEntry {
   /** Registry item the page's install advertises, when it isn't the slug
    *  (the Motion page installs `springs`). */
   installSlug?: string;
@@ -25,6 +26,7 @@ export const systemList: SystemEntry[] = [
       'Hover that glides from item to item under your cursor instead of blinking between them.',
     installSlug: 'use-fluid-hover',
     installNote: 'The useFluidHover hook and its highlight, already in every list and menu.',
+    gridSize: 'medium',
   },
   {
     slug: 'icons',
@@ -68,6 +70,7 @@ export const systemList: SystemEntry[] = [
     installSlug: 'size-context',
     installNote:
       'Installs the size-context lib: SizeProvider, the useSize and useTypeScale hooks, the token maps behind both steps, and the type-scale tokens.',
+    gridSize: 'medium',
   },
   {
     slug: 'surfaces',
@@ -149,12 +152,6 @@ export const componentEntries: ComponentEntry[] = [
     description:
       "shadcn's compositional card, dressed in Neftis — stacked, inline, and grid layouts, borderless dividers, and 2-D fluid hover.",
     gridSize: 'medium',
-  },
-  {
-    slug: 'card-beam-shell',
-    name: 'CardBeamShell',
-    description: "Bordered, hover-lit card shell shared by a dashboard's KPI and alert cards.",
-    gridSize: 'small',
   },
   {
     slug: 'carousel-dots',
@@ -309,14 +306,14 @@ export const componentEntries: ComponentEntry[] = [
     name: 'Form fields',
     description:
       'react-hook-form Controller bindings over InputField and Checkbox, plus InputFileField for native file inputs.',
-    gridSize: 'medium',
+    gridSize: 'small',
   },
   {
     slug: 'form-shell',
     name: 'Form shell',
     description:
       'The card a long form sits in, with FormSection grouping it by an accent rule instead of a full-width divider.',
-    gridSize: 'medium',
+    gridSize: 'small',
   },
   {
     slug: 'input',
@@ -412,7 +409,7 @@ export const componentEntries: ComponentEntry[] = [
     name: 'SpotlightTour',
     description:
       'A step-by-step tour that cuts a scrim hole around one live element at a time and anchors a card next to it.',
-    gridSize: 'large',
+    gridSize: 'small',
   },
   {
     slug: 'stat-card',
@@ -556,6 +553,7 @@ export const componentList: ComponentEntry[] = listedEntries;
 export const skillEntry: SystemEntry = {
   slug: 'skill',
   name: 'Skill',
+  gridSize: 'medium',
   description:
     'Gives your coding agent the components and the craft behind them, then puts both to work on your project.',
 };
@@ -577,32 +575,41 @@ export const systemSoonList: Pick<SystemEntry, 'slug' | 'name'>[] = [];
  * doc page. A control you drop into a screen stays in Components or
  * Compounds. A composition that is not itself the screen stays a block.
  */
-export const pageList: ComponentEntry[] = [
-  {
-    slug: 'sidebar-app',
-    name: 'App Shell',
-    description:
-      'A complete app shell: workspace header, search field, collapsible sections with badges, user footer, and an inset topbar.',
-  },
-  {
-    slug: 'login',
-    name: 'Login',
-    description: 'A sign-in screen: email, password, remember me, and a link to create an account.',
-  },
-  {
-    slug: 'register',
-    name: 'Register',
-    description: 'An account screen: name, email, password, and a link back to sign in.',
-  },
-].sort((a, b) => a.name.localeCompare(b.name));
+export const pageList: ComponentEntry[] = (
+  [
+    {
+      slug: 'sidebar-app',
+      name: 'App Shell',
+      description:
+        'A complete app shell: workspace header, search field, collapsible sections with badges, user footer, and an inset topbar.',
+      gridSize: 'large',
+    },
+    {
+      slug: 'login',
+      name: 'Login',
+      description:
+        'A sign-in screen: email, password, remember me, and a link to create an account.',
+      gridSize: 'large',
+    },
+    {
+      slug: 'register',
+      name: 'Register',
+      description: 'An account screen: name, email, password, and a link back to sign in.',
+      gridSize: 'large',
+    },
+  ] satisfies ComponentEntry[]
+).sort((a, b) => a.name.localeCompare(b.name));
+
+export { blockList };
 
 /** Combined prev/next navigation order for doc pages.
  *  Used by DocPage's arrow nav. Keep in sync with the sidebar order in
  *  `app/components/sidebar.tsx` (Introduction → Changelog → systemNavList →
- *  componentNavList → compoundList → pageList). */
+ *  componentNavList → compoundList → pageList → blockList). */
 export const docOrder: Array<{ slug: string; name: string }> = [
   ...systemNavList.map((s) => ({ slug: s.slug, name: s.name })),
   ...componentNavList.map((c) => ({ slug: c.slug, name: c.name })),
   ...compoundList.map((c) => ({ slug: c.slug, name: c.name })),
   ...pageList.map((p) => ({ slug: p.slug, name: p.name })),
+  ...blockList.map((b) => ({ slug: b.slug, name: b.name })),
 ];

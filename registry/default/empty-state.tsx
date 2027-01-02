@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import { cn } from '#lib/utils';
 import { fontWeights } from '#lib/font-weight';
-import { useShape } from '#lib/shape-context';
 import { typeClass } from '#lib/size-context';
 import { Button } from '#components/ui/button';
+import { Card } from '#components/ui/card';
 import { CreateButton } from '#components/ui/create-button';
 import { UiLink } from '#registry/default/lib/ui-link';
 
@@ -60,10 +60,9 @@ function EmptyState({
   className,
 }: EmptyStateProps) {
   const Icon = icon ?? EMPTY_STATE_ICONS[variant];
-  const shape = useShape();
 
   return (
-    <div className={cn('border border-border bg-card p-8 text-center', shape.container, className)}>
+    <Card className={cn('z-auto block border border-border bg-card p-8 text-center', className)}>
       <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-accent text-muted-foreground">
         <Icon className="size-6" strokeWidth={1.5} aria-hidden="true" />
       </div>
@@ -91,7 +90,7 @@ function EmptyState({
           <Button onClick={action.onClick}>{action.label}</Button>
         )
       ) : null}
-    </div>
+    </Card>
   );
 }
 
