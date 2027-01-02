@@ -89,6 +89,42 @@ interface ParsedColor {
   oklch: string;
 }
 
+/** The names of the panel's controls, read in tooltips and by screen readers. */
+interface ColorPickerLabels {
+  area?: string;
+  hue?: string;
+  alpha?: string;
+  hex?: string;
+  red?: string;
+  green?: string;
+  blue?: string;
+  saturation?: string;
+  lightness?: string;
+  chroma?: string;
+  eyedropper?: string;
+  remove?: string;
+  /** Names a swatch that has no label of its own. */
+  swatch?: (color: string) => string;
+}
+
+const LABELS: Required<ColorPickerLabels> = {
+  area: 'Saturation and brightness',
+  hue: 'Hue',
+  alpha: 'Alpha',
+  hex: 'Hex value',
+  red: 'Red',
+  green: 'Green',
+  blue: 'Blue',
+  saturation: 'Saturation',
+  lightness: 'Lightness',
+  chroma: 'Chroma',
+  eyedropper: 'Pick color from screen',
+  remove: 'Remove color',
+  swatch: (color) => `Select color ${color}`,
+};
+
+const LabelsContext = createContext<Required<ColorPickerLabels>>(LABELS);
+
 interface ColorPickerProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
@@ -111,6 +147,11 @@ interface ColorPickerProps extends Omit<
   /** The button already hides itself where `window.EyeDropper` is missing
    *  (the API is Chromium-only). */
   hideEyedropper?: boolean;
+  /** Drops the alpha rail and field, for a color that is always opaque. An
+   *  alpha typed in the hex field is ignored. */
+  hideAlpha?: boolean;
+  /** Names the controls in another language. Default English. */
+  labels?: ColorPickerLabels;
   /** Controls the format dropdown's open state. When provided, the dropdown
    *  is fully controlled and ignores user toggles. */
   formatOpen?: boolean;
@@ -581,6 +622,7 @@ interface SaturationSquareProps {
 // hue untouched. Keyboard: arrows nudge S (left/right) and V (up/down) by
 // 0.01, Shift by 0.1, clamped at the edges.
 function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
+  const labels = useContext(LabelsContext);
   const ref = useRef<HTMLDivElement>(null);
   // State (not a ref): this gates the ghost hover cursor during render, and a
   // ref mutation wouldn't re-render, letting the ghost stick around.
@@ -679,7 +721,7 @@ function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
     <div
       ref={ref}
       role="application"
-      aria-label="Saturation and brightness"
+      aria-label={labels.area}
       tabIndex={0}
       onFocus={(e) => {
         if (e.currentTarget.matches(':focus-visible')) setFocused(true);
@@ -760,6 +802,7 @@ function SaturationSquare({ h, s, v, onChange }: SaturationSquareProps) {
 // track and a fill would paint over it. The hue thumb shows the pure hue
 // (full S and V) it sits on; 0 and 360 are both red, the two ends of the rail.
 function HueSlider({ h, onChange }: { h: number; onChange: (h: number) => void }) {
+  const labels = useContext(LabelsContext);
   const hueColor = `hsl(${h}, 100%, 50%)`;
   return (
     <Slider
@@ -777,7 +820,7 @@ function HueSlider({ h, onChange }: { h: number; onChange: (h: number) => void }
           'linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%))',
         borderColor: 'transparent',
       }}
-      aria-label="Hue"
+      aria-label={labels.hue}
     />
   );
 }
@@ -801,6 +844,7 @@ function AlphaSlider({
   solidB: number;
   onChange: (a: number) => void;
 }) {
+  const labels = useContext(LabelsContext);
   // Use color-aware transparent stop (same hue, alpha 0) so the gradient stays
   // chromatically consistent and reaches fully opaque at 100% with no edge gap.
   const transparentColor = `rgba(${solidR}, ${solidG}, ${solidB}, 0)`;
@@ -822,7 +866,7 @@ function AlphaSlider({
         backgroundSize: '100% 100%, 8px 8px',
         borderWidth: 0,
       }}
-      aria-label="Alpha"
+      aria-label={labels.alpha}
     />
   );
 }
@@ -1142,7 +1186,7 @@ function FormatDropdown({
                   setActiveIndex(null);
                 }}
                 className={cn(
-                  `relative flex flex-col gap-0.5 min-w-[var(--anchor-width)] ${menuShape.container} p-1 select-none outline-none`
+                  `relative flex flex-col gap-0.5 min-w-[var(--anchor-width)] ${menuShape.container} p-1 select-none outline-none`,
                 )}
               >
                 {/* Selected background: its own layer under the hover
@@ -1646,6 +1690,7 @@ interface EyeDropperGlobal {
 }
 
 function EyeDropperButton({ onPick }: { onPick: (hex: string) => void }) {
+  const labels = useContext(LabelsContext);
   const shape = useShape();
   const sizeClasses = useSize();
   const icons = useIcons();
@@ -1677,7 +1722,7 @@ function EyeDropperButton({ onPick }: { onPick: (hex: string) => void }) {
       variant="ghost"
       size={sizeClasses.variant === 'compact' ? 'icon-compact' : 'icon'}
       onClick={handleClick}
-      aria-label="Pick color from screen"
+      aria-label={labels.eyedropper}
       className={shape.input}
     >
       <PipetteIcon />
@@ -1800,6 +1845,7 @@ const SwatchCell = forwardRef<HTMLButtonElement, SwatchCellProps>(
     forwardedRef,
   ) => {
     const shape = useShape();
+    const labels = useContext(LabelsContext);
     const ref = useRef<HTMLButtonElement>(null);
     useRegisterFluidHoverItem(registerItem, index, ref);
     const setRef = useCallback(
@@ -1815,7 +1861,7 @@ const SwatchCell = forwardRef<HTMLButtonElement, SwatchCellProps>(
         {...props}
         ref={setRef}
         type="button"
-        aria-label={label ?? `Select color ${color}`}
+        aria-label={label ?? labels.swatch(color)}
         aria-pressed={selected}
         className={cn(
           'relative z-10 shrink-0 cursor-pointer p-1 outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
@@ -2002,6 +2048,8 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       onFormatChange,
       swatches,
       hideEyedropper,
+      hideAlpha,
+      labels,
       formatOpen,
       defaultFormatOpen,
       size,
@@ -2108,7 +2156,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           h: newHsv.s === 0 ? hsv.h : newHsv.h,
           s: newHsv.s,
           v: newHsv.v,
-          a: p.a,
+          a: hideAlpha ? 1 : p.a,
         };
         setHsv(merged);
         const next = buildParsed(merged.h, merged.s, merged.v, merged.a);
@@ -2117,7 +2165,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         if (!isControlled) setInternalValue(formatted);
         onValueChange?.(formatted, next);
       },
-      [hsv.h, currentFormat, isControlled, onValueChange],
+      [hsv.h, currentFormat, hideAlpha, isControlled, onValueChange],
     );
 
     const handleSwatchPick = useCallback(
@@ -2183,14 +2231,16 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 updateHsv({ h });
               }}
             />
-            <AlphaSlider
-              a={hsv.a}
-              solidColor={solidColorString}
-              solidR={solidR}
-              solidG={solidG}
-              solidB={solidB}
-              onChange={(a) => updateHsv({ a })}
-            />
+            {!hideAlpha && (
+              <AlphaSlider
+                a={hsv.a}
+                solidColor={solidColorString}
+                solidR={solidR}
+                solidG={solidG}
+                solidB={solidB}
+                onChange={(a) => updateHsv({ a })}
+              />
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -2207,6 +2257,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             parsed={parsed}
             format={currentFormat}
             oklchHue={oklchHue}
+            hideAlpha={hideAlpha}
             // RGB, HSL and OKLCH edits rebuild the color in their own space
             // from the current rounded RGB, convert back to HSV, and substitute
             // a held hue whenever the result has no saturation.
@@ -2289,7 +2340,10 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       </SurfaceProvider>
     );
 
-    return size ? <SizeProvider size={size}>{root}</SizeProvider> : root;
+    const named = (
+      <LabelsContext.Provider value={{ ...LABELS, ...labels }}>{root}</LabelsContext.Provider>
+    );
+    return size ? <SizeProvider size={size}>{named}</SizeProvider> : named;
   },
 );
 
@@ -2306,45 +2360,54 @@ function ColorInputsRow({
   parsed,
   format,
   oklchHue,
+  hideAlpha,
   onChannelChange,
 }: {
   parsed: ParsedColor;
   format: ColorFormat;
+  hideAlpha?: boolean;
   /** Sticky OKLCH hue override for display (preserves user's stated H across round-trip drift). */
   oklchHue?: number | null;
   onChannelChange: (key: ChannelKey, value: string) => void;
 }) {
+  const labels = useContext(LabelsContext);
   const alphaPct = Math.round(parsed.a * 100);
+  const channelGrid = cn('grid gap-1', hideAlpha ? 'grid-cols-3' : 'grid-cols-4');
 
   // HEX is the one plain text field (no scrubbing): the "#" is a fixed
   // prefix, re-added on commit, and 8-digit input carries alpha.
   if (format === 'hex') {
     const hexNoHash = parsed.hex.replace(/^#/, '').toUpperCase();
     return (
-      <div className="grid grid-cols-2 gap-2">
-        <ChannelTooltip label="Hex">
+      <div className={cn('grid gap-2', !hideAlpha && 'grid-cols-2')}>
+        <ChannelTooltip label={labels.hex}>
           <ColorInput
             value={hexNoHash}
             onCommit={(next) => onChannelChange('hex', next.startsWith('#') ? next : `#${next}`)}
-            ariaLabel="Hex value"
+            ariaLabel={labels.hex}
             prefix="#"
           />
         </ChannelTooltip>
-        <AlphaInput value={alphaPct} onCommit={(n) => onChannelChange('alphaPercent', String(n))} />
+        {!hideAlpha && (
+          <AlphaInput
+            value={alphaPct}
+            onCommit={(n) => onChannelChange('alphaPercent', String(n))}
+          />
+        )}
       </div>
     );
   }
 
   if (format === 'rgb') {
     return (
-      <div className="grid grid-cols-4 gap-1">
+      <div className={channelGrid}>
         {/* One bubble names the channels: it glides from field to field. */}
         <TooltipGroup delayDuration={300}>
-          <ChannelTooltip label="Red">
+          <ChannelTooltip label={labels.red}>
             <ColorInput
               value={String(parsed.r)}
               onCommit={(n) => onChannelChange('r', n)}
-              ariaLabel="Red"
+              ariaLabel={labels.red}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2354,11 +2417,11 @@ function ColorInputsRow({
               max={255}
             />
           </ChannelTooltip>
-          <ChannelTooltip label="Green">
+          <ChannelTooltip label={labels.green}>
             <ColorInput
               value={String(parsed.g)}
               onCommit={(n) => onChannelChange('g', n)}
-              ariaLabel="Green"
+              ariaLabel={labels.green}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2368,11 +2431,11 @@ function ColorInputsRow({
               max={255}
             />
           </ChannelTooltip>
-          <ChannelTooltip label="Blue">
+          <ChannelTooltip label={labels.blue}>
             <ColorInput
               value={String(parsed.b)}
               onCommit={(n) => onChannelChange('b', n)}
-              ariaLabel="Blue"
+              ariaLabel={labels.blue}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2382,10 +2445,12 @@ function ColorInputsRow({
               max={255}
             />
           </ChannelTooltip>
-          <AlphaInput
-            value={alphaPct}
-            onCommit={(n) => onChannelChange('alphaPercent', String(n))}
-          />
+          {!hideAlpha && (
+            <AlphaInput
+              value={alphaPct}
+              onCommit={(n) => onChannelChange('alphaPercent', String(n))}
+            />
+          )}
         </TooltipGroup>
       </div>
     );
@@ -2396,13 +2461,13 @@ function ColorInputsRow({
   if (format === 'hsl') {
     const hsl = rgbToHsl(parsed.r, parsed.g, parsed.b);
     return (
-      <div className="grid grid-cols-4 gap-1">
+      <div className={channelGrid}>
         <TooltipGroup delayDuration={300}>
-          <ChannelTooltip label="Hue">
+          <ChannelTooltip label={labels.hue}>
             <ColorInput
               value={String(Math.round(hsl.h))}
               onCommit={(n) => onChannelChange('hSL', n)}
-              ariaLabel="Hue"
+              ariaLabel={labels.hue}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2413,11 +2478,11 @@ function ColorInputsRow({
               wrap
             />
           </ChannelTooltip>
-          <ChannelTooltip label="Saturation">
+          <ChannelTooltip label={labels.saturation}>
             <ColorInput
               value={String(Math.round(hsl.s * 100))}
               onCommit={(n) => onChannelChange('sSL', n)}
-              ariaLabel="Saturation"
+              ariaLabel={labels.saturation}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2427,11 +2492,11 @@ function ColorInputsRow({
               max={100}
             />
           </ChannelTooltip>
-          <ChannelTooltip label="Lightness">
+          <ChannelTooltip label={labels.lightness}>
             <ColorInput
               value={String(Math.round(hsl.l * 100))}
               onCommit={(n) => onChannelChange('lSL', n)}
-              ariaLabel="Lightness"
+              ariaLabel={labels.lightness}
               align="center"
               inputMode="numeric"
               nudgeStep={1}
@@ -2441,10 +2506,12 @@ function ColorInputsRow({
               max={100}
             />
           </ChannelTooltip>
-          <AlphaInput
-            value={alphaPct}
-            onCommit={(n) => onChannelChange('alphaPercent', String(n))}
-          />
+          {!hideAlpha && (
+            <AlphaInput
+              value={alphaPct}
+              onCommit={(n) => onChannelChange('alphaPercent', String(n))}
+            />
+          )}
         </TooltipGroup>
       </div>
     );
@@ -2457,13 +2524,13 @@ function ColorInputsRow({
   const oklch = rgbToOklch(parsed.r, parsed.g, parsed.b);
   const displayH = oklchHue ?? oklch.H;
   return (
-    <div className="grid grid-cols-4 gap-1">
+    <div className={channelGrid}>
       <TooltipGroup delayDuration={300}>
-        <ChannelTooltip label="Lightness">
+        <ChannelTooltip label={labels.lightness}>
           <ColorInput
             value={(oklch.L * 100).toFixed(0)}
             onCommit={(n) => onChannelChange('L', n)}
-            ariaLabel="Lightness"
+            ariaLabel={labels.lightness}
             align="center"
             inputMode="decimal"
             nudgeStep={1}
@@ -2473,11 +2540,11 @@ function ColorInputsRow({
             max={100}
           />
         </ChannelTooltip>
-        <ChannelTooltip label="Chroma">
+        <ChannelTooltip label={labels.chroma}>
           <ColorInput
             value={oklch.C.toFixed(2)}
             onCommit={(n) => onChannelChange('C', n)}
-            ariaLabel="Chroma"
+            ariaLabel={labels.chroma}
             align="center"
             inputMode="decimal"
             nudgeStep={0.01}
@@ -2488,11 +2555,11 @@ function ColorInputsRow({
             max={0.4}
           />
         </ChannelTooltip>
-        <ChannelTooltip label="Hue">
+        <ChannelTooltip label={labels.hue}>
           <ColorInput
             value={displayH.toFixed(0)}
             onCommit={(n) => onChannelChange('H', n)}
-            ariaLabel="Hue"
+            ariaLabel={labels.hue}
             align="center"
             inputMode="numeric"
             nudgeStep={1}
@@ -2503,7 +2570,12 @@ function ColorInputsRow({
             wrap
           />
         </ChannelTooltip>
-        <AlphaInput value={alphaPct} onCommit={(n) => onChannelChange('alphaPercent', String(n))} />
+        {!hideAlpha && (
+          <AlphaInput
+            value={alphaPct}
+            onCommit={(n) => onChannelChange('alphaPercent', String(n))}
+          />
+        )}
       </TooltipGroup>
     </div>
   );
@@ -2522,8 +2594,9 @@ function ChannelTooltip({ label, children }: { label: string; children: ReactNod
 // Alpha shows as a whole percent in every format, so one field reads the
 // same whichever format is active.
 function AlphaInput({ value, onCommit }: { value: number; onCommit: (n: number) => void }) {
+  const labels = useContext(LabelsContext);
   return (
-    <ChannelTooltip label="Alpha">
+    <ChannelTooltip label={labels.alpha}>
       <ColorInput
         value={`${value}%`}
         onCommit={(input) => {
@@ -2531,7 +2604,7 @@ function AlphaInput({ value, onCommit }: { value: number; onCommit: (n: number) 
           if (Number.isNaN(n)) return;
           onCommit(Math.max(0, Math.min(100, Math.round(n))));
         }}
-        ariaLabel="Alpha"
+        ariaLabel={labels.alpha}
         align="center"
         inputMode="numeric"
         nudgeStep={1}
@@ -2576,6 +2649,7 @@ const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverProps>(
     },
     ref,
   ) => {
+    const labels = { ...LABELS, ...pickerProps.labels };
     const isOpenControlled = openProp !== undefined;
     const [internalOpen, setInternalOpen] = useState(defaultOpen);
     const open = isOpenControlled ? openProp : internalOpen;
@@ -2729,7 +2803,7 @@ const ColorPickerPopover = forwardRef<HTMLDivElement, ColorPickerPopoverProps>(
                 <button
                   ref={removeSegmentRef}
                   type="button"
-                  aria-label="Remove color"
+                  aria-label={labels.remove}
                   onClick={() => onTriggerRemove?.()}
                   className={cn(
                     'relative z-[1] inline-flex h-full shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)]',
@@ -2835,6 +2909,7 @@ export {
 };
 
 export type {
+  ColorPickerLabels,
   ColorPickerProps,
   ColorSwatchItem,
   ColorPickerPopoverProps,

@@ -68,3 +68,27 @@ describe('ColorPicker controlled sync', () => {
     expect(hexField(container).value).toBe('123456');
   });
 });
+
+describe('ColorPicker hideAlpha and labels', () => {
+  it('drops the alpha controls and any alpha typed in the hex field', () => {
+    const emitted: string[] = [];
+    const { container } = render(
+      <ColorPicker
+        defaultValue="#6b97ff"
+        hideAlpha
+        hideEyedropper
+        labels={{ hex: 'Valor hexadecimal', hue: 'Tono' }}
+        onValueChange={(v) => emitted.push(v)}
+      />,
+    );
+    expect(container.querySelector('[aria-label="Alpha"]')).toBeNull();
+    expect(container.querySelector('[aria-label="Tono"]')).not.toBeNull();
+    const field = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Valor hexadecimal"]',
+    )!;
+    fireEvent.change(field, { target: { value: '12345680' } });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    fireEvent.blur(field);
+    expect(emitted.at(-1)?.toLowerCase()).toBe('#123456');
+  });
+});

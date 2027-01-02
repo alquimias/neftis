@@ -860,7 +860,12 @@ function NavButton({ direction }: { direction: 'previous' | 'next' }) {
   const target = direction === 'previous' ? previousMonth : nextMonth;
   const label =
     direction === 'previous' ? labels.labelPrevious(previousMonth) : labels.labelNext(nextMonth);
-  const tooltip = direction === 'previous' ? 'Previous month' : 'Next month';
+  // A locale brings its own words for the label; the tooltip says the same.
+  const tooltip = dayPickerProps.locale
+    ? label
+    : direction === 'previous'
+      ? 'Previous month'
+      : 'Next month';
   const flip = (direction === 'previous') !== (dayPickerProps.dir === 'rtl');
   // Stacked months page up and down, so the chevrons point that way.
   const stacked = cal.numberOfMonths > 1 && cal.orientation === 'vertical';
